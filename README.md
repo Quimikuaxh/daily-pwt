@@ -69,6 +69,7 @@ npm install
 | `npm run vis` | Capturas de verificación visual (ver [Capturas visuales](#capturas-visuales)). |
 | `npm run gen` | Regenera los datos precalculados: `gen:names`, `gen:dex` y `gen:player-sets`. |
 | `npm run gen:names` | Genera `src/generated/names-es.json` (nombres en español). |
+| `npm run gen:arbol-names -- --offline [--check]` | Regenera o comprueba los nombres, descripciones USUM y dex Gen 7 en `src/generated/arbol/`, desde fuentes versionadas; no necesita red ni caché. Ver [Daily Battle Tree](docs/ARBOL-BATALLA.md#35-textos-y-dex-gen-7-x3). |
 | `npm run gen:dex` | Genera `src/generated/dex-gen5.json` (especies, movimientos y tabla de tipos Gen 5). |
 | `npm run gen:smogon` | Descarga los sets de Smogon Gen 5 (individuales) a `data/smogon/` (requiere red; el resultado se versiona). |
 | `npm run gen:player-sets` | Genera `data/player-sets.json` (pool del jugador) desde `data/smogon/` y `data/trainers.json`, y `data/smogon/discarded.json`. Sin red. |

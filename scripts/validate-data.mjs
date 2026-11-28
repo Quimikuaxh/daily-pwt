@@ -13,6 +13,7 @@ import { N2B2_CALENDAR, validateN2b2Calendar } from './build-n2b2-calendar.mjs'
 import { N2B2_ITEMS, validateN2b2Items } from './build-n2b2-items.mjs'
 import { N2B2_PROGRESSION, validateN2b2Progression } from './build-n2b2-progression.mjs'
 import { isMain } from './lib/cli.mjs'
+import { validateArbolFiles } from './validate-arbol.mjs'
 import { gen5, toId } from './lib/dex.mjs'
 import { fromRoot } from './lib/paths.mjs'
 import { ROSTER } from './lib/pwt-roster.mjs'
@@ -273,11 +274,14 @@ export async function validateData() {
   problems.push(...spriteProblems(trainers, speciesIds, dex))
   problems.push(...generatedProblems([...rivalSets, ...pool], speciesIds))
 
-  return { problems, coverage: coverageReport(trainers), poolSize: pool.length, poolSpecies: new Set(pool.map((set) => set.species)).size, speciesWithSprites: speciesIds.length }
+  const arbol = await validateArbolFiles()
+  problems.push(...arbol.problems.map((problem) => `Árbol: ${problem}`))
+
+  return { problems, arbol, coverage: coverageReport(trainers), poolSize: pool.length, poolSpecies: new Set(pool.map((set) => set.species)).size, speciesWithSprites: speciesIds.length }
 }
 
 if (isMain(import.meta.url)) {
-  const { problems, coverage, poolSize, poolSpecies, speciesWithSprites } = await validateData()
+  const { problems, arbol, coverage, poolSize, poolSpecies, speciesWithSprites } = await validateData()
   console.log(`Cobertura: ${coverage.trainers} entrenadores, ${coverage.variants} variantes, ${coverage.sets} sets`)
   console.log(`Variantes por torneo: ${Object.entries(coverage.variantsByTournament).map(([tournament, count]) => `${tournament} ${count}`).join(', ')}`)
   console.log(`Entrenadores sin variantes: ${coverage.trainersWithoutVariants.join(', ') || 'ninguno'}`)
@@ -285,6 +289,7 @@ if (isMain(import.meta.url)) {
   console.log(`Sets con verified: false: ${coverage.unverifiedSets.length}${coverage.unverifiedSets.length ? ` (${coverage.unverifiedSets.join('; ')})` : ''}`)
   console.log(`Iconos -mini.png de entrenador ausentes (permitidos, la app no los usa): ${coverage.trainerMinisMissing.length}${coverage.trainerMinisMissing.length ? ` (${coverage.trainerMinisMissing.join(', ')})` : ''}`)
   console.log(`Pool del jugador: ${poolSize} sets de ${poolSpecies} especies; especies con sprites comprobados: ${speciesWithSprites}`)
+  console.log(arbol.skipped ? 'Árbol: aún sin datos (data/arbol/).' : `Árbol: sets rivales por debajo del tope de EV (revisar con Jose): ${arbol.lowEvRivalSets.join(', ') || 'ninguno'}`)
   if (problems.length) {
     console.error(`\n${problems.length} problemas:`)
     for (const problem of problems) console.error(`  - ${problem}`)

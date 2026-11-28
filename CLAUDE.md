@@ -27,6 +27,7 @@ Juego web diario estilo Daily Red contra los entrenadores del Pokémon World Tou
 | Casos de prueba (UT-xx, E2E-xx, VIS-xx) | `docs/PLAN-PRUEBAS-F1.md` |
 | Qué falta, en qué orden y por qué | `docs/PENDIENTE.md` (empezar siempre leyéndolo) |
 | Cómo se extraen y fusionan los datos del PWT | `docs/F2-DATOS.md` |
+| Daily Battle Tree: reglas, datos, arquitectura y reparto con Codex | `docs/ARBOL-BATALLA.md` |
 | Uso, comandos, construcción, despliegue, créditos | `README.md` |
 | Maquetas aprobadas (PNG) | `docs/maquetas/<tema>/` (las de Teselia, en `docs/maquetas/teselia/`) |
 | Planes e informes de auditoría de seguridad | `docs/privado/` (ignorado por git; ver «Seguridad») |

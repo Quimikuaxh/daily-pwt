@@ -19,6 +19,19 @@
 | Roster completo y calendario (21/10/2026) | **Los 53 entrenadores se barajan todos juntos** (solo azar, sin restricciones de región; el 27/10/2026 se añadió el reparto: ver «Reparto de entrenadores») en una única entrada base del `rosterSchedule`, rebarajada desde el inicio: no se mantienen los 6 de F1 delante ni se añaden los 47 en una entrada posterior. `LAUNCH_DATE` sigue provisional (2026-10-19) y la fija Jose al final; con la fecha actual los días ya jugados (19 a 21 de octubre) pasan a Hiedra, Fredo y Antón y Máximo toca el 2026-11-26 (ver `F2-DATOS.md`, «Calendario») | Decisión de Jose. Cambia los retos ya publicados. Descartado: mantener los 6 delante, entrada de calendario nueva en fecha futura y restricciones por región |
 | Skills de diseño | `web-design-guidelines` (revisión UI/accesibilidad) y `playwright-cli` (verificación visual con capturas) | `taste-skill` excluye pantallas de app; solo se aprovecha su bucle mirar-y-corregir sobre capturas. `image-to-code` no aplica (requiere generar imágenes) |
 
+### Daily Battle Tree (28/11/2026)
+
+Decisiones de Jose. Reglas, arquitectura, datos y reparto en [Daily Battle Tree](ARBOL-BATALLA.md).
+- **Nombre:** «Daily Battle Tree».
+- **Nuevo modo diario:** un combate al día contra un entrenador del Árbol de Combate (Battle Tree) de Ultrasol y Ultraluna, con las mismas decisiones que el daily PWT (oficial único, prácticas, reglas del equipo del jugador, estadísticas, rankings…), separadas por modo. Mecánicas de Gen 7 y estética de USUM.
+- **Rivales:** solo los 14 especiales (las Leyendas Rojo y Azul y los 12 especiales). *Descartados:* los ~190 entrenadores genéricos con clase (sprites compartidos) y una selección de ellos.
+- **6 contra 6, completando.** El Árbol no tiene equipos de 6: cada rival saca 3 de un pool. Se sortean 6 especies distintas de su pool y, a los que no llegan (Rojo, Cintia, Kiawe y Francine con 5 y Blasco con 4) se les añaden: Pikachu a Rojo, Roserade a Cintia, Roserade y Azumarill a Blasco (su equipo de ROZA), Turtonator a Kiawe (su compañero del anime) y Golisopod a Francine (as del Team Skull); Kiawe y Francine no tienen otro Pokémon de combate en ningún juego. *Descartados:* 3 contra 3 como el Árbol, dejar fuera a los que no llegan a 6 y repetir especie.
+- **Megaevolución y movimientos Z en los dos bandos**, uno de cada por combate.
+- **IV como en el PWT:** Leyendas 30, especiales 25; el jugador, los del rival.
+- **EV y naturaleza publicados.** El rival usa los de cada set del Árbol; el jugador, los de su set (Smogon Gen 7 o de los entrenadores del Árbol, como el pool del PWT). Se comprueba que los dos bandos queden equilibrados y se revisa cualquier set rival por debajo del tope. Difiere del PWT, que va con 0 EV y naturaleza neutra porque sus fuentes no los publican.
+- **Música:** el tema de combate propio de cada personaje. *Descartado:* el del Árbol para todos.
+- **Reparto:** Codex hace los datos y los assets en su propio worktree; Claude, el diseño, el núcleo, la interfaz y la integración, y revisa lo de Codex. *Descartados:* Codex en la interfaz y Codex solo como revisor.
+
 ### Mejoras de lockes, daily y Torre (17/11/2026)
 
 Decisiones de Jose:

@@ -5,7 +5,7 @@ coverage/
 .vite/
 test-results/
 playwright-report/
-scripts/.cache/
+scripts/.cache
 .env
 .env.*
 !.env.example

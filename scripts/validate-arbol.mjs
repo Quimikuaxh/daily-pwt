@@ -1,0 +1,194 @@
+/**
+ * Validación de los datos del Daily Battle Tree (docs/ARBOL-BATALLA.md, §3.3). La llama `validate-data.mjs`; también se puede lanzar
+ * sola con `node scripts/validate-arbol.mjs`. Solo lee ficheros versionados y @pkmn/data (Gen 7).
+ *
+ * Mientras no existan `data/arbol/trainers.json` y `data/arbol/player-sets.json` (entregas X1 y X2), no hay nada que validar y se
+ * informa de ello sin fallar. En cuanto existe uno, se valida entero.
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { Dex } from '@pkmn/dex'
+import { Generations } from '@pkmn/data'
+import { isMain } from './lib/cli.mjs'
+import { toId } from './lib/dex.mjs'
+import { fromRoot } from './lib/paths.mjs'
+
+export const gen7 = new Generations(Dex).get(7)
+
+export const ARBOL_TRAINERS = fromRoot('data', 'arbol', 'trainers.json')
+export const ARBOL_PLAYER_SETS = fromRoot('data', 'arbol', 'player-sets.json')
+export const ARBOL_NAMES = fromRoot('src', 'generated', 'arbol', 'names-es.json')
+export const ARBOL_RULES = fromRoot('src', 'core', 'arbol', 'arbol-rules.json')
+
+const SAFE_ID = /^[a-z0-9-]+$/
+const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe']
+const SOURCES = ['tree', 'completion', 'smogon']
+
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
+
+/** Especie base canónica (la de las formas: `lycanrocdusk` → `lycanroc`). */
+const baseSpeciesId = (species) => toId(species.baseSpecies ?? species.name)
+
+export const isForbiddenArbolSpecies = (rules, species) => rules.forbiddenSpecies.includes(baseSpeciesId(species))
+
+/** Problemas de un set frente a @pkmn/data Gen 7, las reglas del Árbol y, si se pasan, los nombres en español. */
+export async function arbolSetProblems(set, where, { rules, names = null, player = false }) {
+  const problems = []
+  if (!SAFE_ID.test(set.id ?? '')) problems.push(`${where}: id de set no válido «${set.id}»`)
+  const species = gen7.species.get(set.species)
+  if (!species?.exists || species.gen > 7) return [...problems, `${where}: especie inexistente en Gen 7 «${set.species}»`]
+  if (species.id !== set.species) problems.push(`${where}: el id de especie «${set.species}» no es canónico (${species.id})`)
+  if (species.isMega || species.forme?.startsWith('Mega')) problems.push(`${where}: «${species.id}» es una megaevolución; el set lleva la especie base y la megapiedra`)
+  if (isForbiddenArbolSpecies(rules, species)) problems.push(`${where}: especie especial prohibida en el Árbol «${species.id}»`)
+  if (player && species.nfe) problems.push(`${where}: no está totalmente evolucionado`)
+  if (set.level !== 50) problems.push(`${where}: nivel ${set.level} (debe ser 50)`)
+  if (!SOURCES.includes(set.source)) problems.push(`${where}: source no válido «${set.source}»`)
+  if (!/^https:\/\//.test(set.sourceUrl ?? '')) problems.push(`${where}: sourceUrl no es https`)
+  if (set.source === 'completion' && !set.origin) problems.push(`${where}: set añadido (completion) sin origin`)
+
+  const item = gen7.items.get(set.item)
+  if (!item?.exists) problems.push(`${where}: objeto inexistente en Gen 7 «${set.item}»`)
+  else {
+    if (item.id !== set.item) problems.push(`${where}: el id de objeto «${set.item}» no es canónico (${item.id})`)
+    if (item.megaStone && !item.megaStone[species.name]) problems.push(`${where}: la megapiedra «${item.id}» no es de ${species.name}`)
+    if (item.zMove && item.itemUser && !item.itemUser.includes(species.name)) problems.push(`${where}: el cristal Z «${item.id}» no es de ${species.name}`)
+  }
+
+  if (!Array.isArray(set.abilities) || set.abilities.length < 1 || set.abilities.length > 3) problems.push(`${where}: ${set.abilities?.length ?? 0} habilidades (se esperan de 1 a 3)`)
+  const speciesAbilityIds = Object.values(species.abilities).map(toId)
+  for (const abilityId of set.abilities ?? []) if (!speciesAbilityIds.includes(abilityId)) problems.push(`${where}: la habilidad «${abilityId}» no es de ${species.id}`)
+
+  if (set.moves?.length !== 4) problems.push(`${where}: ${set.moves?.length ?? 0} movimientos (se esperan 4)`)
+  if (new Set(set.moves).size !== set.moves?.length) problems.push(`${where}: movimientos repetidos`)
+  const copiesMoves = species.id === 'smeargle'
+  for (const moveId of set.moves ?? []) {
+    const move = gen7.moves.get(moveId)
+    if (!move?.exists || move.gen > 7) {
+      problems.push(`${where}: movimiento inexistente en Gen 7 «${moveId}»`)
+      continue
+    }
+    if (move.id !== moveId) problems.push(`${where}: el id de movimiento «${moveId}» no es canónico (${move.id})`)
+    const learnsetId = moveId.startsWith('hiddenpower') ? 'hiddenpower' : moveId
+    if (!copiesMoves && !(await gen7.learnsets.canLearn(species.id, learnsetId))) problems.push(`${where}: ${species.id} no aprende «${moveId}» en Gen 7`)
+  }
+
+  if (!gen7.natures.get(set.nature ?? '')?.exists) problems.push(`${where}: naturaleza no válida «${set.nature}»`)
+  else if (gen7.natures.get(set.nature).id !== set.nature) problems.push(`${where}: el id de naturaleza «${set.nature}» no es canónico`)
+  const evs = set.evs ?? {}
+  if (STATS.some((stat) => !Number.isInteger(evs[stat]) || evs[stat] < 0 || evs[stat] > rules.maxEvStat)) problems.push(`${where}: EV fuera de rango (0 a ${rules.maxEvStat} en las seis estadísticas)`)
+  else if (STATS.reduce((sum, stat) => sum + evs[stat], 0) > rules.maxEvTotal) problems.push(`${where}: más de ${rules.maxEvTotal} EV`)
+
+  if (names) {
+    if (!names.species?.[species.id]) problems.push(`${where}: falta el nombre en español de la especie «${species.id}»`)
+    if (!names.items?.[set.item]) problems.push(`${where}: falta el nombre en español del objeto «${set.item}»`)
+    for (const abilityId of set.abilities ?? []) if (!names.abilities?.[abilityId]) problems.push(`${where}: falta el nombre en español de la habilidad «${abilityId}»`)
+    for (const moveId of set.moves ?? []) if (!names.moves?.[moveId]) problems.push(`${where}: falta el nombre en español del movimiento «${moveId}»`)
+    if (item?.zMove && typeof item.zMove === 'string' && !names.moves?.[toId(item.zMove)]) problems.push(`${where}: falta el nombre en español del movimiento Z «${toId(item.zMove)}»`)
+  }
+  return problems
+}
+
+const evTotal = (set) => STATS.reduce((sum, stat) => sum + (set.evs?.[stat] ?? 0), 0)
+const distinctSpecies = (pool) => new Set(pool.map((set) => set.species))
+
+/** Problemas de estructura de un rival (sin la legalidad de sus sets). */
+export function arbolTrainerProblems(trainer, rules) {
+  const problems = []
+  const where = trainer.id
+  if (!rules.trainerIds.includes(trainer.id)) problems.push(`${where}: no es uno de los 14 rivales del Árbol`)
+  if (!trainer.nameEs || !trainer.nameEn) problems.push(`${where}: sin nameEs o nameEn`)
+  if (!trainer.classEs) problems.push(`${where}: sin classEs`)
+  if (!['M', 'F'].includes(trainer.gender)) problems.push(`${where}: gender debe ser M o F`)
+  if (!['legend', 'special'].includes(trainer.category)) problems.push(`${where}: categoría no válida «${trainer.category}»`)
+  else if (trainer.ivs !== rules.ivsByCategory[trainer.category]) problems.push(`${where}: ivs ${trainer.ivs} (se esperan ${rules.ivsByCategory[trainer.category]})`)
+  if (!SAFE_ID.test(trainer.sprite ?? '')) problems.push(`${where}: sprite no válido`)
+  if (trainer.music !== null && !SAFE_ID.test(trainer.music ?? '')) problems.push(`${where}: music debe ser un id o null`)
+  const pool = trainer.pool ?? []
+  if (distinctSpecies(pool).size < rules.teamSize) problems.push(`${where}: ${distinctSpecies(pool).size} especies en su pool (mínimo ${rules.teamSize}, con las añadidas de §3.2)`)
+  const expectedCompletions = [...(rules.completions[trainer.id] ?? [])].sort()
+  const completions = [...new Set(pool.filter((set) => set.source === 'completion').map((set) => set.species))].sort()
+  if (JSON.stringify(completions) !== JSON.stringify(expectedCompletions)) problems.push(`${where}: especies añadidas ${JSON.stringify(completions)} (se esperan ${JSON.stringify(expectedCompletions)}, §3.2)`)
+  for (const set of pool) {
+    if (set.source === 'smogon' && !completions.includes(set.species)) problems.push(`${set.id}: set de Smogon en un pool rival fuera de las especies añadidas`)
+    if (set.poolTier && trainer.category !== 'legend') problems.push(`${set.id}: poolTier solo vale en las Leyendas`)
+    if (trainer.category === 'legend' && set.source === 'tree' && !set.poolTier) problems.push(`${set.id}: set de Leyenda sin poolTier`)
+    if (!set.id?.startsWith(`${trainer.id}-`)) problems.push(`${set.id}: el id debe empezar por «${trainer.id}-»`)
+  }
+  return problems
+}
+
+export function arbolScheduleProblems(schedule, rules) {
+  if (!Array.isArray(schedule) || schedule.length !== 1) return ['rosterSchedule: se espera una sola entrada (los 14 rivales barajados juntos)']
+  const [entry] = schedule
+  const problems = []
+  if (entry.fromDayIndex !== 0) problems.push('rosterSchedule: la entrada debe empezar en el día 0')
+  if (JSON.stringify([...(entry.trainerIds ?? [])].sort()) !== JSON.stringify([...rules.trainerIds].sort())) problems.push('rosterSchedule: debe tener exactamente los 14 rivales')
+  return problems
+}
+
+/** Valida los dos ficheros. `trainersFile` o `playerSetsFile` pueden faltar (`null`) mientras no existan. */
+export async function validateArbol({ trainersFile, playerSetsFile, names = null, rules }) {
+  const problems = []
+  const lowEvRivalSets = []
+  const ids = new Set()
+  const checkId = (set) => {
+    if (ids.has(set.id)) problems.push(`id de set duplicado «${set.id}»`)
+    ids.add(set.id)
+  }
+
+  if (trainersFile) {
+    if (!trainersFile.dataVersion) problems.push('trainers.json: sin dataVersion')
+    const trainers = trainersFile.trainers ?? []
+    const seen = trainers.map((trainer) => trainer.id)
+    for (const id of rules.trainerIds) if (!seen.includes(id)) problems.push(`trainers.json: falta el rival «${id}»`)
+    if (new Set(seen).size !== seen.length) problems.push('trainers.json: rivales repetidos')
+    problems.push(...arbolScheduleProblems(trainersFile.rosterSchedule, rules))
+    for (const trainer of trainers) {
+      problems.push(...arbolTrainerProblems(trainer, rules))
+      for (const set of trainer.pool ?? []) {
+        checkId(set)
+        problems.push(...(await arbolSetProblems(set, set.id ?? trainer.id, { rules, names })))
+        if (evTotal(set) < rules.fullEvTotal) lowEvRivalSets.push(`${set.id} (${evTotal(set)})`)
+      }
+    }
+  }
+
+  if (playerSetsFile) {
+    if (!playerSetsFile.dataVersion) problems.push('player-sets.json: sin dataVersion')
+    const keys = new Set()
+    for (const set of playerSetsFile.sets ?? []) {
+      checkId(set)
+      problems.push(...(await arbolSetProblems(set, set.id ?? set.species, { rules, names, player: true })))
+      if (set.source === 'completion') problems.push(`${set.id}: source «completion» solo vale en los pools rivales`)
+      const key = JSON.stringify([set.species, set.item, [...(set.abilities ?? [])].sort(), [...(set.moves ?? [])].sort(), set.nature, set.evs])
+      if (keys.has(key)) problems.push(`${set.id}: set duplicado`)
+      keys.add(key)
+    }
+  }
+
+  return { problems, lowEvRivalSets }
+}
+
+/** Lee los ficheros que existan y los valida. `skipped` es true si aún no hay ninguno. */
+export async function validateArbolFiles() {
+  const rules = readJson(ARBOL_RULES)
+  const trainersFile = existsSync(ARBOL_TRAINERS) ? readJson(ARBOL_TRAINERS) : null
+  const playerSetsFile = existsSync(ARBOL_PLAYER_SETS) ? readJson(ARBOL_PLAYER_SETS) : null
+  if (!trainersFile && !playerSetsFile) return { problems: [], lowEvRivalSets: [], skipped: true }
+  const names = existsSync(ARBOL_NAMES) ? readJson(ARBOL_NAMES) : null
+  const result = await validateArbol({ trainersFile, playerSetsFile, names, rules })
+  if (!names) result.problems.push('src/generated/arbol/names-es.json: falta (entrega X3); sin él no se comprueban los nombres en español')
+  return { ...result, skipped: false }
+}
+
+if (isMain(import.meta.url)) {
+  const { problems, lowEvRivalSets, skipped } = await validateArbolFiles()
+  if (skipped) console.log('Árbol: aún sin datos (data/arbol/).')
+  else {
+    console.log(`Árbol: sets rivales por debajo de ${readJson(ARBOL_RULES).fullEvTotal} EV (revisar con Jose): ${lowEvRivalSets.length ? lowEvRivalSets.join(', ') : 'ninguno'}`)
+    if (problems.length) {
+      console.error(`\nÁrbol: ${problems.length} problemas:`)
+      for (const problem of problems) console.error(`  - ${problem}`)
+      process.exitCode = 1
+    } else console.log('Árbol: datos válidos.')
+  }
+}

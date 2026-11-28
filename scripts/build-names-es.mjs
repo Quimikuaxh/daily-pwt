@@ -6,7 +6,7 @@ import { CACHE_DIR, fromRoot } from './lib/paths.mjs'
 import { SLUGS_ALTERNATIVOS, toSlug, traduccionDerivada } from './lib/slug.mjs'
 
 // Fijado a un commit (17/10/2026): los CSV de `master` cambian y los nombres generados no serían reproducibles. Para actualizar, cambia el SHA y borra scripts/.cache.
-const POKEAPI_COMMIT = '6fd69dfe90465ba96534f6816fc817737d1f97f6'
+export const POKEAPI_COMMIT = '6fd69dfe90465ba96534f6816fc817737d1f97f6'
 const POKEAPI_CSV_URL = `https://raw.githubusercontent.com/PokeAPI/pokeapi/${POKEAPI_COMMIT}/data/v2/csv`
 const SPANISH_LANGUAGE_ID = '7'
 const USER_AGENT = 'daily-pwt-build/0.1 (fan project; dev script)'
@@ -20,7 +20,7 @@ const CATEGORIES = {
   types: ['types', 'type_names', 'type_id'],
 }
 
-function parseCsv(text) {
+export function parseCsv(text) {
   const rows = []
   let row = []
   let field = ''
@@ -53,10 +53,10 @@ export async function readCsv(name, offline) {
 }
 
 /** Mapa identificador de PokeAPI -> nombre en español. */
-async function spanishNamesByIdentifier([identifiersFile, namesFile, idColumn], offline) {
-  const identifierById = new Map((await readCsv(identifiersFile, offline)).map((row) => [row.id, row.identifier]))
+async function spanishNamesByIdentifier([identifiersFile, namesFile, idColumn], offline, csvReader) {
+  const identifierById = new Map((await csvReader(identifiersFile, offline)).map((row) => [row.id, row.identifier]))
   const result = new Map()
-  for (const row of await readCsv(namesFile, offline)) {
+  for (const row of await csvReader(namesFile, offline)) {
     if (row.local_language_id === SPANISH_LANGUAGE_ID && identifierById.has(row[idColumn])) {
       result.set(identifierById.get(row[idColumn]), row.name)
     }
@@ -75,14 +75,14 @@ const sorted = (record) => Object.fromEntries(Object.entries(record).sort(([a], 
  * names-es.json: claves = ids de @pkmn, valores = nombres en español.
  * Los overrides manuales (data/names-es-overrides.json) mandan sobre PokeAPI.
  */
-export async function buildNamesEs({ offline = false } = {}) {
+export async function buildNamesEs({ offline = false, generation = gen5, csvReader = readCsv } = {}) {
   const pokeapi = {}
-  for (const [category, files] of Object.entries(CATEGORIES)) pokeapi[category] = await spanishNamesByIdentifier(files, offline)
+  for (const [category, files] of Object.entries(CATEGORIES)) pokeapi[category] = await spanishNamesByIdentifier(files, offline, csvReader)
 
   const names = { species: {}, moves: {}, abilities: {}, items: {}, types: {} }
 
   const baseSpanishName = new Map()
-  for (const species of gen5.species) {
+  for (const species of generation.species) {
     if (species.forme) continue
     const spanish = lookup(pokeapi.species, species.name)
     if (spanish) {
@@ -91,23 +91,23 @@ export async function buildNamesEs({ offline = false } = {}) {
     }
   }
   // Las formas (Rotom-Wash, Deoxys-Attack...) usan el nombre de su especie base.
-  for (const species of gen5.species) {
+  for (const species of generation.species) {
     if (species.forme && baseSpanishName.has(species.baseSpecies)) names.species[species.id] = baseSpanishName.get(species.baseSpecies)
   }
 
-  for (const move of gen5.moves) {
+  for (const move of generation.moves) {
     const spanish = traduccionDerivada(move.name) ?? lookup(pokeapi.moves, move.name)
     if (spanish) names.moves[toId(move.name)] = spanish
   }
-  for (const ability of gen5.abilities) {
+  for (const ability of generation.abilities) {
     const spanish = lookup(pokeapi.abilities, ability.name)
     if (spanish) names.abilities[ability.id] = spanish
   }
-  for (const item of gen5.items) {
+  for (const item of generation.items) {
     const spanish = lookup(pokeapi.items, item.name)
     if (spanish) names.items[item.id] = spanish
   }
-  for (const type of gen5.types) {
+  for (const type of generation.types) {
     const spanish = pokeapi.types.get(toSlug(type.name))
     if (spanish) names.types[type.name] = spanish
   }

@@ -10,9 +10,9 @@ function spriteIdOf(species) {
 }
 
 /** Datos de Gen 5 que necesita el cliente, sin cargar @pkmn/dex en ejecución (DEC-07). */
-export function buildDex() {
+export function buildDex(generation = gen5) {
   const species = {}
-  for (const entry of gen5.species) {
+  for (const entry of generation.species) {
     species[entry.id] = {
       id: entry.id,
       name: entry.name,
@@ -30,7 +30,7 @@ export function buildDex() {
   }
 
   const moves = {}
-  for (const entry of gen5.moves) {
+  for (const entry of generation.moves) {
     // Los 16 Hidden Power comparten id en @pkmn ('hiddenpower'); el nombre los distingue.
     const moveId = toId(entry.name)
     moves[moveId] = {
@@ -44,11 +44,11 @@ export function buildDex() {
     }
   }
 
-  const typeNames = [...gen5.types].map((type) => type.name).sort()
+  const typeNames = [...generation.types].map((type) => type.name).sort()
   const typeChart = {}
   for (const attacker of typeNames) {
     typeChart[attacker] = {}
-    for (const defender of typeNames) typeChart[attacker][defender] = gen5.types.get(attacker).effectiveness[defender]
+    for (const defender of typeNames) typeChart[attacker][defender] = generation.types.get(attacker).effectiveness[defender]
   }
 
   return { species: byKey(species), moves: byKey(moves), typeChart }

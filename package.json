@@ -53,7 +53,8 @@
     "gen:emerald-move-sounds": "node scripts/build-emerald-move-sounds.mjs",
     "gen:emerald-moves": "node scripts/build-emerald-moves.mjs",
     "gen:emerald-cries": "node scripts/build-emerald-cries.mjs",
-    "gen:icons": "node scripts/build-icons.mjs"
+    "gen:icons": "node scripts/build-icons.mjs",
+    "gen:arbol-names": "node scripts/build-arbol-names.mjs"
   },
   "dependencies": {
     "@pkmn/sim": "0.10.11",

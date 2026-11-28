@@ -1,0 +1,24 @@
+{
+  "trainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco"],
+  "ivsByCategory": { "legend": 30, "special": 25 },
+  "teamSize": 6,
+  "maxMegaStones": 1,
+  "maxZCrystals": 1,
+  "maxEvTotal": 510,
+  "maxEvStat": 252,
+  "fullEvTotal": 508,
+  "forbiddenSpecies": [
+    "mewtwo", "mew", "lugia", "hooh", "celebi", "kyogre", "groudon", "rayquaza", "jirachi", "deoxys",
+    "dialga", "palkia", "giratina", "phione", "manaphy", "darkrai", "shaymin", "arceus", "victini",
+    "reshiram", "zekrom", "kyurem", "keldeo", "meloetta", "genesect", "xerneas", "yveltal", "zygarde",
+    "diancie", "hoopa", "volcanion", "cosmog", "cosmoem", "solgaleo", "lunala", "necrozma", "magearna",
+    "marshadow", "zeraora"
+  ],
+  "completions": {
+    "rojo": ["pikachu"],
+    "cintia": ["roserade"],
+    "blasco": ["roserade", "azumarill"],
+    "kiawe": ["turtonator"],
+    "francine": ["golisopod"]
+  }
+}
