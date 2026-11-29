@@ -11,6 +11,8 @@ import { Generations } from '@pkmn/data'
 import { isMain } from './lib/cli.mjs'
 import { toId } from './lib/dex.mjs'
 import { fromRoot } from './lib/paths.mjs'
+import { arbolAssetTargets, ARBOL_GENERATED } from './lib/arbol-assets.mjs'
+import { resolve } from 'node:path'
 
 export const gen7 = new Generations(Dex).get(7)
 
@@ -172,6 +174,38 @@ export async function validateArbol({ trainersFile, playerSetsFile, names = null
   return { problems, lowEvRivalSets }
 }
 
+/** Al iniciar X4 (manifest o índices presentes), exige la cobertura entera, incluidas las megas. */
+export function arbolAssetProblems({ trainersFile, playerSetsFile, boxes, icons, hasFile }) {
+  const { spriteIds, trainers } = arbolAssetTargets(trainersFile, playerSetsFile)
+  const problems = []
+  for (const id of spriteIds) {
+    for (const side of ['front', 'back']) {
+      const path = `sprites/gen7/${side}/${id}.gif`
+      if (!hasFile(path)) problems.push(`Árbol: falta ${path}`)
+      const box = boxes?.[side]?.[id]
+      if (!Array.isArray(box) || box.length !== 6 || !box.every(Number.isFinite) || box[0] < 0 || box[1] < 0 || box[2] <= 0 || box[3] <= 0 || box[0] + box[2] > box[4] || box[1] + box[3] > box[5]) problems.push(`Árbol: falta caja válida ${side}/${id}`)
+    }
+    if (!Number.isInteger(icons?.[id]) || icons[id] < 0) problems.push(`Árbol: falta icono ${id}`)
+  }
+  if (!hasFile('ui/usum/pokemonicons-sheet.png')) problems.push('Árbol: falta hoja de iconos USUM')
+  for (const trainer of trainers) {
+    const path = `sprites/trainers/arbol/${trainer.sprite}.png`
+    if (!hasFile(path)) problems.push(`Árbol: falta sprite del rival ${trainer.id}: ${path}`)
+  }
+  return problems
+}
+
+/** Sin salidas X4 aún no se exige cobertura; una entrega parcial sí se valida entera. */
+export function arbolAssetFileProblems({ trainersFile, playerSetsFile, generatedDirectory = ARBOL_GENERATED, publicDirectory = fromRoot('public') }) {
+  const paths = ['sprites-manifest.json', 'sprite-boxes.json', 'icon-index.json'].map((name) => resolve(generatedDirectory, name))
+  if (!paths.some(existsSync)) return []
+  return arbolAssetProblems({ trainersFile, playerSetsFile,
+    boxes: existsSync(paths[1]) ? readJson(paths[1]) : null,
+    icons: existsSync(paths[2]) ? readJson(paths[2]) : null,
+    hasFile: (path) => existsSync(resolve(publicDirectory, path)),
+  })
+}
+
 /** Lee los ficheros que existan y los valida. `skipped` es true si aún no hay ninguno. */
 export async function validateArbolFiles() {
   const rules = readJson(ARBOL_RULES)
@@ -180,6 +214,7 @@ export async function validateArbolFiles() {
   if (!trainersFile && !playerSetsFile) return { problems: [], lowEvRivalSets: [], skipped: true }
   const names = existsSync(ARBOL_NAMES) ? readJson(ARBOL_NAMES) : null
   const result = await validateArbol({ trainersFile, playerSetsFile, names, rules })
+  result.problems.push(...arbolAssetFileProblems({ trainersFile, playerSetsFile }))
   if (!names) result.problems.push('src/generated/arbol/names-es.json: falta (entrega X3); sin él no se comprueban los nombres en español')
   return { ...result, skipped: false }
 }

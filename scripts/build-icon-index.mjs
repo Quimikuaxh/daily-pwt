@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { isMain } from './lib/cli.mjs'
-import { gen5, toId } from './lib/dex.mjs'
+import { gen5, spriteIdOf } from './lib/dex.mjs'
 import { fromRoot } from './lib/paths.mjs'
 
 const OUTPUT_PATH = fromRoot('src', 'generated', 'icon-index.json')
@@ -28,13 +28,13 @@ const FORM_ICONS = {
  * El índice es el número de Pokédex; las formas (Rotom-Frost, Landorus-Therian…) tienen su propio icono (`FORM_ICONS`).
  * Clave = `spriteId` del dex (el mismo nombre que el sprite).
  */
-export function buildIconIndex() {
+export function buildIconIndex({ generation = gen5, species = [...generation.species], formIcons = FORM_ICONS, requireFormIcons = true } = {}) {
   const index = {}
-  for (const entry of [...gen5.species].sort((a, b) => a.num - b.num)) {
-    const spriteId = toId(entry.baseSpecies) + (entry.forme ? `-${toId(entry.forme)}` : '')
+  for (const entry of [...species].sort((a, b) => a.num - b.num)) {
+    const spriteId = spriteIdOf(entry)
     if (entry.num <= 0) continue
-    if (entry.forme && !(spriteId in FORM_ICONS)) throw new Error(`Forma sin icono en FORM_ICONS: ${spriteId}`)
-    index[spriteId] = FORM_ICONS[spriteId] ?? entry.num
+    if (requireFormIcons && entry.forme && !(spriteId in formIcons)) throw new Error(`Forma sin icono en FORM_ICONS: ${spriteId}`)
+    index[spriteId] = formIcons[spriteId] ?? entry.num
   }
   return index
 }

@@ -7,7 +7,7 @@ import { decodePng, opaqueBox } from './lib/png.mjs'
 const SIDES = ['front', 'back']
 const OUTPUT_PATH = fromRoot('src', 'generated', 'sprite-boxes.json')
 
-function boxesIn(directory) {
+export function boxesIn(directory) {
   const result = {}
   for (const fileName of readdirSync(directory).filter((name) => name.endsWith('.gif')).sort()) {
     const { width, height, box } = gifOpaqueBox(readFileSync(`${directory}/${fileName}`))
@@ -20,17 +20,18 @@ function boxesIn(directory) {
  * Caja visible (no transparente) de cada sprite animado de Pokémon y de entrenador: `{ front|back|trainer: { spriteId: [x, y, w, h, anchoTotal, altoTotal] }, substitute: { front|back: [...] } }`.
  * Los GIF de Showdown traen márgenes transparentes distintos por especie; la UI ancla el sprite por esta caja, no por el GIF.
  */
-export function buildSpriteBoxes() {
+export function buildSpriteBoxes({ pokemonDirectory = fromRoot('public', 'sprites', 'pokemon'), trainerDirectory = fromRoot('public', 'sprites', 'trainers'), substituteDirectory = fromRoot('public', 'sprites', 'substitute') } = {}) {
   const boxes = {}
   for (const side of SIDES) {
-    const directory = fromRoot('public', 'sprites', 'pokemon', side)
+    const directory = `${pokemonDirectory}/${side}`
     boxes[side] = boxesIn(directory)
   }
-  boxes.trainer = boxesIn(fromRoot('public', 'sprites', 'trainers'))
+  if (trainerDirectory) boxes.trainer = boxesIn(trainerDirectory)
   // El muñeco del sustituto (PNG, recortado por gen:sprites): el jugador lo apoya por su alto, como a los Pokémon.
+  if (!substituteDirectory) return boxes
   boxes.substitute = {}
   for (const side of SIDES) {
-    const image = decodePng(readFileSync(fromRoot('public', 'sprites', 'substitute', `${side}.png`)))
+    const image = decodePng(readFileSync(`${substituteDirectory}/${side}.png`))
     boxes.substitute[side] = [...opaqueBox(image), image.width, image.height]
   }
   return boxes

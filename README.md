@@ -70,6 +70,8 @@ npm install
 | `npm run gen` | Regenera los datos precalculados: `gen:names`, `gen:dex` y `gen:player-sets`. |
 | `npm run gen:names` | Genera `src/generated/names-es.json` (nombres en español). |
 | `npm run gen:arbol-names -- --offline [--check]` | Regenera o comprueba los nombres, descripciones USUM y dex Gen 7 en `src/generated/arbol/`, desde fuentes versionadas; no necesita red ni caché. Ver [Daily Battle Tree](docs/ARBOL-BATALLA.md#35-textos-y-dex-gen-7-x3). |
+| `npm run gen:arbol-sprites -- [--offline]` | Genera sprites Gen 7 (megas y Alola), cajas, hoja/índice de menú, objetos nuevos y retratos del Árbol; manifiesto y pendientes propios. Con red rellena caché; offline procesa originales existentes. Requiere ImageMagick para Lanturn. Ver [recursos del Árbol](docs/ARBOL-BATALLA.md#39-generación-de-sprites-iconos-y-gritos-x4a). |
+| `npm run gen:arbol-cries -- [--offline]` | Añade los gritos del Árbol ausentes del PWT en AAC, con índice y manifiesto adicionales; conserva el índice PWT. Requiere ffmpeg/ffprobe. Ejecutar después de los sprites. No descarga música. |
 | `npm run gen:arbol-player-sets -- --offline [--check]` | Genera o comprueba el pool del jugador Gen 7 y su informe de EV, descartes y sinergia desde las capturas versionadas de X1. Ver [pool del jugador](docs/ARBOL-BATALLA.md#37-pool-del-jugador-x2). |
 | `npm run gen:arbol-contrast -- --offline [--check]` | Compara los textos Gen 7 con las capturas versionadas de WikiDex y regenera o verifica el informe de diferencias. Conserva los textos USUM. Ver [contraste de textos](docs/ARBOL-BATALLA.md#36-contraste-de-textos-x3). |
 | `npm run gen:dex` | Genera `src/generated/dex-gen5.json` (especies, movimientos y tabla de tipos Gen 5). |
@@ -334,6 +336,17 @@ Traducciones manuales que prevalecen sobre las de PokeAPI.
 - Salida: `public/ui/emerald/` (fondos, ventanas, marcos, placas, medallas, retratos, iconos de tipo y máscaras de la fuente, ya compuestos en RGBA), `public/sprites/emerald/{front,back,icon}/<id>.png` (las 386 especies: frente animado de 2 fotogramas, espalda e icono de 2 fotogramas, en PNG indexado con el índice 0 transparente; ~0,8 MB) y `src/generated/emerald/` (fuente: tabla de caracteres y anchos; colores del combate; número, posición y animación de cada sprite; rótulos de tipo reconstruidos). Los ids son los de `@pkmn` (`nidoranf`, `mrmime`, `hooh`).
 - Rótulos ingleses: se borran de las plantillas y la interfaz los pinta en español. Los símbolos Nv y Nº de la fuente y los rótulos de tipo en español se reconstruyen sobre la rejilla de la edición inglesa (`scripts/decomp/rotulos_es.py`, datos en `scripts/decomp/datos/`): no son rips de la edición española. Las láminas para revisarlos van a `/tmp/decomp-revision-esmeralda/`.
 - Para otro juego de pret (FireRed, Ruby…): utilidades comunes en `scripts/decomp/comun.py`, una receta como `esmeralda.py` y un tema en `src/ui/console/themes/`.
+
+### Recursos del Árbol de Combate
+
+Ejecuta `npm run gen:arbol-sprites` y después `npm run gen:arbol-cries` en local con red. Repite con `-- --offline` para
+procesar solo `scripts/.cache/arbol/{sprites,cries}/`. Versiona las salidas y sus manifiestos, no la caché. Créditos:
+**Pokémon Showdown** (animaciones Gen 7, retratos, hoja de iconos y gritos), **PokeAPI/sprites** (objetos) y
+**Pokémon / Nintendo / Game Freak / Creatures** (recursos originales). Son recursos de un proyecto fan; la atribución no
+concede derechos sobre Pokémon. Rutas, avisos de peso, retratos candidatos y uso del índice adicional de gritos:
+[ARBOL-BATALLA.md §3.9](docs/ARBOL-BATALLA.md#39-generación-de-sprites-iconos-y-gritos-x4a).
+La [propuesta musical por personaje](docs/ARBOL-BATALLA.md#38-propuesta-musical-por-personaje-x5a-pendiente-de-aprobación)
+requiere aprobación de Jose y contraste de títulos/versiones antes de descargar pistas.
 
 ### Sonido (`public/audio/`)
 

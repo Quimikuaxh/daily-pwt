@@ -1,0 +1,650 @@
+{
+  "abomasnow-mega": {
+    "path": "audio/cries/abomasnow-mega.m4a",
+    "durationSec": 1.929
+  },
+  "absol-mega": {
+    "path": "audio/cries/absol-mega.m4a",
+    "durationSec": 1.184
+  },
+  "aegislash": {
+    "path": "audio/cries/aegislash.m4a",
+    "durationSec": 1.071
+  },
+  "aerodactyl-mega": {
+    "path": "audio/cries/aerodactyl-mega.m4a",
+    "durationSec": 1.942
+  },
+  "aggron-mega": {
+    "path": "audio/cries/aggron-mega.m4a",
+    "durationSec": 1.942
+  },
+  "alakazam-mega": {
+    "path": "audio/cries/alakazam-mega.m4a",
+    "durationSec": 1.985
+  },
+  "altaria-mega": {
+    "path": "audio/cries/altaria-mega.m4a",
+    "durationSec": 1.162
+  },
+  "ampharos-mega": {
+    "path": "audio/cries/ampharos-mega.m4a",
+    "durationSec": 1.449
+  },
+  "araquanid": {
+    "path": "audio/cries/araquanid.m4a",
+    "durationSec": 1.064
+  },
+  "aromatisse": {
+    "path": "audio/cries/aromatisse.m4a",
+    "durationSec": 1.688
+  },
+  "audino-mega": {
+    "path": "audio/cries/audino-mega.m4a",
+    "durationSec": 1.225
+  },
+  "aurorus": {
+    "path": "audio/cries/aurorus.m4a",
+    "durationSec": 2.078
+  },
+  "avalugg": {
+    "path": "audio/cries/avalugg.m4a",
+    "durationSec": 1.673
+  },
+  "banette-mega": {
+    "path": "audio/cries/banette-mega.m4a",
+    "durationSec": 1.361
+  },
+  "barbaracle": {
+    "path": "audio/cries/barbaracle.m4a",
+    "durationSec": 1.43
+  },
+  "beedrill-mega": {
+    "path": "audio/cries/beedrill-mega.m4a",
+    "durationSec": 1.61
+  },
+  "bewear": {
+    "path": "audio/cries/bewear.m4a",
+    "durationSec": 1.136
+  },
+  "blacephalon": {
+    "path": "audio/cries/blacephalon.m4a",
+    "durationSec": 1.901
+  },
+  "blastoise-mega": {
+    "path": "audio/cries/blastoise-mega.m4a",
+    "durationSec": 1.579
+  },
+  "blaziken-mega": {
+    "path": "audio/cries/blaziken-mega.m4a",
+    "durationSec": 1.986
+  },
+  "bruxish": {
+    "path": "audio/cries/bruxish.m4a",
+    "durationSec": 1.074
+  },
+  "buzzwole": {
+    "path": "audio/cries/buzzwole.m4a",
+    "durationSec": 1.933
+  },
+  "camerupt-mega": {
+    "path": "audio/cries/camerupt-mega.m4a",
+    "durationSec": 1.743
+  },
+  "carbink": {
+    "path": "audio/cries/carbink.m4a",
+    "durationSec": 1.605
+  },
+  "celesteela": {
+    "path": "audio/cries/celesteela.m4a",
+    "durationSec": 2.181
+  },
+  "charizard-megax": {
+    "path": "audio/cries/charizard-megax.m4a",
+    "durationSec": 1.599
+  },
+  "charizard-megay": {
+    "path": "audio/cries/charizard-megay.m4a",
+    "durationSec": 1.592
+  },
+  "chesnaught": {
+    "path": "audio/cries/chesnaught.m4a",
+    "durationSec": 1.534
+  },
+  "clawitzer": {
+    "path": "audio/cries/clawitzer.m4a",
+    "durationSec": 1.244
+  },
+  "comfey": {
+    "path": "audio/cries/comfey.m4a",
+    "durationSec": 1.538
+  },
+  "crabominable": {
+    "path": "audio/cries/crabominable.m4a",
+    "durationSec": 1.382
+  },
+  "decidueye": {
+    "path": "audio/cries/decidueye.m4a",
+    "durationSec": 1.937
+  },
+  "dedenne": {
+    "path": "audio/cries/dedenne.m4a",
+    "durationSec": 0.665
+  },
+  "delphox": {
+    "path": "audio/cries/delphox.m4a",
+    "durationSec": 1.722
+  },
+  "dhelmise": {
+    "path": "audio/cries/dhelmise.m4a",
+    "durationSec": 1.787
+  },
+  "diggersby": {
+    "path": "audio/cries/diggersby.m4a",
+    "durationSec": 1.461
+  },
+  "dragalge": {
+    "path": "audio/cries/dragalge.m4a",
+    "durationSec": 1.967
+  },
+  "drampa": {
+    "path": "audio/cries/drampa.m4a",
+    "durationSec": 1.635
+  },
+  "dugtrio-alola": {
+    "path": "audio/cries/dugtrio-alola.m4a",
+    "durationSec": 1.243
+  },
+  "exeggutor-alola": {
+    "path": "audio/cries/exeggutor-alola.m4a",
+    "durationSec": 1.586
+  },
+  "florges": {
+    "path": "audio/cries/florges.m4a",
+    "durationSec": 1.661
+  },
+  "furfrou": {
+    "path": "audio/cries/furfrou.m4a",
+    "durationSec": 0.549
+  },
+  "gallade-mega": {
+    "path": "audio/cries/gallade-mega.m4a",
+    "durationSec": 1.976
+  },
+  "garchomp-mega": {
+    "path": "audio/cries/garchomp-mega.m4a",
+    "durationSec": 1.573
+  },
+  "gardevoir-mega": {
+    "path": "audio/cries/gardevoir-mega.m4a",
+    "durationSec": 1.8
+  },
+  "gengar-mega": {
+    "path": "audio/cries/gengar-mega.m4a",
+    "durationSec": 1.287
+  },
+  "glalie-mega": {
+    "path": "audio/cries/glalie-mega.m4a",
+    "durationSec": 1.661
+  },
+  "gogoat": {
+    "path": "audio/cries/gogoat.m4a",
+    "durationSec": 1.399
+  },
+  "golem-alola": {
+    "path": "audio/cries/golem-alola.m4a",
+    "durationSec": 1.118
+  },
+  "golisopod": {
+    "path": "audio/cries/golisopod.m4a",
+    "durationSec": 1.529
+  },
+  "goodra": {
+    "path": "audio/cries/goodra.m4a",
+    "durationSec": 1.18
+  },
+  "gourgeist": {
+    "path": "audio/cries/gourgeist.m4a",
+    "durationSec": 1.929
+  },
+  "gourgeist-large": {
+    "path": "audio/cries/gourgeist-large.m4a",
+    "durationSec": 1.929
+  },
+  "gourgeist-small": {
+    "path": "audio/cries/gourgeist-small.m4a",
+    "durationSec": 1.929
+  },
+  "gourgeist-super": {
+    "path": "audio/cries/gourgeist-super.m4a",
+    "durationSec": 1.976
+  },
+  "greninja": {
+    "path": "audio/cries/greninja.m4a",
+    "durationSec": 1.175
+  },
+  "gumshoos": {
+    "path": "audio/cries/gumshoos.m4a",
+    "durationSec": 1.751
+  },
+  "guzzlord": {
+    "path": "audio/cries/guzzlord.m4a",
+    "durationSec": 2.265
+  },
+  "gyarados-mega": {
+    "path": "audio/cries/gyarados-mega.m4a",
+    "durationSec": 1.651
+  },
+  "hawlucha": {
+    "path": "audio/cries/hawlucha.m4a",
+    "durationSec": 1.05
+  },
+  "heliolisk": {
+    "path": "audio/cries/heliolisk.m4a",
+    "durationSec": 1.443
+  },
+  "heracross-mega": {
+    "path": "audio/cries/heracross-mega.m4a",
+    "durationSec": 1.461
+  },
+  "houndoom-mega": {
+    "path": "audio/cries/houndoom-mega.m4a",
+    "durationSec": 1.621
+  },
+  "incineroar": {
+    "path": "audio/cries/incineroar.m4a",
+    "durationSec": 1.803
+  },
+  "kangaskhan-mega": {
+    "path": "audio/cries/kangaskhan-mega.m4a",
+    "durationSec": 1.572
+  },
+  "kartana": {
+    "path": "audio/cries/kartana.m4a",
+    "durationSec": 1.973
+  },
+  "klefki": {
+    "path": "audio/cries/klefki.m4a",
+    "durationSec": 1.143
+  },
+  "komala": {
+    "path": "audio/cries/komala.m4a",
+    "durationSec": 1.061
+  },
+  "kommoo": {
+    "path": "audio/cries/kommoo.m4a",
+    "durationSec": 1.959
+  },
+  "latias-mega": {
+    "path": "audio/cries/latias-mega.m4a",
+    "durationSec": 1.213
+  },
+  "latios-mega": {
+    "path": "audio/cries/latios-mega.m4a",
+    "durationSec": 1.709
+  },
+  "lopunny-mega": {
+    "path": "audio/cries/lopunny-mega.m4a",
+    "durationSec": 2.125
+  },
+  "lucario-mega": {
+    "path": "audio/cries/lucario-mega.m4a",
+    "durationSec": 1.249
+  },
+  "lurantis": {
+    "path": "audio/cries/lurantis.m4a",
+    "durationSec": 1.07
+  },
+  "lycanroc": {
+    "path": "audio/cries/lycanroc.m4a",
+    "durationSec": 1.007
+  },
+  "lycanroc-dusk": {
+    "path": "audio/cries/lycanroc-dusk.m4a",
+    "durationSec": 1.133
+  },
+  "lycanroc-midnight": {
+    "path": "audio/cries/lycanroc-midnight.m4a",
+    "durationSec": 1.612
+  },
+  "malamar": {
+    "path": "audio/cries/malamar.m4a",
+    "durationSec": 1.486
+  },
+  "manectric-mega": {
+    "path": "audio/cries/manectric-mega.m4a",
+    "durationSec": 1.671
+  },
+  "marowak-alola": {
+    "path": "audio/cries/marowak-alola.m4a",
+    "durationSec": 0.833
+  },
+  "mawile-mega": {
+    "path": "audio/cries/mawile-mega.m4a",
+    "durationSec": 1.101
+  },
+  "medicham-mega": {
+    "path": "audio/cries/medicham-mega.m4a",
+    "durationSec": 1.454
+  },
+  "meowstic": {
+    "path": "audio/cries/meowstic.m4a",
+    "durationSec": 0.462
+  },
+  "meowstic-f": {
+    "path": "audio/cries/meowstic-f.m4a",
+    "durationSec": 0.462
+  },
+  "metagross-mega": {
+    "path": "audio/cries/metagross-mega.m4a",
+    "durationSec": 2.339
+  },
+  "mimikyu": {
+    "path": "audio/cries/mimikyu.m4a",
+    "durationSec": 1.092
+  },
+  "minior": {
+    "path": "audio/cries/minior.m4a",
+    "durationSec": 1.361
+  },
+  "mudsdale": {
+    "path": "audio/cries/mudsdale.m4a",
+    "durationSec": 1.285
+  },
+  "muk-alola": {
+    "path": "audio/cries/muk-alola.m4a",
+    "durationSec": 0.882
+  },
+  "naganadel": {
+    "path": "audio/cries/naganadel.m4a",
+    "durationSec": 2.036
+  },
+  "nihilego": {
+    "path": "audio/cries/nihilego.m4a",
+    "durationSec": 2.177
+  },
+  "ninetales-alola": {
+    "path": "audio/cries/ninetales-alola.m4a",
+    "durationSec": 1.272
+  },
+  "noivern": {
+    "path": "audio/cries/noivern.m4a",
+    "durationSec": 1.439
+  },
+  "oranguru": {
+    "path": "audio/cries/oranguru.m4a",
+    "durationSec": 1.609
+  },
+  "oricorio": {
+    "path": "audio/cries/oricorio.m4a",
+    "durationSec": 1.327
+  },
+  "oricorio-pau": {
+    "path": "audio/cries/oricorio-pau.m4a",
+    "durationSec": 1.984
+  },
+  "oricorio-pompom": {
+    "path": "audio/cries/oricorio-pompom.m4a",
+    "durationSec": 1.651
+  },
+  "oricorio-sensu": {
+    "path": "audio/cries/oricorio-sensu.m4a",
+    "durationSec": 1.102
+  },
+  "palossand": {
+    "path": "audio/cries/palossand.m4a",
+    "durationSec": 1.98
+  },
+  "pangoro": {
+    "path": "audio/cries/pangoro.m4a",
+    "durationSec": 1.009
+  },
+  "passimian": {
+    "path": "audio/cries/passimian.m4a",
+    "durationSec": 1.272
+  },
+  "persian-alola": {
+    "path": "audio/cries/persian-alola.m4a",
+    "durationSec": 0.987
+  },
+  "pheromosa": {
+    "path": "audio/cries/pheromosa.m4a",
+    "durationSec": 1.959
+  },
+  "pidgeot-mega": {
+    "path": "audio/cries/pidgeot-mega.m4a",
+    "durationSec": 1.465
+  },
+  "pinsir-mega": {
+    "path": "audio/cries/pinsir-mega.m4a",
+    "durationSec": 1.241
+  },
+  "porygon2": {
+    "path": "audio/cries/porygon2.m4a",
+    "durationSec": 0.897
+  },
+  "primarina": {
+    "path": "audio/cries/primarina.m4a",
+    "durationSec": 1.513
+  },
+  "pyroar": {
+    "path": "audio/cries/pyroar.m4a",
+    "durationSec": 1.616
+  },
+  "pyukumuku": {
+    "path": "audio/cries/pyukumuku.m4a",
+    "durationSec": 0.705
+  },
+  "raichu-alola": {
+    "path": "audio/cries/raichu-alola.m4a",
+    "durationSec": 1.119
+  },
+  "raticate-alola": {
+    "path": "audio/cries/raticate-alola.m4a",
+    "durationSec": 0.535
+  },
+  "ribombee": {
+    "path": "audio/cries/ribombee.m4a",
+    "durationSec": 1.478
+  },
+  "sableye-mega": {
+    "path": "audio/cries/sableye-mega.m4a",
+    "durationSec": 1.166
+  },
+  "salamence-mega": {
+    "path": "audio/cries/salamence-mega.m4a",
+    "durationSec": 1.887
+  },
+  "salazzle": {
+    "path": "audio/cries/salazzle.m4a",
+    "durationSec": 1.83
+  },
+  "sandslash-alola": {
+    "path": "audio/cries/sandslash-alola.m4a",
+    "durationSec": 0.7
+  },
+  "sceptile-mega": {
+    "path": "audio/cries/sceptile-mega.m4a",
+    "durationSec": 1.865
+  },
+  "scizor-mega": {
+    "path": "audio/cries/scizor-mega.m4a",
+    "durationSec": 1.699
+  },
+  "sharpedo-mega": {
+    "path": "audio/cries/sharpedo-mega.m4a",
+    "durationSec": 1.713
+  },
+  "shiinotic": {
+    "path": "audio/cries/shiinotic.m4a",
+    "durationSec": 1.637
+  },
+  "silvally": {
+    "path": "audio/cries/silvally.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-bug": {
+    "path": "audio/cries/silvally-bug.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-dark": {
+    "path": "audio/cries/silvally-dark.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-dragon": {
+    "path": "audio/cries/silvally-dragon.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-electric": {
+    "path": "audio/cries/silvally-electric.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-fairy": {
+    "path": "audio/cries/silvally-fairy.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-fighting": {
+    "path": "audio/cries/silvally-fighting.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-fire": {
+    "path": "audio/cries/silvally-fire.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-flying": {
+    "path": "audio/cries/silvally-flying.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-ghost": {
+    "path": "audio/cries/silvally-ghost.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-grass": {
+    "path": "audio/cries/silvally-grass.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-ground": {
+    "path": "audio/cries/silvally-ground.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-ice": {
+    "path": "audio/cries/silvally-ice.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-poison": {
+    "path": "audio/cries/silvally-poison.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-psychic": {
+    "path": "audio/cries/silvally-psychic.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-rock": {
+    "path": "audio/cries/silvally-rock.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-steel": {
+    "path": "audio/cries/silvally-steel.m4a",
+    "durationSec": 1.748
+  },
+  "silvally-water": {
+    "path": "audio/cries/silvally-water.m4a",
+    "durationSec": 1.748
+  },
+  "slowbro-mega": {
+    "path": "audio/cries/slowbro-mega.m4a",
+    "durationSec": 1.312
+  },
+  "slurpuff": {
+    "path": "audio/cries/slurpuff.m4a",
+    "durationSec": 1.26
+  },
+  "stakataka": {
+    "path": "audio/cries/stakataka.m4a",
+    "durationSec": 1.975
+  },
+  "steelix-mega": {
+    "path": "audio/cries/steelix-mega.m4a",
+    "durationSec": 2.282
+  },
+  "swampert-mega": {
+    "path": "audio/cries/swampert-mega.m4a",
+    "durationSec": 1.701
+  },
+  "sylveon": {
+    "path": "audio/cries/sylveon.m4a",
+    "durationSec": 1.504
+  },
+  "talonflame": {
+    "path": "audio/cries/talonflame.m4a",
+    "durationSec": 1.397
+  },
+  "tapubulu": {
+    "path": "audio/cries/tapubulu.m4a",
+    "durationSec": 1.896
+  },
+  "tapufini": {
+    "path": "audio/cries/tapufini.m4a",
+    "durationSec": 1.992
+  },
+  "tapukoko": {
+    "path": "audio/cries/tapukoko.m4a",
+    "durationSec": 1.775
+  },
+  "tapulele": {
+    "path": "audio/cries/tapulele.m4a",
+    "durationSec": 1.863
+  },
+  "togedemaru": {
+    "path": "audio/cries/togedemaru.m4a",
+    "durationSec": 0.69
+  },
+  "toucannon": {
+    "path": "audio/cries/toucannon.m4a",
+    "durationSec": 1.68
+  },
+  "toxapex": {
+    "path": "audio/cries/toxapex.m4a",
+    "durationSec": 1.491
+  },
+  "trevenant": {
+    "path": "audio/cries/trevenant.m4a",
+    "durationSec": 1.789
+  },
+  "tsareena": {
+    "path": "audio/cries/tsareena.m4a",
+    "durationSec": 1.531
+  },
+  "turtonator": {
+    "path": "audio/cries/turtonator.m4a",
+    "durationSec": 1.979
+  },
+  "tyranitar-mega": {
+    "path": "audio/cries/tyranitar-mega.m4a",
+    "durationSec": 1.727
+  },
+  "tyrantrum": {
+    "path": "audio/cries/tyrantrum.m4a",
+    "durationSec": 1.451
+  },
+  "venusaur-mega": {
+    "path": "audio/cries/venusaur-mega.m4a",
+    "durationSec": 1.548
+  },
+  "vikavolt": {
+    "path": "audio/cries/vikavolt.m4a",
+    "durationSec": 1.403
+  },
+  "vivillon": {
+    "path": "audio/cries/vivillon.m4a",
+    "durationSec": 1.642
+  },
+  "wishiwashi": {
+    "path": "audio/cries/wishiwashi.m4a",
+    "durationSec": 0.857
+  },
+  "xurkitree": {
+    "path": "audio/cries/xurkitree.m4a",
+    "durationSec": 1.987
+  }
+}

@@ -141,8 +141,10 @@ y Muk de Alola para Francine.
 ### 3.4 Peso
 
 Los GIF de `ani/` pesan unos 25 KB (más que los de Gen 5). Se descargan solo las especies del pool del jugador, las de los rivales y
-sus megas, en frente y espalda. Antes de versionar, el script informa del total; si pasa de 40 MB, se decide con Jose (recortar el pool
+sus megas, en frente y espalda. Antes de versionar, el script informa del total; si pasa de 90 MB (Jose aceptó unos 85 MB, ver abajo), se decide con Jose (recortar el pool
 o reducir los GIF). La app descarga solo los sprites y la pista del combate en curso.
+
+**Decisión de Jose (29/11/2026):** se aceptan unos 85 MB de sprites animados de Gen 7 (unos 84 KB por GIF; 447 especies más sus megas, en frente y espalda), tal cual vienen de Showdown. *Descartados:* comprimirlos con pérdida (gifsicle) y la espalda en PNG estático. La web sigue descargando solo los del combate en curso.
 
 ### 3.5 Textos y dex Gen 7 (X3)
 
@@ -254,6 +256,116 @@ La captura fijada produce 2.115 sets de 445 especies/formas (399 especies base):
 Árbol, 425 sin sinergia y ninguno por debajo de 504 EV. Los totales publicados son 504, 508 o 510; los repartos de 170 × 3 se
 conservan. El validador rechaza un fichero del jugador existente con pool vacío. Los tests de X2 comprueban filtros, opciones,
 ids, regeneración y que las salidas del PWT conservan sus bytes.
+
+### 3.8 Propuesta musical por personaje (X5a; pendiente de aprobación)
+
+Usa el tema de combate de cada personaje (Jose, 28/11/2026), con la grabación de USUM cuando exista y, en su defecto, la del
+juego de origen. No descargues ni incorpores música hasta que Jose apruebe la selección. Esta tabla es una propuesta sin
+contraste de catálogos: los títulos entre comillas son candidatos, no metadatos certificados. Comprueba el título editorial,
+la grabación que reproduce USUM y el álbum antes de crear el manifiesto de audio. No atribuyas una pista a un supuesto álbum
+oficial de USUM sin comprobar su publicación; una grabación compartida con SM puede proceder del álbum de SM.
+
+Abreviaturas de álbumes candidatos: **SM** = *Pokémon Sun & Pokémon Moon: Super Music Collection*; **XY** =
+*Pokémon X & Pokémon Y: Super Music Collection*; **BW** = *Pokémon Black & Pokémon White: Super Music Collection*;
+**BW2** = *Pokémon Black 2 & Pokémon White 2: Super Music Collection*; **ROZA** =
+*Pokémon Omega Ruby & Pokémon Alpha Sapphire: Super Music Complete*. Confirma también las denominaciones editoriales según
+la edición del álbum que se consiga. No hay fuentes consultadas por red en esta propuesta.
+
+| Rival (id) | Título de pista candidato | Versión propuesta / alternativa de origen | Álbum candidato | Duda que resolver antes de descargar |
+|---|---|---|---|---|
+| Rojo (`rojo`) | “Battle! (Battle Legend)” | USUM, compartida con SM; alternativa: combate de Rojo de HGSS | SM | Confirmar grabación de USUM y título; tema compartido con Azul |
+| Azul (`azul`) | “Battle! (Battle Legend)” | USUM, compartida con SM; alternativa: campeón de R/B | SM | Confirmar que Jose quiere el tema compartido del Árbol y no su tema original de campeón |
+| Destra (`destra`) | “Battle! (Frontier Brain)” | Comprobar si USUM reutiliza una versión; alternativa: Esmeralda | Sin álbum oficial de Esmeralda verificado; localizar edición o rip acreditado | Sin tema exclusivo conocido de Destra; no sustituir por el arreglo de Platino/HGSS sin aprobación |
+| Acromo (`acromo`) | “Battle! (Colress)” | Comprobar versión en USUM; alternativa: N2/B2 | BW2 para la alternativa | No confundir música de encuentro con música de combate |
+| Cintia (`cintia`) | “Battle! (Cynthia)” | USUM/SM; alternativa: D/P/Pt | SM para la versión de Alola | Confirmar arreglo y título exacto |
+| Dexio (`dexio`) | “Battle! (Trainer Battle)” | Comprobar USUM; alternativa: entrenador de X/Y | XY para la alternativa | No tiene tema exclusivo identificado; confirmar con Jose si usar el genérico de Alola o Kalos |
+| Aza (`aza`) | “Battle! (Elite Four)” | Comprobar versión en USUM; alternativa: N/B | BW para la alternativa | Tema compartido del Alto Mando de Teselia; no confundir con encuentro de Aza en Alola |
+| Guzmán (`guzman`) | “Battle! (Guzma)” | USUM, comprobar si comparte grabación con SM | SM | Confirmar título y grabación |
+| Kiawe (`kiawe`) | “Battle! (Trainer)” | Genérico de USUM/SM, si no existe tema exclusivo de combate | SM | No confundir tema de encuentro del capitán con tema de combate; aprobación expresa del tema compartido |
+| Kukui (`kukui`) | “Battle! (Professor Kukui)” | SM (combate por el título); comprobar uso en USUM | SM | Confirmar título editorial; no sustituir por el combate de Tilo de USUM |
+| Lulú (`lulu`) | “Battle! (Trainer)” | Genérico de USUM/SM, si no existe tema exclusivo de combate | SM | Igual que Kiawe: tema compartido propuesto, no tema exclusivo acreditado |
+| Francine (`francine`) | “Battle! (Team Skull Admin)” | USUM, comprobar si comparte grabación con SM | SM | Confirmar título; distinguir del tema de los reclutas y del de Guzmán |
+| Sina (`sina`) | “Battle! (Trainer Battle)” | Comprobar USUM; alternativa: entrenador de X/Y | XY para la alternativa | Igual que Dexio: no hay tema exclusivo identificado; decidir genérico de Alola o Kalos |
+| Blasco (`blasco`) | “Battle! (Wally)” | Comprobar grabación usada en USUM; alternativa: ROZA | ROZA | Confirmar si USUM reutiliza el arreglo de ROZA |
+
+**Decisión de Jose (29/11/2026):** Dexio y Sina, sin tema de combate propio en ningún juego, usan el tema de combate del Árbol de Combate,
+el que suena contra sus entrenadores normales. Kiawe y Lulú, capitanes sin tema propio, usan el de combate contra un kahuna de SM
+(Jose: el de los kahunas, no el del Árbol). Destra usa el suyo de Esmeralda, el de los Cerebros del
+Frente Batalla (corrección de Jose: no va con el del Árbol). Los demás, el suyo según la tabla (Rojo y Azul, el de los Campeones
+Legendarios). *Descartado:* el tema genérico de entrenador de Alola. Falta contrastar los títulos y grabaciones antes
+de descargar.
+
+Quedan por contrastar los temas compartidos de Rojo/Azul, Destra, Aza, los capitanes y Sina/Dexio. Conserva las dudas
+hasta contrastar las pistas: no deduzcas que una pieza es de USUM solo porque acompañe un vídeo del Árbol. Tras aprobar,
+registra URL, crédito, procedencia, hash y puntos de bucle según el manifiesto del PWT; la app carga solo la pista del rival.
+
+### 3.9 Generación de sprites, iconos y gritos (X4a)
+
+Con los datos X1/X2 presentes, ejecuta en local con red, en este orden:
+
+```bash
+npm run gen:arbol-sprites
+npm run gen:arbol-cries
+npm run validate:data
+```
+
+Requiere Node según `package.json`, ImageMagick (`identify` y `convert`) para quitar el parpadeo de Lanturn y
+`ffmpeg`/`ffprobe` para AAC. No ejecutes estos comandos sin `--offline` en un entorno sin red. No descargan música.
+Los originales se conservan en `scripts/.cache/arbol/sprites/` y `scripts/.cache/arbol/cries/`, ignoradas por git;
+solo se solicitan los ausentes o inválidos. Para regenerar desde esa caché sin ninguna petición:
+
+```bash
+npm run gen:arbol-sprites -- --offline
+npm run gen:arbol-cries -- --offline
+```
+
+Versiona las salidas, no la caché. Conserva una copia de los originales si necesitas regenerarlas fuera del equipo que
+las descargó. Los PNG/GIF de `scripts/fixtures/assets/` son fixtures mínimos de prueba; no son recursos del juego.
+
+`gen:arbol-sprites` reúne las especies de ambos pools y la mega indicada por `item.megaStone[species.name]` de `@pkmn/data`
+Gen 7. Usa el mismo identificador de sprite del dex del proyecto, incluidas formas de Alola y megas. Descarga frente y espalda
+de Showdown `sprites/ani/` y `sprites/ani-back/` a `public/sprites/gen7/{front,back}/`. Reutiliza la validación de cabeceras,
+los recortes y el cálculo de cajas del PWT; conserva los valores por defecto de sus generadores. Escribe:
+
+- `src/generated/arbol/sprite-boxes.json`: cajas visibles de frente y espalda calculadas después del filtrado anti-parpadeo.
+- `src/generated/arbol/sprites-manifest.json`: URL, SHA-256 y bytes del original y de cada salida, transformación y créditos.
+- `src/generated/arbol/sprites-report.json`: rutas y URL pendientes y peso total generado. Avisa por encima de 90 MB decimales;
+  consulta con Jose antes de versionar si supera el límite. El total incluye los recursos nuevos generados por ese comando,
+  sin sumar iconos de objetos preexistentes compartidos con el PWT.
+- `src/generated/arbol/icon-index.json` y `public/ui/usum/pokemonicons-sheet.png`: hoja e índices de Showdown en celdas de
+  40 × 30, doce columnas. La tabla `BattlePokemonIconIndexes` del cliente de Showdown se conserva en caché y se analiza sin
+  ejecutar su código; admite índices literales y sumas enteras, falla si falta un índice de mega o Alola o sale de la hoja.
+  Las formas sin entrada propia comparten el icono de su número de Pokédex, como en el cliente. No modifica la hoja del PWT.
+- `public/sprites/items/<id>.png`: solo objetos ausentes. Reutiliza el slug de PokeAPI, con `--held` para cristales Z equipados;
+  conserva sin recortar el formato de bolsa y no reescribe los objetos existentes.
+- `public/sprites/trainers/arbol/<sprite>.png`: PNG de entrenador recortado a sus píxeles visibles.
+
+La tabla `TRAINER_CANDIDATES` de `scripts/lib/arbol-assets.mjs` fija las URL. Base:
+`https://play.pokemonshowdown.com/sprites/trainers/`. Confirmados en el encargo: `red-gen7.png`, `blue-gen7.png`,
+`cynthia-gen7.png`, `grimsley-gen7.png`. Sin confirmar: `sina.png`, `guzma.png`, `plumeria.png`, `wally.png`, `kukui.png`,
+`kiawe.png`, `mallow.png`, `colress.png`, `anabel.png`, `dexio.png`. Un 404 o un original ausente offline se incluye en el
+informe y no interrumpe la generación por tratarse de un retrato candidato. Los demás recursos ausentes dejan código de
+salida 1. Un error de red persistente o un contenido inválido sí detiene el proceso: no se guarda una página HTML como imagen.
+Comprueba los retratos y revisa animaciones con destellos rápidos antes de integrar; la limpieza automática conocida solo
+cubre Lanturn (fotogramas pares retirados y los restantes a 100 ms), siguiendo la corrección documentada del PWT.
+
+`gen:arbol-cries` reutiliza la descarga y codificación del PWT, con sus candidatos `spriteId`, sin guiones y especie base.
+Solo convierte los que faltan a `public/audio/cries/<spriteId>.m4a` (AAC 96 kb/s, 48 kHz estéreo, silencio recortado).
+El índice adicional `src/generated/arbol/cries-index.json` contiene exclusivamente las entradas nuevas: al consumirlo,
+combínalo con `src/generated/cries-index.json`, dando prioridad al del Árbol. El índice del PWT y sus ficheros se conservan.
+`src/generated/arbol/cries-manifest.json` registra URL efectiva, hash del MP3, hash/bytes del AAC y conversión de las entradas
+nuevas. Un grito ausente se informa y deja código 1. La reproducción byte a byte del AAC requiere conservar la versión de
+ffmpeg y su codificador, además de la caché; los JSON no incluyen fechas ni rutas locales.
+
+`validate:data` omite la cobertura de recursos mientras no exista ningún manifiesto o índice de sprites del Árbol. En cuanto
+exista uno, exige frente, espalda, cajas e iconos de todas las especies y megas y retratos de los 14 rivales, aunque alguno
+fuera candidato: un informe de descarga incompleto no acredita el cierre de X4. No acredita aún pistas musicales (X5a es
+solo propuesta). Los tests offline verifican fixtures, recortes, cajas, megas, Alola, caché sin red, generación determinista,
+ausencias y regresión byte a byte de las cajas e índice de iconos del PWT.
+
+Antes de integrar, ejecuta `npx vitest run scripts/`, `npx tsc -b`, `npm run lint`, `npm run validate:data` y los controles de
+cierre de `CLAUDE.md`. Ejecuta también `npm run gen:sprite-boxes` y `npm run gen:icon-index` y comprueba que sus dos salidas
+versionadas no tienen diff. El coordinador ejecuta las pruebas y verifica los recursos descargados en esta entrega.
 
 ## 4. Reparto entre Claude y Codex
 
