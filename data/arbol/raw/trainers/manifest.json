@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "files": [
+    {
+      "file": "bulbapedia-Battle_Tree.html.gz",
+      "cacheFile": "bulbapedia-Battle_Tree.html",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree",
+      "archiveUrl": "https://web.archive.org/web/20251225022356id_/https://bulbapedia.bulbagarden.net/wiki/Battle_Tree",
+      "capturedOn": "2025-12-25",
+      "credit": "Bulbapedia (CC BY-NC-SA)",
+      "sha256": "46bce4afe94462ad2a40f144452b9b2ea6417618a13c5dac8da9e3745cbb5d9f",
+      "gzipSha256": "b809b2973ffad3200094d552d9995bfe9bf4c95b91bca9bfc80dcb2213a243c7"
+    },
+    {
+      "file": "bulbapedia-List_of_Battle_Tree_Trainers.html.gz",
+      "cacheFile": "bulbapedia-List_of_Battle_Tree_Trainers.html",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+      "archiveUrl": "https://web.archive.org/web/20260130162108id_/https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+      "capturedOn": "2026-01-30",
+      "credit": "Bulbapedia (CC BY-NC-SA)",
+      "sha256": "62a98873d0413de866620492c8b0e8b991cf0a0eb53075e27038c6d4c59eeaa7",
+      "gzipSha256": "a5e65fc4409dabed1919eed96800560fbd5165544d2ae3556c4514bc970cf6c0"
+    },
+    {
+      "file": "bulbapedia-List_of_Battle_Tree_Pokemon.html.gz",
+      "cacheFile": "bulbapedia-List_of_Battle_Tree_Pokemon.html",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Pok%C3%A9mon",
+      "archiveUrl": "https://web.archive.org/web/20260130162113id_/https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Pok%C3%A9mon",
+      "capturedOn": "2026-01-30",
+      "credit": "Bulbapedia (CC BY-NC-SA)",
+      "sha256": "8e9ec940536e91ee7ecb543a66efe59dcef612d874dffe27fb646cb062cc20c6",
+      "gzipSha256": "6b04f908fd9bf51e39ae4576cb2de0147f6431e0f44c187db5edb8ae196042a9"
+    },
+    {
+      "file": "wikidex-Arbol_de_Combate.html.gz",
+      "cacheFile": "wikidex-Arbol_de_Combate.html",
+      "url": "https://www.wikidex.net/wiki/%C3%81rbol_de_Combate",
+      "capturedOn": "2026-11-28",
+      "credit": "WikiDex (CC BY-SA)",
+      "sha256": "09ac02d8cc2cb76e9cf66e2c3bba86f1fd752035b536be27849bbaedb922a25c",
+      "gzipSha256": "21fce93aff7ef3ece36c6c99391cdb36086073049f05e63e1a70c135988e8309"
+    },
+    {
+      "file": "smogon-gen7ou.json.gz",
+      "cacheFile": "smogon/gen7ou.json",
+      "url": "https://data.pkmn.cc/sets/gen7ou.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "3cb8049d10b41a0d2ed4d081cecc1e8c0edd36c388c08c8db2fcda37459f7df7",
+      "gzipSha256": "c64c8c39040eecef9ae5399fa41c868aaf34780e6849d7fd3ddafcfcdb362e1c"
+    },
+    {
+      "file": "smogon-gen7uu.json.gz",
+      "cacheFile": "smogon/gen7uu.json",
+      "url": "https://data.pkmn.cc/sets/gen7uu.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "4d9a64fa12b4fae598dea4e63331bf41c2291823639931a02a5a9646aec3e2b6",
+      "gzipSha256": "f9e610535e1714ec683b2938ace364f0f4cf0457f0089107dcd59b543a6553bf"
+    },
+    {
+      "file": "smogon-gen7ru.json.gz",
+      "cacheFile": "smogon/gen7ru.json",
+      "url": "https://data.pkmn.cc/sets/gen7ru.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "73b1a25e60af0e151f1008517a0462b53c91b566fd84de88458b2de268dc14b2",
+      "gzipSha256": "7f5edf85e3e280de0711d1b6cdfce1d7429754824eb108cc9b747abb1f5ada3f"
+    },
+    {
+      "file": "smogon-gen7nu.json.gz",
+      "cacheFile": "smogon/gen7nu.json",
+      "url": "https://data.pkmn.cc/sets/gen7nu.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "abe5a333eaf6c7ee1fe8bb7bc0286f380db9e282019c13edea7bfa064ebcea69",
+      "gzipSha256": "704e496a4c61e9ce81f055e2e9864d3876f50884add64780a60c051516743065"
+    },
+    {
+      "file": "smogon-gen7pu.json.gz",
+      "cacheFile": "smogon/gen7pu.json",
+      "url": "https://data.pkmn.cc/sets/gen7pu.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "0e4ceab06cb003213e637ad692559ce8ac2e68951dba2fb9add23ab47d4961b0",
+      "gzipSha256": "178ed75e0448669c4039e1c0a59a66173bee4bfa15f7393b92c87c2726232464"
+    },
+    {
+      "file": "smogon-gen7zu.json.gz",
+      "cacheFile": "smogon/gen7zu.json",
+      "url": "https://data.pkmn.cc/sets/gen7zu.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "54f84b8fd111411032eb5fc2876b8bcd6f3bc9b384c7c9d05d723b91bb393fb8",
+      "gzipSha256": "5c0a25c6ce4a1b9114f55a27b214f41e7233c49037c17dbe95a1192412e2c300"
+    },
+    {
+      "file": "smogon-gen7lc.json.gz",
+      "cacheFile": "smogon/gen7lc.json",
+      "url": "https://data.pkmn.cc/sets/gen7lc.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "12c8c5912b035e3ae3ee20430ef55db367c6291dc46057a5aa15c1e992b7535b",
+      "gzipSha256": "358feeed4069e2c262bb95f388c1bc5607a0412421c103b6a94f627c27d0213a"
+    },
+    {
+      "file": "smogon-gen7ubers.json.gz",
+      "cacheFile": "smogon/gen7ubers.json",
+      "url": "https://data.pkmn.cc/sets/gen7ubers.json",
+      "capturedOn": "2026-11-28",
+      "credit": "Smogon / data.pkmn.cc",
+      "sha256": "dc9a9ef23fcd04b3dbdfcb9250e2fba14aaeec94ebb50193ec5ef9c8f1a7e495",
+      "gzipSha256": "fa9cb1c433b7618492da16043d63648fa33c247e16499b53da2f82ba308d96d3"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import { toId } from './lib/dex.mjs'
 export const gen7 = new Generations(Dex).get(7)
 const RAW = fromRoot('data', 'arbol', 'raw', 'pokeapi')
 const OUTPUT = fromRoot('src', 'generated', 'arbol')
+const NAME_OVERRIDES = fromRoot('data', 'arbol', 'names-es-overrides.json')
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const json = (value) => JSON.stringify(value) + '\n'
 const readManifest = () => JSON.parse(readFileSync(`${RAW}/manifest.json`, 'utf8'))
@@ -56,7 +57,8 @@ export function missingArbolTexts(names, descriptions) {
 }
 
 export async function buildArbolNames({ csvReader = readArbolCsv } = {}) {
-  const names = await buildNamesEs({ offline: true, generation: gen7, csvReader })
+  const overrides = JSON.parse(readFileSync(NAME_OVERRIDES, 'utf8'))
+  const names = await buildNamesEs({ offline: true, generation: gen7, csvReader, overrides })
   // USUM (18) primero; SM (17) solo para entradas sin texto en USUM. Nunca textos de generaciones posteriores.
   const descriptions = await buildDescriptionsEs({
     offline: true, generation: gen7, csvReader, versionGroups: ['18', '17'], itemVersionGroups: ['18', '17'],
@@ -69,8 +71,9 @@ export async function buildArbolNames({ csvReader = readArbolCsv } = {}) {
 export async function generateArbolNames({ check = false } = {}) {
   const output = await buildArbolNames()
   const manifest = {
-    dataVersion: 'arbol-texts-1', sourceManifest: 'data/arbol/raw/pokeapi/manifest.json',
+    dataVersion: 'arbol-texts-2', sourceManifest: 'data/arbol/raw/pokeapi/manifest.json',
     sourceManifestSha256: sha256(readFileSync(`${RAW}/manifest.json`)),
+    nameOverrides: { file: 'data/arbol/names-es-overrides.json', sha256: sha256(readFileSync(NAME_OVERRIDES)) },
     versionGroups: ['ultra-sun-ultra-moon', 'sun-moon'],
     files: Object.entries(output).map(([file, value]) => ({ file, sha256: sha256(json(value)) })),
   }

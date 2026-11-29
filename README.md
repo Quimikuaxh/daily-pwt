@@ -70,6 +70,8 @@ npm install
 | `npm run gen` | Regenera los datos precalculados: `gen:names`, `gen:dex` y `gen:player-sets`. |
 | `npm run gen:names` | Genera `src/generated/names-es.json` (nombres en español). |
 | `npm run gen:arbol-names -- --offline [--check]` | Regenera o comprueba los nombres, descripciones USUM y dex Gen 7 en `src/generated/arbol/`, desde fuentes versionadas; no necesita red ni caché. Ver [Daily Battle Tree](docs/ARBOL-BATALLA.md#35-textos-y-dex-gen-7-x3). |
+| `npm run gen:arbol-player-sets -- --offline [--check]` | Genera o comprueba el pool del jugador Gen 7 y su informe de EV, descartes y sinergia desde las capturas versionadas de X1. Ver [pool del jugador](docs/ARBOL-BATALLA.md#37-pool-del-jugador-x2). |
+| `npm run gen:arbol-contrast -- --offline [--check]` | Compara los textos Gen 7 con las capturas versionadas de WikiDex y regenera o verifica el informe de diferencias. Conserva los textos USUM. Ver [contraste de textos](docs/ARBOL-BATALLA.md#36-contraste-de-textos-x3). |
 | `npm run gen:dex` | Genera `src/generated/dex-gen5.json` (especies, movimientos y tabla de tipos Gen 5). |
 | `npm run gen:smogon` | Descarga los sets de Smogon Gen 5 (individuales) a `data/smogon/` (requiere red; el resultado se versiona). |
 | `npm run gen:player-sets` | Genera `data/player-sets.json` (pool del jugador) desde `data/smogon/` y `data/trainers.json`, y `data/smogon/discarded.json`. Sin red. |

@@ -6,7 +6,7 @@
   "maxZCrystals": 1,
   "maxEvTotal": 510,
   "maxEvStat": 252,
-  "fullEvTotal": 508,
+  "fullEvTotal": 504,
   "forbiddenSpecies": [
     "mewtwo", "mew", "lugia", "hooh", "celebi", "kyogre", "groudon", "rayquaza", "jirachi", "deoxys",
     "dialga", "palkia", "giratina", "phione", "manaphy", "darkrai", "shaymin", "arceus", "victini",

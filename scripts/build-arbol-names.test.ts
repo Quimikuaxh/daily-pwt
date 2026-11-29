@@ -21,6 +21,8 @@ describe('X3: textos Gen 7 desde fuentes versionadas', () => {
     expect(descriptions.items.garchompite).toContain('Garchomp')
     expect(names.moves.hiddenpowerfire).toBe('Poder Oculto Fuego')
     expect(names.items.focussash).toBe('Banda Focus')
+    expect(names.items.stick).toBe('Palo')
+    expect(readJson('src', 'generated', 'names-es.json').items.stick).toBe('Puerro')
   })
 
   it('resuelve el movimiento Z de cada cristal exclusivo y las dos variantes de Charizard', () => {

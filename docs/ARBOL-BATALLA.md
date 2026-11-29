@@ -22,7 +22,7 @@ documento, se copia el comportamiento del daily PWT.
 | Primer Pokémon del rival | Sorteado con el PRNG del día | Sí (no hay reglas de «siempre saca primero») |
 | Nivel | 50 en los dos bandos | Sí |
 | IV | Leyendas (Rojo, Azul) 30 y especiales 25; el jugador, los mismos que el rival del día | Sí: la misma escala que campeones 25 y Rojo 30 |
-| EV y naturaleza | El rival, los publicados para cada set del Árbol. El jugador, los de su set: los de Smogon Gen 7 o los de los sets de los entrenadores del Árbol (§3.3). Hay que comprobar que los dos bandos quedan equilibrados: la importación informa del total de EV de cada set y, si algún set rival no llega al tope (508-510), se revisa con Jose antes de usarlo | No: en el PWT los dos bandos van con 0 EV y naturaleza neutra porque sus fuentes no publican EV ni naturaleza; el Árbol sí los publica |
+| EV y naturaleza | El rival, los publicados para cada set del Árbol. El jugador, los de su set: los de Smogon Gen 7 o los de los sets de los entrenadores del Árbol (§3.3). Hay que comprobar que los dos bandos quedan equilibrados: la importación informa del total de EV de cada set y, si algún set rival no llega al tope (504 = 252 + 252; los de 170 × 3 suman 510), se revisa con Jose antes de usarlo | No: en el PWT los dos bandos van con 0 EV y naturaleza neutra porque sus fuentes no publican EV ni naturaleza; el Árbol sí los publica |
 | Habilidad | Si el juego deja dos posibles, una con el PRNG del día | Sí |
 | Megaevolución y Z | Una megaevolución y un movimiento Z por combate y bando, si el set lleva megapiedra o cristal Z (reglas del juego) | Nuevo |
 | Equipo del jugador | 6 sets del pool del jugador (§3.3) con las reglas RF-12/13 del PWT: solo formas finales, sin especies, formas ni objetos repetidos, ventana de estadísticas base relativa al rival, máximo 2 por tipo, al menos 4 tipos y algún ataque eficaz. Prohibidos: las 39 especies especiales del Árbol (lista de Bulbapedia, «Special Pokémon»). Como máximo **una megapiedra y un cristal Z** por equipo, porque solo se puede usar uno de cada por combate | Mismas reglas; cambia la lista de prohibidos y se añade el tope de megapiedras y cristales |
@@ -109,12 +109,13 @@ de USUM. Las Leyendas tienen pool de individuales normal (combate 20) y superior
 ### 3.2 Especies añadidas a los rivales que no llegan a seis
 
 Aprobadas por Jose el 28/11/2026. Cada una lleva la marca `source: 'completion'` y el motivo. El set se toma, por este orden, del
-pool de otro entrenador especial del Árbol que tenga esa especie, del pool genérico del Árbol o de Smogon Gen 7; la importación
+pool de otro entrenador especial del Árbol que tenga esa especie, del pool genérico del Árbol, de Smogon Gen 7 o, si no hay en ninguno, del
+set del propio rival en el PWT (`PWT_COMPLETIONS` de `scripts/import-arbol.mjs`); la importación
 deja constancia del origen elegido.
 
 | Rival | Añadidas | Motivo |
 |---|---|---|
-| Rojo | Pikachu | Su Pokémon emblema; en todos sus equipos |
+| Rojo | Pikachu | Su Pokémon emblema; en todos sus equipos. No hay Pikachu en el Árbol ni en Smogon Gen 7: su set del Torneo Campeones del PWT (Bola Luminosa, Placaje Eléctrico, Cola Férrea, Demolición, Sorpresa) con naturaleza Alegre y 252 EV en Ataque y Velocidad, supuestos (Jose, 29/11/2026; descartado: su set de HGSS) |
 | Cintia | Roserade | En su equipo de Platino y del PWT |
 | Blasco | Roserade y Azumarill | Roserade, de sus dos combates de ROZA; Azumarill, de su revancha del Área Combate de ROZA. Su as en ROZA es Mega-Gallade, que ya está en su pool del Árbol |
 | Kiawe | Turtonator | Ningún juego le da un sexto Pokémon de combate (su Charizard es la montura); Turtonator es su compañero en el anime. Hay un set en el pool de Dexio |
@@ -158,15 +159,101 @@ por defecto de los generadores del PWT; X3 los parametriza y escribe únicamente
 Adapta los identificadores de PokeAPI de los Z físicos (`--physical`) y de los cristales equipados (`--held`) al identificador
 único de @pkmn. Conserva sus ids numéricos para enlazar nombres y descripciones; no los confundas con los Z especiales ni con
 los cristales de bolsa. El nombre `pretty-wing` de PokeAPI corresponde a `prettyfeather` de @pkmn. Las formas, incluidas Alola
-y las megas, usan el nombre español de la especie base, como en el PWT. Los overrides de nombres del proyecto siguen mandando.
+y las megas, usan el nombre español de la especie base, como en el PWT. Aplica primero los overrides del proyecto y después `data/arbol/names-es-overrides.json`, exclusivos del Árbol. Registra su hash en el manifiesto del modo.
 El generador falla si falta cualquier nombre o descripción de Gen 7 (movimientos Z, megapiedras y cristales incluidos).
 
-El origen textual de esta entrega es PokeAPI. El contraste independiente con WikiDex de §3.1 queda pendiente; la cobertura
-y los hashes verifican integridad y reproducción, no la coincidencia con una segunda fuente.
+El origen de los textos que usa la aplicación es PokeAPI. El contraste independiente con WikiDex se genera según §3.6;
+las diferencias se conservan para revisión y no sustituyen automáticamente los textos primarios de USUM.
 
 Para actualizar las fuentes, conserva el commit común de `build-names-es.mjs`, reemplaza los CSV comprimidos y sus hashes en
 el manifiesto, y regenera los cuatro ficheros. Ejecuta las pruebas de regeneración del PWT y del Árbol para comprobar que no
 cambian datos de otro modo.
+
+### 3.6 Contraste de textos (X3)
+
+Ejecuta `npm run gen:arbol-names -- --offline` y después `npm run gen:arbol-contrast -- --offline`. Añade `--check` al segundo
+comando para comprobar byte a byte `data/arbol/raw/text-contrast.json` sin escribir. Las ocho tablas y los doce artículos de contexto histórico de WikiDex se conservan comprimidos en `data/arbol/raw/wikidex/`; su manifiesto incluye URL, revisión, enlace permanente, fecha, crédito, licencia y los hashes
+del HTML y del gzip. La regeneración verifica ambos hashes y no necesita caché ni conexión.
+
+Compara la columna de español de España, sin mezclarla con Hispanoamérica ni con otros idiomas. Expande `rowspan` y `colspan`
+antes de identificar las columnas y conserva todas las referencias cuando una misma entrada tiene valores distintos. Para las
+formas, contrasta el nombre de la especie base por número de Pokédex; para Poder Oculto de cada tipo, deriva la referencia del
+nombre del movimiento y del tipo, ambos contrastados. La comparación normaliza Unicode NFC, espacios y mayúsculas; en los
+identificadores ingleses retira también los acentos (`Poké Ball` → `pokeball`).
+
+El informe distingue `match`, `different`, `not-found` y `ambiguous`. Una fuente ausente o contradictoria no cuenta como
+coincidencia. Las diferencias de nombres conservan ambos valores. Las descripciones se comparan mediante sus hashes normalizados;
+consulta los textos primarios en `src/generated/arbol/descriptions-es.json` y la tabla correspondiente en las capturas de WikiDex.
+Las listas capturadas de WikiDex no son una transcripción histórica de USUM: una diferencia puede ser de redacción, de nombre o
+de efecto entre ediciones. Conserva los textos primarios USUM/SM; no los reemplaces por una lista posterior para hacer coincidir
+el informe. Antes de cambiar un texto, comprueba la edición y la entrada concreta del juego.
+
+**Resultado de las revisiones capturadas el 28/11/2026:** coinciden 984 nombres de especies y formas, 725 de movimientos, 230 de
+habilidades, 330 de objetos y 18 de tipos. Difieren tres nombres de habilidades (`airlock`, `liquidooze`, `truant`) y siete de
+objetos (`bignugget`, `dragonscale`, `expertbelt`, `focussash`, `metalcoat`, `poweranklet`, `weaknesspolicy`). `stick` no tiene
+referencia por su identificador inglés de Gen 7; `ultraball` tiene dos referencias contradictorias en la lista. No añadas alias
+ni cambies los nombres aprobados a partir de esas diferencias sin comprobar su contexto histórico. En las descripciones hay
+567 coincidencias, 725 diferencias, una entrada sin referencia y cuatro ambiguas. Estos recuentos describen el contraste con las
+revisiones capturadas, no una validación independiente de todos los textos de USUM.
+
+La revisión de los doce artículos individuales se define en `data/arbol/raw/name-history.json`; cada nota incluye la frase
+que debe existir en la captura, el nombre de Gen 7 cuando se puede establecer y el tipo de evidencia. El generador comprueba
+esas frases antes de incluirlas en `historicalReview`. Los doce casos concuerdan con los nombres del Árbol. Aplica la decisión
+de nombres de PRD §0 mediante los overrides del modo: `stick` se muestra como «Palo» y el PWT conserva «Puerro». No traslades
+correcciones del Árbol a los overrides globales, porque cambiarían un modo cuya nomenclatura no se ha pedido modificar.
+La conclusión de `ultraball` se identifica como inferencia por la fecha del cambio de nombre, no como una transcripción literal.
+
+`data/arbol/raw/usum-item-name-proof.json` conserva los dos extractos necesarios de un volcado público de USUM de CPokemon,
+fijado al commit `85e44888e2a49fc61bb988bd196992dae0e07704` (06/07/2018): `metalcoat` es «Revest. Metálico» y `stick` es «Palo».
+Incluye la URL del original, su SHA-256, la codificación UTF-16LE, el bloque, los índices y las líneas. No se incorpora el resto
+del texto del juego. Para repetir la extracción sobre el original descargado, ejecuta
+`npm run gen:arbol-contrast -- --offline --check --usum-dump /ruta/game_es.txt`; comprueba su hash completo, el bloque y las dos
+líneas, además de la regeneración del informe. Sin ese argumento, el contraste offline usa los extractos versionados y registra
+su hash. La abreviatura de `metalcoat` se conserva por esta evidencia de USUM, no por inferirla del nombre editorial de WikiDex.
+
+Para actualizar las fuentes, descarga sus revisiones desde los enlaces permanentes del manifiesto, conserva el HTML comprimido
+con gzip de fecha cero y recalcula sus hashes. Regenera el informe y ejecuta las pruebas del parser y de regeneración antes de
+sustituir una captura. Mantén las fuentes y las discrepancias en el repositorio para poder revisar el contraste sin depender de
+que WikiDex siga disponible.
+
+### 3.7 Pool del jugador (X2)
+
+Ejecuta `npm run gen:arbol-player-sets -- --offline` para generar `data/arbol/player-sets.json` (`dataVersion: "arbol-1"`)
+y `data/arbol/raw/player-sets-report.json`. Añade `--check` para comprobar ambos ficheros byte a byte sin escribir. El comando
+siempre funciona sin red ni caché: usa `readArbolSource` de X1, que verifica los hashes del gzip y del original en
+`data/arbol/raw/trainers/manifest.json`. Requiere también `trainers.json` y `raw/report.json` de X1; no los modifica.
+
+Incluye los siete tiers individuales capturados de Smogon Gen 7 (Ubers, OU, UU, RU, NU, PU, ZU; excluye LC), el pool genérico
+de Bulbapedia y los sets `tree` de los especiales y Leyendas de `trainers.json`. Excluye `completion`, preevoluciones, las 39
+especies prohibidas y sus formas, megaevoluciones como especie y sets ilegales en Gen 7. Conserva naturaleza y EV publicados,
+sin completar ni redistribuir EV. No usa los límites de objetos ni de movimientos exclusivos del PWT.
+
+Reutiliza `resolveSmogonSet` del PWT con Gen 7: elige la primera opción de objeto y habilidad y, en cada hueco, el primer
+movimiento válido que aún no figure en otro. Elige también la primera naturaleza y reparto de EV; no genera el producto
+cartesiano de alternativas. Conserva el tipo de Poder Oculto. Si falta naturaleza o EV, descarta el set con su motivo.
+Cuando falta habilidad, usa las normales de la especie en Gen 7 salvo la oculta y registra la suposición; conserva las
+habilidades explícitas de Smogon y de X1. `verified` conserva el contraste acreditado por X1; no presupone un segundo contraste
+para Smogon o el pool genérico.
+
+Deduplica por especie, objeto, habilidades y movimientos (sin atender al orden), naturaleza y los seis EV. Conserva el id,
+`source` y URL del primer origen y acumula todos sus tags `source:smogon-<tier>`, `source:tree-generic` o `source:tree-<rival>`.
+Los ids `<origen>-<especie>-<n>` cuentan las filas del origen y especie, incluidos descartes y duplicados; un cambio de filtro
+no renumera las filas siguientes. Los prefijos `tree-` evitan colisiones con los ids de rivales. Las posiciones presuponen
+las fuentes fijadas; sustituir o reordenar una captura exige revisar los ids y su informe.
+
+Aplica `scripts/lib/set-synergy.mjs` con Gen 7 y mantiene Gen 5 por defecto para el PWT. Marca `quality:no-synergy` con los mismos
+criterios del PWT; a un set con algún origen Smogon solo le aplica la dependencia de Rayo Solar. Conserva los sets marcados
+para que el generador del reto pueda filtrarlos. No cambia los pools ni los informes del PWT.
+
+El informe conserva las fuentes, hashes de entradas de X1 y reglas, descartes con motivo, duplicados, habilidades supuestas,
+motivos de sinergia, total de EV de cada set y lista de totales inferiores a 504. `summary.bySource` cuenta el origen primario
+sin solapamiento; `summary.byOrigin` cuenta todos los tags, incluidos los de tiers, y puede solaparse. `species` cuenta formas
+por separado y `baseSpecies` agrupa por especie base. Consulta `species` del informe para la lista completa de formas cubiertas.
+
+La captura fijada produce 2.115 sets de 445 especies/formas (399 especies base): 974 de origen primario Smogon y 1.141 del
+Árbol, 425 sin sinergia y ninguno por debajo de 504 EV. Los totales publicados son 504, 508 o 510; los repartos de 170 × 3 se
+conservan. El validador rechaza un fichero del jugador existente con pool vacío. Los tests de X2 comprueban filtros, opciones,
+ids, regeneración y que las salidas del PWT conservan sus bytes.
 
 ## 4. Reparto entre Claude y Codex
 

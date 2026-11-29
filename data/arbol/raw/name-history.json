@@ -1,0 +1,101 @@
+{
+  "dataVersion": "arbol-name-history-1",
+  "entries": [
+    {
+      "category": "abilities",
+      "id": "truant",
+      "nameGen7": "Ausente",
+      "sourceFile": "history-truant.html.gz",
+      "evidence": "llamada ausente antes de la novena generación",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "abilities",
+      "id": "liquidooze",
+      "nameGen7": "Lodo Líquido",
+      "sourceFile": "history-liquidooze.html.gz",
+      "evidence": "llamada Lodo Líquido en los juegos antes de la novena generación",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "abilities",
+      "id": "airlock",
+      "nameGen7": "Bucle Aire",
+      "sourceFile": "history-airlock.html.gz",
+      "evidence": "llamada Bucle Aire antes de la novena generación",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "focussash",
+      "nameGen7": "Banda Focus",
+      "sourceFile": "history-focussash.html.gz",
+      "evidence": "llamada Banda Focus antes de la novena generación",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "dragonscale",
+      "nameGen7": "Escama Dragón",
+      "sourceFile": "history-dragonscale.html.gz",
+      "evidence": "Escama Dragón desde la séptima generación hasta antes de Leyendas Pokémon: Z-A",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "expertbelt",
+      "nameGen7": "Cinta Experto",
+      "sourceFile": "history-expertbelt.html.gz",
+      "evidence": "Cinta Experto desde la sexta generación hasta antes de Leyendas Pokémon: Z-A",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "poweranklet",
+      "nameGen7": "Franja Recia",
+      "sourceFile": "history-poweranklet.html.gz",
+      "evidence": "llamada Franja Recia antes de Leyendas Pokémon: Z-A",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "bignugget",
+      "nameGen7": "Maxipepita",
+      "sourceFile": "history-bignugget.html.gz",
+      "evidence": "llamada Maxipepita antes de Leyendas Pokémon: Z-A",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "weaknesspolicy",
+      "nameGen7": "Seguro Debilidad",
+      "sourceFile": "history-weaknesspolicy.html.gz",
+      "evidence": "llamado Seguro Debilidad antes de Leyendas Pokémon: Z-A",
+      "evidenceType": "explicit-historical-name"
+    },
+    {
+      "category": "items",
+      "id": "stick",
+      "nameGen7": "Palo",
+      "sourceFile": "usum-item-name-proof.json",
+      "evidence": "Palo",
+      "evidenceType": "usum-text-dump"
+    },
+    {
+      "category": "items",
+      "id": "ultraball",
+      "nameGen7": "Ultra Ball",
+      "sourceFile": "history-ultraball.html.gz",
+      "evidence": "llamada Ultraball antes de la sexta generación",
+      "evidenceType": "inference-from-rename-date"
+    },
+    {
+      "category": "items",
+      "id": "metalcoat",
+      "nameGen7": "Revest. Metálico",
+      "sourceFile": "usum-item-name-proof.json",
+      "evidence": "Revest. Metálico",
+      "evidenceType": "usum-text-dump"
+    }
+  ]
+}

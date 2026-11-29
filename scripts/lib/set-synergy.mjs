@@ -32,9 +32,9 @@ const MIN_STAB_ACCURACY = 90
 const SIDE_GAP = 30
 
 /** Reglas 1 y 2: los ataques fuertes y el de su tipo preciso. Con `solarBeamStrong`, Rayo Solar cuenta como fuerte. */
-function strongProblems(set, solarBeamStrong) {
-  const species = gen5.species.get(set.species)
-  const attacks = set.moves.map((id) => gen5.moves.get(id)).filter((move) => move.category !== 'Status')
+function strongProblems(set, solarBeamStrong, generation) {
+  const species = generation.species.get(set.species)
+  const attacks = set.moves.map((id) => generation.moves.get(id)).filter((move) => move.category !== 'Status')
   const problems = []
   // Fuertes: 70 o más de potencia, de varios golpes (Triple Patada, Carámbano…), de potencia variable o de daño fijo.
   const strong = attacks.filter((move) => (solarBeamStrong || move.id !== 'solarbeam') && (FIXED_DAMAGE.has(move.id) || VARIABLE_POWER.has(move.id) || Boolean(move.multihit) || move.basePower >= STRONG_POWER))
@@ -48,19 +48,19 @@ function strongProblems(set, solarBeamStrong) {
 }
 
 /** Los de Smogon: lo que falla de las reglas 1 y 2 solo porque Rayo Solar no cuenta (vacío si no depende de él). */
-export function solarBeamProblems(set) {
+export function solarBeamProblems(set, generation = gen5) {
   if (!set.moves.includes('solarbeam')) return []
-  const withIt = strongProblems(set, true)
-  return strongProblems(set, false)
+  const withIt = strongProblems(set, true, generation)
+  return strongProblems(set, false, generation)
     .filter((problem) => !withIt.includes(problem))
     .map((problem) => `${problem} sin Rayo Solar`)
 }
 
-export function synergyProblems(set) {
-  const species = gen5.species.get(set.species)
-  const moves = set.moves.map((id) => gen5.moves.get(id))
+export function synergyProblems(set, generation = gen5) {
+  const species = generation.species.get(set.species)
+  const moves = set.moves.map((id) => generation.moves.get(id))
   const attacks = moves.filter((move) => move.category !== 'Status')
-  const problems = strongProblems(set, false)
+  const problems = strongProblems(set, false, generation)
 
   const { atk, spa } = species.baseStats
   if (Math.abs(atk - spa) >= SIDE_GAP) {

@@ -23,9 +23,11 @@
 
 Decisiones de Jose. Reglas, arquitectura, datos y reparto en [Daily Battle Tree](ARBOL-BATALLA.md).
 - **Nombre:** «Daily Battle Tree».
+- **Nombres en español (Jose, 28/11/2026):** usa los nombres de USUM solo en el Árbol. El PWT mantiene sus nombres actuales. Motivo: fidelidad a la edición del Árbol sin cambiar la nomenclatura de un modo existente. Descarta reutilizar automáticamente los nombres del PWT cuando una edición posterior los haya modernizado. Las correcciones van en los overrides exclusivos del Árbol (ARBOL-BATALLA.md §3.5 y §3.6).
 - **Nuevo modo diario:** un combate al día contra un entrenador del Árbol de Combate (Battle Tree) de Ultrasol y Ultraluna, con las mismas decisiones que el daily PWT (oficial único, prácticas, reglas del equipo del jugador, estadísticas, rankings…), separadas por modo. Mecánicas de Gen 7 y estética de USUM.
 - **Rivales:** solo los 14 especiales (las Leyendas Rojo y Azul y los 12 especiales). *Descartados:* los ~190 entrenadores genéricos con clase (sprites compartidos) y una selección de ellos.
 - **6 contra 6, completando.** El Árbol no tiene equipos de 6: cada rival saca 3 de un pool. Se sortean 6 especies distintas de su pool y, a los que no llegan (Rojo, Cintia, Kiawe y Francine con 5 y Blasco con 4) se les añaden: Pikachu a Rojo, Roserade a Cintia, Roserade y Azumarill a Blasco (su equipo de ROZA), Turtonator a Kiawe (su compañero del anime) y Golisopod a Francine (as del Team Skull); Kiawe y Francine no tienen otro Pokémon de combate en ningún juego. *Descartados:* 3 contra 3 como el Árbol, dejar fuera a los que no llegan a 6 y repetir especie.
+- **Pikachu de Rojo (29/11/2026):** su set del PWT (Torneo Campeones), con naturaleza Alegre y 252 EV en Ataque y Velocidad supuestos, porque no hay Pikachu en el Árbol ni en Smogon Gen 7. *Descartado:* su set de HGSS.
 - **Megaevolución y movimientos Z en los dos bandos**, uno de cada por combate.
 - **IV como en el PWT:** Leyendas 30, especiales 25; el jugador, los del rival.
 - **EV y naturaleza publicados.** El rival usa los de cada set del Árbol; el jugador, los de su set (Smogon Gen 7 o de los entrenadores del Árbol, como el pool del PWT). Se comprueba que los dos bandos queden equilibrados y se revisa cualquier set rival por debajo del tope. Difiere del PWT, que va con 0 EV y naturaleza neutra porque sus fuentes no los publican.

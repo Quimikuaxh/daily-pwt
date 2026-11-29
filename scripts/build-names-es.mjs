@@ -73,9 +73,9 @@ const sorted = (record) => Object.fromEntries(Object.entries(record).sort(([a], 
 
 /**
  * names-es.json: claves = ids de @pkmn, valores = nombres en español.
- * Los overrides manuales (data/names-es-overrides.json) mandan sobre PokeAPI.
+ * Los overrides manuales (data/names-es-overrides.json) mandan sobre PokeAPI; el argumento `overrides` añade correcciones del modo sin cambiar los valores por defecto.
  */
-export async function buildNamesEs({ offline = false, generation = gen5, csvReader = readCsv } = {}) {
+export async function buildNamesEs({ offline = false, generation = gen5, csvReader = readCsv, overrides = {} } = {}) {
   const pokeapi = {}
   for (const [category, files] of Object.entries(CATEGORIES)) pokeapi[category] = await spanishNamesByIdentifier(files, offline, csvReader)
 
@@ -112,8 +112,10 @@ export async function buildNamesEs({ offline = false, generation = gen5, csvRead
     if (spanish) names.types[type.name] = spanish
   }
 
-  const overrides = JSON.parse(readFileSync(fromRoot('data', 'names-es-overrides.json'), 'utf8'))
-  for (const [category, entries] of Object.entries(overrides)) Object.assign(names[category], entries)
+  const projectOverrides = JSON.parse(readFileSync(fromRoot('data', 'names-es-overrides.json'), 'utf8'))
+  for (const layer of [projectOverrides, overrides]) {
+    for (const [category, entries] of Object.entries(layer)) Object.assign(names[category], entries)
+  }
 
   return Object.fromEntries(Object.entries(names).map(([category, record]) => [category, sorted(record)]))
 }

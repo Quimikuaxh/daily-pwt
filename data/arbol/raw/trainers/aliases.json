@@ -1,0 +1,9 @@
+{
+  "moves": {
+    "Más psique": "psychup",
+    "Movimiento espejo": "mirrormove"
+  },
+  "items": {
+    "Cinta focus": "focusband"
+  }
+}

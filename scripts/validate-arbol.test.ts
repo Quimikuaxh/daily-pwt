@@ -42,6 +42,11 @@ describe('validate-arbol: sets', () => {
     expect((await arbolSetProblems(legalSet(change), 'x', { rules })).join('\n')).toMatch(expected)
   })
 
+  it('acepta Poder Oculto con tipo (Gen 7 le da el id común «hiddenpower»)', async () => {
+    const set = legalSet({ id: 'cintia-roserade-1', species: 'roserade', item: 'lifeorb', abilities: ['naturalcure'], moves: ['gigadrain', 'sludgebomb', 'hiddenpowerfire', 'shadowball'], nature: 'timid', evs: evs({ atk: 0, spa: 252 }) })
+    expect(await arbolSetProblems(set, 'x', { rules })).toEqual([])
+  })
+
   it('rechaza en el pool del jugador una forma sin evolucionar, que en los rivales vale (Pikachu de Rojo)', async () => {
     const pikachu = legalSet({ id: 'rojo-pikachu-1', species: 'pikachu', item: 'lightball', abilities: ['static'], moves: ['volttackle', 'irontail', 'quickattack', 'thunderbolt'], nature: 'hasty', source: 'completion', origin: 'Smogon Gen 7' })
     expect(await arbolSetProblems(pikachu, 'x', { rules })).toEqual([])
@@ -77,6 +82,11 @@ describe('validate-arbol: rivales y calendario', () => {
     expect(arbolTrainerProblems(trainer(change), rules).join('\n')).toMatch(expected)
   })
 
+  it('las formas de una especie cuentan como una sola (Muk y Muk de Alola)', () => {
+    const pool = ['absol', 'bisharp', 'drapion', 'honchkrow', 'muk', 'mukalola'].map((species) => ({ id: `aza-${species}-1`, species, source: 'tree' }))
+    expect(arbolTrainerProblems(trainer({ pool }), rules).join('\n')).toMatch(/5 especies/)
+  })
+
   it('exige las especies añadidas de §3.2 (Blasco: Roserade y Azumarill)', () => {
     const blasco = trainer({ id: 'blasco', nameEs: 'Blasco', nameEn: 'Wally', sprite: 'blasco', pool: ['altaria', 'gallade', 'magnezone', 'garchomp', 'roserade'].map((species) => ({ id: `blasco-${species}-1`, species, source: species === 'roserade' ? 'completion' : 'tree' })) })
     expect(arbolTrainerProblems(blasco, rules).join('\n')).toMatch(/se esperan \["azumarill","roserade"\]/)
@@ -89,6 +99,13 @@ describe('validate-arbol: rivales y calendario', () => {
 })
 
 describe('validate-arbol: ficheros', () => {
+  it('rechaza el pool del jugador vacío cuando existe el fichero', async () => {
+    for (const sets of [[], undefined]) {
+      const { problems } = await validateArbol({ trainersFile: null, playerSetsFile: { dataVersion: 'arbol-1', sets }, rules })
+      expect(problems).toContain('player-sets.json: pool del jugador vacío')
+    }
+  })
+
   it('sin ficheros no hay problemas', async () => {
     expect((await validateArbol({ trainersFile: null, playerSetsFile: null, rules })).problems).toEqual([])
   })

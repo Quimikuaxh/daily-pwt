@@ -1,0 +1,26 @@
+{
+  "source": "CPokemon/usum-data",
+  "commit": "85e44888e2a49fc61bb988bd196992dae0e07704",
+  "commitDate": "2018-07-06T11:06:05Z",
+  "url": "https://raw.githubusercontent.com/CPokemon/usum-data/85e44888e2a49fc61bb988bd196992dae0e07704/game_es.txt",
+  "downloadedOn": "2026-11-28",
+  "originalSha256": "086359382f03803ae10edc07cbd0cdf21b049ec715261dab1cc51256f994569e",
+  "encoding": "UTF-16LE",
+  "section": 40,
+  "sectionLine": 11968,
+  "credit": "CPokemon: USUM text dump; names from Pokémon Ultra Sun / Ultra Moon",
+  "entries": [
+    {
+      "id": "metalcoat",
+      "index": 233,
+      "line": 12203,
+      "text": "Revest. Metálico"
+    },
+    {
+      "id": "stick",
+      "index": 259,
+      "line": 12229,
+      "text": "Palo"
+    }
+  ]
+}

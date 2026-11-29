@@ -13,22 +13,27 @@ const setKey = (set) => JSON.stringify([set.species, set.item, set.abilities, [.
 const isForbiddenSpecies = (speciesId) => pwtRules.forbiddenSpecies.some((forbidden) => speciesId === forbidden || (forbidden !== 'mew' && speciesId.startsWith(forbidden)))
 
 /** Alternativas de un campo de Smogon: valor suelto o lista; la primera es la opción principal. */
-const optionsOf = (field) => (Array.isArray(field) ? field : [field]).filter((option) => option !== undefined && option !== null)
+export const optionsOf = (field) => (Array.isArray(field) ? field : [field]).filter((option) => option !== undefined && option !== null)
 
 /**
  * Regla de alternativas (slash) de los sets de Smogon: cada hueco de movimiento, el objeto y la habilidad toman su PRIMERA opción
  * (la principal del set); si un movimiento queda repetido en otro hueco, ese hueco pasa a su siguiente alternativa. Un set de Smogon
  * da un set del pool: no hay producto cartesiano (los sets con alternativas darían decenas de variantes casi iguales).
  */
-function resolveSmogonSet(speciesName, setName, raw) {
-  const species = gen5.species.get(speciesName)
+export function resolveSmogonSet(speciesName, setName, raw, generation = gen5) {
+  const species = generation.species.get(speciesName)
+  if (!species?.exists) return { problem: `especie inexistente en Gen ${generation.num}: ${speciesName}` }
   const chosenMoves = []
   for (const slot of raw.moves ?? []) {
-    const option = optionsOf(slot).map((name) => gen5.moves.get(name)).find((move) => move?.exists && !chosenMoves.includes(move.id))
+    const option = optionsOf(slot).map((name) => {
+      const move = generation.moves.get(name)
+      // Gen 7 comparte el id de Poder Oculto: conserva el tipo publicado por Smogon.
+      return generation.num >= 6 && move?.id === 'hiddenpower' ? { ...move, id: toId(name) } : move
+    }).find((move) => move?.exists && !chosenMoves.includes(move.id))
     if (!option) return { problem: `movimiento sin alternativa válida: ${JSON.stringify(slot)}` }
     chosenMoves.push(option.id)
   }
-  const item = gen5.items.get(optionsOf(raw.item)[0] ?? '')
+  const item = generation.items.get(optionsOf(raw.item)[0] ?? '')
   // Sin habilidad en el set (el volcado la omite en muchos): se admiten las habilidades normales de la especie (no la oculta) y el PRNG del día elige.
   const abilities = raw.ability !== undefined ? [toId(optionsOf(raw.ability)[0])] : [species.abilities[0], species.abilities[1]].filter(Boolean).map(toId)
   return {
@@ -127,7 +132,7 @@ export function loadSmogonSets() {
 
 export const buildPlayerSets = (trainers, smogonByTier = loadSmogonSets()) => buildPlayerPool(trainers, smogonByTier).sets
 
-const compactArrays = (json) => json.replace(/\[\s*((?:"[^"\]]*"(?:,\s*)?\s*)+)\]/g, (match, inner) => '[' + inner.replace(/\s*\n\s*/g, ' ').trim() + ']')
+export const compactArrays = (json) => json.replace(/\[\s*((?:"[^"\]]*"(?:,\s*)?\s*)+)\]/g, (match, inner) => '[' + inner.replace(/\s*\n\s*/g, ' ').trim() + ']')
 
 if (isMain(import.meta.url)) {
   const { trainers } = JSON.parse(readFileSync(fromRoot('data', 'trainers.json'), 'utf8'))

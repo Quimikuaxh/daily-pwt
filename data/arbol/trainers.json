@@ -1,0 +1,6668 @@
+{
+  "dataVersion": "arbol-1",
+  "trainers": [
+    {
+      "id": "rojo",
+      "nameEs": "Rojo",
+      "nameEn": "Red",
+      "gender": "M",
+      "category": "legend",
+      "classEs": "Campeón Legendario",
+      "ivs": 30,
+      "sprite": "rojo",
+      "music": null,
+      "pool": [
+        {
+          "id": "rojo-venusaur-1",
+          "species": "venusaur",
+          "item": "bigroot",
+          "moves": [
+            "leechseed",
+            "toxic",
+            "synthesis",
+            "ingrain"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "overgrow",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-charizard-1",
+          "species": "charizard",
+          "item": "salacberry",
+          "moves": [
+            "dragonclaw",
+            "firefang",
+            "bellydrum",
+            "shadowclaw"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 170,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 170,
+            "spe": 170
+          },
+          "abilities": [
+            "blaze",
+            "solarpower"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-blastoise-1",
+          "species": "blastoise",
+          "item": "zoomlens",
+          "moves": [
+            "aquaring",
+            "rockslide",
+            "aquatail",
+            "irondefense"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 170,
+            "atk": 0,
+            "def": 170,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "raindish"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-lapras-1",
+          "species": "lapras",
+          "item": "damprock",
+          "moves": [
+            "raindance",
+            "thunder",
+            "iceshard",
+            "confuseray"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "waterabsorb",
+            "shellarmor",
+            "hydration"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-snorlax-1",
+          "species": "snorlax",
+          "item": "sitrusberry",
+          "moves": [
+            "return",
+            "wildcharge",
+            "counter",
+            "recycle"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-venusaur-2",
+          "species": "venusaur",
+          "item": "grassiumz",
+          "moves": [
+            "roar",
+            "venoshock",
+            "powerwhip",
+            "earthquake"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 170,
+            "atk": 170,
+            "def": 170,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "overgrow",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-charizard-2",
+          "species": "charizard",
+          "item": "chartiberry",
+          "moves": [
+            "dragonclaw",
+            "shadowclaw",
+            "rockslide",
+            "dragondance"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "blaze",
+            "solarpower"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-blastoise-2",
+          "species": "blastoise",
+          "item": "blastoisinite",
+          "moves": [
+            "waterpulse",
+            "aurasphere",
+            "darkpulse",
+            "dragonpulse"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "raindish"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-lapras-2",
+          "species": "lapras",
+          "item": "normaliumz",
+          "moves": [
+            "surf",
+            "icebeam",
+            "rest",
+            "sleeptalk"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 170,
+            "spa": 170,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "waterabsorb",
+            "shellarmor",
+            "hydration"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-snorlax-2",
+          "species": "snorlax",
+          "item": "sitrusberry",
+          "moves": [
+            "return",
+            "protect",
+            "crunch",
+            "bellydrum"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Single_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "rojo-venusaur-3",
+          "species": "venusaur",
+          "item": "salacberry",
+          "moves": [
+            "energyball",
+            "sludgebomb",
+            "grassknot",
+            "protect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "overgrow",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-charizard-3",
+          "species": "charizard",
+          "item": "charizarditey",
+          "moves": [
+            "heatwave",
+            "solarbeam",
+            "airslash",
+            "focusblast"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "blaze",
+            "solarpower"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-blastoise-3",
+          "species": "blastoise",
+          "item": "leftovers",
+          "moves": [
+            "fakeout",
+            "earthquake",
+            "aquatail",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "raindish"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-lapras-3",
+          "species": "lapras",
+          "item": "brightpowder",
+          "moves": [
+            "surf",
+            "icebeam",
+            "thunderbolt",
+            "psychic"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "waterabsorb",
+            "shellarmor",
+            "hydration"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-snorlax-3",
+          "species": "snorlax",
+          "item": "lifeorb",
+          "moves": [
+            "doubleedge",
+            "earthquake",
+            "crunch",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-venusaur-4",
+          "species": "venusaur",
+          "item": "venusaurite",
+          "moves": [
+            "synthesis",
+            "substitute",
+            "sludgebomb",
+            "gigadrain"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "overgrow",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-charizard-4",
+          "species": "charizard",
+          "item": "charizarditex",
+          "moves": [
+            "dragonrush",
+            "flareblitz",
+            "dragondance",
+            "rockslide"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "blaze",
+            "solarpower"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-blastoise-4",
+          "species": "blastoise",
+          "item": "custapberry",
+          "moves": [
+            "yawn",
+            "hydropump",
+            "blizzard",
+            "darkpulse"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "raindish"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-lapras-4",
+          "species": "lapras",
+          "item": "psychiumz",
+          "moves": [
+            "blizzard",
+            "hydropump",
+            "psychic",
+            "iceshard"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "waterabsorb",
+            "shellarmor",
+            "hydration"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "rojo-snorlax-4",
+          "species": "snorlax",
+          "item": "assaultvest",
+          "moves": [
+            "bodyslam",
+            "fissure",
+            "earthquake",
+            "crunch"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Single_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "species": "pikachu",
+          "item": "lightball",
+          "moves": [
+            "volttackle",
+            "irontail",
+            "brickbreak",
+            "fakeout"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "static"
+          ],
+          "level": 50,
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Red",
+          "id": "rojo-pikachu-1",
+          "source": "completion",
+          "origin": "Su set del PWT (Champions, data/trainers.json), elegido por Jose el 29/11/2026: no hay pikachu en el Árbol ni en Smogon Gen 7. Naturaleza y EV supuestos (el PWT no los publica), como los sets ofensivos del Árbol."
+        }
+      ]
+    },
+    {
+      "id": "azul",
+      "nameEs": "Azul",
+      "nameEn": "Blue",
+      "gender": "M",
+      "category": "legend",
+      "classEs": "Campeón Legendario",
+      "ivs": 30,
+      "sprite": "azul",
+      "music": null,
+      "pool": [
+        {
+          "id": "azul-pidgeot-1",
+          "species": "pidgeot",
+          "item": "chartiberry",
+          "moves": [
+            "aerialace",
+            "steelwing",
+            "thief",
+            "roost"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "tangledfeet",
+            "bigpecks"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-alakazam-1",
+          "species": "alakazam",
+          "item": "twistedspoon",
+          "moves": [
+            "energyball",
+            "psychic",
+            "telekinesis",
+            "guardsplit"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-machamp-1",
+          "species": "machamp",
+          "item": "rawstberry",
+          "moves": [
+            "dynamicpunch",
+            "payback",
+            "foresight",
+            "wideguard"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "guts",
+            "noguard",
+            "steadfast"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-aerodactyl-1",
+          "species": "aerodactyl",
+          "item": "choicescarf",
+          "moves": [
+            "rockslide",
+            "ironhead",
+            "earthquake",
+            "icefang"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "rockhead",
+            "pressure",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-exeggutor-1",
+          "species": "exeggutor",
+          "item": "petayaberry",
+          "moves": [
+            "psyshock",
+            "grassknot",
+            "lightscreen",
+            "synthesis"
+          ],
+          "nature": "mild",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 170,
+            "spd": 170,
+            "spe": 170
+          },
+          "abilities": [
+            "chlorophyll",
+            "harvest"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-rhyperior-1",
+          "species": "rhyperior",
+          "item": "zoomlens",
+          "moves": [
+            "payback",
+            "rockblast",
+            "stoneedge",
+            "protect"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 170,
+            "atk": 170,
+            "def": 0,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "lightningrod",
+            "solidrock",
+            "reckless"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-gyarados-1",
+          "species": "gyarados",
+          "item": "muscleband",
+          "moves": [
+            "icefang",
+            "aquatail",
+            "thunderwave",
+            "dragondance"
+          ],
+          "nature": "lonely",
+          "evs": {
+            "hp": 170,
+            "atk": 170,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 170
+          },
+          "abilities": [
+            "intimidate",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-arcanine-1",
+          "species": "arcanine",
+          "item": "firiumz",
+          "moves": [
+            "flamethrower",
+            "solarbeam",
+            "burnup",
+            "sunnyday"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-tyranitar-1",
+          "species": "tyranitar",
+          "item": "ironball",
+          "moves": [
+            "rockslide",
+            "stealthrock",
+            "thunderwave",
+            "fling"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-pidgeot-2",
+          "species": "pidgeot",
+          "item": "flyiniumz",
+          "moves": [
+            "mirrormove",
+            "twister",
+            "sandattack",
+            "doubleteam"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "keeneye",
+            "tangledfeet",
+            "bigpecks"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-alakazam-2",
+          "species": "alakazam",
+          "item": "focussash",
+          "moves": [
+            "psychup",
+            "encore",
+            "protect",
+            "psychic"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-machamp-2",
+          "species": "machamp",
+          "item": "expertbelt",
+          "moves": [
+            "icepunch",
+            "crosschop",
+            "firepunch",
+            "focusenergy"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "guts",
+            "noguard",
+            "steadfast"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-aerodactyl-2",
+          "species": "aerodactyl",
+          "item": "passhoberry",
+          "moves": [
+            "crunch",
+            "rockslide",
+            "roost",
+            "skydrop"
+          ],
+          "nature": "naive",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "rockhead",
+            "pressure",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-rhyperior-2",
+          "species": "rhyperior",
+          "item": "hardstone",
+          "moves": [
+            "rockwrecker",
+            "rockpolish",
+            "earthquake",
+            "icepunch"
+          ],
+          "nature": "lonely",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "lightningrod",
+            "solidrock",
+            "reckless"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-gyarados-2",
+          "species": "gyarados",
+          "item": "normaliumz",
+          "moves": [
+            "waterfall",
+            "rest",
+            "bulldoze",
+            "gigaimpact"
+          ],
+          "nature": "naughty",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-arcanine-2",
+          "species": "arcanine",
+          "item": "weaknesspolicy",
+          "moves": [
+            "extremespeed",
+            "crunch",
+            "overheat",
+            "roar"
+          ],
+          "nature": "naughty",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-tyranitar-2",
+          "species": "tyranitar",
+          "item": "kingsrock",
+          "moves": [
+            "rockslide",
+            "crunch",
+            "icebeam",
+            "dragondance"
+          ],
+          "nature": "hasty",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Double_Battle_(on_20th_consecutive_battle)",
+          "poolTier": "normal"
+        },
+        {
+          "id": "azul-pidgeot-3",
+          "species": "pidgeot",
+          "item": "pidgeotite",
+          "moves": [
+            "hurricane",
+            "hyperbeam",
+            "tailwind",
+            "quickattack"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "tangledfeet",
+            "bigpecks"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-alakazam-3",
+          "species": "alakazam",
+          "item": "alakazite",
+          "moves": [
+            "psychic",
+            "focusblast",
+            "shadowball",
+            "grassknot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-machamp-3",
+          "species": "machamp",
+          "item": "choicescarf",
+          "moves": [
+            "dynamicpunch",
+            "icepunch",
+            "rockslide",
+            "earthquake"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "guts",
+            "noguard",
+            "steadfast"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-aerodactyl-3",
+          "species": "aerodactyl",
+          "item": "aerodactylite",
+          "moves": [
+            "skydrop",
+            "ironhead",
+            "firefang",
+            "thunderfang"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "rockhead",
+            "pressure",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-exeggutor-2",
+          "species": "exeggutor",
+          "item": "grassiumz",
+          "moves": [
+            "leafstorm",
+            "psychic",
+            "sludgebomb",
+            "grassyterrain"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "chlorophyll",
+            "harvest"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-rhyperior-3",
+          "species": "rhyperior",
+          "item": "focussash",
+          "moves": [
+            "horndrill",
+            "reversal",
+            "payback",
+            "metalburst"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "lightningrod",
+            "solidrock",
+            "reckless"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-gyarados-3",
+          "species": "gyarados",
+          "item": "wacanberry",
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "icefang",
+            "earthquake"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-arcanine-3",
+          "species": "arcanine",
+          "item": "whiteherb",
+          "moves": [
+            "overheat",
+            "sunnyday",
+            "solarbeam",
+            "extremespeed"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-tyranitar-3",
+          "species": "tyranitar",
+          "item": "chopleberry",
+          "moves": [
+            "rockslide",
+            "crunch",
+            "earthquake",
+            "dragondance"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-pidgeot-4",
+          "species": "pidgeot",
+          "item": "pidgeotite",
+          "moves": [
+            "hurricane",
+            "featherdance",
+            "roost",
+            "hyperbeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "keeneye",
+            "tangledfeet",
+            "bigpecks"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-alakazam-4",
+          "species": "alakazam",
+          "item": "choicespecs",
+          "moves": [
+            "psychic",
+            "focusblast",
+            "dazzlinggleam",
+            "trick"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-machamp-4",
+          "species": "machamp",
+          "item": "flameorb",
+          "moves": [
+            "protect",
+            "earthquake",
+            "closecombat",
+            "payback"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "guts",
+            "noguard",
+            "steadfast"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-aerodactyl-4",
+          "species": "aerodactyl",
+          "item": "choiceband",
+          "moves": [
+            "stoneedge",
+            "aerialace",
+            "earthquake",
+            "crunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "rockhead",
+            "pressure",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-rhyperior-4",
+          "species": "rhyperior",
+          "item": "rockiumz",
+          "moves": [
+            "rockslide",
+            "hammerarm",
+            "earthquake",
+            "protect"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "lightningrod",
+            "solidrock",
+            "reckless"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-gyarados-4",
+          "species": "gyarados",
+          "item": "gyaradosite",
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "stoneedge",
+            "crunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-arcanine-4",
+          "species": "arcanine",
+          "item": "fightiniumz",
+          "moves": [
+            "closecombat",
+            "flareblitz",
+            "crunch",
+            "extremespeed"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        },
+        {
+          "id": "azul-tyranitar-4",
+          "species": "tyranitar",
+          "item": "tyranitarite",
+          "moves": [
+            "stoneedge",
+            "earthquake",
+            "icefang",
+            "payback"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Battle_Tree#Super_Double_Battle_(on_50th_consecutive_battle)",
+          "poolTier": "super"
+        }
+      ]
+    },
+    {
+      "id": "destra",
+      "nameEs": "Destra",
+      "nameEn": "Anabel",
+      "gender": "F",
+      "category": "special",
+      "classEs": "Entrenadora",
+      "ivs": 25,
+      "sprite": "destra",
+      "music": null,
+      "pool": [
+        {
+          "id": "destra-alakazam-1",
+          "species": "alakazam",
+          "item": "alakazite",
+          "moves": [
+            "psychic",
+            "focusblast",
+            "shadowball",
+            "grassknot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-lucario-1",
+          "species": "lucario",
+          "item": "lucarionite",
+          "moves": [
+            "closecombat",
+            "rockslide",
+            "blazekick",
+            "bulletpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "steadfast",
+            "innerfocus",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-snorlax-1",
+          "species": "snorlax",
+          "item": "lifeorb",
+          "moves": [
+            "doubleedge",
+            "earthquake",
+            "crunch",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-alakazam-2",
+          "species": "alakazam",
+          "item": "choicespecs",
+          "moves": [
+            "psychic",
+            "focusblast",
+            "dazzlinggleam",
+            "trick"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "innerfocus",
+            "magicguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-lucario-2",
+          "species": "lucario",
+          "item": "weaknesspolicy",
+          "moves": [
+            "aurasphere",
+            "dragonpulse",
+            "stoneedge",
+            "extremespeed"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 170,
+            "def": 0,
+            "spa": 170,
+            "spd": 0,
+            "spe": 170
+          },
+          "abilities": [
+            "steadfast",
+            "innerfocus",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-snorlax-2",
+          "species": "snorlax",
+          "item": "assaultvest",
+          "moves": [
+            "bodyslam",
+            "fissure",
+            "earthquake",
+            "crunch"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-raikou-1",
+          "species": "raikou",
+          "item": "shucaberry",
+          "moves": [
+            "thunderbolt",
+            "voltswitch",
+            "shadowball",
+            "extrasensory"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-entei-1",
+          "species": "entei",
+          "item": "focussash",
+          "moves": [
+            "overheat",
+            "flamecharge",
+            "firefang",
+            "stoneedge"
+          ],
+          "nature": "lonely",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-latios-1",
+          "species": "latios",
+          "item": "laxincense",
+          "moves": [
+            "calmmind",
+            "lusterpurge",
+            "dragonpulse",
+            "recover"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-raikou-2",
+          "species": "raikou",
+          "item": "electriumz",
+          "moves": [
+            "chargebeam",
+            "thunderwave",
+            "calmmind",
+            "shadowball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-entei-2",
+          "species": "entei",
+          "item": "chestoberry",
+          "moves": [
+            "calmmind",
+            "willowisp",
+            "flamethrower",
+            "rest"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 170,
+            "atk": 0,
+            "def": 170,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-latios-2",
+          "species": "latios",
+          "item": "whiteherb",
+          "moves": [
+            "dracometeor",
+            "thunderbolt",
+            "psychic",
+            "protect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-raikou-3",
+          "species": "raikou",
+          "item": "electriumz",
+          "moves": [
+            "thunderbolt",
+            "voltswitch",
+            "shadowball",
+            "protect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-entei-3",
+          "species": "entei",
+          "item": "choicescarf",
+          "moves": [
+            "eruption",
+            "fireblast",
+            "extrasensory",
+            "solarbeam"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-latios-3",
+          "species": "latios",
+          "item": "choicespecs",
+          "moves": [
+            "dracometeor",
+            "thunder",
+            "psychic",
+            "energyball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-raikou-4",
+          "species": "raikou",
+          "item": "airballoon",
+          "moves": [
+            "thunder",
+            "discharge",
+            "reflect",
+            "extrasensory"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-entei-4",
+          "species": "entei",
+          "item": "lifeorb",
+          "moves": [
+            "sacredfire",
+            "bulldoze",
+            "stoneedge",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "pressure",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        },
+        {
+          "id": "destra-latios-4",
+          "species": "latios",
+          "item": "latiosite",
+          "moves": [
+            "zenheadbutt",
+            "earthquake",
+            "dragondance",
+            "dragonclaw"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Anabel"
+        }
+      ]
+    },
+    {
+      "id": "acromo",
+      "nameEs": "Acromo",
+      "nameEn": "Colress",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "acromo",
+      "music": null,
+      "pool": [
+        {
+          "id": "acromo-muk-1",
+          "species": "muk",
+          "item": "blacksludge",
+          "moves": [
+            "poisonjab",
+            "stockpile",
+            "swallow",
+            "mudslap"
+          ],
+          "nature": "relaxed",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "stench",
+            "stickyhold"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-mukalola-1",
+          "species": "mukalola",
+          "item": "airballoon",
+          "moves": [
+            "minimize",
+            "acidspray",
+            "rest",
+            "snarl"
+          ],
+          "nature": "relaxed",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "poisontouch",
+            "gluttony",
+            "powerofalchemy"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-electrode-1",
+          "species": "electrode",
+          "item": "airballoon",
+          "moves": [
+            "thunderbolt",
+            "mirrorcoat",
+            "thief",
+            "protect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "soundproof",
+            "static",
+            "aftermath"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-mukalola-2",
+          "species": "mukalola",
+          "item": "liechiberry",
+          "moves": [
+            "crunch",
+            "belch",
+            "shadowsneak",
+            "stoneedge"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "poisontouch",
+            "gluttony",
+            "powerofalchemy"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-porygon2-1",
+          "species": "porygon2",
+          "item": "eviolite",
+          "moves": [
+            "triattack",
+            "thunderbolt",
+            "psychic",
+            "icebeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "trace",
+            "download",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-klinklang-1",
+          "species": "klinklang",
+          "item": "steeliumz",
+          "moves": [
+            "shiftgear",
+            "geargrind",
+            "voltswitch",
+            "gigaimpact"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "plus",
+            "minus",
+            "clearbody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-magnezone-1",
+          "species": "magnezone",
+          "item": "brightpowder",
+          "moves": [
+            "thunder",
+            "flashcannon",
+            "magnetrise",
+            "thunderwave"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-porygonz-1",
+          "species": "porygonz",
+          "item": "expertbelt",
+          "moves": [
+            "psychic",
+            "icebeam",
+            "signalbeam",
+            "chargebeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "adaptability",
+            "download",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-metagross-1",
+          "species": "metagross",
+          "item": "occaberry",
+          "moves": [
+            "earthquake",
+            "meteormash",
+            "bulletpunch",
+            "explosion"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 170,
+            "atk": 170,
+            "def": 0,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "clearbody",
+            "lightmetal"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-electrode-2",
+          "species": "electrode",
+          "item": "damprock",
+          "moves": [
+            "raindance",
+            "thunder",
+            "taunt",
+            "lightscreen"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "soundproof",
+            "static",
+            "aftermath"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-muk-2",
+          "species": "muk",
+          "item": "quickclaw",
+          "moves": [
+            "gunkshot",
+            "shadowsneak",
+            "brickbreak",
+            "explosion"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "stench",
+            "stickyhold"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-porygon2-2",
+          "species": "porygon2",
+          "item": "eviolite",
+          "moves": [
+            "triattack",
+            "thunderwave",
+            "shadowball",
+            "icebeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "trace",
+            "download",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-klinklang-2",
+          "species": "klinklang",
+          "item": "leftovers",
+          "moves": [
+            "flashcannon",
+            "thunderbolt",
+            "protect",
+            "toxic"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "plus",
+            "minus",
+            "clearbody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-magnezone-2",
+          "species": "magnezone",
+          "item": "assaultvest",
+          "moves": [
+            "thunderbolt",
+            "flashcannon",
+            "triattack",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-porygonz-2",
+          "species": "porygonz",
+          "item": "normaliumz",
+          "moves": [
+            "triattack",
+            "thunderbolt",
+            "shadowball",
+            "recover"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "adaptability",
+            "download",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        },
+        {
+          "id": "acromo-metagross-2",
+          "species": "metagross",
+          "item": "metagrossite",
+          "moves": [
+            "zenheadbutt",
+            "meteormash",
+            "brickbreak",
+            "bulletpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "clearbody",
+            "lightmetal"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Colress"
+        }
+      ]
+    },
+    {
+      "id": "cintia",
+      "nameEs": "Cintia",
+      "nameEn": "Cynthia",
+      "gender": "F",
+      "category": "special",
+      "classEs": "Entrenadora",
+      "ivs": 25,
+      "sprite": "cintia",
+      "music": null,
+      "pool": [
+        {
+          "id": "cintia-spiritomb-1",
+          "species": "spiritomb",
+          "item": "leftovers",
+          "moves": [
+            "willowisp",
+            "shadowsneak",
+            "swagger",
+            "psychup"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "pressure",
+            "infiltrator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-lucario-1",
+          "species": "lucario",
+          "item": "lucarionite",
+          "moves": [
+            "closecombat",
+            "rockslide",
+            "blazekick",
+            "bulletpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "steadfast",
+            "innerfocus",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-milotic-1",
+          "species": "milotic",
+          "item": "widelens",
+          "moves": [
+            "hydropump",
+            "blizzard",
+            "mirrorcoat",
+            "recover"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "marvelscale",
+            "competitive",
+            "cutecharm"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-togekiss-1",
+          "species": "togekiss",
+          "item": "kingsrock",
+          "moves": [
+            "grassknot",
+            "thunderwave",
+            "airslash",
+            "shadowball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "hustle",
+            "serenegrace",
+            "superluck"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-garchomp-1",
+          "species": "garchomp",
+          "item": "garchompite",
+          "moves": [
+            "sandstorm",
+            "stoneedge",
+            "earthquake",
+            "dragonclaw"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "sandveil",
+            "roughskin"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-spiritomb-2",
+          "species": "spiritomb",
+          "item": "custapberry",
+          "moves": [
+            "willowisp",
+            "suckerpunch",
+            "substitute",
+            "painsplit"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "pressure",
+            "infiltrator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-lucario-2",
+          "species": "lucario",
+          "item": "weaknesspolicy",
+          "moves": [
+            "aurasphere",
+            "dragonpulse",
+            "stoneedge",
+            "extremespeed"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 170,
+            "def": 0,
+            "spa": 170,
+            "spd": 0,
+            "spe": 170
+          },
+          "abilities": [
+            "steadfast",
+            "innerfocus",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-milotic-2",
+          "species": "milotic",
+          "item": "leftovers",
+          "moves": [
+            "icebeam",
+            "rest",
+            "sleeptalk",
+            "surf"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "marvelscale",
+            "competitive",
+            "cutecharm"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-togekiss-2",
+          "species": "togekiss",
+          "item": "expertbelt",
+          "moves": [
+            "aurasphere",
+            "airslash",
+            "grassknot",
+            "dazzlinggleam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "hustle",
+            "serenegrace",
+            "superluck"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "id": "cintia-garchomp-2",
+          "species": "garchomp",
+          "item": "choicescarf",
+          "moves": [
+            "outrage",
+            "earthquake",
+            "firefang",
+            "crunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandveil",
+            "roughskin"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Cynthia"
+        },
+        {
+          "species": "roserade",
+          "item": "poisoniumz",
+          "moves": [
+            "sleeppowder",
+            "leafstorm",
+            "sludgebomb",
+            "hiddenpowerfire"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 252
+          },
+          "abilities": [
+            "technician"
+          ],
+          "level": 50,
+          "verified": false,
+          "sourceUrl": "https://data.pkmn.cc/sets/gen7uu.json",
+          "origin": "Smogon Gen 7 uu (primera alternativa de cada casilla); especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2. Set: 3 Attacks.",
+          "id": "cintia-roserade-1",
+          "source": "completion"
+        }
+      ]
+    },
+    {
+      "id": "dexio",
+      "nameEs": "Dexio",
+      "nameEn": "Dexio",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "dexio",
+      "music": null,
+      "pool": [
+        {
+          "id": "dexio-turtonator-1",
+          "species": "turtonator",
+          "item": "normaliumz",
+          "moves": [
+            "headsmash",
+            "explosion",
+            "overheat",
+            "dragonclaw"
+          ],
+          "nature": "lonely",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "shellarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-turtonator-2",
+          "species": "turtonator",
+          "item": "sitrusberry",
+          "moves": [
+            "shellsmash",
+            "fireblast",
+            "dragonpulse",
+            "flashcannon"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "shellarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-slowbro-1",
+          "species": "slowbro",
+          "item": "leftovers",
+          "moves": [
+            "psychic",
+            "surf",
+            "slackoff",
+            "amnesia"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "oblivious",
+            "owntempo",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-whimsicott-1",
+          "species": "whimsicott",
+          "item": "leftovers",
+          "moves": [
+            "moonblast",
+            "leechseed",
+            "substitute",
+            "cottonguard"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "prankster",
+            "infiltrator",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-passimian-1",
+          "species": "passimian",
+          "item": "choicescarf",
+          "moves": [
+            "closecombat",
+            "earthquake",
+            "uturn",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "receiver",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-ninetales-1",
+          "species": "ninetales",
+          "item": "widelens",
+          "moves": [
+            "fireblast",
+            "darkpulse",
+            "hypnosis",
+            "energyball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-braviary-1",
+          "species": "braviary",
+          "item": "choicescarf",
+          "moves": [
+            "bravebird",
+            "return",
+            "uturn",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "sheerforce",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-espeon-1",
+          "species": "espeon",
+          "item": "lumberry",
+          "moves": [
+            "psychic",
+            "shadowball",
+            "hyperbeam",
+            "grassknot"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "magicbounce"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-slowbro-2",
+          "species": "slowbro",
+          "item": "slowbronite",
+          "moves": [
+            "psychic",
+            "surf",
+            "blizzard",
+            "trickroom"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "oblivious",
+            "owntempo",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-whimsicott-2",
+          "species": "whimsicott",
+          "item": "fairiumz",
+          "moves": [
+            "moonblast",
+            "tailwind",
+            "swagger",
+            "energyball"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "prankster",
+            "infiltrator",
+            "chlorophyll"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-passimian-2",
+          "species": "passimian",
+          "item": "hardstone",
+          "moves": [
+            "closecombat",
+            "rockslide",
+            "feint",
+            "fling"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "receiver",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-ninetalesalola-1",
+          "species": "ninetalesalola",
+          "item": "psychiumz",
+          "moves": [
+            "freezedry",
+            "dazzlinggleam",
+            "extrasensory",
+            "iceshard"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "snowcloak",
+            "snowwarning"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-braviary-2",
+          "species": "braviary",
+          "item": "wacanberry",
+          "moves": [
+            "bravebird",
+            "tailwind",
+            "superpower",
+            "gigaimpact"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "sheerforce",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        },
+        {
+          "id": "dexio-espeon-2",
+          "species": "espeon",
+          "item": "expertbelt",
+          "moves": [
+            "psychic",
+            "shadowball",
+            "grassknot",
+            "dazzlinggleam"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "synchronize",
+            "magicbounce"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio"
+        }
+      ]
+    },
+    {
+      "id": "aza",
+      "nameEs": "Aza",
+      "nameEn": "Grimsley",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "aza",
+      "music": null,
+      "pool": [
+        {
+          "id": "aza-absol-1",
+          "species": "absol",
+          "item": "focussash",
+          "moves": [
+            "nightslash",
+            "zenheadbutt",
+            "suckerpunch",
+            "playrough"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "superluck",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-sharpedo-1",
+          "species": "sharpedo",
+          "item": "sharpedonite",
+          "moves": [
+            "crunch",
+            "icefang",
+            "aquajet",
+            "poisonjab"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "roughskin",
+            "speedboost"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-scrafty-1",
+          "species": "scrafty",
+          "item": "fightiniumz",
+          "moves": [
+            "substitute",
+            "payback",
+            "highjumpkick",
+            "focuspunch"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "shedskin",
+            "moxie",
+            "intimidate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-bisharp-1",
+          "species": "bisharp",
+          "item": "chopleberry",
+          "moves": [
+            "ironhead",
+            "nightslash",
+            "lowsweep",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "defiant",
+            "innerfocus",
+            "pressure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-houndoom-1",
+          "species": "houndoom",
+          "item": "airballoon",
+          "moves": [
+            "flamethrower",
+            "shadowball",
+            "sludgebomb",
+            "willowisp"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire",
+            "earlybird",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-drapion-1",
+          "species": "drapion",
+          "item": "scopelens",
+          "moves": [
+            "crosspoison",
+            "nightslash",
+            "firefang",
+            "earthquake"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "battlearmor",
+            "sniper",
+            "keeneye"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-honchkrow-1",
+          "species": "honchkrow",
+          "item": "darkiniumz",
+          "moves": [
+            "psychic",
+            "darkpulse",
+            "swagger",
+            "shadowball"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "insomnia",
+            "superluck",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-liepard-1",
+          "species": "liepard",
+          "item": "redcard",
+          "moves": [
+            "foulplay",
+            "suckerpunch",
+            "sandattack",
+            "thunderwave"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "limber",
+            "unburden",
+            "prankster"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-tyranitar-1",
+          "species": "tyranitar",
+          "item": "chopleberry",
+          "moves": [
+            "rockslide",
+            "crunch",
+            "earthquake",
+            "dragondance"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-absol-2",
+          "species": "absol",
+          "item": "absolite",
+          "moves": [
+            "suckerpunch",
+            "megahorn",
+            "playrough",
+            "stoneedge"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "pressure",
+            "superluck",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-sharpedo-2",
+          "species": "sharpedo",
+          "item": "focussash",
+          "moves": [
+            "icebeam",
+            "hydropump",
+            "darkpulse",
+            "protect"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "roughskin",
+            "speedboost"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-scrafty-2",
+          "species": "scrafty",
+          "item": "leftovers",
+          "moves": [
+            "bulkup",
+            "payback",
+            "protect",
+            "drainpunch"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "shedskin",
+            "moxie",
+            "intimidate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-bisharp-2",
+          "species": "bisharp",
+          "item": "focussash",
+          "moves": [
+            "taunt",
+            "suckerpunch",
+            "metalburst",
+            "ironhead"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "defiant",
+            "innerfocus",
+            "pressure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-houndoom-2",
+          "species": "houndoom",
+          "item": "houndoominite",
+          "moves": [
+            "fireblast",
+            "darkpulse",
+            "solarbeam",
+            "sunnyday"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire",
+            "earlybird",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-drapion-2",
+          "species": "drapion",
+          "item": "razorclaw",
+          "moves": [
+            "crosspoison",
+            "nightslash",
+            "earthquake",
+            "swordsdance"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "battlearmor",
+            "sniper",
+            "keeneye"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-liepard-2",
+          "species": "liepard",
+          "item": "focussash",
+          "moves": [
+            "darkpulse",
+            "shadowball",
+            "grassknot",
+            "nastyplot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "limber",
+            "unburden",
+            "prankster"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        },
+        {
+          "id": "aza-tyranitar-2",
+          "species": "tyranitar",
+          "item": "tyranitarite",
+          "moves": [
+            "stoneedge",
+            "earthquake",
+            "icefang",
+            "payback"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "sandstream",
+            "unnerve"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Grimsley"
+        }
+      ]
+    },
+    {
+      "id": "guzman",
+      "nameEs": "Guzmán",
+      "nameEn": "Guzma",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "guzman",
+      "music": null,
+      "pool": [
+        {
+          "id": "guzman-toxapex-1",
+          "species": "toxapex",
+          "item": "redcard",
+          "moves": [
+            "banefulbunker",
+            "venoshock",
+            "surf",
+            "icebeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "merciless",
+            "limber",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-golisopod-1",
+          "species": "golisopod",
+          "item": "quickclaw",
+          "moves": [
+            "firstimpression",
+            "liquidation",
+            "leechlife",
+            "brickbreak"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "emergencyexit"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-toxapex-2",
+          "species": "toxapex",
+          "item": "blacksludge",
+          "moves": [
+            "banefulbunker",
+            "liquidation",
+            "payback",
+            "stockpile"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "merciless",
+            "limber",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-golisopod-2",
+          "species": "golisopod",
+          "item": "lifeorb",
+          "moves": [
+            "firstimpression",
+            "aquajet",
+            "suckerpunch",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "emergencyexit"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-toxicroak-1",
+          "species": "toxicroak",
+          "item": "focussash",
+          "moves": [
+            "sludgebomb",
+            "focusblast",
+            "shadowball",
+            "darkpulse"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "anticipation",
+            "dryskin",
+            "poisontouch"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-bisharp-1",
+          "species": "bisharp",
+          "item": "chopleberry",
+          "moves": [
+            "ironhead",
+            "nightslash",
+            "lowsweep",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "defiant",
+            "innerfocus",
+            "pressure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-pinsir-1",
+          "species": "pinsir",
+          "item": "pinsirite",
+          "moves": [
+            "xscissor",
+            "superpower",
+            "stoneedge",
+            "thrash"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "hypercutter",
+            "moldbreaker",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-honchkrow-1",
+          "species": "honchkrow",
+          "item": "darkiniumz",
+          "moves": [
+            "psychic",
+            "darkpulse",
+            "swagger",
+            "shadowball"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "insomnia",
+            "superluck",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-liepard-1",
+          "species": "liepard",
+          "item": "redcard",
+          "moves": [
+            "foulplay",
+            "suckerpunch",
+            "sandattack",
+            "thunderwave"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "limber",
+            "unburden",
+            "prankster"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-toxicroak-2",
+          "species": "toxicroak",
+          "item": "widelens",
+          "moves": [
+            "crosschop",
+            "suckerpunch",
+            "poisonjab",
+            "taunt"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "anticipation",
+            "dryskin",
+            "poisontouch"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-bisharp-2",
+          "species": "bisharp",
+          "item": "focussash",
+          "moves": [
+            "taunt",
+            "suckerpunch",
+            "metalburst",
+            "ironhead"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "defiant",
+            "innerfocus",
+            "pressure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-pinsir-2",
+          "species": "pinsir",
+          "item": "choicescarf",
+          "moves": [
+            "xscissor",
+            "earthquake",
+            "closecombat",
+            "guillotine"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "hypercutter",
+            "moldbreaker",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-honchkrow-2",
+          "species": "honchkrow",
+          "item": "lifeorb",
+          "moves": [
+            "nightslash",
+            "drillpeck",
+            "suckerpunch",
+            "thunderwave"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "insomnia",
+            "superluck",
+            "moxie"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        },
+        {
+          "id": "guzman-liepard-2",
+          "species": "liepard",
+          "item": "focussash",
+          "moves": [
+            "darkpulse",
+            "shadowball",
+            "grassknot",
+            "nastyplot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "limber",
+            "unburden",
+            "prankster"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma"
+        }
+      ]
+    },
+    {
+      "id": "kiawe",
+      "nameEs": "Kiawe",
+      "nameEn": "Kiawe",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Capitán",
+      "ivs": 25,
+      "sprite": "kiawe",
+      "music": null,
+      "pool": [
+        {
+          "id": "kiawe-talonflame-1",
+          "species": "talonflame",
+          "item": "focussash",
+          "moves": [
+            "swordsdance",
+            "quickattack",
+            "flail",
+            "acrobatics"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flamebody",
+            "galewings"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-talonflame-2",
+          "species": "talonflame",
+          "item": "sitrusberry",
+          "moves": [
+            "bravebird",
+            "flareblitz",
+            "quickattack",
+            "swordsdance"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flamebody",
+            "galewings"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-marowak-1",
+          "species": "marowak",
+          "item": "thickclub",
+          "moves": [
+            "earthquake",
+            "stoneedge",
+            "brickbreak",
+            "brutalswing"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "rockhead",
+            "lightningrod"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-kangaskhan-1",
+          "species": "kangaskhan",
+          "item": "kangaskhanite",
+          "moves": [
+            "fakeout",
+            "facade",
+            "rockslide",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "earlybird",
+            "scrappy",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-salazzle-1",
+          "species": "salazzle",
+          "item": "focussash",
+          "moves": [
+            "fireblast",
+            "sludgebomb",
+            "nastyplot",
+            "fakeout"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "corrosion",
+            "oblivious"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-arcanine-1",
+          "species": "arcanine",
+          "item": "whiteherb",
+          "moves": [
+            "overheat",
+            "sunnyday",
+            "solarbeam",
+            "extremespeed"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire",
+            "intimidate",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-marowakalola-1",
+          "species": "marowakalola",
+          "item": "thickclub",
+          "moves": [
+            "shadowbone",
+            "flareblitz",
+            "detect",
+            "stompingtantrum"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "cursedbody",
+            "lightningrod",
+            "rockhead"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-kangaskhan-2",
+          "species": "kangaskhan",
+          "item": "kangaskhanite",
+          "moves": [
+            "fakeout",
+            "doubleedge",
+            "earthquake",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "earlybird",
+            "scrappy",
+            "innerfocus"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-salazzle-2",
+          "species": "salazzle",
+          "item": "firiumz",
+          "moves": [
+            "overheat",
+            "sludgewave",
+            "dragonpulse",
+            "fakeout"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "corrosion",
+            "oblivious"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-arcanine-2",
+          "species": "arcanine",
+          "item": "fightiniumz",
+          "moves": [
+            "closecombat",
+            "flareblitz",
+            "crunch",
+            "extremespeed"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire",
+            "intimidate",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kiawe"
+        },
+        {
+          "id": "kiawe-turtonator-1",
+          "species": "turtonator",
+          "item": "normaliumz",
+          "moves": [
+            "headsmash",
+            "explosion",
+            "overheat",
+            "dragonclaw"
+          ],
+          "nature": "lonely",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "shellarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "completion",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio",
+          "origin": "Pool de Dexio; especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2."
+        },
+        {
+          "id": "kiawe-turtonator-2",
+          "species": "turtonator",
+          "item": "sitrusberry",
+          "moves": [
+            "shellsmash",
+            "fireblast",
+            "dragonpulse",
+            "flashcannon"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "shellarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "completion",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Dexio",
+          "origin": "Pool de Dexio; especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2."
+        }
+      ]
+    },
+    {
+      "id": "kukui",
+      "nameEs": "Kukui",
+      "nameEn": "Kukui",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "kukui",
+      "music": null,
+      "pool": [
+        {
+          "id": "kukui-lycanroc-1",
+          "species": "lycanroc",
+          "item": "lifeorb",
+          "moves": [
+            "quickattack",
+            "thunderfang",
+            "accelerock",
+            "rockslide"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "sandrush",
+            "steadfast"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-decidueye-1",
+          "species": "decidueye",
+          "item": "lifeorb",
+          "moves": [
+            "spiritshackle",
+            "leafblade",
+            "suckerpunch",
+            "smackdown"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "overgrow",
+            "longreach"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-incineroar-1",
+          "species": "incineroar",
+          "item": "firiumz",
+          "moves": [
+            "darkestlariat",
+            "throatchop",
+            "earthquake",
+            "flareblitz"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "blaze",
+            "intimidate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-primarina-1",
+          "species": "primarina",
+          "item": "kebiaberry",
+          "moves": [
+            "hydropump",
+            "moonblast",
+            "psychic",
+            "babydolleyes"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "liquidvoice"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-lycanrocmidnight-1",
+          "species": "lycanrocmidnight",
+          "item": "expertbelt",
+          "moves": [
+            "suckerpunch",
+            "stoneedge",
+            "thunderfang",
+            "firefang"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "keeneye",
+            "vitalspirit",
+            "noguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-decidueye-2",
+          "species": "decidueye",
+          "item": "brightpowder",
+          "moves": [
+            "nastyplot",
+            "shadowball",
+            "grassknot",
+            "batonpass"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "overgrow",
+            "longreach"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-incineroar-2",
+          "species": "incineroar",
+          "item": "quickclaw",
+          "moves": [
+            "flareblitz",
+            "crosschop",
+            "crunch",
+            "uturn"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "blaze",
+            "intimidate"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-primarina-2",
+          "species": "primarina",
+          "item": "wateriumz",
+          "moves": [
+            "sparklingaria",
+            "dazzlinggleam",
+            "blizzard",
+            "aquajet"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "torrent",
+            "liquidvoice"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-ninetales-1",
+          "species": "ninetales",
+          "item": "passhoberry",
+          "moves": [
+            "willowisp",
+            "hex",
+            "confuseray",
+            "flameburst"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-ninetalesalola-1",
+          "species": "ninetalesalola",
+          "item": "iciumz",
+          "moves": [
+            "auroraveil",
+            "hypnosis",
+            "dreameater",
+            "blizzard"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "snowcloak",
+            "snowwarning"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-ninetales-2",
+          "species": "ninetales",
+          "item": "widelens",
+          "moves": [
+            "fireblast",
+            "darkpulse",
+            "hypnosis",
+            "energyball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flashfire"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-braviary-1",
+          "species": "braviary",
+          "item": "choicescarf",
+          "moves": [
+            "bravebird",
+            "return",
+            "uturn",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "sheerforce",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-magnezone-1",
+          "species": "magnezone",
+          "item": "brightpowder",
+          "moves": [
+            "thunder",
+            "flashcannon",
+            "magnetrise",
+            "thunderwave"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-snorlax-1",
+          "species": "snorlax",
+          "item": "lifeorb",
+          "moves": [
+            "doubleedge",
+            "earthquake",
+            "crunch",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-ninetalesalola-2",
+          "species": "ninetalesalola",
+          "item": "psychiumz",
+          "moves": [
+            "freezedry",
+            "dazzlinggleam",
+            "extrasensory",
+            "iceshard"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "snowcloak",
+            "snowwarning"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-braviary-2",
+          "species": "braviary",
+          "item": "wacanberry",
+          "moves": [
+            "bravebird",
+            "tailwind",
+            "superpower",
+            "gigaimpact"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "keeneye",
+            "sheerforce",
+            "defiant"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-magnezone-2",
+          "species": "magnezone",
+          "item": "assaultvest",
+          "moves": [
+            "thunderbolt",
+            "flashcannon",
+            "triattack",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        },
+        {
+          "id": "kukui-snorlax-2",
+          "species": "snorlax",
+          "item": "assaultvest",
+          "moves": [
+            "bodyslam",
+            "fissure",
+            "earthquake",
+            "crunch"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "thickfat",
+            "immunity",
+            "gluttony"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Kukui"
+        }
+      ]
+    },
+    {
+      "id": "lulu",
+      "nameEs": "Lulú",
+      "nameEn": "Mallow",
+      "gender": "F",
+      "category": "special",
+      "classEs": "Capitana",
+      "ivs": 25,
+      "sprite": "lulu",
+      "music": null,
+      "pool": [
+        {
+          "id": "lulu-talonflame-1",
+          "species": "talonflame",
+          "item": "focussash",
+          "moves": [
+            "swordsdance",
+            "quickattack",
+            "flail",
+            "acrobatics"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flamebody",
+            "galewings"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-trevenant-1",
+          "species": "trevenant",
+          "item": "choiceband",
+          "moves": [
+            "hornleech",
+            "shadowclaw",
+            "earthquake",
+            "xscissor"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "naturalcure",
+            "frisk",
+            "harvest"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-comfey-1",
+          "species": "comfey",
+          "item": "grassiumz",
+          "moves": [
+            "dazzlinggleam",
+            "petalblizzard",
+            "grassyterrain",
+            "floralhealing"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flowerveil",
+            "triage",
+            "naturalcure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-lurantis-1",
+          "species": "lurantis",
+          "item": "powerherb",
+          "moves": [
+            "solarblade",
+            "leechlife",
+            "poisonjab",
+            "payback"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "leafguard",
+            "contrary"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-talonflame-2",
+          "species": "talonflame",
+          "item": "sitrusberry",
+          "moves": [
+            "bravebird",
+            "flareblitz",
+            "quickattack",
+            "swordsdance"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flamebody",
+            "galewings"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-trevenant-2",
+          "species": "trevenant",
+          "item": "ironball",
+          "moves": [
+            "trickroom",
+            "focusblast",
+            "energyball",
+            "shadowball"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "naturalcure",
+            "frisk",
+            "harvest"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-comfey-2",
+          "species": "comfey",
+          "item": "bigroot",
+          "moves": [
+            "drainingkiss",
+            "calmmind",
+            "sweetkiss",
+            "leechseed"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "flowerveil",
+            "triage",
+            "naturalcure"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-lurantis-2",
+          "species": "lurantis",
+          "item": "quickclaw",
+          "moves": [
+            "sunnyday",
+            "solarblade",
+            "xscissor",
+            "brickbreak"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "leafguard",
+            "contrary"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-sceptile-1",
+          "species": "sceptile",
+          "item": "whiteherb",
+          "moves": [
+            "leafstorm",
+            "focusblast",
+            "energyball",
+            "detect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "overgrow",
+            "unburden"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-toucannon-1",
+          "species": "toucannon",
+          "item": "sitrusberry",
+          "moves": [
+            "beakblast",
+            "roost",
+            "rockblast",
+            "bulletseed"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "keeneye",
+            "skilllink",
+            "sheerforce"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-tsareena-1",
+          "species": "tsareena",
+          "item": "assaultvest",
+          "moves": [
+            "tropkick",
+            "payback",
+            "highjumpkick",
+            "playrough"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "leafguard",
+            "queenlymajesty",
+            "sweetveil"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-sceptile-2",
+          "species": "sceptile",
+          "item": "sceptilite",
+          "moves": [
+            "leafblade",
+            "dualchop",
+            "earthquake",
+            "rockslide"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "overgrow",
+            "unburden"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-toucannon-2",
+          "species": "toucannon",
+          "item": "rockyhelmet",
+          "moves": [
+            "beakblast",
+            "roost",
+            "tailwind",
+            "overheat"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "keeneye",
+            "skilllink",
+            "sheerforce"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        },
+        {
+          "id": "lulu-tsareena-2",
+          "species": "tsareena",
+          "item": "choicescarf",
+          "moves": [
+            "tropkick",
+            "highjumpkick",
+            "playrough",
+            "uturn"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "leafguard",
+            "queenlymajesty",
+            "sweetveil"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Mallow"
+        }
+      ]
+    },
+    {
+      "id": "francine",
+      "nameEs": "Francine",
+      "nameEn": "Plumeria",
+      "gender": "F",
+      "category": "special",
+      "classEs": "Entrenadora",
+      "ivs": 25,
+      "sprite": "francine",
+      "music": null,
+      "pool": [
+        {
+          "id": "francine-toxapex-1",
+          "species": "toxapex",
+          "item": "redcard",
+          "moves": [
+            "banefulbunker",
+            "venoshock",
+            "surf",
+            "icebeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "merciless",
+            "limber",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-lurantis-1",
+          "species": "lurantis",
+          "item": "powerherb",
+          "moves": [
+            "solarblade",
+            "leechlife",
+            "poisonjab",
+            "payback"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "leafguard",
+            "contrary"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-toxapex-2",
+          "species": "toxapex",
+          "item": "blacksludge",
+          "moves": [
+            "banefulbunker",
+            "liquidation",
+            "payback",
+            "stockpile"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "merciless",
+            "limber",
+            "regenerator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-lurantis-2",
+          "species": "lurantis",
+          "item": "quickclaw",
+          "moves": [
+            "sunnyday",
+            "solarblade",
+            "xscissor",
+            "brickbreak"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "leafguard",
+            "contrary"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-salazzle-1",
+          "species": "salazzle",
+          "item": "focussash",
+          "moves": [
+            "fireblast",
+            "sludgebomb",
+            "nastyplot",
+            "fakeout"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "corrosion",
+            "oblivious"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-gengar-1",
+          "species": "gengar",
+          "item": "payapaberry",
+          "moves": [
+            "shadowball",
+            "energyball",
+            "dazzlinggleam",
+            "round"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "cursedbody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-crobat-1",
+          "species": "crobat",
+          "item": "widelens",
+          "moves": [
+            "hypnosis",
+            "aerialace",
+            "crosspoison",
+            "taunt"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "innerfocus",
+            "infiltrator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-salazzle-2",
+          "species": "salazzle",
+          "item": "firiumz",
+          "moves": [
+            "overheat",
+            "sludgewave",
+            "dragonpulse",
+            "fakeout"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "corrosion",
+            "oblivious"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-gengar-2",
+          "species": "gengar",
+          "item": "gengarite",
+          "moves": [
+            "sludgebomb",
+            "thunderbolt",
+            "shadowball",
+            "destinybond"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "cursedbody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-crobat-2",
+          "species": "crobat",
+          "item": "razorclaw",
+          "moves": [
+            "crosspoison",
+            "bravebird",
+            "zenheadbutt",
+            "xscissor"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "innerfocus",
+            "infiltrator"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Plumeria"
+        },
+        {
+          "id": "francine-golisopod-1",
+          "species": "golisopod",
+          "item": "quickclaw",
+          "moves": [
+            "firstimpression",
+            "liquidation",
+            "leechlife",
+            "brickbreak"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "emergencyexit"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "completion",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma",
+          "origin": "Pool de Guzmán; especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2."
+        },
+        {
+          "id": "francine-golisopod-2",
+          "species": "golisopod",
+          "item": "lifeorb",
+          "moves": [
+            "firstimpression",
+            "aquajet",
+            "suckerpunch",
+            "rockslide"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "emergencyexit"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "completion",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Guzma",
+          "origin": "Pool de Guzmán; especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2."
+        }
+      ]
+    },
+    {
+      "id": "sina",
+      "nameEs": "Sina",
+      "nameEn": "Sina",
+      "gender": "F",
+      "category": "special",
+      "classEs": "Entrenadora",
+      "ivs": 25,
+      "sprite": "sina",
+      "music": null,
+      "pool": [
+        {
+          "id": "sina-drampa-1",
+          "species": "drampa",
+          "item": "quickclaw",
+          "moves": [
+            "hypervoice",
+            "dragonpulse",
+            "fireblast",
+            "roost"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "berserk",
+            "sapsipper",
+            "cloudnine"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-drampa-2",
+          "species": "drampa",
+          "item": "dragoniumz",
+          "moves": [
+            "dracometeor",
+            "focusblast",
+            "hurricane",
+            "glare"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "berserk",
+            "sapsipper",
+            "cloudnine"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-lilligant-1",
+          "species": "lilligant",
+          "item": "leftovers",
+          "moves": [
+            "quiverdance",
+            "energyball",
+            "leechseed",
+            "protect"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "chlorophyll",
+            "owntempo",
+            "leafguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-abomasnow-1",
+          "species": "abomasnow",
+          "item": "focussash",
+          "moves": [
+            "blizzard",
+            "sheercold",
+            "focusblast",
+            "iceshard"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "snowwarning",
+            "soundproof"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-oranguru-1",
+          "species": "oranguru",
+          "item": "mentalherb",
+          "moves": [
+            "psychic",
+            "shadowball",
+            "focusblast",
+            "trickroom"
+          ],
+          "nature": "sassy",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "innerfocus",
+            "telepathy",
+            "symbiosis"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-mandibuzz-1",
+          "species": "mandibuzz",
+          "item": "sitrusberry",
+          "moves": [
+            "nastyplot",
+            "darkpulse",
+            "airslash",
+            "tailwind"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 170,
+            "atk": 0,
+            "def": 170,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "bigpecks",
+            "overcoat",
+            "weakarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-glaceon-1",
+          "species": "glaceon",
+          "item": "focussash",
+          "moves": [
+            "hail",
+            "blizzard",
+            "mirrorcoat",
+            "hyperbeam"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "snowcloak",
+            "icebody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-sandslash-1",
+          "species": "sandslash",
+          "item": "smoothrock",
+          "moves": [
+            "sandstorm",
+            "earthquake",
+            "stoneedge",
+            "xscissor"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "sandveil"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-lilligant-2",
+          "species": "lilligant",
+          "item": "grassiumz",
+          "moves": [
+            "solarbeam",
+            "teeterdance",
+            "charm",
+            "leechseed"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 127,
+            "atk": 0,
+            "def": 127,
+            "spa": 127,
+            "spd": 0,
+            "spe": 127
+          },
+          "abilities": [
+            "chlorophyll",
+            "owntempo",
+            "leafguard"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-abomasnow-2",
+          "species": "abomasnow",
+          "item": "abomasite",
+          "moves": [
+            "blizzard",
+            "focusblast",
+            "protect",
+            "iceshard"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "snowwarning",
+            "soundproof"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-oranguru-2",
+          "species": "oranguru",
+          "item": "electriumz",
+          "moves": [
+            "foulplay",
+            "psychic",
+            "focusblast",
+            "thunder"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "innerfocus",
+            "telepathy",
+            "symbiosis"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-mandibuzz-2",
+          "species": "mandibuzz",
+          "item": "leftovers",
+          "moves": [
+            "substitute",
+            "swagger",
+            "punishment",
+            "roost"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 170,
+            "atk": 0,
+            "def": 170,
+            "spa": 0,
+            "spd": 170,
+            "spe": 0
+          },
+          "abilities": [
+            "bigpecks",
+            "overcoat",
+            "weakarmor"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-glaceon-2",
+          "species": "glaceon",
+          "item": "brightpowder",
+          "moves": [
+            "blizzard",
+            "shadowball",
+            "auroraveil",
+            "detect"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 252,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "snowcloak",
+            "icebody"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        },
+        {
+          "id": "sina-sandslashalola-1",
+          "species": "sandslashalola",
+          "item": "iciumz",
+          "moves": [
+            "hail",
+            "iciclespear",
+            "ironhead",
+            "auroraveil"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "snowcloak",
+            "slushrush"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Sina"
+        }
+      ]
+    },
+    {
+      "id": "blasco",
+      "nameEs": "Blasco",
+      "nameEn": "Wally",
+      "gender": "M",
+      "category": "special",
+      "classEs": "Entrenador",
+      "ivs": 25,
+      "sprite": "blasco",
+      "music": null,
+      "pool": [
+        {
+          "id": "blasco-altaria-1",
+          "species": "altaria",
+          "item": "altarianite",
+          "moves": [
+            "dragondance",
+            "dragonrush",
+            "gigaimpact",
+            "earthquake"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "naturalcure",
+            "cloudnine"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-gallade-1",
+          "species": "gallade",
+          "item": "galladite",
+          "moves": [
+            "psychocut",
+            "closecombat",
+            "rockslide",
+            "destinybond"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "steadfast",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-magnezone-1",
+          "species": "magnezone",
+          "item": "brightpowder",
+          "moves": [
+            "thunder",
+            "flashcannon",
+            "magnetrise",
+            "thunderwave"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": false,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-garchomp-1",
+          "species": "garchomp",
+          "item": "choicescarf",
+          "moves": [
+            "outrage",
+            "earthquake",
+            "firefang",
+            "crunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandveil",
+            "roughskin"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-altaria-2",
+          "species": "altaria",
+          "item": "widelens",
+          "moves": [
+            "cottonguard",
+            "sing",
+            "moonblast",
+            "dreameater"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "naturalcure",
+            "cloudnine"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-gallade-2",
+          "species": "gallade",
+          "item": "scopelens",
+          "moves": [
+            "psychocut",
+            "stoneedge",
+            "shadowsneak",
+            "xscissor"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "steadfast",
+            "justified"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-magnezone-2",
+          "species": "magnezone",
+          "item": "assaultvest",
+          "moves": [
+            "thunderbolt",
+            "flashcannon",
+            "triattack",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy",
+            "analytic"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "id": "blasco-garchomp-2",
+          "species": "garchomp",
+          "item": "garchompite",
+          "moves": [
+            "sandstorm",
+            "stoneedge",
+            "earthquake",
+            "dragonclaw"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "sandveil",
+            "roughskin"
+          ],
+          "level": 50,
+          "verified": true,
+          "source": "tree",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers#Wally"
+        },
+        {
+          "species": "roserade",
+          "item": "poisoniumz",
+          "moves": [
+            "sleeppowder",
+            "leafstorm",
+            "sludgebomb",
+            "hiddenpowerfire"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 252
+          },
+          "abilities": [
+            "technician"
+          ],
+          "level": 50,
+          "verified": false,
+          "sourceUrl": "https://data.pkmn.cc/sets/gen7uu.json",
+          "origin": "Smogon Gen 7 uu (primera alternativa de cada casilla); especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2. Set: 3 Attacks.",
+          "id": "blasco-roserade-1",
+          "source": "completion"
+        },
+        {
+          "species": "azumarill",
+          "item": "normaliumz",
+          "moves": [
+            "bellydrum",
+            "aquajet",
+            "playrough",
+            "knockoff"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "hugepower"
+          ],
+          "level": 50,
+          "verified": false,
+          "sourceUrl": "https://data.pkmn.cc/sets/gen7ou.json",
+          "origin": "Smogon Gen 7 ou (primera alternativa de cada casilla); especie añadida aprobada en docs/ARBOL-BATALLA.md §3.2. Set: Belly Drum.",
+          "id": "blasco-azumarill-1",
+          "source": "completion"
+        }
+      ]
+    }
+  ],
+  "rosterSchedule": [
+    {
+      "fromDayIndex": 0,
+      "trainerIds": [
+        "rojo",
+        "azul",
+        "destra",
+        "acromo",
+        "cintia",
+        "dexio",
+        "aza",
+        "guzman",
+        "kiawe",
+        "kukui",
+        "lulu",
+        "francine",
+        "sina",
+        "blasco"
+      ]
+    }
+  ]
+}

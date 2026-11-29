@@ -66,7 +66,9 @@ export async function arbolSetProblems(set, where, { rules, names = null, player
       problems.push(`${where}: movimiento inexistente en Gen 7 «${moveId}»`)
       continue
     }
-    if (move.id !== moveId) problems.push(`${where}: el id de movimiento «${moveId}» no es canónico (${move.id})`)
+    // Gen 7 da a cada Poder Oculto con tipo el id común `hiddenpower`; el set conserva el tipo en el suyo (`hiddenpowerfire`).
+    const typedHiddenPower = move.id === 'hiddenpower' && /^hiddenpower[a-z]+$/.test(moveId)
+    if (move.id !== moveId && !typedHiddenPower) problems.push(`${where}: el id de movimiento «${moveId}» no es canónico (${move.id})`)
     const learnsetId = moveId.startsWith('hiddenpower') ? 'hiddenpower' : moveId
     if (!copiesMoves && !(await gen7.learnsets.canLearn(species.id, learnsetId))) problems.push(`${where}: ${species.id} no aprende «${moveId}» en Gen 7`)
   }
@@ -88,7 +90,8 @@ export async function arbolSetProblems(set, where, { rules, names = null, player
 }
 
 const evTotal = (set) => STATS.reduce((sum, stat) => sum + (set.evs?.[stat] ?? 0), 0)
-const distinctSpecies = (pool) => new Set(pool.map((set) => set.species))
+/** Especies distintas para la cláusula de especie: las formas (Muk y Muk de Alola) cuentan como una. */
+const distinctSpecies = (pool) => new Set(pool.map((set) => { const species = gen7.species.get(set.species); return species?.exists ? baseSpeciesId(species) : set.species }))
 
 /** Problemas de estructura de un rival (sin la legalidad de sus sets). */
 export function arbolTrainerProblems(trainer, rules) {
@@ -154,6 +157,7 @@ export async function validateArbol({ trainersFile, playerSetsFile, names = null
 
   if (playerSetsFile) {
     if (!playerSetsFile.dataVersion) problems.push('player-sets.json: sin dataVersion')
+    if (!playerSetsFile.sets?.length) problems.push('player-sets.json: pool del jugador vacío')
     const keys = new Set()
     for (const set of playerSetsFile.sets ?? []) {
       checkId(set)
