@@ -206,6 +206,23 @@ export function arbolAssetFileProblems({ trainersFile, playerSetsFile, generated
   })
 }
 
+/**
+ * Música (§3.8): con el índice de audio del Árbol generado, cada rival tiene tema, está en el índice con su fichero y su pista coincide con
+ * la del mapa `trainers` del índice (que sale de `arbolTrainers` de data/audio.json).
+ */
+export function arbolMusicProblems(trainersFile, audioIndex, hasFile) {
+  if (!trainersFile || !audioIndex) return []
+  const problems = []
+  for (const trainer of trainersFile.trainers ?? []) {
+    const entry = trainer.music ? audioIndex.music?.[trainer.music] : null
+    if (!trainer.music) problems.push(`Árbol: ${trainer.id} sin tema de combate`)
+    else if (!entry) problems.push(`Árbol: el tema «${trainer.music}» de ${trainer.id} no está en el índice de audio`)
+    else if (!hasFile(entry.path)) problems.push(`Árbol: falta ${entry.path}`)
+    if (trainer.music && audioIndex.trainers?.[trainer.id] !== trainer.music) problems.push(`Árbol: el tema de ${trainer.id} no coincide con el del índice de audio`)
+  }
+  return problems
+}
+
 /** Lee los ficheros que existan y los valida. `skipped` es true si aún no hay ninguno. */
 export async function validateArbolFiles() {
   const rules = readJson(ARBOL_RULES)
@@ -215,6 +232,8 @@ export async function validateArbolFiles() {
   const names = existsSync(ARBOL_NAMES) ? readJson(ARBOL_NAMES) : null
   const result = await validateArbol({ trainersFile, playerSetsFile, names, rules })
   result.problems.push(...arbolAssetFileProblems({ trainersFile, playerSetsFile }))
+  const audioIndexPath = resolve(ARBOL_GENERATED, 'audio-index.json')
+  result.problems.push(...arbolMusicProblems(trainersFile, existsSync(audioIndexPath) ? readJson(audioIndexPath) : null, (path) => existsSync(fromRoot('public', path))))
   if (!names) result.problems.push('src/generated/arbol/names-es.json: falta (entrega X3); sin él no se comprueban los nombres en español')
   return { ...result, skipped: false }
 }

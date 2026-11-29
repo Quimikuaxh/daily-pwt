@@ -161,6 +161,34 @@
       "video": "https://www.youtube.com/watch?v=M6uLMaoQQz4",
       "credit": "Música de Pokémon Esmeralda © Nintendo / Creatures Inc. / GAME FREAK inc., del vídeo «Ever Grande City - Pokémon Ruby/Sapphire/Emerald Soundtrack» en YouTube (lista de Jose, 12/11/2026)",
       "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con el resto de la música, PRD §0)."
+    },
+    "ost-sm": {
+      "name": "Pokémon Sun & Pokémon Moon: Super Music Collection (con el disco de Ultrasol y Ultraluna)",
+      "page": "https://archive.org/details/pkmn-sun-moon-ost",
+      "baseUrl": "https://archive.org/download/pkmn-sun-moon-ost/",
+      "credit": "Música de Pokémon Sol / Luna y Ultrasol / Ultraluna (Junichi Masuda, Go Ichinose, Minako Adachi, Hitomi Sato, Hideaki Kuroda y otros) © Nintendo / Creatures Inc. / GAME FREAK inc., del Super Music Collection alojado en Internet Archive",
+      "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con los sprites, PRD §0)."
+    },
+    "ost-rse": {
+      "name": "Pokémon Ruby & Pokémon Sapphire: Super Music Collection (con el disco de Esmeralda)",
+      "page": "https://archive.org/details/pkmn-rse-soundtrack",
+      "baseUrl": "https://archive.org/download/pkmn-rse-soundtrack/",
+      "credit": "Música de Pokémon Rubí / Zafiro / Esmeralda (Go Ichinose, Junichi Masuda, Morikazu Aoki) © Nintendo / Creatures Inc. / GAME FREAK inc., del Super Music Collection alojado en Internet Archive",
+      "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con los sprites, PRD §0)."
+    },
+    "yt-cynthia-dppt": {
+      "name": "Pokémon Diamond, Pearl & Platinum - Champion Cynthia Battle Music (HQ), en YouTube",
+      "page": "https://www.youtube.com/watch?v=rXefFHRgyE0",
+      "video": "https://www.youtube.com/watch?v=rXefFHRgyE0",
+      "credit": "Música de combate contra la campeona Cintia de Pokémon Diamante / Perla / Platino © Nintendo / Creatures Inc. / GAME FREAK inc., del vídeo «Pokémon Diamond, Pearl & Platinum - Champion Cynthia Battle Music (HQ)» en YouTube (Daily Battle Tree; no está en los Super Music Collection de Internet Archive)",
+      "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con los sprites, PRD §0)."
+    },
+    "yt-wally-oras": {
+      "name": "Pokémon Omega Ruby & Alpha Sapphire - Wally Battle Music (HQ), en YouTube",
+      "page": "https://www.youtube.com/watch?v=9sX_54hHcEE",
+      "video": "https://www.youtube.com/watch?v=9sX_54hHcEE",
+      "credit": "Música de combate contra Blasco de Pokémon Rubí Omega / Zafiro Alfa © Nintendo / Creatures Inc. / GAME FREAK inc., del vídeo «Pokémon Omega Ruby & Alpha Sapphire - Wally Battle Music (HQ)» en YouTube (Daily Battle Tree; no está en los Super Music Collection de Internet Archive)",
+      "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con los sprites, PRD §0)."
     }
   },
   "music": [
@@ -518,6 +546,86 @@
       "source": "ost-b2w2",
       "file": "Disc 3/32 - Staff Credits.flac",
       "_nota": "Campaña de Teselia. Una sola reproducción, sin bucle."
+    },
+    {
+      "id": "arbol-battle-tree-boss",
+      "source": "ost-sm",
+      "file": "Disc 4/13 - Battle! (Battle Tree Boss).flac",
+      "_nota": "Rojo y Azul, Campeones Legendarios del Árbol. Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 24.75,
+      "loopEndSec": 98.9318
+    },
+    {
+      "id": "arbol-frontier-brain",
+      "source": "ost-rse",
+      "file": "Disc 3 (Emerald)/15 - Battle! (Frontier Brain).flac",
+      "_nota": "Destra: combate contra los Cerebros del Frente Batalla de Esmeralda (Jose, 29/11/2026). Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 85.1,
+      "loopEndSec": 175.1925
+    },
+    {
+      "id": "arbol-colress",
+      "source": "ost-b2w2",
+      "file": "Disc 3/02 - Battle! (Colress).flac",
+      "_nota": "Acromo, de Negro 2 / Blanco 2. Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 61.41,
+      "loopEndSec": 165.3818
+    },
+    {
+      "id": "arbol-trainer-usum",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/13 - Battle! (Trainer) (USUM).flac",
+      "_nota": "Dexio y Sina: el que suena contra los entrenadores normales del Árbol en USUM (no hay tema de combate propio del Árbol; «Battle Tree» del OST es la música del vestíbulo). Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 38.91,
+      "loopEndSec": 113.5292
+    },
+    {
+      "id": "arbol-team-skull-boss",
+      "source": "ost-sm",
+      "file": "Disc 3/14 - Battle! (Team Skull Boss).flac",
+      "_nota": "Guzmán. Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 59.49,
+      "loopEndSec": 131.49
+    },
+    {
+      "id": "arbol-team-skull-admin",
+      "source": "ost-sm",
+      "file": "Disc 3/03 - Battle! (Team Skull Admin).flac",
+      "_nota": "Francine. Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 46.38,
+      "loopEndSec": 114.509
+    },
+    {
+      "id": "arbol-island-kahuna",
+      "source": "ost-sm",
+      "file": "Disc 2/14 - Battle! (Island Kahuna).flac",
+      "_nota": "Kiawe y Lulú, capitanes sin tema propio (Jose, 29/11/2026: el de los kahunas). Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 75.24,
+      "loopEndSec": 173.6775
+    },
+    {
+      "id": "arbol-champion-usum",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/26 - Battle! (Champion) (USUM).flac",
+      "_nota": "Kukui, el campeón de Alola, en la versión de USUM. Bucle con scripts/find-loops.py (29/11/2026).",
+      "loopStartSec": 23.64,
+      "loopEndSec": 110.6406
+    },
+    {
+      "id": "arbol-cynthia",
+      "source": "yt-cynthia-dppt",
+      "_nota": "Cintia: su tema de DPPt (USUM no lo tiene). Sin el silencio inicial del vídeo; bucle con scripts/find-loops.py (29/11/2026).",
+      "trimLeadingSilence": true,
+      "loopStartSec": 75.79,
+      "loopEndSec": 152.8138
+    },
+    {
+      "id": "arbol-wally",
+      "source": "yt-wally-oras",
+      "_nota": "Blasco: su tema de ROZA (USUM no lo tiene). Sin el silencio inicial del vídeo; bucle con scripts/find-loops.py (29/11/2026), costura a -18 dB (la más audible de las del Árbol).",
+      "trimLeadingSilence": true,
+      "loopStartSec": 69.28,
+      "loopEndSec": 179.2992
     }
   ],
   "sfx": [
@@ -1488,5 +1596,22 @@
   "trainers": {
     "_nota": "Tema propio de un entrenador, en vez del de su categoría y región (gym-<región> o champion-<región>).",
     "cheren": "rival-cheren"
+  },
+  "arbolTrainers": {
+    "_nota": "Tema de cada rival del Daily Battle Tree (docs/ARBOL-BATALLA.md §3.8, aprobado por Jose el 29/11/2026). Cada tema es una pista de `music`; Aza reutiliza la del Alto Mando de Teselia de la campaña.",
+    "rojo": "arbol-battle-tree-boss",
+    "azul": "arbol-battle-tree-boss",
+    "destra": "arbol-frontier-brain",
+    "acromo": "arbol-colress",
+    "cintia": "arbol-cynthia",
+    "dexio": "arbol-trainer-usum",
+    "aza": "unova-elite",
+    "guzman": "arbol-team-skull-boss",
+    "kiawe": "arbol-island-kahuna",
+    "kukui": "arbol-champion-usum",
+    "lulu": "arbol-island-kahuna",
+    "francine": "arbol-team-skull-admin",
+    "sina": "arbol-trainer-usum",
+    "blasco": "arbol-wally"
   }
 }

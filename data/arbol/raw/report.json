@@ -132,7 +132,8 @@
     "data/pwt-raw/name-aliases.json": "a5079d7da76fe03ad09a660e1b0f5cc03b0c5b13215c39f4ff1259c5535a3330",
     "data/arbol/raw/trainers/aliases.json": "fea17d1cf301a86849bf8014001cc7c318719559f9a75f7b09a0d163807f928d",
     "src/core/arbol/arbol-rules.json": "c64071af71913fc5806884e27842839479b6e8c4f0527f67839b0430cd466833",
-    "data/trainers.json": "aa6d30f49e86ae5da997d22824887efce74227b667397ee871ed07b5ee2909f3"
+    "data/trainers.json": "aa6d30f49e86ae5da997d22824887efce74227b667397ee871ed07b5ee2909f3",
+    "data/audio.json": "10a07a3bca4683a95433a199737f71522eb1e15fa80d946c3d97bcf383709b73"
   },
   "excludedSmRows": [
     {

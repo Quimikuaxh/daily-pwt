@@ -34,7 +34,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 - **Integración (29/11/2026):** la rama de datos (X1, X2, X3) está unida a `feature/arbol-batalla`, que tiene además K1 y K3.
 - **K2 hecho (29/11/2026, DEC-111):** generador del reto con snapshot de 14 días; el del PWT no cambia. Observación para Jose: las especies con muchos sets en el pool salen más (Silvally, un set por memoria, aparece en 6 de los 14 primeros retos), igual que en el PWT.
 - **X4a hecha (29/11/2026):** sprites animados de Gen 7 (77,6 MB, aceptados por Jose), iconos, los 14 entrenadores (estilos mezclados: no todos tienen sprite de Gen 7) y gritos; regeneración offline idéntica. Música aprobada en §3.8 (Destra, Cerebros de Esmeralda; Kiawe y Lulú, kahunas; Dexio y Sina, el Árbol).
-- **Siguiente:** contrastar títulos y grabaciones de la música y descargarla (X5b); interfaz de USUM y fondo del Árbol (X4b; The Spriters Resource da 403 a los scripts: puede hacer falta descarga manual); maquetas (M1) para que Jose las apruebe.
+- **X5b hecha (29/11/2026):** música de los 14 rivales (§3.8): 10 pistas nuevas `arbol-*` (Internet Archive y dos vídeos de YouTube) con sus bucles, más `unova-elite` para Aza; índice aparte en `src/generated/arbol/audio-index.json` y el tema de cada rival en `trainers.json`. Pendiente de confirmar con un vídeo del juego que los combates normales del Árbol suenan con «Battle! (Trainer)» (el tema de Dexio y Sina). Costura de `arbol-wally` a -18 dB: escucharla.
+- **Interfaz de USUM (29/11/2026, DEC-112):** `npm run gen:usum-ui` vuelca de la ROM de Ultraluna las 343 texturas de la interfaz de combate a la caché. Falta elegir y versionar las piezas que use la interfaz (con las maquetas).
+- **Fondo del Árbol (29/11/2026, DEC-113):** `gen:usum-field` y `gen:arbol-field` sacan de la ROM y renderizan las tres variantes del escenario (`t1` normal, `tw` con pasarela, `t2` de los Campeones Legendarios). Cámara y tono provisionales en `data/arbol/field-render.json`; la cámara de `t2` aún queda fuera de la arena.
+- **Siguiente:** maquetas (M1) con la interfaz y el fondo reales, para que Jose las apruebe; con ellas, fijar la cámara de cada fondo y elegir las piezas de interfaz que se versionan.
 
 ## Torre Batalla (`feature/torre-batalla`)
 

@@ -16,6 +16,9 @@ const ZERO_EVS = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
  * Especies añadidas sin set en el Árbol ni en Smogon Gen 7 (§3.2): se toma su set del PWT, con naturaleza y EV supuestos porque el PWT no
  * los publica. Pikachu de Rojo: decisión de Jose del 29/11/2026 (descartado: su set de HGSS).
  */
+/** Tema de cada rival: su fuente de verdad es `arbolTrainers` de data/audio.json (docs/ARBOL-BATALLA.md §3.8). */
+const arbolMusic = Object.fromEntries(Object.entries(JSON.parse(readFileSync(fromRoot('data', 'audio.json'), 'utf8')).arbolTrainers ?? {}).filter(([id]) => !id.startsWith('_')))
+
 const PWT_COMPLETIONS = { 'rojo:pikachu': { variant: 'rojo-champions', nature: 'jolly', evs: { atk: 252, spe: 252 } } }
 
 const gen7 = new Generations(Dex).get(7)
@@ -209,7 +212,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
     'Las capturas genéricas no contienen Pikachu, Roserade ni Azumarill; se consulta Smogon sin inventar sets ausentes.',
     'Los pools incluyen formas distintas por separado; los recuentos del diseño agrupaban las formas bajo su especie base.',
     'WikiDex publica también habilidades ocultas: se conservan cuando aparecen expresamente para esa forma.',
-  ], inputHashes: Object.fromEntries(['src/generated/names-es.json', 'src/generated/arbol/names-es.json', 'data/pwt-raw/name-aliases.json', 'data/arbol/raw/trainers/aliases.json', 'src/core/arbol/arbol-rules.json', 'data/trainers.json'].map((path) => [path, sha256(readFileSync(fromRoot(path)))])), excludedSmRows: [], discrepancies: [], abilityFallbacks: [], comparisons: [], completions: [], missingCompletions: [], evTotals: [], underFullEv: [] }
+  ], inputHashes: Object.fromEntries(['src/generated/names-es.json', 'src/generated/arbol/names-es.json', 'data/pwt-raw/name-aliases.json', 'data/arbol/raw/trainers/aliases.json', 'src/core/arbol/arbol-rules.json', 'data/trainers.json', 'data/audio.json'].map((path) => [path, sha256(readFileSync(fromRoot(path)))])), excludedSmRows: [], discrepancies: [], abilityFallbacks: [], comparisons: [], completions: [], missingCompletions: [], evTotals: [], underFullEv: [] }
   const trainers = ROSTER.map(([id, nameEs, nameEn, gender], index) => {
     const category = index < 2 ? 'legend' : 'special'
     const wiki = wikidex.find((entry) => entry.id === id)
@@ -238,7 +241,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
         pool.push(set)
       }
     }
-    return { id, nameEs, nameEn, gender, category, classEs: wiki.classEs, ivs: index < 2 ? 30 : 25, sprite: id, music: null, pool }
+    return { id, nameEs, nameEn, gender, category, classEs: wiki.classEs, ivs: index < 2 ? 30 : 25, sprite: id, music: arbolMusic[id] ?? null, pool }
   })
   const rules = JSON.parse(readFileSync(fromRoot('src/core/arbol/arbol-rules.json'), 'utf8'))
   const pwtTrainers = JSON.parse(readFileSync(fromRoot('data/trainers.json'), 'utf8'))

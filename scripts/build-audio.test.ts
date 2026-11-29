@@ -6,15 +6,17 @@ type Index = Record<'music' | 'sfx', Record<string, { path: string; durationSec:
 type Trainer = { id: string; category: 'leader' | 'champion'; region: string }
 
 const manifest = (): Manifest => readJson('data', 'audio.json')
-/** Índices del diario, Hoenn y Teselia; las campañas permanecen fuera de la ruta crítica (E2E-21). */
+/** Índices del diario, Hoenn, Teselia y el Árbol; los demás modos permanecen fuera de la ruta crítica del diario (E2E-21). */
 function fullIndex<T extends Index>(): T {
   const base = readJson<T>('src', 'generated', 'audio-index.json')
   const emerald = readJson<Index>('src', 'generated', 'emerald', 'audio-index.json')
   const unova = readJson<Index>('src', 'generated', 'unova', 'audio-index.json')
+  const arbol = readJson<Index>('src', 'generated', 'arbol', 'audio-index.json')
   for (const kind of ['music', 'sfx'] as const) {
     expect(Object.keys(base[kind]).some((id) => id.startsWith('emerald-')), `${kind} del diario sin Esmeralda`).toBe(false)
     expect(Object.keys(base[kind]).some((id) => id.startsWith('unova-')), `${kind} del diario sin Teselia`).toBe(false)
-    base[kind] = { ...base[kind], ...emerald[kind], ...unova[kind] }
+    expect(Object.keys(base[kind]).some((id) => id.startsWith('arbol-')), `${kind} del diario sin el Árbol`).toBe(false)
+    base[kind] = { ...base[kind], ...emerald[kind], ...unova[kind], ...arbol[kind] }
   }
   return base
 }
@@ -26,7 +28,8 @@ describe('scripts/build-audio.mjs', () => {
     // Cambio de requisito (Jose, 12/11/2026): pistas de Esmeralda para la campaña de Hoenn (combate, resultado, evolución, créditos y
     // los nueve temas de ciudad de los menús), de vídeos de YouTube.
     // Teselia añade 15 pistas de los OST de B/N y N2/B2; reutiliza gym-unova y champion-unova (14/11/2026).
-    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(48)
+    // Daily Battle Tree (Jose, 29/11/2026): 10 pistas, una por tema de rival (§3.8); Aza reutiliza unova-elite.
+    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(58)
     expect(plans.find((plan: { id: string }) => plan.id === 'emerald-gym')).toMatchObject({ video: 'https://www.youtube.com/watch?v=0j4sfjIXTA0', cacheName: 'emerald-gym.yt' })
     // Sin el pitido de vida baja: lo sustituye la música (decisión de Jose, 30/10/2026).
     // Cambio de requisito (Jose, 12/11/2026): más los 128 efectos de los ataques de Esmeralda (`gen:emerald-move-sounds`).
@@ -48,15 +51,20 @@ describe('scripts/build-audio.mjs', () => {
     const plans = planAudio(manifest())
     const music = Object.fromEntries(plans.filter((item: { kind: string }) => item.kind === 'music').map((item: { id: string; path: string }) => [item.id, { path: item.path }]))
     const input = { music, sfx: { 'emerald-select': {}, 'menu-select': {} }, trainers: { cheren: 'rival-cheren' } }
-    const { base, emerald, unova } = splitCampaignAudio(input)
+    const { base, emerald, unova, arbol } = splitCampaignAudio(input, { aza: 'unova-elite', rojo: 'arbol-battle-tree-boss' })
     expect(Object.keys(unova.music)).toHaveLength(15)
-    expect(Object.keys(base.music).some((id) => /^(emerald|unova)-/.test(id))).toBe(false)
+    expect(Object.keys(base.music).some((id) => /^(emerald|unova|arbol)-/.test(id))).toBe(false)
+    // El Árbol lleva sus pistas, las de otros modos que usan sus rivales (Aza, el Alto Mando de Teselia) y el mapa de temas.
+    expect(Object.keys(arbol.music).filter((id) => id.startsWith('arbol-'))).toHaveLength(10)
+    expect(arbol.music['unova-elite']).toEqual(unova.music['unova-elite'])
+    expect(arbol.trainers).toEqual({ aza: 'unova-elite', rojo: 'arbol-battle-tree-boss' })
     expect(base.music['gym-unova']).toBeDefined()
     expect(base.music['champion-unova']).toBeDefined()
     expect(base.trainers).toEqual(input.trainers)
     expect(emerald.sfx).toEqual({ 'emerald-select': {} })
     expect(base.sfx).toEqual({ 'menu-select': {} })
-    expect(Object.keys(music)).toHaveLength(48)
+    // 48 del PWT y las campañas, y 10 del Daily Battle Tree (29/11/2026).
+    expect(Object.keys(music)).toHaveLength(58)
   })
 
   it('rechaza ids duplicados, ids no seguros y orígenes desconocidos', async () => {

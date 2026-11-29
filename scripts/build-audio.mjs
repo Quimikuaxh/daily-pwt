@@ -8,6 +8,7 @@ const MANIFEST_PATH = fromRoot('data', 'audio.json')
 const INDEX_PATH = fromRoot('src', 'generated', 'audio-index.json')
 const EMERALD_INDEX_PATH = fromRoot('src', 'generated', 'emerald', 'audio-index.json')
 const UNOVA_INDEX_PATH = fromRoot('src', 'generated', 'unova', 'audio-index.json')
+const ARBOL_INDEX_PATH = fromRoot('src', 'generated', 'arbol', 'audio-index.json')
 const AUDIO_DIR = fromRoot('public', 'audio')
 const MUSIC_CACHE = resolve(CACHE_DIR, 'audio')
 const SFX_CACHE = resolve(CACHE_DIR, 'sfx')
@@ -111,24 +112,46 @@ function extractEntry(zip, entry) {
   return execFileSync('unzip', ['-p', zipPath, entry], { maxBuffer: 1 << 28 })
 }
 
-/** Separa los metadatos de campaña para que no entren en la ruta crítica del diario (E2E-21). No descarga audio. */
-export function splitCampaignAudio(index) {
+/**
+ * Tema de cada rival del Daily Battle Tree (`arbolTrainers` del manifiesto, sin las claves `_…`). Cada tema tiene que ser una pista de
+ * `music`, también si es de otro modo (Aza usa la del Alto Mando de Teselia).
+ */
+export function arbolTrainerMusicOf(manifest) {
+  const music = new Set(manifest.music.map((item) => item.id))
+  const entries = Object.entries(manifest.arbolTrainers ?? {}).filter(([trainerId]) => !trainerId.startsWith('_'))
+  for (const [trainerId, trackId] of entries) if (!music.has(trackId)) throw new Error(`Tema desconocido para ${trainerId} (Árbol): ${trackId}`)
+  return Object.fromEntries(entries)
+}
+
+/** Prefijo de id de cada índice aparte: lo que no lleva ninguno va al del diario. */
+const SPLIT_PREFIXES = { emerald: 'emerald-', unova: 'unova-', arbol: 'arbol-' }
+
+/**
+ * Separa los metadatos de campaña y del Daily Battle Tree para que no entren en la ruta crítica del diario (E2E-21). No descarga audio.
+ * El índice del Árbol lleva además las pistas de otros modos que usan sus rivales y su mapa `trainers`.
+ */
+export function splitCampaignAudio(index, arbolTrainers = {}) {
   const base = { ...index, music: {}, sfx: {} }
-  const emerald = { music: {}, sfx: {} }
-  const unova = { music: {}, sfx: {} }
+  const parts = Object.fromEntries(Object.keys(SPLIT_PREFIXES).map((name) => [name, { music: {}, sfx: {} }]))
   for (const kind of ['music', 'sfx']) {
     for (const [id, entry] of Object.entries(index[kind])) {
-      const target = id.startsWith('emerald-') ? emerald : id.startsWith('unova-') ? unova : base
-      target[kind][id] = entry
+      const name = Object.keys(SPLIT_PREFIXES).find((key) => id.startsWith(SPLIT_PREFIXES[key]))
+      ;(name ? parts[name] : base)[kind][id] = entry
     }
   }
-  return { base, emerald, unova }
+  for (const trackId of Object.values(arbolTrainers)) {
+    const entry = index.music[trackId]
+    if (entry) parts.arbol.music[trackId] = entry
+  }
+  parts.arbol.trainers = arbolTrainers
+  return { base, ...parts }
 }
 
 async function main() {
   const force = process.argv.includes('--force')
   const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'))
   const index = { music: {}, sfx: {}, trainers: trainerMusicOf(manifest) }
+  const arbolTrainers = arbolTrainerMusicOf(manifest)
   const failures = []
   for (const item of planAudio(manifest)) {
     const target = resolve(AUDIO_DIR, item.path.replace(/^audio\//, ''))
@@ -151,12 +174,12 @@ async function main() {
     process.exitCode = 1
     return
   }
-  const { base, emerald, unova } = splitCampaignAudio(index)
-  for (const [path, entries] of [[INDEX_PATH, base], [EMERALD_INDEX_PATH, emerald], [UNOVA_INDEX_PATH, unova]]) {
+  const { base, emerald, unova, arbol } = splitCampaignAudio(index, arbolTrainers)
+  for (const [path, entries] of [[INDEX_PATH, base], [EMERALD_INDEX_PATH, emerald], [UNOVA_INDEX_PATH, unova], [ARBOL_INDEX_PATH, arbol]]) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, `${JSON.stringify(entries, null, 2)}\n`)
   }
-  console.log('Audio completo: índices del diario, Hoenn y Teselia escritos por separado.')
+  console.log('Audio completo: índices del diario, Hoenn, Teselia y el Árbol escritos por separado.')
 }
 
 if (isMain(import.meta.url)) await main()

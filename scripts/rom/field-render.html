@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Render Árbol</title>
+<style>html,body{margin:0;background:#222;color:#ddd;font:12px monospace}#c{display:block}#info{position:fixed;top:4px;left:4px;white-space:pre}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas><div id="info"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const params = new URLSearchParams(location.search);
+const W = Number(params.get('w') || 400), H = Number(params.get('h') || 240);
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(params.get('bg') || '#000');
+const camera = new THREE.PerspectiveCamera(Number(params.get('fov') || 30), W / H, 10, 100000);
+const gltf = await new GLTFLoader().loadAsync(params.get('model') || 'arbol.gltf');
+const tint = new THREE.Color(params.get('tint') || '#ffffff');
+const fireColor = new THREE.Color(params.get('fire') || '#ff9a3c');
+const parser = gltf.parser;
+const overlays = [];
+const meshes = [];
+gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+for (const o of meshes) {
+  const old = o.material;
+  const hasColor = !!o.geometry.attributes.color;
+  const extras = old.userData || {};
+  const second = extras.secondTexture !== undefined ? await parser.getDependency('texture', extras.secondTexture) : null;
+  if (old.map) old.map.colorSpace = THREE.SRGBColorSpace;
+  const glow = /fire|komo/.test(old.name);
+  const mat = new THREE.MeshBasicMaterial({ map: old.map || null, vertexColors: hasColor, side: THREE.DoubleSide, transparent: true,
+    alphaTest: glow ? 0 : 0.3, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: !glow,
+    color: glow ? (/fire/.test(old.name) ? fireColor : new THREE.Color(params.get('komo') || '#334433')) : tint });
+  if (second && /grd05/.test(old.name)) {  // hojas: recorte con la máscara (segundo juego de UV)
+    second.channel = 1; second.flipY = false; mat.alphaMap = second;
+  }
+  o.material = mat;
+  if (second && /grd03/.test(old.name)) {  // suelo: runas doradas sumadas (segundo juego de UV)
+    second.colorSpace = THREE.SRGBColorSpace; second.flipY = false;
+    const g = o.geometry.clone(); g.setAttribute('uv', g.attributes.uv1);
+    const rune = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: second, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -1, color: new THREE.Color(params.get('rune') || '#ffffff') }));
+    rune.matrix.copy(o.matrix); rune.matrixAutoUpdate = false; o.parent.add(rune); overlays.push(rune);
+  }
+  if (params.get('hide') && new RegExp(params.get('hide')).test(old.name + ' ' + o.name)) o.visible = false;
+}
+scene.add(gltf.scene);
+const box = new THREE.Box3().setFromObject(gltf.scene);
+const v = (k, d) => Number(params.get(k) ?? d);
+camera.position.set(v('cx', 0), v('cy', 300), v('cz', 1500));
+camera.lookAt(v('tx', 0), v('ty', 0), v('tz', 0));
+renderer.render(scene, camera);
+document.getElementById('info').textContent = `box ${box.min.toArray().map(Math.round)} → ${box.max.toArray().map(Math.round)}`;
+window.renderDone = true;
+</script></body></html>

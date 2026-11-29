@@ -1,0 +1,87 @@
+{
+  "music": {
+    "arbol-battle-tree-boss": {
+      "path": "audio/music/arbol-battle-tree-boss.m4a",
+      "durationSec": 173,
+      "loopStartSec": 24.75,
+      "loopEndSec": 98.9318
+    },
+    "arbol-frontier-brain": {
+      "path": "audio/music/arbol-frontier-brain.m4a",
+      "durationSec": 194.026,
+      "loopStartSec": 85.1,
+      "loopEndSec": 175.1925
+    },
+    "arbol-colress": {
+      "path": "audio/music/arbol-colress.m4a",
+      "durationSec": 230,
+      "loopStartSec": 61.41,
+      "loopEndSec": 165.3818
+    },
+    "arbol-trainer-usum": {
+      "path": "audio/music/arbol-trainer-usum.m4a",
+      "durationSec": 169.438,
+      "loopStartSec": 38.91,
+      "loopEndSec": 113.5292
+    },
+    "arbol-team-skull-boss": {
+      "path": "audio/music/arbol-team-skull-boss.m4a",
+      "durationSec": 168,
+      "loopStartSec": 59.49,
+      "loopEndSec": 131.49
+    },
+    "arbol-team-skull-admin": {
+      "path": "audio/music/arbol-team-skull-admin.m4a",
+      "durationSec": 163.013,
+      "loopStartSec": 46.38,
+      "loopEndSec": 114.509
+    },
+    "arbol-island-kahuna": {
+      "path": "audio/music/arbol-island-kahuna.m4a",
+      "durationSec": 223,
+      "loopStartSec": 75.24,
+      "loopEndSec": 173.6775
+    },
+    "arbol-champion-usum": {
+      "path": "audio/music/arbol-champion-usum.m4a",
+      "durationSec": 199.019,
+      "loopStartSec": 23.64,
+      "loopEndSec": 110.6406
+    },
+    "arbol-cynthia": {
+      "path": "audio/music/arbol-cynthia.m4a",
+      "durationSec": 179.216,
+      "loopStartSec": 75.79,
+      "loopEndSec": 152.8138
+    },
+    "arbol-wally": {
+      "path": "audio/music/arbol-wally.m4a",
+      "durationSec": 299.484,
+      "loopStartSec": 69.28,
+      "loopEndSec": 179.2992
+    },
+    "unova-elite": {
+      "path": "audio/music/unova-elite.m4a",
+      "durationSec": 176,
+      "loopStartSec": 86.99,
+      "loopEndSec": 160.2724
+    }
+  },
+  "sfx": {},
+  "trainers": {
+    "rojo": "arbol-battle-tree-boss",
+    "azul": "arbol-battle-tree-boss",
+    "destra": "arbol-frontier-brain",
+    "acromo": "arbol-colress",
+    "cintia": "arbol-cynthia",
+    "dexio": "arbol-trainer-usum",
+    "aza": "unova-elite",
+    "guzman": "arbol-team-skull-boss",
+    "kiawe": "arbol-island-kahuna",
+    "kukui": "arbol-champion-usum",
+    "lulu": "arbol-island-kahuna",
+    "francine": "arbol-team-skull-admin",
+    "sina": "arbol-trainer-usum",
+    "blasco": "arbol-wally"
+  }
+}

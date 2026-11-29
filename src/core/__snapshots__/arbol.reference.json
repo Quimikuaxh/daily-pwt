@@ -10,7 +10,7 @@
       "category": "special",
       "classEs": "Capitana",
       "sprite": "lulu",
-      "music": null
+      "music": "arbol-island-kahuna"
     },
     "rivalSetIds": [
       "lulu-sceptile-2",
@@ -412,7 +412,7 @@
       "category": "special",
       "classEs": "Entrenadora",
       "sprite": "cintia",
-      "music": null
+      "music": "arbol-cynthia"
     },
     "rivalSetIds": [
       "cintia-lucario-2",
@@ -812,7 +812,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "guzman",
-      "music": null
+      "music": "arbol-team-skull-boss"
     },
     "rivalSetIds": [
       "guzman-golisopod-2",
@@ -1212,7 +1212,7 @@
       "category": "legend",
       "classEs": "Campeón Legendario",
       "sprite": "azul",
-      "music": null
+      "music": "arbol-battle-tree-boss"
     },
     "rivalSetIds": [
       "azul-rhyperior-1",
@@ -1614,7 +1614,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "kukui",
-      "music": null
+      "music": "arbol-champion-usum"
     },
     "rivalSetIds": [
       "kukui-ninetales-2",
@@ -2014,7 +2014,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "dexio",
-      "music": null
+      "music": "arbol-trainer-usum"
     },
     "rivalSetIds": [
       "dexio-espeon-2",
@@ -2413,7 +2413,7 @@
       "category": "special",
       "classEs": "Entrenadora",
       "sprite": "sina",
-      "music": null
+      "music": "arbol-trainer-usum"
     },
     "rivalSetIds": [
       "sina-sandslashalola-1",
@@ -2813,7 +2813,7 @@
       "category": "special",
       "classEs": "Entrenadora",
       "sprite": "destra",
-      "music": null
+      "music": "arbol-frontier-brain"
     },
     "rivalSetIds": [
       "destra-raikou-2",
@@ -3212,7 +3212,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "aza",
-      "music": null
+      "music": "unova-elite"
     },
     "rivalSetIds": [
       "aza-bisharp-1",
@@ -3612,7 +3612,7 @@
       "category": "special",
       "classEs": "Capitán",
       "sprite": "kiawe",
-      "music": null
+      "music": "arbol-island-kahuna"
     },
     "rivalSetIds": [
       "kiawe-turtonator-1",
@@ -4014,7 +4014,7 @@
       "category": "legend",
       "classEs": "Campeón Legendario",
       "sprite": "rojo",
-      "music": null
+      "music": "arbol-battle-tree-boss"
     },
     "rivalSetIds": [
       "rojo-lapras-1",
@@ -4415,7 +4415,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "acromo",
-      "music": null
+      "music": "arbol-colress"
     },
     "rivalSetIds": [
       "acromo-mukalola-1",
@@ -4811,7 +4811,7 @@
       "category": "special",
       "classEs": "Entrenador",
       "sprite": "blasco",
-      "music": null
+      "music": "arbol-wally"
     },
     "rivalSetIds": [
       "blasco-gallade-2",
@@ -5212,7 +5212,7 @@
       "category": "special",
       "classEs": "Entrenadora",
       "sprite": "francine",
-      "music": null
+      "music": "arbol-team-skull-admin"
     },
     "rivalSetIds": [
       "francine-salazzle-1",

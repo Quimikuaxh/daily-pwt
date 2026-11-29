@@ -10,7 +10,7 @@
       "classEs": "Campeón Legendario",
       "ivs": 30,
       "sprite": "rojo",
-      "music": null,
+      "music": "arbol-battle-tree-boss",
       "pool": [
         {
           "id": "rojo-venusaur-1",
@@ -639,7 +639,7 @@
       "classEs": "Campeón Legendario",
       "ivs": 30,
       "sprite": "azul",
-      "music": null,
+      "music": "arbol-battle-tree-boss",
       "pool": [
         {
           "id": "azul-pidgeot-1",
@@ -1662,7 +1662,7 @@
       "classEs": "Entrenadora",
       "ivs": 25,
       "sprite": "destra",
-      "music": null,
+      "music": "arbol-frontier-brain",
       "pool": [
         {
           "id": "destra-alakazam-1",
@@ -2181,7 +2181,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "acromo",
-      "music": null,
+      "music": "arbol-colress",
       "pool": [
         {
           "id": "acromo-muk-1",
@@ -2654,7 +2654,7 @@
       "classEs": "Entrenadora",
       "ivs": 25,
       "sprite": "cintia",
-      "music": null,
+      "music": "arbol-cynthia",
       "pool": [
         {
           "id": "cintia-spiritomb-1",
@@ -2981,7 +2981,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "dexio",
-      "music": null,
+      "music": "arbol-trainer-usum",
       "pool": [
         {
           "id": "dexio-turtonator-1",
@@ -3389,7 +3389,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "aza",
-      "music": null,
+      "music": "unova-elite",
       "pool": [
         {
           "id": "aza-absol-1",
@@ -3891,7 +3891,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "guzman",
-      "music": null,
+      "music": "arbol-team-skull-boss",
       "pool": [
         {
           "id": "guzman-toxapex-1",
@@ -4306,7 +4306,7 @@
       "classEs": "Capitán",
       "ivs": 25,
       "sprite": "kiawe",
-      "music": null,
+      "music": "arbol-island-kahuna",
       "pool": [
         {
           "id": "kiawe-talonflame-1",
@@ -4660,7 +4660,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "kukui",
-      "music": null,
+      "music": "arbol-champion-usum",
       "pool": [
         {
           "id": "kukui-lycanroc-1",
@@ -5183,7 +5183,7 @@
       "classEs": "Capitana",
       "ivs": 25,
       "sprite": "lulu",
-      "music": null,
+      "music": "arbol-island-kahuna",
       "pool": [
         {
           "id": "lulu-talonflame-1",
@@ -5596,7 +5596,7 @@
       "classEs": "Entrenadora",
       "ivs": 25,
       "sprite": "francine",
-      "music": null,
+      "music": "arbol-team-skull-admin",
       "pool": [
         {
           "id": "francine-toxapex-1",
@@ -5945,7 +5945,7 @@
       "classEs": "Entrenadora",
       "ivs": 25,
       "sprite": "sina",
-      "music": null,
+      "music": "arbol-trainer-usum",
       "pool": [
         {
           "id": "sina-drampa-1",
@@ -6357,7 +6357,7 @@
       "classEs": "Entrenador",
       "ivs": 25,
       "sprite": "blasco",
-      "music": null,
+      "music": "arbol-wally",
       "pool": [
         {
           "id": "blasco-altaria-1",

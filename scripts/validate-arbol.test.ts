@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { importScript, readJson } from '../src/test-utils/paths'
 
-const { arbolSetProblems, arbolTrainerProblems, arbolScheduleProblems, validateArbol, arbolAssetProblems, arbolAssetFileProblems } = await importScript('scripts/validate-arbol.mjs')
+const { arbolMusicProblems, arbolSetProblems, arbolTrainerProblems, arbolScheduleProblems, validateArbol, arbolAssetProblems, arbolAssetFileProblems } = await importScript('scripts/validate-arbol.mjs')
 
 // docs/ARBOL-BATALLA.md §3.3: el validador del Árbol acepta un set legal de Gen 7 y rechaza cada clase de dato roto.
 const rules = readJson('src', 'core', 'arbol', 'arbol-rules.json')
@@ -160,5 +160,23 @@ describe('validate-arbol: cobertura de recursos X4', () => {
 
   it('no acepta cajas vacías ni iconos de relleno', () => {
     expect(arbolAssetProblems({ ...input, boxes: null, icons: { garchomp: -1 }, hasFile: () => false }).join('\n')).toMatch(/falta caja válida/)
+  })
+})
+
+describe('validate-arbol: música', () => {
+  const index = { music: { 'arbol-x': { path: 'audio/music/arbol-x.m4a' } }, trainers: { rojo: 'arbol-x' } }
+  const file = (music: string | null) => ({ trainers: [{ id: 'rojo', music }] })
+  it('acepta un tema del índice con su fichero', () => {
+    expect(arbolMusicProblems(file('arbol-x'), index, () => true)).toEqual([])
+  })
+  it.each([
+    ['rival sin tema', file(null), () => true, /sin tema/],
+    ['tema fuera del índice', file('arbol-y'), () => true, /no está en el índice/],
+    ['fichero ausente', file('arbol-x'), () => false, /falta audio\/music\/arbol-x.m4a/],
+  ])('rechaza: %s', (_label, trainers, hasFile, expected) => {
+    expect(arbolMusicProblems(trainers, index, hasFile).join('\n')).toMatch(expected)
+  })
+  it('sin índice de audio aún no exige nada', () => {
+    expect(arbolMusicProblems(file(null), null, () => false)).toEqual([])
   })
 })

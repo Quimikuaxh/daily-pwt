@@ -70,6 +70,12 @@ documento, se copia el comportamiento del daily PWT.
   actual supone pantallas del mismo ancho: hay que admitir anchos distintos por pantalla.
 - Animaciones nuevas: megaevolución (esfera y destello) y aura del movimiento Z, con CSS y efectos 2D.
 - Intro: la de USUM contra un entrenador del Árbol (sin la pancarta VS del PWT).
+- **Recursos de la interfaz y del fondo (Jose, 29/11/2026):** la interfaz de combate de USUM (cajas de PS, botones de movimiento,
+  botones de megaevolución y Z, cambio de Pokémon, caja de texto) sale de la ROM de Ultraluna con `npm run gen:usum-ui` (DEC-112): no
+  está publicada en The Spriters Resource ni en Bulbagarden Archives. Las piezas que use la interfaz se eligen con las maquetas. El fondo es un **render del modelo 3D** del escenario de combate del Árbol, sacado también de la ROM (The Models Resource no lo
+  tiene) y renderizado con three.js desde la cámara del combate (DEC-113): `t1` para los combates normales y `t2`, la arena de los
+  Campeones Legendarios, para Rojo y Azul. *Descartados:* redibujar
+  la interfaz con CSS (menos fiel) y un fotograma de vídeo como fondo (menos fiel que el render).
 - **Antes de programar cada pantalla hace falta su maqueta aprobada** (CLAUDE.md, «Maquetas aprobadas»), en `docs/maquetas/arbol/`:
   combate (menú de lucha, con mega y Z), cambio de Pokémon, datos, Hoy del Árbol, Resultado y miniatura de Modos.
 
@@ -257,47 +263,33 @@ La captura fijada produce 2.115 sets de 445 especies/formas (399 especies base):
 conservan. El validador rechaza un fichero del jugador existente con pool vacío. Los tests de X2 comprueban filtros, opciones,
 ids, regeneración y que las salidas del PWT conservan sus bytes.
 
-### 3.8 Propuesta musical por personaje (X5a; pendiente de aprobación)
+### 3.8 Música por rival (X5b)
 
-Usa el tema de combate de cada personaje (Jose, 28/11/2026), con la grabación de USUM cuando exista y, en su defecto, la del
-juego de origen. No descargues ni incorpores música hasta que Jose apruebe la selección. Esta tabla es una propuesta sin
-contraste de catálogos: los títulos entre comillas son candidatos, no metadatos certificados. Comprueba el título editorial,
-la grabación que reproduce USUM y el álbum antes de crear el manifiesto de audio. No atribuyas una pista a un supuesto álbum
-oficial de USUM sin comprobar su publicación; una grabación compartida con SM puede proceder del álbum de SM.
+Cada rival suena con su tema de combate (Jose, 28/11/2026), en la grabación de USUM si existe y si no en la de su juego de origen. La
+asignación vive en un solo sitio, `arbolTrainers` de `data/audio.json`; `npm run gen:arbol` la copia al campo `music` de cada rival y
+`npm run gen:audio` descarga, codifica y escribe `src/generated/arbol/audio-index.json` (pistas `arbol-*`, las de otros modos que usan
+sus rivales y el mapa `trainers`). `validate:data` comprueba que cada rival tiene tema, que está en el índice y que su fichero existe.
 
-Abreviaturas de álbumes candidatos: **SM** = *Pokémon Sun & Pokémon Moon: Super Music Collection*; **XY** =
-*Pokémon X & Pokémon Y: Super Music Collection*; **BW** = *Pokémon Black & Pokémon White: Super Music Collection*;
-**BW2** = *Pokémon Black 2 & Pokémon White 2: Super Music Collection*; **ROZA** =
-*Pokémon Omega Ruby & Pokémon Alpha Sapphire: Super Music Complete*. Confirma también las denominaciones editoriales según
-la edición del álbum que se consiga. No hay fuentes consultadas por red en esta propuesta.
+| Rival | Pista (id) | Grabación y origen |
+|---|---|---|
+| Rojo, Azul | `arbol-battle-tree-boss` | «Battle! (Battle Tree Boss)», Super Music Collection de SM (Internet Archive) |
+| Destra | `arbol-frontier-brain` | «Battle! (Frontier Brain)», disco de Esmeralda del Super Music Collection de RZ (Internet Archive) |
+| Acromo | `arbol-colress` | «Battle! (Colress)», Super Music Collection de N2/B2 (Internet Archive) |
+| Cintia | `arbol-cynthia` | Combate contra la campeona Cintia de DPPt, vídeo de YouTube (`rXefFHRgyE0`): DPPt no está en Internet Archive |
+| Dexio, Sina | `arbol-trainer-usum` | «Battle! (Trainer)» de USUM, disco de USUM del Super Music Collection de SM |
+| Aza | `unova-elite` | «Battle! (Elite Four)» de N/B; la misma pista que la campaña de Teselia |
+| Guzmán | `arbol-team-skull-boss` | «Battle! (Team Skull Boss)», SM |
+| Kiawe, Lulú | `arbol-island-kahuna` | «Battle! (Island Kahuna)», SM |
+| Kukui | `arbol-champion-usum` | «Battle! (Champion)» de USUM, disco de USUM del Super Music Collection de SM |
+| Francine | `arbol-team-skull-admin` | «Battle! (Team Skull Admin)», SM |
+| Blasco | `arbol-wally` | Combate contra Blasco de ROZA, vídeo de YouTube (`9sX_54hHcEE`): ROZA no está en Internet Archive |
 
-| Rival (id) | Título de pista candidato | Versión propuesta / alternativa de origen | Álbum candidato | Duda que resolver antes de descargar |
-|---|---|---|---|---|
-| Rojo (`rojo`) | “Battle! (Battle Legend)” | USUM, compartida con SM; alternativa: combate de Rojo de HGSS | SM | Confirmar grabación de USUM y título; tema compartido con Azul |
-| Azul (`azul`) | “Battle! (Battle Legend)” | USUM, compartida con SM; alternativa: campeón de R/B | SM | Confirmar que Jose quiere el tema compartido del Árbol y no su tema original de campeón |
-| Destra (`destra`) | “Battle! (Frontier Brain)” | Comprobar si USUM reutiliza una versión; alternativa: Esmeralda | Sin álbum oficial de Esmeralda verificado; localizar edición o rip acreditado | Sin tema exclusivo conocido de Destra; no sustituir por el arreglo de Platino/HGSS sin aprobación |
-| Acromo (`acromo`) | “Battle! (Colress)” | Comprobar versión en USUM; alternativa: N2/B2 | BW2 para la alternativa | No confundir música de encuentro con música de combate |
-| Cintia (`cintia`) | “Battle! (Cynthia)” | USUM/SM; alternativa: D/P/Pt | SM para la versión de Alola | Confirmar arreglo y título exacto |
-| Dexio (`dexio`) | “Battle! (Trainer Battle)” | Comprobar USUM; alternativa: entrenador de X/Y | XY para la alternativa | No tiene tema exclusivo identificado; confirmar con Jose si usar el genérico de Alola o Kalos |
-| Aza (`aza`) | “Battle! (Elite Four)” | Comprobar versión en USUM; alternativa: N/B | BW para la alternativa | Tema compartido del Alto Mando de Teselia; no confundir con encuentro de Aza en Alola |
-| Guzmán (`guzman`) | “Battle! (Guzma)” | USUM, comprobar si comparte grabación con SM | SM | Confirmar título y grabación |
-| Kiawe (`kiawe`) | “Battle! (Trainer)” | Genérico de USUM/SM, si no existe tema exclusivo de combate | SM | No confundir tema de encuentro del capitán con tema de combate; aprobación expresa del tema compartido |
-| Kukui (`kukui`) | “Battle! (Professor Kukui)” | SM (combate por el título); comprobar uso en USUM | SM | Confirmar título editorial; no sustituir por el combate de Tilo de USUM |
-| Lulú (`lulu`) | “Battle! (Trainer)” | Genérico de USUM/SM, si no existe tema exclusivo de combate | SM | Igual que Kiawe: tema compartido propuesto, no tema exclusivo acreditado |
-| Francine (`francine`) | “Battle! (Team Skull Admin)” | USUM, comprobar si comparte grabación con SM | SM | Confirmar título; distinguir del tema de los reclutas y del de Guzmán |
-| Sina (`sina`) | “Battle! (Trainer Battle)” | Comprobar USUM; alternativa: entrenador de X/Y | XY para la alternativa | Igual que Dexio: no hay tema exclusivo identificado; decidir genérico de Alola o Kalos |
-| Blasco (`blasco`) | “Battle! (Wally)” | Comprobar grabación usada en USUM; alternativa: ROZA | ROZA | Confirmar si USUM reutiliza el arreglo de ROZA |
-
-**Decisión de Jose (29/11/2026):** Dexio y Sina, sin tema de combate propio en ningún juego, usan el tema de combate del Árbol de Combate,
-el que suena contra sus entrenadores normales. Kiawe y Lulú, capitanes sin tema propio, usan el de combate contra un kahuna de SM
-(Jose: el de los kahunas, no el del Árbol). Destra usa el suyo de Esmeralda, el de los Cerebros del
-Frente Batalla (corrección de Jose: no va con el del Árbol). Los demás, el suyo según la tabla (Rojo y Azul, el de los Campeones
-Legendarios). *Descartado:* el tema genérico de entrenador de Alola. Falta contrastar los títulos y grabaciones antes
-de descargar.
-
-Quedan por contrastar los temas compartidos de Rojo/Azul, Destra, Aza, los capitanes y Sina/Dexio. Conserva las dudas
-hasta contrastar las pistas: no deduzcas que una pieza es de USUM solo porque acompañe un vídeo del Árbol. Tras aprobar,
-registra URL, crédito, procedencia, hash y puntos de bucle según el manifiesto del PWT; la app carga solo la pista del rival.
+Decisiones de Jose (29/11/2026): Destra, el de los Cerebros del Frente Batalla de Esmeralda (no el del Árbol); Kiawe y Lulú, capitanes
+sin tema propio, el de los kahunas; Dexio y Sina, sin tema propio en ningún juego, el del Árbol. El Árbol no tiene tema de combate propio
+para sus entrenadores normales: «The Battle Tree» del OST es la música del vestíbulo y sus combates normales suenan, según entendemos (pendiente de confirmar con un vídeo del juego), con el de entrenador,
+así que «el del Árbol» es «Battle! (Trainer)» en su versión de USUM. *Descartados:* el tema genérico de entrenador de Alola para los que
+no tienen tema propio (salvo Dexio y Sina, por lo anterior), el del Árbol para todos y los títulos de la propuesta inicial que no existen
+en ningún álbum («Battle! (Professor Kukui)», «Battle! (Trainer Battle)»).
 
 ### 3.9 Generación de sprites, iconos y gritos (X4a)
 
