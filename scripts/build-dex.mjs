@@ -1,13 +1,9 @@
 import { writeFileSync } from 'node:fs'
 import { isMain } from './lib/cli.mjs'
-import { gen5, toId } from './lib/dex.mjs'
+import { gen5, toId, spriteIdOf } from './lib/dex.mjs'
 import { fromRoot } from './lib/paths.mjs'
 
 const byKey = (record) => Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
-
-function spriteIdOf(species) {
-  return toId(species.baseSpecies) + (species.forme ? `-${toId(species.forme)}` : '')
-}
 
 /** Datos de Gen 5 que necesita el cliente, sin cargar @pkmn/dex en ejecución (DEC-07). */
 export function buildDex(generation = gen5) {

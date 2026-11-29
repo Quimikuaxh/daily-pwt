@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
 import { importScript, readJson } from '../src/test-utils/paths'
 
-const { arbolSetProblems, arbolTrainerProblems, arbolScheduleProblems, validateArbol } = await importScript('scripts/validate-arbol.mjs')
+const { arbolSetProblems, arbolTrainerProblems, arbolScheduleProblems, validateArbol, arbolAssetProblems, arbolAssetFileProblems } = await importScript('scripts/validate-arbol.mjs')
 
 // docs/ARBOL-BATALLA.md §3.3: el validador del Árbol acepta un set legal de Gen 7 y rechaza cada clase de dato roto.
 const rules = readJson('src', 'core', 'arbol', 'arbol-rules.json')
@@ -115,5 +118,47 @@ describe('validate-arbol: ficheros', () => {
     const { problems } = await validateArbol({ trainersFile: null, playerSetsFile: { dataVersion: 'v', sets: [set, set] }, rules })
     expect(problems.join('\n')).toMatch(/id de set duplicado/)
     expect(problems.join('\n')).toMatch(/solo vale en los pools rivales/)
+  })
+})
+
+
+describe('validate-arbol: cobertura de recursos X4', () => {
+  const input = {
+    trainersFile: { trainers: [{ id: 'cintia', sprite: 'cintia', pool: [{ species: 'garchomp', item: 'garchompite' }] }] },
+    playerSetsFile: { sets: [{ species: 'mukalola', item: 'assaultvest' }] },
+  }
+  const ids = ['garchomp', 'garchomp-mega', 'muk-alola']
+  const boxes = Object.fromEntries(['front', 'back'].map((side) => [side, Object.fromEntries(ids.map((id) => [id, [0, 0, 1, 1, 1, 1]]))]))
+  const icons = Object.fromEntries(ids.map((id) => [id, 1]))
+
+  it('omite recursos aún no descargados y detecta una entrega parcial', () => {
+    const root = mkdtempSync(resolve(tmpdir(), 'arbol-validation-'))
+    try {
+      const options = { ...input, generatedDirectory: root, publicDirectory: root }
+      expect(arbolAssetFileProblems(options)).toEqual([])
+      writeFileSync(resolve(root, 'sprites-manifest.json'), '{}\n')
+      expect(arbolAssetFileProblems(options).join('\n')).toMatch(/falta sprites\/gen7\/front\/garchomp-mega.gif/)
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  })
+
+  it('acepta cobertura completa incluyendo mega y Alola', () => {
+    expect(arbolAssetProblems({ ...input, boxes, icons, hasFile: () => true })).toEqual([])
+  })
+
+  it('detecta espalda, caja e icono de mega y retrato del rival ausentes', () => {
+    const partialBoxes = structuredClone(boxes)
+    delete partialBoxes.back!['garchomp-mega']
+    const partialIcons = { ...icons }; delete partialIcons['garchomp-mega']
+    const problems = arbolAssetProblems({ ...input, boxes: partialBoxes, icons: partialIcons,
+      hasFile: (path: string) => !path.endsWith('/back/garchomp-mega.gif') && !path.endsWith('/cintia.png'),
+    })
+    expect(problems).toHaveLength(4)
+    expect(problems.join('\n')).toMatch(/falta caja válida back\/garchomp-mega/)
+    expect(problems.join('\n')).toMatch(/falta icono garchomp-mega/)
+    expect(problems.join('\n')).toMatch(/sprite del rival cintia/)
+  })
+
+  it('no acepta cajas vacías ni iconos de relleno', () => {
+    expect(arbolAssetProblems({ ...input, boxes: null, icons: { garchomp: -1 }, hasFile: () => false }).join('\n')).toMatch(/falta caja válida/)
   })
 })

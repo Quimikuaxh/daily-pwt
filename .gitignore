@@ -5,6 +5,7 @@ coverage/
 .vite/
 test-results/
 playwright-report/
+# Incluye arbol/sprites/ y arbol/cries/: originales descargados, no versionar.
 scripts/.cache
 .env
 .env.*

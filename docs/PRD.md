@@ -29,9 +29,10 @@ Decisiones de Jose. Reglas, arquitectura, datos y reparto en [Daily Battle Tree]
 - **6 contra 6, completando.** El Árbol no tiene equipos de 6: cada rival saca 3 de un pool. Se sortean 6 especies distintas de su pool y, a los que no llegan (Rojo, Cintia, Kiawe y Francine con 5 y Blasco con 4) se les añaden: Pikachu a Rojo, Roserade a Cintia, Roserade y Azumarill a Blasco (su equipo de ROZA), Turtonator a Kiawe (su compañero del anime) y Golisopod a Francine (as del Team Skull); Kiawe y Francine no tienen otro Pokémon de combate en ningún juego. *Descartados:* 3 contra 3 como el Árbol, dejar fuera a los que no llegan a 6 y repetir especie.
 - **Pikachu de Rojo (29/11/2026):** su set del PWT (Torneo Campeones), con naturaleza Alegre y 252 EV en Ataque y Velocidad supuestos, porque no hay Pikachu en el Árbol ni en Smogon Gen 7. *Descartado:* su set de HGSS.
 - **Megaevolución y movimientos Z en los dos bandos**, uno de cada por combate.
+- **Peso de los sprites (29/11/2026):** se aceptan unos 85 MB de GIF animados de Gen 7 sin comprimir. *Descartados:* comprimirlos con pérdida y la espalda estática.
 - **IV como en el PWT:** Leyendas 30, especiales 25; el jugador, los del rival.
 - **EV y naturaleza publicados.** El rival usa los de cada set del Árbol; el jugador, los de su set (Smogon Gen 7 o de los entrenadores del Árbol, como el pool del PWT). Se comprueba que los dos bandos queden equilibrados y se revisa cualquier set rival por debajo del tope. Difiere del PWT, que va con 0 EV y naturaleza neutra porque sus fuentes no los publican.
-- **Música:** el tema de combate propio de cada personaje. *Descartado:* el del Árbol para todos.
+- **Música:** el tema de combate propio de cada personaje. *Descartado:* el del Árbol para todos. Destra, el de los Cerebros del Frente Batalla de Esmeralda. Kiawe y Lulú (capitanes), el de combate contra un kahuna de SM. Dexio y Sina, sin tema propio en ningún juego, el tema de combate del Árbol (29/11/2026; *descartado:* el genérico de entrenador de Alola).
 - **Reparto:** Codex hace los datos y los assets en su propio worktree; Claude, el diseño, el núcleo, la interfaz y la integración, y revisa lo de Codex. *Descartados:* Codex en la interfaz y Codex solo como revisor.
 
 ### Mejoras de lockes, daily y Torre (17/11/2026)

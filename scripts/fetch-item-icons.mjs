@@ -31,10 +31,15 @@ export function usedItemIds() {
 }
 
 /** Nombre del icono en PokeAPI: el del objeto en minúsculas con guiones (Air Balloon -> air-balloon). */
-export function iconSlug(itemId) {
-  const item = gen5.items.get(itemId)
+export function iconSlug(itemId, generation = gen5) {
+  const item = generation.items.get(itemId)
   if (!item?.exists) throw new Error(`Objeto desconocido: ${itemId}`)
   return toSlug(item.name)
+}
+
+/** URL de bolsa: los cristales Z de los sets son los equipados, no los de inventario. */
+export function itemIconUrl(itemId, generation = gen5) {
+  return `${ICONS_URL}/${iconSlug(itemId, generation)}${generation.items.get(itemId).zMove ? '--held' : ''}.png`
 }
 
 const sleep = (milliseconds) => new Promise((done) => setTimeout(done, milliseconds))
@@ -46,7 +51,7 @@ async function main() {
   for (const itemId of items) {
     const target = resolve(OUT_DIR, `${itemId}.png`)
     if (existsSync(target)) continue
-    const response = await fetch(`${ICONS_URL}/${iconSlug(itemId)}.png`, { signal: AbortSignal.timeout(20_000) }).catch(() => null)
+    const response = await fetch(itemIconUrl(itemId), { signal: AbortSignal.timeout(20_000) }).catch(() => null)
     await sleep(PAUSE_MS)
     const body = response?.ok ? Buffer.from(await response.arrayBuffer()) : null
     if (!body || !body.subarray(0, 4).equals(PNG_SIGNATURE)) {

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { isMain } from './lib/cli.mjs'
@@ -60,6 +61,32 @@ async function fetchWithRetries(url, maxRetries = MAX_RETRIES) {
     }
   }
   throw new Error(`Agotados los reintentos (${lastProblem}): ${url}`)
+}
+
+/** Descarga compartida: conserva originales en caché; offline nunca accede a la red. */
+export async function cachedResource(url, cached, { offline = false, validate = () => true } = {}) {
+  if (existsSync(cached)) {
+    const body = readFileSync(cached)
+    if (validate(body)) return body
+    if (offline) throw new Error(`Caché inválida: ${cached}`)
+  }
+  if (offline) return null
+  const body = await fetchWithRetries(url)
+  await sleep(PAUSE_BETWEEN_REQUESTS_MS)
+  if (!body) return null
+  if (!validate(body)) throw new Error(`Contenido inválido: ${url}`)
+  mkdirSync(dirname(cached), { recursive: true })
+  writeFileSync(cached, body)
+  return body
+}
+
+/** Lanturn: retiene la fase luminosa, como la corrección del PWT, sin alterar el original. */
+export function removeSpriteFlashes(source, target, spriteId, run = execFileSync) {
+  if (spriteId !== 'lanturn') { writeFileSync(target, readFileSync(source)); return }
+  const count = Number(run('identify', ['-format', '%n\n', source]).toString().split(/\s+/)[0])
+  if (!Number.isInteger(count) || count < 2) throw new Error(`GIF de Lanturn sin animación: ${source}`)
+  const frames = Array.from({ length: Math.ceil(count / 2) }, (_, i) => i * 2).join(',')
+  run('convert', [source, '-coalesce', '-delete', frames, '-set', 'delay', '10', '-loop', '0', '-layers', 'OptimizeTransparency', target])
 }
 
 function hasValidImage(relativePath, expectedType) {

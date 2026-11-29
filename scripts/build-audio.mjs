@@ -99,7 +99,7 @@ function downloadVideoAudio(item) {
 }
 
 /** `input` es una ruta, o `pipe:0` con los bytes en `stdin`. */
-function encode(input, target, args, filter, stdin) {
+export function encode(input, target, args, filter, stdin) {
   mkdirSync(dirname(target), { recursive: true })
   const ffmpegArgs = ['-v', 'error', '-y', '-i', input, ...(filter ? ['-af', filter] : []), ...args, target]
   execFileSync('ffmpeg', ffmpegArgs, { input: stdin })

@@ -58,7 +58,9 @@
     "gen:arbol-contrast": "node scripts/contrast-arbol-texts.mjs",
     "gen:arbol-raw": "node scripts/import-arbol.mjs --raw",
     "gen:arbol": "node scripts/import-arbol.mjs",
-    "gen:arbol-player-sets": "node scripts/build-arbol-player-sets.mjs"
+    "gen:arbol-player-sets": "node scripts/build-arbol-player-sets.mjs",
+    "gen:arbol-sprites": "node scripts/fetch-arbol-sprites.mjs",
+    "gen:arbol-cries": "node scripts/fetch-arbol-cries.mjs"
   },
   "dependencies": {
     "@pkmn/sim": "0.10.11",
