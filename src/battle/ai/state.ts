@@ -24,6 +24,8 @@ export type AiState = {
   generation?: BattleGeneration
   turn: number
   weather: string | null
+  /** Terreno activo (Gen 7: `electricterrain`, `psychicterrain`…); ausente en Gen 3 y 5. */
+  terrain?: string | null
   self: { pokemon: AiMon[]; trapped: boolean; mustSwitch: boolean }
   foe: { pokemon: AiMon[]; hazards?: FoeHazards }
 }
@@ -90,9 +92,10 @@ export function buildAiState(battle: Battle): AiState {
   const activeRequestMoves = request?.active?.[0]?.moves
 
   return {
-    generation: battle.gen === 3 ? 3 : 5,
+    generation: battle.gen === 3 ? 3 : battle.gen === 7 ? 7 : 5,
     turn: battle.turn,
     weather: battle.field.weather || null,
+    ...(battle.gen === 7 ? { terrain: battle.field.terrain || null } : {}),
     self: {
       pokemon: selfSide.pokemon.map((pokemon, index) => toAiMon(pokemon, index === 0 ? activeRequestMoves : undefined)),
       trapped: !!request?.active?.[0]?.trapped,

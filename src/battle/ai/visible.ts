@@ -1,4 +1,5 @@
 import { Dex, type Battle, type Pokemon } from '@pkmn/sim'
+import type { BattleGeneration } from '../protocol'
 import { buildAiState, type AiMon, type AiState } from './state'
 
 /**
@@ -17,7 +18,7 @@ export const BASIC_ATTACKS: Readonly<Record<string, string>> = {
 }
 
 /** De los movimientos posibles, el ataque más fuerte (potencia por precisión) de cada tipo que no se le haya visto ya. */
-function predicted(pool: readonly string[], known: readonly string[], generation: 3 | 5): string[] {
+function predicted(pool: readonly string[], known: readonly string[], generation: BattleGeneration): string[] {
   const dex = Dex.forGen(generation)
   const knownTypes = new Set(known.map((id) => dex.moves.get(id).type))
   const best = new Map<string, { id: string; power: number }>()
@@ -30,7 +31,7 @@ function predicted(pool: readonly string[], known: readonly string[], generation
   return [...best.values()].map((entry) => entry.id)
 }
 
-function visibleMon(mon: AiMon, pokemon: Pokemon, pool: readonly string[] | undefined, generation: 3 | 5): AiMon {
+function visibleMon(mon: AiMon, pokemon: Pokemon, pool: readonly string[] | undefined, generation: BattleGeneration): AiMon {
   const used: string[] = pokemon.moveSlots.filter((slot) => slot.used).map((slot) => slot.id)
   const seenMoves = mon.moves.filter((move) => used.includes(move.id.replace(/^hiddenpower.+/, 'hiddenpower')))
   const guesses = used.length >= 4 ? [] : pool

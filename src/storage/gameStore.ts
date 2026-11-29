@@ -4,7 +4,13 @@ import type { AiKind, EndReason, EngineEnd } from '../battle/protocol'
 export type BattleMode = 'official' | 'practice'
 
 /** Decisión del jugador en un combate oficial, en el orden en que se tomó (la elección del inicial va en `battle.leadIndex`). */
-export type Decision = { type: 'move' | 'switch'; slot: number } | { type: 'forfeit' }
+/** `mega` y `zmove` solo aparecen (a `true`) en los combates de Gen 7: las decisiones del PWT se guardan igual que antes. */
+export type Decision = { type: 'move' | 'switch'; slot: number; mega?: true; zmove?: true } | { type: 'forfeit' }
+
+/** La decisión que se guarda y se reenvía para una elección, sin perder la megaevolución ni el movimiento Z. */
+export function decisionOf(choice: { type: 'move' | 'switch'; slot: number; mega?: boolean; zmove?: boolean }): Decision {
+  return { type: choice.type, slot: choice.slot, ...(choice.mega ? { mega: true as const } : {}), ...(choice.zmove ? { zmove: true as const } : {}) }
+}
 
 /** Estado del combate tras la decisión número `decisions`: sirve para comprobar que la reproducción llega al mismo sitio. */
 export type Checkpoint = { decisions: number; turn: number; playerRemaining: number; rivalRemaining: number }

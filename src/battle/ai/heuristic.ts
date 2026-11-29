@@ -42,7 +42,7 @@ const STATUS_IMMUNE_ABILITIES: Record<StatusId, readonly string[]> = {
 type Candidate = { slot: number; move: AiMon['moves'][number]; info: MoveInfo }
 type AttackOption = Candidate & { min: number; max: number; expected: number }
 
-const asDamageSide = (mon: AiMon): DamageSide => ({
+export const asDamageSide = (mon: AiMon): DamageSide => ({
   set: mon.set,
   hp: mon.hp,
   boosts: mon.boosts,
@@ -114,17 +114,22 @@ function livingBench(state: AiState): { mon: AiMon; slot: number }[] {
 function chooseSuccessor(state: AiState, rng: Prng): Choice {
   const bench = livingBench(state)
   if (bench.length === 0) return { type: 'switch', slot: 2 }
-  const field = { weather: state.weather, generation: state.generation }
+  const field = { weather: state.weather, generation: state.generation, terrain: state.terrain }
   const foe = activeFoe(state)
   const best = bestBy(bench, ({ mon }) => matchupScore(mon, foe, field), rng)
   return { type: 'switch', slot: best.slot }
 }
 
-function canInflict(status: StatusId, move: MoveInfo, foe: AiMon, generation: BattleGeneration | undefined): boolean {
+export function canInflict(status: StatusId, move: MoveInfo, foe: AiMon, generation: BattleGeneration | undefined): boolean {
   if (foe.status !== null || foe.fainted) return false
   if (foe.hp < foe.maxHp * MIN_FOE_HP_FRACTION_FOR_STATUS) return false
   if (STATUS_IMMUNE_ABILITIES[status].includes(foe.set.ability)) return false
-  if (speciesTypes(foe.set.species, generation).some((type) => STATUS_IMMUNE_TYPES[status].includes(type))) return false
+  const foeTypes = speciesTypes(foe.set.species, generation)
+  if (foeTypes.some((type) => STATUS_IMMUNE_TYPES[status].includes(type))) return false
+  // Desde la 6.ª gen.: los Eléctrico no se paralizan y los Planta ignoran los polvos (Somnífero, Paralizador…). Solo en Gen 7: en el
+  // PWT (Gen 5) la heurística sigue igual (DEC-98).
+  if (generation === 7 && status === 'par' && foeTypes.includes('Electric')) return false
+  if (generation === 7 && move.powder && foeTypes.includes('Grass')) return false
   return move.ignoresImmunity || typeMultiplier(move.type, foe.set.species, generation) > 0
 }
 
@@ -169,7 +174,7 @@ function nonDamageMoveApplies(info: MoveInfo, state: AiState, me: AiMon, foe: Ai
 
 // Regla 4: cambiar ante clara desventaja.
 function chooseEscape(state: AiState, me: AiMon, foe: AiMon, rng: Prng): Choice | null {
-  const field = { weather: state.weather, generation: state.generation }
+  const field = { weather: state.weather, generation: state.generation, terrain: state.terrain }
   const threats = foe.moves.filter((move) => {
     if (moveInfo(move.id, field.generation).kind !== 'attack') return false
     return damageOrZero(asDamageSide(foe), asDamageSide(me), move.id, field).max >= me.hp
@@ -199,7 +204,7 @@ export function chooseRivalAction(state: AiState, rng: Prng): Choice {
 
   const me = state.self.pokemon[0]
   const foe = activeFoe(state)
-  const field = { weather: state.weather, generation: state.generation }
+  const field = { weather: state.weather, generation: state.generation, terrain: state.terrain }
 
   const usable: Candidate[] = me.moves
     .map((move, index) => ({ slot: index + 1, move, info: moveInfo(move.id, field.generation) }))

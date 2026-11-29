@@ -612,6 +612,10 @@ export const es = {
     fieldEffectEnded: (effect: string) => `¡El efecto de ${effect} sobre el campo ha terminado!`,
     transformed: (mon: string, target: string) => `¡${mon} se ha transformado en ${target}!`,
     formChanged: (mon: string) => `¡${mon} ha cambiado de forma!`,
+    // Gen 7 (Daily Battle Tree). Textos provisionales: falta contrastarlos con capturas de USUM en español (ARBOL-BATALLA.md, K1).
+    megaEvolved: (mon: string, mega: string) => `¡${mon} ha megaevolucionado en ${mega}!`,
+    zPower: (mon: string) => `¡${mon} se rodea de Poder Z!`,
+    zBroken: (mon: string) => `¡${mon} no ha podido protegerse del todo!`,
 
     damageSources: DAMAGE_SOURCES,
     damageFromItem: (mon: string, item: string) => `¡${mon} ha perdido PS por ${item}!`,

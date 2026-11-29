@@ -21,7 +21,7 @@ describe('X3: contraste independiente con WikiDex', () => {
     expect(report.names.types.match).toBe(18)
     expect(report.names.items.entries.find((entry: { id: string }) => entry.id === 'pokeball').status).toBe('match')
     expect(report.descriptionPolicy).toContain('retain USUM/SM primary text')
-  })
+  }, 120_000)
 
   it('verifica el volcado original por hash y líneas UTF-16LE y rechaza un índice de objeto incorrecto', () => {
     const lines = ['Text File : 40', '~~~~~~~~~~~~~~~', ...Array.from({ length: 234 }, () => '')]

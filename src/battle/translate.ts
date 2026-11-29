@@ -31,7 +31,7 @@ const SILENT_TYPES = new Set([
   '', 'upkeep', 't:', 'player', 'teamsize', 'gametype', 'gen', 'tier', 'start', 'rule', 'clearpoke', 'poke', 'teampreview',
   'request', 'rated', 'inactive', 'inactiveoff', 'split', 'raw', 'debug', 'html', 'uhtml', 'uhtmlchange', 'error',
   '-message', '-hint', '-anim', '-sethp', 'swap', 'replace', '-fieldactivate', '-center', '-combine',
-  '-waiting', '-nothing', '-endability', '-burst', '-primal', '-mega', '-zpower', '-zbroken', 'c', 'c:', 'chat', 'j', 'l', 'n',
+  '-waiting', '-nothing', '-endability', '-burst', '-primal', 'c', 'c:', 'chat', 'j', 'l', 'n',
 ])
 
 
@@ -371,7 +371,19 @@ function translateKnownLine(f: Fields, ctx: TranslateContext): string | null | u
     }
     case '-formechange':
     case 'detailschange':
+      // La megaevolución llega como `detailschange` a «Charizard-Mega-X» seguido de `-mega`: el mensaje lo da `-mega`.
+      if (f.type === 'detailschange' && /-Mega\b/.test(f.args[1] ?? '')) return null
       return log.formChanged(monText(ctx, first))
+    case '-mega': {
+      // `-mega|POKÉMON|Especie base|Megapiedra`: la letra de las megas dobles (Charizard, Mewtwo) sale de la piedra («Charizardite X»).
+      const base = speciesName(ctx, f.args[1] ?? '')
+      const letter = / ([XY])$/.exec(f.args[2] ?? '')?.[1]
+      return log.megaEvolved(monText(ctx, first), `Mega-${base}${letter ? ` ${letter}` : ''}`)
+    }
+    case '-zpower':
+      return log.zPower(monText(ctx, first))
+    case '-zbroken':
+      return log.zBroken(monText(ctx, first))
     default:
       return undefined
   }

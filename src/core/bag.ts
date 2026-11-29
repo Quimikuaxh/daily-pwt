@@ -157,13 +157,13 @@ function rosterOfGlobalCycle(schedule: readonly RosterScheduleEntry[], globalCyc
   return schedule[entryIndex].trainerIds
 }
 
-function cycleOrder(schedule: readonly RosterScheduleEntry[], globalCycle: number, opening: readonly string[], traits?: TrainerTraits): string[] {
+function cycleOrder(schedule: readonly RosterScheduleEntry[], globalCycle: number, opening: readonly string[], traits?: TrainerTraits, seedPrefix = BAG_SEED_PREFIX): string[] {
   let byOpening = orderCache.get(schedule)
   if (!byOpening) {
     byOpening = new Map()
     orderCache.set(schedule, byOpening)
   }
-  const openingKey = `${opening.join(',')}|${traitsKey(traits)}`
+  const openingKey = `${seedPrefix}|${opening.join(',')}|${traitsKey(traits)}`
   let cache = byOpening.get(openingKey)
   if (!cache) {
     cache = new Map()
@@ -171,7 +171,7 @@ function cycleOrder(schedule: readonly RosterScheduleEntry[], globalCycle: numbe
   }
   for (let cycle = 0; cycle <= globalCycle; cycle++) {
     if (cache.has(cycle)) continue
-    const order = new Prng(BAG_SEED_PREFIX + cycle).shuffle([...rosterOfGlobalCycle(schedule, cycle)].sort())
+    const order = new Prng(seedPrefix + cycle).shuffle([...rosterOfGlobalCycle(schedule, cycle)].sort())
     if (cycle === 0) applyOpening(order, opening)
     const previous = cycle > 0 ? cache.get(cycle - 1)! : undefined
     if (previous && order.length > 1 && order[0] === previous[previous.length - 1]) {
@@ -186,11 +186,11 @@ function cycleOrder(schedule: readonly RosterScheduleEntry[], globalCycle: numbe
 
 /**
  * Id del entrenador del día `dayIndex` (bolsa barajada, DEC-03), con la apertura del lanzamiento en el primer ciclo y, con `traits`, el
- * reparto de campeones, regiones y hermanos (DEC-62). Los días negativos
+ * reparto de campeones, regiones y hermanos (DEC-62). `seedPrefix` separa la bolsa de otro modo (Daily Battle Tree). Los días negativos
  * cuentan como el día 0.
  */
-export function rivalForDay(dayIndex: number, schedule: readonly RosterScheduleEntry[], opening: readonly string[] = [], traits?: TrainerTraits): string {
+export function rivalForDay(dayIndex: number, schedule: readonly RosterScheduleEntry[], opening: readonly string[] = [], traits?: TrainerTraits, seedPrefix?: string): string {
   validateSchedule(schedule)
   const { positionInCycle, globalCycle } = locate(Math.max(0, dayIndex), schedule)
-  return cycleOrder(schedule, globalCycle, opening, traits)[positionInCycle]
+  return cycleOrder(schedule, globalCycle, opening, traits, seedPrefix)[positionInCycle]
 }

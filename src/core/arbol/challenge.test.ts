@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest'
+import { join } from 'node:path'
+import { Dex } from '@pkmn/dex'
+import { Generations } from '@pkmn/data'
+import { arbolChallengeFor, arbolItemKind, getArbolChallenge } from './challenge'
+import { loadArbolData } from '../../data/arbolData'
+import { ARBOL_LAUNCH_DATE } from '../launch'
+import { addDays, range } from '../../test-utils/dates'
+import rules from './arbol-rules.json'
+
+// K2 (docs/ARBOL-BATALLA.md §1 y §2.1): reto del Daily Battle Tree con los datos reales del modo.
+const data = loadArbolData()
+const gen7 = new Generations(Dex).get(7)
+const base = (id: string) => data.dex.species[id]?.baseSpecies ?? id
+const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
+const challenges = days(42).map((date) => getArbolChallenge(date, data))
+
+describe('reto del Daily Battle Tree', () => {
+  it('es determinista y depende de la fecha', () => {
+    expect(getArbolChallenge(ARBOL_LAUNCH_DATE, data)).toEqual(getArbolChallenge(ARBOL_LAUNCH_DATE, data))
+    expect(challenges[0].number).toBe(1)
+    expect(challenges[41].number).toBe(42)
+  })
+
+  it('la bolsa saca a los 14 rivales en cada ciclo de 14 días y no junta a las dos Leyendas', () => {
+    for (let cycle = 0; cycle < 3; cycle++) {
+      const ids = challenges.slice(cycle * 14, cycle * 14 + 14).map((c) => c.trainer.id)
+      expect(new Set(ids)).toEqual(new Set(rules.trainerIds))
+    }
+    const order = challenges.map((c) => c.trainer.category)
+    order.forEach((category, i) => { if (category === 'legend') expect(order[i + 1]).not.toBe('legend') })
+  })
+
+  it.each(rules.trainerIds)('equipo rival de %s: seis especies distintas de su pool, con sus EV, naturaleza e IV', (trainerId) => {
+    const trainer = data.trainers.find((t) => t.id === trainerId)!
+    for (const date of days(5)) {
+      const challenge = arbolChallengeFor(date, trainerId, data)
+      expect(challenge.rivalTeam).toHaveLength(6)
+      expect(new Set(challenge.rivalTeam.map((set) => base(set.species))).size).toBe(6)
+      challenge.rivalSetIds.forEach((id, i) => {
+        const source = trainer.pool.find((set) => set.id === id)!
+        const resolved = challenge.rivalTeam[i]
+        expect(resolved.species).toBe(source.species)
+        expect(resolved.evs).toEqual(source.evs)
+        expect(resolved.nature).toBe(source.nature)
+        expect(source.abilities).toContain(resolved.ability)
+        expect(Object.values(resolved.ivs)).toEqual(Array(6).fill(trainer.category === 'legend' ? 30 : 25))
+      })
+    }
+  })
+
+  it('las especies añadidas pueden salir (Pikachu de Rojo, que solo tiene seis)', () => {
+    const rojo = arbolChallengeFor(ARBOL_LAUNCH_DATE, 'rojo', data)
+    expect(rojo.rivalTeam.map((set) => set.species)).toContain('pikachu')
+  })
+
+  it('equipo del jugador: reglas del PWT, entrenamiento del set y como mucho una megapiedra y un cristal Z', () => {
+    const playerById = new Map(data.playerSets.map((set) => [set.id, set]))
+    for (const challenge of challenges) {
+      const team = challenge.playerTeam
+      expect(team).toHaveLength(6)
+      expect(new Set(team.map((set) => base(set.species))).size).toBe(6)
+      expect(new Set(team.map((set) => set.item)).size).toBe(6)
+      expect(team.filter((set) => arbolItemKind(set.item) === 'megaStone').length).toBeLessThanOrEqual(1)
+      expect(team.filter((set) => arbolItemKind(set.item) === 'zCrystal').length).toBeLessThanOrEqual(1)
+      for (const member of team) {
+        expect(data.dex.species[member.species].nfe).toBe(false)
+        expect(rules.forbiddenSpecies).not.toContain(base(member.species))
+        expect(member.ivs).toEqual(challenge.rivalTeam[0].ivs)
+        // Puede haber dos sets iguales salvo en los EV: vale cualquiera que coincida en todo.
+        const source = [...playerById.values()].find((set) => set.species === member.species && set.item === member.item && set.moves.join() === member.moves.join()
+          && set.nature === member.nature && JSON.stringify(set.evs) === JSON.stringify(member.evs) && set.abilities.includes(member.ability))!
+        expect(source).toBeDefined()
+        expect(source.tags).not.toContain('quality:no-synergy')
+        expect(source.tags).not.toContain(`source:tree-${challenge.trainer.id}`)
+        expect(member.nameEs).toBe(data.names.species[member.species])
+      }
+    }
+  })
+
+  it('casi nunca relaja reglas (y nunca la de especie, objeto o tipos)', () => {
+    const relaxed = challenges.filter((c) => c.meta.relaxedRules.length > 0)
+    expect(relaxed.length).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('clase de objeto del Árbol', () => {
+  it('reconoce exactamente las megapiedras y los cristales Z de Gen 7', () => {
+    for (const item of gen7.items) {
+      const expected = item.megaStone ? 'megaStone' : item.zMove ? 'zCrystal' : null
+      expect(arbolItemKind(item.id), item.id).toBe(expected)
+    }
+  })
+})
+
+describe('snapshot del Daily Battle Tree', () => {
+  it('coincide con la referencia revisada', async () => {
+    const reference = Object.fromEntries(days(14).map((date) => [date, getArbolChallenge(date, data)]))
+    await expect(JSON.stringify(reference, null, 2)).toMatchFileSnapshot(join(import.meta.dirname, '..', '__snapshots__', 'arbol.reference.json'))
+  })
+})

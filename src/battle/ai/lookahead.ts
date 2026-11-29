@@ -168,7 +168,7 @@ export function chooseLookaheadAction(
   const me = state.self.pokemon[0]
   const foe = state.foe.pokemon.find((mon) => !mon.fainted) ?? state.foe.pokemon[0]
   if (!foe) return base
-  const field: DamageField = { weather: state.weather, generation: state.generation }
+  const field: DamageField = { weather: state.weather, generation: state.generation, terrain: state.terrain }
   const bench = state.self.trapped ? [] : state.self.pokemon.map((mon, index) => ({ mon, slot: index + 1 })).filter(({ mon }, index) => index > 0 && !mon.fainted)
   const isStuck = bench.length > 0 && stuck(me, foe, state.danger, field)
   const responses: (string | null)[] = attacksOf(foe, field).map((move) => move.id)

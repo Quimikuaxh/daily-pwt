@@ -8,13 +8,14 @@ import { aiSeed, chooseRivalAction } from './ai/heuristic'
 import { chooseLookaheadAction } from './ai/lookahead'
 import { buildVisibleAiState } from './ai/visible'
 import { chooseTrivialAction } from './ai/trivial'
+import { withGen7Gimmicks } from './ai/gimmicks'
 import { evaluateEnd, forfeitBattle } from './end'
-import type { BattleRequest, BattleSet, Choice, EngineBattleView, EngineEnd, EngineInit, EngineUpdate, MonView } from './protocol'
+import type { BattleGeneration, BattleRequest, BattleSet, Choice, EngineBattleView, EngineEnd, EngineInit, EngineUpdate, MonView } from './protocol'
 import { hpPercentOf } from './viewReducer'
 import { boostsFrom, effectsFrom, emptyActive, FIELD_EFFECTS, MON_EFFECTS, SIDE_EFFECTS, type ActiveState, type FieldState } from './fieldState'
 
 // Formato de depuración sin Team Preview (DEC-09). Reglas ausentes a propósito: sin cláusula de sueño, de KO en un golpe, de especie ni de objeto.
-const BATTLE_FORMAT = { 3: 'gen3customgame', 5: 'gen5customgame@@@!teampreview' }
+const BATTLE_FORMAT = { 3: 'gen3customgame', 5: 'gen5customgame@@@!teampreview', 7: 'gen7customgame@@@!teampreview' }
 const PLAYER_NAME = 'Jugador'
 const RIVAL_NAME = 'Rival'
 const PLAYER_VIEWER_CHANNEL = 1
@@ -68,8 +69,12 @@ function describeChoice(choice: Choice): string {
   if ((choice.type !== 'move' && choice.type !== 'switch') || !Number.isInteger(choice.slot) || choice.slot < 1) {
     throw new Error('La elección no es válida: indica un movimiento o un cambio y una posición a partir de 1.')
   }
-  return `${choice.type} ${choice.slot}`
+  if ((choice.mega || choice.zmove) && choice.type !== 'move') throw new Error('La megaevolución y el movimiento Z solo acompañan a un movimiento.')
+  return `${choice.type} ${choice.slot}${choice.mega ? ' mega' : ''}${choice.zmove ? ' zmove' : ''}`
 }
+
+/** Generación del combate a partir de la del simulador (3, 5 o 7). */
+const generationOf = (battle: Battle): BattleGeneration => (battle.gen === 3 ? 3 : battle.gen === 7 ? 7 : 5)
 
 /**
  * Gen 3 (campaña de Hoenn): los PP de la generación, sin Más PP. El simulador pone siempre 3 a cada movimiento (LÁTIGO salía con 48 en
@@ -207,6 +212,7 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
       // Ilusión: el registro del simulador ya llega con el disfraz; la vista lo dice para que el combate no pinte al real.
       const disguise = !fainted && pokemon.isActive && pokemon.illusion ? roster.indexOf(pokemon.illusion) : -1
       if (disguise >= 0 && disguise !== index) view.illusion = disguise
+      if (battle.gen === 7 && pokemon.species.id !== toId(view.species)) view.forme = pokemon.species.id
       return view
     })
     return { remaining: team.filter((mon) => !mon.fainted).length, active: roster.indexOf(side.active[0]), team }
@@ -238,6 +244,7 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
       weather: battle.field.weather || null,
       weatherTurns: battle.field.weather ? battle.field.weatherState.duration || null : null,
       field: fieldState(),
+      ...(battle.gen === 7 ? { terrain: battle.field.terrain || null, terrainTurns: battle.field.terrain ? battle.field.terrainState.duration || null : null } : {}),
       player: sideView(playerSide, playerRoster, playerSpecies, true),
       rival: sideView(rivalSide, rivalRoster, rivalSpecies, false),
     }
@@ -292,7 +299,7 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
 
   function makeRivalChoice(): void {
     const request = rivalSide.activeRequest as BattleRequest
-    const generation = battle.gen === 3 ? 3 : 5
+    const generation = generationOf(battle)
     const canAttack = (id: string) => moveInfo(id, generation).category !== 'Status'
     const active = request.active?.[0]
     const substitute = init.substituteAi !== 'legacy' && Boolean(playerSide.active[0]?.volatiles.substitute)
@@ -319,6 +326,7 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
       }
       choice = init.ai === 'lookahead' ? chooseLookaheadAction(state, aiRng, init.lookaheadVersion === undefined) : chooseRivalAction(state, aiRng)
     }
+    if (battle.gen === 7 && reserve < 0) choice = withGen7Gimmicks(choice, request, buildAiState(battle))
     // Una decisión de la IA que el sim rechaza no puede dejar la partida colgada: se deja que el sim elija.
     if (!rivalSide.choose(describeChoice(choice))) rivalSide.autoChoose()
   }

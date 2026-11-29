@@ -32,13 +32,33 @@ const ZERO_STATS = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
 /** Clave de «misma especie» (RF-12): con `distinctBaseSpecies` (RF-12b), las formas cuentan como su especie base. */
 type SpeciesKey = (speciesId: string) => string
 
-function pickDistinctSets(shuffled: readonly PokemonSet[], speciesKey: SpeciesKey): PokemonSet[] {
+/**
+ * Tope de objetos de una clase por equipo (Daily Battle Tree: una megapiedra y un cristal Z, porque solo se usa uno de cada por combate).
+ * `kind` da la clase de un objeto o `null` si no tiene tope.
+ */
+export type ItemLimits = { kind: (itemId: string) => string | null; max: Readonly<Record<string, number>> }
+
+function withinItemLimits(team: readonly PokemonSet[], limits: ItemLimits | undefined): boolean {
+  if (!limits) return true
+  const counts = new Map<string, number>()
+  for (const set of team) {
+    const kind = limits.kind(set.item)
+    if (kind === null) continue
+    const count = (counts.get(kind) ?? 0) + 1
+    if (count > (limits.max[kind] ?? Infinity)) return false
+    counts.set(kind, count)
+  }
+  return true
+}
+
+function pickDistinctSets(shuffled: readonly PokemonSet[], speciesKey: SpeciesKey, limits?: ItemLimits): PokemonSet[] {
   const chosen: PokemonSet[] = []
   const species = new Set<string>()
   const items = new Set<string>()
   for (const set of shuffled) {
     const key = speciesKey(set.species)
     if (species.has(key) || items.has(set.item)) continue
+    if (limits && !withinItemLimits([...chosen, set], limits)) continue
     chosen.push(set)
     species.add(key)
     items.add(set.item)
@@ -74,7 +94,7 @@ function hasSuperEffectiveMove(team: readonly PokemonSet[], rivalTeam: readonly 
   )
 }
 
-function resolvePlayerSet(set: PokemonSet, dex: DexData, rng: Prng, ivs: StatsTable): ResolvedSet {
+function resolvePlayerSet(set: PokemonSet, dex: DexData, rng: Prng, ivs: StatsTable, keepTraining = false): ResolvedSet {
   const resolved: ResolvedSet = {
     species: set.species,
     // Nombre del dex como provisional; getDailyChallenge lo sustituye por el nombre en español.
@@ -85,7 +105,7 @@ function resolvePlayerSet(set: PokemonSet, dex: DexData, rng: Prng, ivs: StatsTa
     moves: [...set.moves] as ResolvedSet['moves'],
     nature: set.nature ?? NEUTRAL_NATURE,
     ivs: { ...ivs },
-    evs: { ...ZERO_STATS },
+    evs: keepTraining ? { ...ZERO_STATS, ...set.evs } : { ...ZERO_STATS },
   }
   if (set.gender) resolved.gender = set.gender
   return resolved
@@ -97,7 +117,16 @@ export type PlayerTeamResult = { team: ResolvedSet[]; attempts: number; relaxed:
  * Reglas del equipo según la fecha (`TEAM_RULES_2_FROM`, `BST_WINDOW_2_FROM`): `distinctBaseSpecies`, RF-12b (antes, solo id distinto), y
  * `bstWindow`, la ventana de RF-13d (`null`: RF-13b, ≥ 3060).
  */
-export type PlayerTeamOptions = { distinctBaseSpecies: boolean; bstWindow: BstWindow | null; repairOutOfRange?: boolean }
+export type PlayerTeamOptions = {
+  distinctBaseSpecies: boolean
+  bstWindow: BstWindow | null
+  repairOutOfRange?: boolean
+  /** Especies prohibidas; por defecto, las del PWT (`pwt-rules.json`). */
+  isForbidden?: (speciesId: string) => boolean
+  /** Conserva los EV del set (el Árbol los publica; PRD §0, «Daily Battle Tree»). Por defecto, EV 0 como en el PWT. */
+  keepTraining?: boolean
+  itemLimits?: ItemLimits
+}
 export const TEAM_RULES_1: PlayerTeamOptions = { distinctBaseSpecies: false, bstWindow: null }
 export const TEAM_RULES_2: PlayerTeamOptions = { distinctBaseSpecies: true, bstWindow: BST_WINDOW_1 }
 export const TEAM_RULES_3: PlayerTeamOptions = { distinctBaseSpecies: true, bstWindow: BST_WINDOW_2, repairOutOfRange: true }
@@ -121,6 +150,7 @@ function repairBst(
   range: BstRange,
   speciesKey: SpeciesKey,
   dex: DexData,
+  limits?: ItemLimits,
 ): PokemonSet[] | undefined {
   for (let index = 0; index < team.length; index++) {
     const rest = team.filter((_, position) => position !== index)
@@ -132,6 +162,7 @@ function repairBst(
       if (distanceToRange(subtotal + baseStatTotalOf([candidate], dex), range) !== 0) continue
       const repaired = [...team]
       repaired[index] = candidate
+      if (!withinItemLimits(repaired, limits)) continue
       if (distinctTypeCount(repaired, dex) >= MIN_DISTINCT_TYPES && maxPokemonSharingAType(repaired, dex) <= MAX_POKEMON_PER_TYPE) return repaired
     }
   }
@@ -153,9 +184,10 @@ export function buildPlayerTeam(
   options: PlayerTeamOptions = TEAM_RULES_3,
 ): PlayerTeamResult {
   const speciesKey: SpeciesKey = options.distinctBaseSpecies ? (speciesId) => dex.species[speciesId]?.baseSpecies ?? speciesId : (speciesId) => speciesId
+  const forbidden = options.isForbidden ?? isForbiddenSpecies
   const candidates = pool.filter((set) => {
     const species = dex.species[set.species]
-    return species && !species.nfe && !isForbiddenSpecies(set.species)
+    return species && !species.nfe && !forbidden(set.species)
   })
 
   const distinctSpecies = new Set(candidates.map((set) => speciesKey(set.species))).size
@@ -168,6 +200,7 @@ export function buildPlayerTeam(
 
   const playerIvs = rivalTeam[0]?.ivs
   if (!playerIvs) throw new DataError('El rival no tiene equipo: no se pueden fijar los IV del jugador.')
+  const resolve = (set: PokemonSet) => resolvePlayerSet(set, dex, rng, playerIvs, options.keepTraining)
 
   const range = bstRange(rivalTeam, dex, options.bstWindow)
   // Primer equipo que cumple todo salvo RF-14, y el que cumple solo las reglas no relajables con la suma fuera del rango: el primero con
@@ -176,11 +209,11 @@ export function buildPlayerTeam(
   let outsideRange: { team: PokemonSet[]; distance: number } | undefined
   for (let attempt = 1; attempt <= MAX_TEAM_ATTEMPTS; attempt++) {
     const shuffled = rng.shuffle(candidates)
-    const team = pickDistinctSets(shuffled, speciesKey)
+    const team = pickDistinctSets(shuffled, speciesKey, options.itemLimits)
     if (options.repairOutOfRange && attempt === TEAM_REPAIR_ATTEMPT && outsideRange && !withoutRf14) {
-      const repaired = repairBst(outsideRange.team, shuffled, range, speciesKey, dex)
+      const repaired = repairBst(outsideRange.team, shuffled, range, speciesKey, dex, options.itemLimits)
       if (repaired && hasSuperEffectiveMove(repaired, rivalTeam, dex)) {
-        return { team: repaired.map((set) => resolvePlayerSet(set, dex, rng, playerIvs)), attempts: attempt, relaxed: [] }
+        return { team: repaired.map(resolve), attempts: attempt, relaxed: [] }
       }
       withoutRf14 = repaired
     }
@@ -192,17 +225,17 @@ export function buildPlayerTeam(
       continue
     }
     if (hasSuperEffectiveMove(team, rivalTeam, dex)) {
-      return { team: team.map((set) => resolvePlayerSet(set, dex, rng, playerIvs)), attempts: attempt, relaxed: [] }
+      return { team: team.map(resolve), attempts: attempt, relaxed: [] }
     }
     withoutRf14 ??= team
   }
 
   if (withoutRf14) {
-    return { team: withoutRf14.map((set) => resolvePlayerSet(set, dex, rng, playerIvs)), attempts: MAX_TEAM_ATTEMPTS, relaxed: ['RF-14'] }
+    return { team: withoutRf14.map(resolve), attempts: MAX_TEAM_ATTEMPTS, relaxed: ['RF-14'] }
   }
   if (outsideRange) {
     const relaxed = hasSuperEffectiveMove(outsideRange.team, rivalTeam, dex) ? [range.rule] : ['RF-14', range.rule]
-    return { team: outsideRange.team.map((set) => resolvePlayerSet(set, dex, rng, playerIvs)), attempts: MAX_TEAM_ATTEMPTS, relaxed }
+    return { team: outsideRange.team.map(resolve), attempts: MAX_TEAM_ATTEMPTS, relaxed }
   }
   throw new DataError(
     `No se pudo formar un equipo del jugador válido en ${MAX_TEAM_ATTEMPTS} intentos: revisa el pool (mínimo ${MIN_DISTINCT_TYPES} tipos distintos y como máximo ${MAX_POKEMON_PER_TYPE} Pokémon de un mismo tipo).`,

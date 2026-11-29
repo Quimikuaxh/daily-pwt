@@ -1,11 +1,15 @@
 import type { ResolvedSet } from '../core/types'
 
-export type Choice = { type: 'move' | 'switch'; slot: number }
+/**
+ * `mega` y `zmove` (Gen 7, Daily Battle Tree): megaevoluciona antes de atacar o usa el movimiento Z del movimiento elegido. Solo valen con
+ * `type: 'move'` y cuando la petición lo permite (`canMegaEvo`, `canZMove`).
+ */
+export type Choice = { type: 'move' | 'switch'; slot: number; mega?: boolean; zmove?: boolean }
 
 /** `lookahead`: solo el Alto Mando y el campeón de la Nuzlocke de Hoenn (mira un turno por delante con lo que ha visto); el diario usa `heuristic`. */
 export type AiKind = 'heuristic' | 'trivial' | 'lookahead'
 
-export type BattleGeneration = 3 | 5
+export type BattleGeneration = 3 | 5 | 7
 
 /** Un set de combate, con nivel de 1 a 100, de uno a cuatro movimientos y `''` cuando no lleva objeto. */
 export type BattleSet = Omit<ResolvedSet, 'level' | 'moves'> & {
@@ -58,7 +62,15 @@ export type RequestPokemon = {
 /** Petición del simulador al jugador (DEC-11): la UI lee de aquí las restricciones, no las reimplementa. */
 export type BattleRequest = {
   rqid?: number
-  active?: { moves: RequestMove[]; trapped?: boolean; maybeTrapped?: boolean }[]
+  active?: {
+    moves: RequestMove[]
+    trapped?: boolean
+    maybeTrapped?: boolean
+    /** Gen 7: puede megaevolucionar este turno. */
+    canMegaEvo?: boolean
+    /** Gen 7: por posición de movimiento, el movimiento Z que daría (`null` si ese no tiene). */
+    canZMove?: ({ move: string; target: string } | null)[]
+  }[]
   forceSwitch?: boolean[]
   wait?: boolean
   side: { name: string; id: string; pokemon: RequestPokemon[] }
@@ -90,6 +102,11 @@ export type MonView = {
    * sprite, nombre y género (Jose, 17/11/2026, en los dos bandos); los PS, el nivel, los menús y Datos son los del Pokémon real.
    */
   illusion?: number
+  /**
+   * Forma en combate cuando no es la de su set (id: `charizardmegax` tras megaevolucionar, `mimikyubusted`…). Solo la traen los combates
+   * de Gen 7; el sprite y los tipos que se muestran salen de aquí.
+   */
+  forme?: string
 }
 
 import type { FieldState } from './fieldState'
@@ -102,6 +119,9 @@ export type BattleView = {
   weather: string | null
   /** Turnos que le quedan al clima; `null` si es permanente (habilidad, 5.ª gen.) o no se sabe aún (llega con la instantánea). */
   weatherTurns?: number | null
+  /** Gen 7: terreno activo (`electricterrain`…) y turnos que le quedan; ausente en Gen 3 y 5. */
+  terrain?: string | null
+  terrainTurns?: number | null
   /** Pantalla «Estado» (RF-44b): efectos del campo, de cada lado y de los dos Pokémon en combate. Las repeticiones antiguas no lo traen. */
   field?: FieldState
   player: SideView

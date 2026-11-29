@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { BattleClient, ClientMessage } from '../battle/client'
 import type { BattleRequest, BattleView, Choice, EngineBattleView, EngineEnd, EngineInit } from '../battle/protocol'
-import type { Checkpoint, Decision } from '../storage/gameStore'
+import { decisionOf, type Checkpoint, type Decision } from '../storage/gameStore'
 import { introLines, translateLine, type TranslateContext } from '../battle/translate'
 import { deferFaintUntilFaintLine } from '../battle/faintOrder'
 import { orderBattleMessages } from '../battle/messageOrder'
@@ -231,7 +231,7 @@ export function useBattle(params: BattleParams): BattleController {
 
     const sendDecision = (decision: Decision) => {
       if (decision.type === 'forfeit') client.forfeit()
-      else client.choose({ type: decision.type, slot: decision.slot })
+      else client.choose(decision)
     }
 
     function failReplay() {
@@ -446,7 +446,7 @@ export function useBattle(params: BattleParams): BattleController {
     // Al elegir, la caja se vacía hasta el primer mensaje del turno (como en el juego): sin esto, al quitarse «¿Qué hará X?» volvía a
     // asomar el último mensaje del turno anterior hasta que llegaba la respuesta del motor.
     setMessage(null)
-    paramsRef.current.onDecision?.({ type: choice.type, slot: choice.slot })
+    paramsRef.current.onDecision?.(decisionOf(choice))
     paramsRef.current.client.choose(choice)
   }, [])
 

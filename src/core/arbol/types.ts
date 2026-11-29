@@ -54,3 +54,26 @@ export type ArbolPlayerSetsFile = {
   dataVersion: string
   sets: ArbolSet[]
 }
+
+/** Datos del modo, cargados aparte del PWT (§2.1). `dex` y `names` son los de Gen 7 de `src/generated/arbol/`. */
+export type ArbolGameData = {
+  dataVersion: string
+  trainers: ArbolTrainer[]
+  rosterSchedule: RosterScheduleEntry[]
+  playerSets: ArbolSet[]
+  dex: import('../types').DexData
+  names: import('../types').NamesEs
+}
+
+/** Reto del Daily Battle Tree: como el del PWT, sin variante (el equipo rival se sortea de su pool) y con la clase del rival. */
+export type ArbolChallenge = {
+  number: number
+  date: string
+  dataVersion: string
+  trainer: { id: string; nameEs: string; gender: TrainerGender; category: ArbolTrainerCategory; classEs: string; sprite: string; music: string | null }
+  /** Ids de los sets del pool del rival que forman su equipo, en el orden del equipo (el primero sale primero). */
+  rivalSetIds: string[]
+  rivalTeam: import('../types').ResolvedSet[]
+  playerTeam: import('../types').ResolvedSet[]
+  meta: { teamAttempts: number; relaxedRules: string[] }
+}

@@ -1,6 +1,7 @@
 import type { CampaignBattleClient, CampaignClientMessage } from './client'
 import type { CampaignBattleInput, CampaignDecision, Choice, SavedCampaignBattle } from './protocol'
 import type { CampaignStore, CampaignRecord } from '../storage/campaignStore'
+import { decisionOf } from '../storage/gameStore'
 import { es } from '../i18n/es'
 import { esCampaign } from '../i18n/esCampaign'
 
@@ -83,7 +84,7 @@ export class LocalCampaignSession {
     else this.client.prepare(this.pending.id, { definition, ...battle.source })
   }
 
-  choose(choice: Choice): void | Promise<void> { return this.decide(choice) }
+  choose(choice: Choice): void | Promise<void> { return this.decide(decisionOf(choice)) }
   forfeit(): void | Promise<void> { return this.decide({ type: 'forfeit' }) }
   private decide(decision: CampaignDecision): void | Promise<void> {
     // Mientras el combate arranca (preparación o reanudación), una decisión no se pierde (la pantalla se quedaba esperando para siempre):

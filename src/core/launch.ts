@@ -50,3 +50,9 @@ export const HIDDEN_POWER_FIXED_POWER = 60
 
 /** Etiqueta de esos sets (la pone `gen:player-sets`). */
 export const NO_SYNERGY_TAG = 'quality:no-synergy'
+
+/**
+ * Lanzamiento del Daily Battle Tree (día #1 de su numeración; docs/ARBOL-BATALLA.md §1). **Provisional:** se fija al desplegar, el día
+ * siguiente al despliegue. Cambiarla después cambia los retos ya publicados del modo.
+ */
+export const ARBOL_LAUNCH_DATE = '2026-12-15'

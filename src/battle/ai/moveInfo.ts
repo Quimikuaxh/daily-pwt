@@ -1,7 +1,7 @@
 import { Dex } from '@pkmn/sim'
 import type { BattleGeneration } from '../protocol'
 
-const dexByGeneration = { 3: Dex.forGen(3), 5: Dex.forGen(5) }
+const dexByGeneration = { 3: Dex.forGen(3), 5: Dex.forGen(5), 7: Dex.forGen(7) }
 
 export type StatusId = 'par' | 'brn' | 'slp' | 'psn' | 'tox' | 'frz'
 export type BoostId = 'atk' | 'def' | 'spa' | 'spd' | 'spe' | 'accuracy' | 'evasion'
@@ -24,6 +24,8 @@ export type MoveInfo = {
   boosts?: Partial<Record<BoostId, number>>
   hazard?: 'stealthrock' | 'spikes' | 'toxicspikes'
   ignoresImmunity: boolean
+  /** Movimiento de polvo (Somnífero, Paralizador…): desde la 6.ª gen. no afecta a los Planta. */
+  powder: boolean
 }
 
 const UNRELIABLE_MOVES = new Set(['fakeout', 'focuspunch', 'dreameater', 'snore', 'suckerpunch', 'counter', 'mirrorcoat', 'metalburst', 'endeavor'])
@@ -31,7 +33,7 @@ const DELAYED_HEAL_MOVES = new Set(['wish', 'healingwish', 'lunardance'])
 const INFLICTABLE: readonly string[] = ['par', 'brn', 'slp', 'psn', 'tox', 'frz']
 const HAZARDS: readonly string[] = ['stealthrock', 'spikes', 'toxicspikes']
 
-const cache = { 3: new Map<string, MoveInfo>(), 5: new Map<string, MoveInfo>() }
+const cache = { 3: new Map<string, MoveInfo>(), 5: new Map<string, MoveInfo>(), 7: new Map<string, MoveInfo>() }
 
 function classify(id: string, generation: BattleGeneration): MoveInfo {
   const dex = dexByGeneration[generation]
@@ -46,6 +48,7 @@ function classify(id: string, generation: BattleGeneration): MoveInfo {
     suicide: !!data.selfdestruct,
     unreliable: UNRELIABLE_MOVES.has(id),
     ignoresImmunity: data.ignoreImmunity !== false,
+    powder: !!data.flags.powder,
   }
   if (!data.exists) return { ...base, kind: 'other', category: 'Status', accuracy: 1 }
   if (data.category !== 'Status') return { ...base, kind: 'attack' }
