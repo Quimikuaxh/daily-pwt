@@ -1,0 +1,46 @@
+{
+  "version": 9,
+  "ids": [
+    "spiritomb",
+    "reuniclus",
+    "flygon",
+    "greninja",
+    "greninjaash"
+  ],
+  "fallback": [
+    "gourgeistlarge",
+    "gourgeistsmall",
+    "wormadamsandy",
+    "wormadamtrash"
+  ],
+  "unresolved": [
+    "spiritomb",
+    "reuniclus",
+    "vivillon",
+    "pheromosa",
+    "torkoal"
+  ],
+  "scope": "cell-idle-controls-and-open-face-hull-v9",
+  "rerenderAll": false,
+  "reextract": false,
+  "reason": "Renderizar ambos lados y varias fases de Spiritomb, Reuniclus y los otros usuarios de CellGRE (Flygon, Greninja y Greninja-Ash) con --force. CellGRE aproxima sus controles de vértice/borde y neutraliza el brillo de escena aditivo; la cara abierta de la familia mikaruge no recibe casco. Spiritomb ya muestra cara en la caché inspeccionada: comprobar el artefacto mostrado al usuario. unresolved incluye validación visual pendiente y defectos de las hojas sin solución acreditada; no es una lista de fallos de extracción.",
+  "validationIds": [
+    "spiritomb",
+    "reuniclus",
+    "rotom",
+    "vivillon",
+    "pheromosa",
+    "torkoal",
+    "comfey",
+    "chimecho",
+    "buzzwole",
+    "weezing",
+    "moltres",
+    "marowakalola",
+    "garchomp",
+    "cintia",
+    "flygon",
+    "greninja",
+    "greninjaash"
+  ]
+}
