@@ -40,7 +40,12 @@ documento, se copia el comportamiento del daily PWT.
   de aislamiento) y reutiliza `bag.ts`, `prng.ts` y las reglas de `team.ts` parametrizadas (lista de prohibidos, tope de megapiedras
   y cristales, IV por categoría).
 - Los datos del Árbol se cargan en un trozo aparte, solo al entrar en el modo. El daily PWT no descarga nada del Árbol.
-- Ruta: `?modo=arbol` (o la que use ya el enrutado de los modos) y una entrada «Daily Battle Tree» en Modos de juego con su miniatura.
+- **Rotación con el PWT (Jose, 30/11/2026):** la idea final no es un modo aparte, sino que el daily **alterne** entre el PWT y el Árbol: unos
+  días toca un reto y otros el otro. El Árbol **no se activa para el público** hasta la fecha que fije Jose (constante de fecha, como
+  `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. Queda por decidir con Jose
+  el patrón de alternancia (qué días toca cada uno). La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
+- **Beta:** mientras no se active, se entra con `?modo=arbol` desde una entrada «Daily Battle Tree» en Modos de juego con su miniatura.
+  Esa entrada y su miniatura solo existen para las pruebas (betatesting); no son la forma final de acceso.
 - Test de regresión: snapshot propio `src/core/__snapshots__/arbol.reference.json`. El snapshot del PWT y `reto-intacto.test.ts`
   deben seguir en verde sin regenerarse: es la prueba de que el modo nuevo no toca retos publicados.
 

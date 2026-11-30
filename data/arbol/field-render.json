@@ -1,5 +1,5 @@
 {
-  "_nota": "Cámara y tono del render del fondo de combate del Árbol (DEC-113). Unidades del modelo; la cámara mira del lado del jugador hacia el rival. tint multiplica el color de los materiales opacos (el shader del juego oscurece la escena); rune, el de las runas doradas del suelo; fire y komo, el del fuego y los rayos de luz (aditivos). Provisional hasta aprobar las maquetas.",
+  "_nota": "Cámara y tono del render del fondo de combate del Árbol (DEC-113). Unidades del modelo; la cámara mira del lado del jugador hacia el rival. background es el color del cielo donde no hay geometría; tint multiplica el color de los materiales opacos (el shader del juego oscurece la escena); rune, el de las runas doradas del suelo; fire y komo, el del fuego y los rayos de luz (aditivos). De noche, como en el vídeo de referencia (Jose, 29/11/2026; antes se aprobó una luz de día verde clara); la cámara, provisional hasta aprobar las maquetas.",
   "size": {
     "width": 800,
     "height": 480
@@ -17,10 +17,11 @@
         -600
       ],
       "fov": 34,
-      "tint": "#3f5a3c",
-      "rune": "#545a22",
+      "tint": "#353f48",
+      "rune": "#2a3418",
       "fire": "#ff9a3c",
-      "komo": "#182418"
+      "komo": "#141c14",
+      "background": "#071718"
     },
     "t2": {
       "camera": [
@@ -34,10 +35,11 @@
         -400
       ],
       "fov": 38,
-      "tint": "#3f5a3c",
-      "rune": "#545a22",
+      "tint": "#353f48",
+      "rune": "#2a3418",
       "fire": "#ff9a3c",
-      "komo": "#182418"
+      "komo": "#141c14",
+      "background": "#071718"
     },
     "tw": {
       "camera": [
@@ -51,10 +53,11 @@
         -600
       ],
       "fov": 34,
-      "tint": "#3f5a3c",
-      "rune": "#545a22",
+      "tint": "#353f48",
+      "rune": "#2a3418",
       "fire": "#ff9a3c",
-      "komo": "#182418"
+      "komo": "#141c14",
+      "background": "#071718"
     }
   }
 }

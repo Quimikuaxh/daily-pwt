@@ -24,7 +24,7 @@ export function renderQuery(variant, settings) {
   const [cx, cy, cz] = v.camera
   const [tx, ty, tz] = v.target
   return new URLSearchParams({ model: `${variant}.gltf`, w: String(settings.size.width), h: String(settings.size.height), cx, cy, cz, tx, ty, tz,
-    fov: String(v.fov), tint: v.tint, rune: v.rune, fire: v.fire, komo: v.komo }).toString()
+    fov: String(v.fov), tint: v.tint, rune: v.rune, fire: v.fire, komo: v.komo, bg: v.background ?? '#000000' }).toString()
 }
 
 export async function renderField(variants) {

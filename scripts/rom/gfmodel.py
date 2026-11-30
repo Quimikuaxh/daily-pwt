@@ -53,12 +53,28 @@ def texture(data, address):
     return name, Image.frombytes('RGBA', (width, height), bytes(pixels))
 
 
+# Repetición de textura de Game Freak (`GFTextureWrap`) → glTF. El espejo importa: las runas del suelo del Árbol (`grd01`) se repiten en
+# espejo, y repetidas sin él las piezas no casan entre sí.
+GF_WRAP = {0: 33071, 1: 33071, 2: 10497, 3: 33648}  # borde, borde (sin color de borde en glTF), repetir, espejo
+
+
 def material(data, address):
-    """(nombre, [texturas de cada unidad en orden]) de una sección `material`."""
+    """(nombre, [unidades de textura en orden]) de una sección `material`.
+
+    Cada unidad (`GFTextureCoord`, como la documenta SPICA) va tras el nombre de su textura: índice de unidad, tipo de proyección, escala
+    (2 floats), rotación, traslación (2 floats) y repetición en U y en V. Se devuelve `{'name', 'wrap': (u, v), 'scale', 'rotation',
+    'translation'}`; el escenario del Árbol solo usa escala 1, sin rotación ni traslación.
+    """
     length = struct.unpack('<I', data[address + 8:address + 12])[0]
     section = data[address:address + 0x10 + length]
     name = section[0x15:0x15 + section[0x14]].decode()
-    return name, [match.group(1).decode() for match in re.finditer(rb'[\x05-\x40]([A-Za-z0-9_]+\.tga)', section)]
+    units = []
+    for match in re.finditer(rb'[\x05-\x40]([A-Za-z0-9_]+\.tga)', section):
+        p = match.end()
+        sx, sy, rotation, tx, ty = struct.unpack('<5f', section[p + 2:p + 22])
+        wrap_u, wrap_v = struct.unpack('<2I', section[p + 22:p + 30])
+        units.append({'name': match.group(1).decode(), 'wrap': (wrap_u, wrap_v), 'scale': (sx, sy), 'rotation': rotation, 'translation': (tx, ty)})
+    return name, units
 
 
 def pica(buffer):
@@ -151,7 +167,7 @@ def to_gltf(data, skip=()):
 
     gltf = {'asset': {'version': '2.0', 'generator': 'daily-pwt scripts/rom/gfmodel.py'}, 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [],
             'meshes': [], 'buffers': [], 'bufferViews': [], 'accessors': [], 'materials': [], 'textures': [], 'images': [],
-            'samplers': [{'wrapS': 10497, 'wrapT': 10497}]}
+            'samplers': []}
     blob = bytearray()
 
     def accessor(payload, component, count, kind, target, minimum=None, maximum=None, normalized=False):
@@ -166,18 +182,27 @@ def to_gltf(data, skip=()):
         gltf['accessors'].append(entry)
         return len(gltf['accessors']) - 1
 
-    texture_index = {}
+    image_index, sampler_index, texture_index = {}, {}, {}
 
-    def texture_of(name):
+    def texture_of(unit):
+        """Índice de la textura glTF de una unidad: la misma imagen con distinta repetición es otra textura con otro sampler."""
+        name = unit['name']
         if name not in images:
             return None
-        if name not in texture_index:
+        if name not in image_index:
             png = io.BytesIO()
             images[name].save(png, 'PNG', optimize=True)
             gltf['images'].append({'name': name, 'uri': 'data:image/png;base64,' + base64.b64encode(png.getvalue()).decode()})
-            gltf['textures'].append({'source': len(gltf['images']) - 1, 'sampler': 0})
-            texture_index[name] = len(gltf['textures']) - 1
-        return texture_index[name]
+            image_index[name] = len(gltf['images']) - 1
+        wrap = tuple(GF_WRAP.get(w, 10497) for w in unit['wrap'])
+        if wrap not in sampler_index:
+            gltf['samplers'].append({'wrapS': wrap[0], 'wrapT': wrap[1]})
+            sampler_index[wrap] = len(gltf['samplers']) - 1
+        key = (name, wrap)
+        if key not in texture_index:
+            gltf['textures'].append({'source': image_index[name], 'sampler': sampler_index[wrap]})
+            texture_index[key] = len(gltf['textures']) - 1
+        return texture_index[key]
 
     material_index = {}
     for source in meshes:
@@ -193,10 +218,12 @@ def to_gltf(data, skip=()):
             positions = columns[POSITION]
             prim = {'POSITION': accessor(struct.pack(f'<{n * 3}f', *(c for v in positions for c in v)), 5126, n, 'VEC3', 34962,
                                          [min(v[k] for v in positions) for k in range(3)], [max(v[k] for v in positions) for k in range(3)])}
-            # PICA cuenta la V desde abajo; glTF, desde arriba.
+            # La V se copia tal cual: PICA la cuenta desde abajo, pero las texturas se decodifican con la fila 0 abajo (no se voltean), así que ya
+            # casan. *Descartado:* `1 - v` (voltear la V): con repetición normal no se notaba, pero con la de espejo desplaza medio periodo y las
+            # runas del suelo no formaban el círculo central del juego.
             for register, key in ((TEXCOORD0, 'TEXCOORD_0'), (TEXCOORD1, 'TEXCOORD_1')):
                 if register in columns:
-                    prim[key] = accessor(struct.pack(f'<{n * 2}f', *(c for v in columns[register] for c in (v[0], 1 - v[1]))), 5126, n, 'VEC2', 34962)
+                    prim[key] = accessor(struct.pack(f'<{n * 2}f', *(c for v in columns[register] for c in v[:2])), 5126, n, 'VEC2', 34962)
             if COLOR in columns:
                 prim['COLOR_0'] = accessor(bytes(c for v in columns[COLOR] for c in v), 5121, n, 'VEC4', 34962, normalized=True)
             count = submesh['indices']
@@ -206,7 +233,7 @@ def to_gltf(data, skip=()):
             if name not in material_index:
                 textures = materials.get(name, [])
                 entry = {'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1},
-                         'extras': {'textures': textures}}
+                         'extras': {'textures': [unit['name'] for unit in textures]}}
                 if textures and texture_of(textures[0]) is not None:
                     entry['pbrMetallicRoughness']['baseColorTexture'] = {'index': texture_of(textures[0]), 'texCoord': 0}
                 if len(textures) > 1 and texture_of(textures[1]) is not None:

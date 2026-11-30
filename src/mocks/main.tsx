@@ -30,6 +30,7 @@ import { UnovaShareScreen } from '../ui/campaign-unova/UnovaShareScreen'
 import { loadGameData } from '../data/gameData'
 import { BattlePanelsMock, SidePanelsMock, StatusMock } from './sidePanels'
 import { TowerVictoryMock } from './towerVictory'
+import { ArbolBattleMock, ArbolDesktopBattleMock, ArbolMainMenuMock, ArbolResultMock, ArbolStatusMock, ArbolIntroAnimatedMock, ArbolIntroMock, ArbolSwitchMock, ArbolTodayMock } from './arbol'
 import '../index.css'
 import '../ui/campaign/campaign.css'
 
@@ -328,6 +329,45 @@ function ModesA() {
     </Modal>
   )
 }
+/** Miniatura del Árbol para Modos: Rojo y Azul (ilustraciones VS) sobre los rayos de la intro (Jose, 30/11/2026). Solo para la beta (ARBOL-BATALLA §2.1): al público le llegará
+ * como rotación del daily. */
+function TreeArt({ w, h }: { w: number; h: number }) {
+  return (
+    <span style={{ position: 'relative', display: 'block', width: w, height: h, overflow: 'hidden', borderRadius: 6, flex: 'none' }}>
+      {/* Como la del reto diario (su pancarta VS): la ilustración de Cintia sobre los rayos de la intro del Árbol. El escenario nocturno
+          con el modelo 3D quedaba demasiado oscuro a este tamaño. */}
+      <span style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(-14deg, rgba(255,255,255,0) 0 5px, rgba(255,255,255,0.55) 5px 6px, rgba(255,255,255,0) 6px 12px), linear-gradient(-14deg, #f06a10 0%, #ffb21e 30%, #fff4c0 48%, #ffffff 52%, #ffd04a 66%, #f07a14 100%)' }} />
+      {/* Rojo y Azul, los Campeones Legendarios del Árbol, cada uno en su mitad; las ilustraciones (400 × 240) se recortan sin estirarse. */}
+      {['rojo', 'azul'].map((id, i) => (
+        <span key={id} style={{ position: 'absolute', top: 0, bottom: 0, left: `${i * 50}%`, width: '50%', overflow: 'hidden' }}>
+          <img src={`/scripts/.cache/arbol/vs/${id}.png`} alt="" style={{ position: 'absolute', left: '50%', top: 0, height: '140%', width: 'auto', maxWidth: 'none', transform: 'translateX(-50%)' }} />
+        </span>
+      ))}
+    </span>
+  )
+}
+function ModesArbol() {
+  const row = (art: ReactNode, title: string, hint: string, current = false) => (
+    <li>
+      <button type="button" className="btn modes-option" style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 8, textAlign: 'left', height: 'auto' }}>
+        {art}
+        <span style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
+          <span style={{ fontSize: '1.15em' }}>{title} {current && <span className="modes-current">· Estás aquí</span>}</span>
+          <span className="settings-hint" style={{ margin: 0 }}>{hint}</span>
+        </span>
+      </button>
+    </li>
+  )
+  return (
+    <Modal title="Modos de juego" onClose={() => undefined} className="modes-dialog">
+      <ul className="modes-list">
+        {row(<DailyArt w={112} h={84} />, 'Reto diario', 'Un combate al día contra un entrenador del PWT.', true)}
+        {row(<TreeArt w={112} h={84} />, 'Daily Battle Tree (beta)', 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.')}
+        {row(<LockeArt w={112} h={84} />, 'Nuzlocke de Hoenn', 'Campaña con draft de Pokémon contra los gimnasios y la Liga de Esmeralda.')}
+      </ul>
+    </Modal>
+  )
+}
 function ModesB() {
   const card = (art: ReactNode, title: string, hint: string, current = false) => (
     <li style={{ flex: 1, minWidth: 0 }}>
@@ -444,6 +484,26 @@ if (shareMode === 'ataques') {
   createRoot(document.getElementById('root')!).render(<TowerVictoryMock final />)
 } else if (shareMode === 'torre-victoria') {
   createRoot(document.getElementById('root')!).render(<TowerVictoryMock />)
+} else if (shareMode === 'arbol-combate') {
+  createRoot(document.getElementById('root')!).render(<ArbolBattleMock />)
+} else if (shareMode === 'arbol-intro') {
+  createRoot(document.getElementById('root')!).render(<ArbolIntroMock />)
+} else if (shareMode === 'arbol-resultado') {
+  createRoot(document.getElementById('root')!).render(<ArbolResultMock />)
+} else if (shareMode === 'arbol-modos') {
+  createRoot(document.getElementById('root')!).render(<ModesArbol />)
+} else if (shareMode === 'arbol-estado') {
+  createRoot(document.getElementById('root')!).render(<ArbolStatusMock />)
+} else if (shareMode === 'arbol-menu') {
+  createRoot(document.getElementById('root')!).render(<ArbolMainMenuMock />)
+} else if (shareMode === 'arbol-escritorio') {
+  createRoot(document.getElementById('root')!).render(<ArbolDesktopBattleMock />)
+} else if (shareMode === 'arbol-cambio') {
+  createRoot(document.getElementById('root')!).render(<ArbolSwitchMock />)
+} else if (shareMode === 'arbol-hoy') {
+  createRoot(document.getElementById('root')!).render(<ArbolTodayMock />)
+} else if (shareMode === 'arbol-intro-animada') {
+  createRoot(document.getElementById('root')!).render(<ArbolIntroAnimatedMock />)
 } else if (shareMode === 'estados') {
   createRoot(document.getElementById('root')!).render(<StatusMock />)
 } else if (shareMode === 'paneles-combate') {
