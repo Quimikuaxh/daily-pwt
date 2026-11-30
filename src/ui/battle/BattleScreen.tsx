@@ -6,7 +6,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import { battleMusicFor, CRITICAL_HEALTH_MUSIC, getAudio, LAST_POKEMON_MUSIC, SFX_IDS } from '../../audio/audio'
 import { MUSIC_CHANGE_FADE_MS } from '../../audio/audioEngine'
 import type { BattleClient } from '../../battle/client'
-import type { AiKind, BattleRequest, EngineEnd } from '../../battle/protocol'
+import type { AiKind, BattleGeneration, BattleRequest, EngineEnd } from '../../battle/protocol'
 import { MAX_TURNS } from '../../config'
 import type { GameData } from '../../core/types'
 import { HP_BAR_ANIMATION_MS, useBattle, type BattleParams } from '../../hooks/useBattle'
@@ -21,6 +21,7 @@ import { HistoryDialog } from './HistoryDialog'
 import { RemainingIndicator } from './RemainingIndicator'
 import { ChromeIcon } from './ChromeIcon'
 import { TopScreen } from './TopScreen'
+import type { BattleSpriteBoxes } from './battleSpriteFit'
 import { PartyScreen } from './party/PartyScreen'
 import { introImagesReady, introImageUrls, type IntroImagesWait, PARTY_SCREEN_IMAGES, preloadItemIcons, useImagesReady } from './preloadAssets'
 import { partyMembers, requestFromView, rivalMembers } from './party/partyModel'
@@ -36,6 +37,7 @@ import type { CampaignPresentation } from './battleTypes'
 export type { CampaignPresentation } from './battleTypes'
 import { esTower } from '../../i18n/esTower'
 import './battle.css'
+import { esArbol } from '../../i18n/esArbol'
 
 // Paneles laterales (RF-44c): solo se descargan con la ventana ancha (llevan las descripciones de movimientos, objetos y habilidades).
 const SidePanel = lazy(() => import('./side/SidePanel').then((module) => ({ default: module.SidePanel })))
@@ -51,6 +53,9 @@ type BattleScreenProps = {
   playerLead: number
   battleSeed: string
   ai?: AiKind
+  spriteBoxes?: BattleSpriteBoxes
+  generation?: BattleGeneration
+  musicOverride?: string
   /**
    * Etiqueta OFICIAL/PRÁCTICA y textos de salir y rendirse (PRD §10.2). Por defecto, práctica. `replay` (F5, RF-127): repetición, sin menú
    * de combate; en su lugar van `controls` y «Volver» sale sin confirmar. `controls` recibe `openTeam`, que abre la pantalla de equipo de
@@ -96,7 +101,7 @@ type TouchChoice = { request: BattleRequest | null; mode: TouchMode }
 
 const isInteractive = (target: EventTarget | null): boolean => target instanceof HTMLElement && target.closest('button, a, input, select, textarea, [role="dialog"]') !== null
 
-export function BattleScreen({ client, data, challenge, playerLead, battleSeed, ai = 'heuristic', mode = 'practice', replayBadge, playerLabel = es.battle.you, liveApi, controls, replay, onDecision, onSettled, onReplayFailed, paused, initialSpeed, onSpeedChange, animations = 'always', sound, onSoundChange, musicMuted = false, onFinish, onExit, trainerName, introImages = introImagesReady, campaign, tower }: BattleScreenProps) {
+export function BattleScreen({ client, data, challenge, playerLead, battleSeed, ai = 'heuristic', spriteBoxes, generation, musicOverride, mode = 'practice', replayBadge, playerLabel = es.battle.you, liveApi, controls, replay, onDecision, onSettled, onReplayFailed, paused, initialSpeed, onSpeedChange, animations = 'always', sound, onSoundChange, musicMuted = false, onFinish, onExit, trainerName, introImages = introImagesReady, campaign, tower }: BattleScreenProps) {
   const { trainer, rivalTeam, playerTeam } = challenge
   const towerLabel = tower ? esTower.mode(tower.round, tower.total) : undefined
   const speciesName = (speciesId: string, fallback: string): string => data.names.species[speciesId] ?? fallback
@@ -104,9 +109,11 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   const cryIdOf = useCallback((speciesId: string): string => data.dex.species[speciesId]?.spriteId ?? speciesId, [data])
 
   const avatar = useMemo(() => campaign?.avatar ?? avatarForSeed(battleSeed), [battleSeed, campaign?.avatar])
+  const reducedMotion = useReducedMotion(animations)
   const battle = useBattle({
+    reducedMotion,
     client,
-    init: { battleSeed, player: playerTeam, playerLead, rival: rivalTeam, ai, maxTurns: MAX_TURNS,
+    init: { battleSeed, ...(generation ? { generation } : {}), player: playerTeam, playerLead, rival: rivalTeam, ai, maxTurns: MAX_TURNS,
       substituteAi: mode === 'official' ? substituteAiForSeed(battleSeed) : 'avoid-status',
     },
     translateContext: { names: data.names, trainer: { nameEs: trainer.nameEs, category: trainer.category, gender: trainer.gender } },
@@ -128,7 +135,6 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
     introReady: () => introImages(campaign ? [avatar.front, trainerVsSprite(trainer.sprite), trainerSprite(trainer.sprite), VS_LOGO] : introImageUrls(avatar, trainer.sprite)),
   })
 
-  const reducedMotion = useReducedMotion(animations)
   const layoutRef = useRef(null as HTMLDivElement | null)
   const reservedHeight = campaign?.reservedHeight ?? 0
   const { scale, layout, frame, sideZoom } = useStageScale(layoutRef, reservedHeight)
@@ -174,7 +180,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   // En el visor (RF-128) la pantalla se vuelve a montar en cada salto: la música sigue sin cortarse y la para el visor al salir.
   // Con el último Pokémon del rival en el campo, su tema en vez del del rival, con transición (decisión de Jose, 30/10/2026); sigue
   // sonando cuando ese último cae.
-  const rivalMusic = campaign?.music ?? battleMusicFor(trainer)
+  const rivalMusic = musicOverride ?? campaign?.music ?? battleMusicFor(trainer)
   // Con «Tema del último Pokémon» desactivado en Ajustes (Jose, 03/11/2026), sigue el del rival.
   // También en la campaña de Teselia (Jose, 15/11/2026).
   const music = sound?.lastPokemonMusic !== false && lastPokemonThemeOn(battle.view) ? LAST_POKEMON_MUSIC : rivalMusic
@@ -248,8 +254,15 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   const message = note ?? runNote ?? prompt ?? battle.message
   const showNote = (text: string) => setFieldNote({ text, over: battle.message })
 
+  const [gimmick, setGimmick] = useState(null as { request: BattleRequest | null; kind: 'mega' | 'zmove' } | null)
+  const activeGimmick = gimmick?.request === menuRequest ? gimmick.kind : null
+  const activeRequest = menuRequest?.active?.[0]
   function chooseMove(slot: number) {
-    choose({ type: 'move', slot })
+    choose({ type: 'move', slot,
+      ...(activeGimmick === 'mega' && activeRequest?.canMegaEvo ? { mega: true } : {}),
+      ...(activeGimmick === 'zmove' && activeRequest?.canZMove?.[slot - 1] ? { zmove: true } : {}),
+    })
+    setGimmick(null)
   }
 
   function chooseSwitch(slot: number) {
@@ -382,7 +395,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 />
               )}
               <div className="bt-underlay" inert={partyOpen || rivalOpen || replayPartyOpen || replayRivalOpen}>
-                <TopScreen campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} />
+                <TopScreen spriteBoxes={spriteBoxes} campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} />
                 {battle.failed ? (
                   <section role="alert" className="bt-touch bt-error" style={{ height: SCREEN_HEIGHT }}>
                     <p>{es.battle.failure}</p>
@@ -409,7 +422,13 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                     // deben poder pulsarse por debajo (un movimiento ahí no es una decisión válida).
                     canAct={canActNow && !forcedSwitchPending}
                     forfeitEnabled={!ended}
-                    moves={moves}
+                    gimmicks={generation === 7 && canActNow && !forcedSwitchPending ? <div className="bt-gimmicks">
+                      {activeRequest?.canMegaEvo && <button type="button" aria-pressed={activeGimmick === 'mega'} onClick={() => setGimmick(activeGimmick === 'mega' ? null : { request: menuRequest, kind: 'mega' })}>{esArbol.megaEvolution}</button>}
+                      {activeRequest?.canZMove?.some(Boolean) && <button type="button" aria-pressed={activeGimmick === 'zmove'} onClick={() => setGimmick(activeGimmick === 'zmove' ? null : { request: menuRequest, kind: 'zmove' })}>{esArbol.zMove}</button>}
+                    </div> : undefined}
+                    moves={activeGimmick === 'zmove' ? moves.map(move => activeRequest?.canZMove?.[move.slot - 1]
+                      ? { ...move, name: data.names.moves[activeRequest.canZMove[move.slot - 1]!.move.toLowerCase().replace(/[^a-z0-9]/g, '')] ?? activeRequest.canZMove[move.slot - 1]!.move }
+                      : { ...move, disabledReason: 'Este movimiento no tiene un movimiento Z disponible.' }) : moves}
                     switchBlockedReason={blockedReason}
                     onMode={(mode) => {
                       setRunNote(null)

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { es } from '../../i18n/es'
 import { uiAsset } from './introAssets'
 import { MoveMenu } from './MoveMenu'
@@ -36,6 +36,7 @@ type TouchScreenProps = {
   forfeitEnabled: boolean
   /** Rótulo del botón de abajo (por defecto RENDIRSE; HUIR en la campaña). */
   runLabel?: string
+  gimmicks?: ReactNode
   moves: MoveOption[]
   switchBlockedReason: string | null
   onMode: (mode: TouchMode) => void
@@ -76,6 +77,7 @@ export function TouchScreen(props: TouchScreenProps) {
       {canAct && mode === 'field' && props.view && props.names && (
         <FieldPanel view={props.view} names={props.names} onNote={(note) => props.onNote?.(note)} onBack={() => props.onMode('main')} />
       )}
+      {canAct && mode === 'moves' && props.gimmicks}
       {canAct && mode === 'moves' && <MoveMenu moves={props.moves} enabled={canAct} onChoose={props.onChooseMove} onBack={() => props.onMode('main')} />}
       {canAct && mode !== 'moves' && mode !== 'field' && (
         <div className="bt-main">

@@ -44,6 +44,7 @@ const loadUnovaCampaignScreen = () => Promise.all([loadCampaignScreen(), import(
 const UnovaCampaignScreen = lazy(loadUnovaCampaignScreen)
 const loadTowerScreen = () => import('./ui/battle-tower/TowerScreen')
 const TowerScreen = lazy(loadTowerScreen)
+const ArbolScreen = lazy(() => import('./ui/arbol/ArbolScreen'))
 
 type AppProps = {
   data: GameData | null
@@ -70,6 +71,7 @@ type Screen =
   // Campañas Nuzlocke (D7).
   | { name: 'campaign'; region: 'hoenn' | 'unova' }
   | { name: 'tower' }
+  | { name: 'arbol' }
 
 const noSubscription = () => () => {}
 /** Gimnasios de cada campaña Nuzlocke antes de la Liga (Hoenn y Teselia). */
@@ -112,6 +114,8 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
   const [, setDataGeneration] = useState(0)
   // Un enlace compartido (`?replay=<id>`, RF-131) abre directamente su repetición.
   const [screen, setScreen] = useState<Screen>(() => {
+    // Con expresión regular y no `URLSearchParams`, como `replayIdFrom`: E2E-17 exige que el build de producción no lo lleve.
+    if (/[?&]modo=arbol(?:&|$)/.test(window.location.search)) return { name: 'arbol' }
     const id = replayIdFrom(window.location.search)
     return id ? { name: 'replay', source: { kind: 'shared', id } } : { name: 'today' }
   })
@@ -204,6 +208,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     trainerName: (trainerId) => data?.trainers.find((trainer) => trainer.id === trainerId)?.nameEs ?? trainerId,
     onWatchReplay: (date) => setScreen({ name: 'replay', source: { kind: 'mine', date } }),
     modes: [
+      { id: 'arbol', label: 'Daily Battle Tree (beta)', hint: 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.', onOpen: () => setScreen({ name: 'arbol' }) },
       { id: 'nuzlocke-hoenn', label: esCampaign.entry, hint: esCampaign.entryHint, progress: campaignProgress(false), onOpen: () => setScreen({ name: 'campaign', region: 'hoenn' }), prefetch: () => { void loadCampaignScreen() } },
       { id: 'nuzlocke-teselia', label: esCampaign.unovaEntry.entry, hint: esCampaign.unovaEntry.entryHint, progress: campaignProgress(true), onOpen: () => setScreen({ name: 'campaign', region: 'unova' }), prefetch: () => { void loadUnovaCampaignScreen() } },
       { id: 'tower', label: esTower.name, hint: esTower.hint, onOpen: () => setScreen({ name: 'tower' }), prefetch: () => { void loadTowerScreen() } },
@@ -283,6 +288,14 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
       name: 'battle',
       battle: { challenge, leadIndex: saved.leadIndex, seed: saved.seed, ai: saved.ai, mode: 'official', ...battleClient('official'), replay: { decisions: saved.decisions, expected } },
     })
+  }
+
+  if (screen.name === 'arbol') {
+    return <Suspense fallback={<p role="status">Cargando el Árbol de Combate…</p>}>
+      <ArbolScreen playerName={nickname} createClient={createClient} dateOverride={hooks.date}
+        ai={hooks.ai === 'trivial' ? 'trivial' : 'heuristic'} settings={settings} onSettingsChange={changeSettings}
+        onExit={() => setScreen({ name: 'today' })} />
+    </Suspense>
   }
 
   if (screen.name === 'tower' && data) {

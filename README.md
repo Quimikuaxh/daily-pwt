@@ -21,6 +21,12 @@ En F1 no hay límite de un combate oficial al día ni persistencia: un mismo ret
 
 Fecha de lanzamiento (`#1`): 2026-10-24 (ver [Configuración](#lanzamiento-launch_date)).
 
+## Daily Battle Tree (beta)
+
+En «Modos de juego», elige «Daily Battle Tree (beta)», o abre `?modo=arbol`. Selecciona «Sacar primero» y empieza el combate oficial. Puedes desplegar el equipo rival y consultar movimientos, objetos y habilidades antes de jugar. En combate, «Luchar» ofrece Megaevolución o Movimiento Z cuando el motor permite usarlos; selecciona la opción y después el movimiento.
+
+Hay un oficial por día de Madrid, con reanudación al recargar o salir, y prácticas ilimitadas después del oficial. El oficial y su historial se guardan **solo en este navegador**, incluso con cuenta, bajo `daily-pwt:v1:arbol`; el PWT conserva sus claves y su reto. La beta tiene Hoy y Resultado con la paleta aprobada del Árbol; el combate usa la presentación del PWT hasta la entrega USUM (K4). La rotación pública queda pendiente de fecha y patrón aprobados.
+
 ## Campañas Nuzlocke
 
 Abre «Modos de juego» y elige «Nuzlocke de Hoenn» (Esmeralda) o «Nuzlocke de Teselia» (Negro 2 y Blanco 2). No hace falta una URL de prueba para Teselia.

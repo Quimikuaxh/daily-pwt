@@ -7,7 +7,8 @@ import { deferFaintUntilFaintLine } from '../battle/faintOrder'
 import { orderBattleMessages } from '../battle/messageOrder'
 import { SPEEDS, type BattleSpeed } from '../storage/settings'
 import { viewReducer } from '../battle/viewReducer'
-import { conditionFx, createMultiHitTracker, usedMove, type FxCue } from './moveFxCues'
+import { conditionFx, createMultiHitTracker, orderMegaPresentation, usedMove, type FxCue } from './moveFxCues'
+import { gimmickFxCue, gimmickFxDuration } from '../ui/battle/fx/gimmickFx'
 import { BALL_SFX_MS, hitSoundAt, conditionSoundFor, switchBallTimes } from './battleSfx'
 import { getAudio, type SfxId } from '../audio/audio'
 import { toId } from '../core/id'
@@ -75,6 +76,8 @@ export type BattleParams = {
    * sigue desde ahí.
    */
   paused?: boolean
+  /** Omite efectos y sus esperas específicas cuando las animaciones están desactivadas. */
+  reducedMotion?: boolean
   /** Efectos de sonido (DEC-57); por defecto, el motor de la página. Nunca suenan al reproducir un combate guardado. */
   playSfx?: (id: SfxId) => void
   /** Grito de un Pokémon (id de especie) al salir o, con `faint`, al debilitarse (Jose, 31/10/2026). Por defecto, el motor de la página. */
@@ -160,7 +163,7 @@ function stepsFor(update: Update, isFirstUpdate: boolean, params: BattleParams):
   if (isFirstUpdate && params.skipIntro) return [{ line: null, text: null, phase: 'done', wait: 0 }]
   // Las tres frases de apertura (RF-53) sustituyen a los `|switch|` del primer update, que repetirían lo mismo.
   const introPlan: Step[] = isFirstUpdate ? introSteps(params) : []
-  const lines = orderBattleMessages(isFirstUpdate ? update.lines.filter((line) => !line.startsWith('|switch|')) : update.lines)
+  const lines = orderMegaPresentation(orderBattleMessages(isFirstUpdate ? update.lines.filter((line) => !line.startsWith('|switch|')) : update.lines))
   return [...introPlan, ...lines.map((line) => ({ line, text: translateLine(line, params.translateContext) }))]
 }
 
@@ -283,6 +286,7 @@ export function useBattle(params: BattleParams): BattleController {
     }
 
     const playFx = (cue: FxCue) => {
+      if (replaying || paramsRef.current.reducedMotion) return
       moveFxCount.current += 1
       setMoveFx({ key: moveFxCount.current, ...cue })
     }
@@ -331,6 +335,10 @@ export function useBattle(params: BattleParams): BattleController {
           await pause(MULTI_HIT_LEAD_MS)
           if (cancelled) return
         }
+        const gimmick = step.line !== null ? gimmickFxCue(step.line) : null
+        const cue = !replaying && step.line !== null ? (gimmick ?? usedMove(step.line) ?? conditionFx(step.line)) : null
+        const fxDuration = cue && !paramsRef.current.reducedMotion ? gimmickFxDuration(cue.moveId) : null
+        if (cue) playFx(cue)
         const isFaintLine = step.line !== null && lineType(step.line) === 'faint' && step.text !== null
         if (step.line !== null && !isFaintLine) {
           const hit = hitSoundAt(lines, index)
@@ -360,13 +368,15 @@ export function useBattle(params: BattleParams): BattleController {
           setLog((previous) => [...previous, text])
         } else if (step.text !== null) {
           const text = step.text
-          const cue = !replaying && step.line !== null ? (usedMove(step.line) ?? conditionFx(step.line)) : null
-          if (cue) playFx(cue)
           const conditionSound = cue ? conditionSoundFor(cue.moveId) : null
           if (conditionSound) sfx(conditionSound)
           setLog((previous) => [...previous, text])
           setMessage(text)
-          await pause(step.wait ?? TEXT_PAUSE_MS, step.phase !== undefined)
+          // Mega/Z reservan el lienzo completo: adelantar el texto no debe cortar el efecto ni cambiar antes la forma.
+          if (fxDuration !== null) await pause(fxDuration, false, false)
+          else if (!gimmick) await pause(step.wait ?? TEXT_PAUSE_MS, step.phase !== undefined)
+        } else if (fxDuration !== null) {
+          await pause(fxDuration, false, false)
         } else if (step.wait !== undefined) {
           await pause(step.wait, true)
         } else if (switching) {

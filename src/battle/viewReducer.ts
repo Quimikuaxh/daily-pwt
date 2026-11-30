@@ -74,6 +74,14 @@ function applyLine(view: BattleView, line: string): void {
   if (view.field) applyFieldLine(view.field, line)
 
   switch (type) {
+    case 'detailschange':
+    case '-formechange': {
+      // La identidad del set no cambia: la forma visual se aplica al presentar la línea, después de la esfera mega.
+      const mon = lineMon(view, fields[2])
+      const forme = toId((fields[3] ?? '').split(',')[0])
+      if (mon && forme) mon.forme = forme
+      return
+    }
     case '-prepare': {
       const move = toId(fields[3] ?? '')
       if (!VANISH_MOVES.has(move)) return

@@ -110,3 +110,23 @@ export function createMultiHitTracker() {
     },
   }
 }
+
+/** El sim cambia la forma antes de anunciar la mega; la esfera debe cubrir todavía el sprite base. */
+export function orderMegaPresentation(lines: readonly string[]): string[] {
+  const ordered = [...lines]
+  for (let index = 0; index < ordered.length; index += 1) {
+    const [, type, actor, details = ''] = ordered[index].split('|')
+    if (type !== 'detailschange' || !/-Mega\b/.test(details)) continue
+    for (let next = index + 1; next < ordered.length; next += 1) {
+      const [, command, target] = ordered[next].split('|')
+      if (ACTION_END.has(command)) break
+      if (command === '-mega' && target === actor) {
+        const [announcement] = ordered.splice(next, 1)
+        ordered.splice(index, 0, announcement)
+        index += 1
+        break
+      }
+    }
+  }
+  return ordered
+}

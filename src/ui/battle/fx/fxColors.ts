@@ -18,6 +18,7 @@ const TYPE_FX_COLORS: Record<string, FxColors> = {
   Ghost: { color: '#705898', light: '#a890d0', dark: '#483860' },
   Dragon: { color: '#7038f8', light: '#b898f8', dark: '#4818b0' },
   Dark: { color: '#705848', light: '#a89888', dark: '#403028' },
+  Fairy: { color: '#e890b0', light: '#f8d8e8', dark: '#a85078' },
   Steel: { color: '#b8b8d0', light: '#f0f0f8', dark: '#787890' },
 }
 

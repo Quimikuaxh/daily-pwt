@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import descriptions from '../../../generated/descriptions-es.json'
 import { es } from '../../../i18n/es'
 import { CategoryIcon } from '../../common/CategoryIcon'
@@ -10,12 +10,14 @@ import './side.css'
 
 type Texts = Record<string, string | undefined>
 const descriptionTable = descriptions as { moves: Texts; abilities: Texts; items: Texts }
+export const BattleDescriptions = createContext(descriptionTable)
 const text = es.battle.side
 
 export type BattleDetail = { kind: 'move'; move: MoveModel } | { kind: 'item' | 'ability'; id: string; name: string; description?: string }
 
 /** La misma ficha de movimiento, objeto o habilidad en Hoy y los paneles de combate. */
 export function BattleDetailCard({ detail, children, announce = true }: { detail: BattleDetail; children?: ReactNode; announce?: boolean }) {
+  const descriptionTable = useContext(BattleDescriptions)
   const live = announce ? 'polite' : undefined
   if (detail.kind !== 'move') {
     const description = detail.description ?? (detail.kind === 'item' ? descriptionTable.items[detail.id] : descriptionTable.abilities[detail.id])

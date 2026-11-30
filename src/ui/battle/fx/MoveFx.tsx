@@ -30,7 +30,9 @@ const WIDTH = 256
 const HEIGHT = 192
 
 const MOVE_FX_KINDS = moveFxKinds as { [moveId: string]: FxKind | undefined }
-const kindOf = (moveId: string): FxKind => MOVE_FX_KINDS[moveId] ?? 'foe'
+// El simulador llama Z-Splash a los Z de estado: conservan el efecto normal tras el aura de -zpower.
+const baseFxId = (id: string): string => !MOVE_FX_KINDS[id] && id.startsWith('z') && MOVE_FX_KINDS[id.slice(1)] ? id.slice(1) : id
+const kindOf = (moveId: string): FxKind => MOVE_FX_KINDS[baseFxId(moveId)] ?? 'foe'
 
 /** Pinta en coordenadas enteras: el lienzo va con `image-rendering: pixelated` y a escala del resto del combate. */
 function painterFor(context: CanvasRenderingContext2D): Painter {
@@ -69,7 +71,7 @@ export function MoveFx({ event, type, points, speed, fieldRef, width = WIDTH, he
     if (!event || !canvas || !context) return
     const kind = kindOf(event.moveId)
     const { points: at, speed: rate, type: moveType, width: w, height: h, spriteSelector: selector } = latest.current
-    const effect = effectFor(event.moveId, kind, moveType ?? undefined)
+    const effect = effectFor(baseFxId(event.moveId), kind, moveType ?? undefined)
     const opponent = event.user === 'player' ? 'rival' : 'player'
     const user = at[event.user]
     const target = event.target ? at[event.target] : SELF_KINDS.has(kind) ? at[event.user] : at[opponent]

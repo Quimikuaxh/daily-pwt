@@ -1,0 +1,147 @@
+import { useEffect, useMemo, useState } from 'react'
+import type { AiKind, EngineEnd } from '../../battle/protocol'
+import type { BattleClient } from '../../battle/client'
+import { newBattleSeed } from '../../battle/seed'
+import { getArbolChallenge } from '../../core/arbol/challenge'
+import type { ArbolChallenge } from '../../core/arbol/types'
+import { loadArbolData } from '../../data/arbolData'
+import { getAudio } from '../../audio/audio'
+import type { AudioIndex } from '../../audio/audioEngine'
+import audioIndex from '../../generated/arbol/audio-index.json'
+import cries from '../../generated/arbol/cries-index.json'
+import { useChallengeDay } from '../../hooks/useToday'
+import type { ReplayPlan } from '../../hooks/useBattle'
+import { browserStorage } from '../../storage/browserStorage'
+import { LocalStorageStore } from '../../storage/localStorageStore'
+import type { BattleMode, GameStore } from '../../storage/gameStore'
+import type { Settings } from '../../storage/settings'
+import { BattleScreen } from '../battle/BattleScreen'
+import { arbolBattleChallenge, arbolPresentationData, ARBOL_STORAGE_KEY } from './arbolModel'
+import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
+import { ArbolResult } from './ArbolResult'
+import descriptions from '../../generated/arbol/descriptions-es.json'
+import { BattleDescriptions } from '../battle/side/BattleDetailCard'
+import spriteBoxes from '../../generated/arbol/sprite-boxes.json'
+import './arbol.css'
+import { esArbol } from '../../i18n/esArbol'
+
+type ArbolAi = Extract<AiKind, 'heuristic' | 'trivial'>
+
+type Props = {
+  createClient: () => BattleClient
+  playerName?: string
+  settings: Settings
+  ai?: ArbolAi
+  dateOverride?: string
+  onSettingsChange: (settings: Settings) => void
+  onExit: () => void
+  /** Inyección local para probar el mismo contrato de guardado del PWT con otra clave. Nunca recibe la cuenta. */
+  store?: GameStore
+}
+type Session = { challenge: ArbolChallenge; mode: BattleMode; seed: string; lead: number; ai: AiKind; client: BattleClient; replay?: ReplayPlan }
+
+export default function ArbolScreen({ createClient, playerName, settings, ai = 'heuristic', dateOverride, onSettingsChange, onExit, store: injectedStore }: Props) {
+  const [source] = useState(loadArbolData)
+  const data = useMemo(() => arbolPresentationData(source), [source])
+  const date = useChallengeDay(dateOverride)
+  const challenge = useMemo(() => getArbolChallenge(date, source), [date, source])
+  const [store] = useState(() => injectedStore ?? new LocalStorageStore(browserStorage(), undefined, ARBOL_STORAGE_KEY))
+  const [lead, setLead] = useState(null as number | null)
+  const [openRival, setOpenRival] = useState(false)
+  const [session, setSession] = useState(null as Session | null)
+  const [result, setResult] = useState(null as { session: Session; end: EngineEnd } | null)
+  const [notice, setNotice] = useState(null as string | null)
+  const [, refresh] = useState(0)
+  const record = store.getDay(date)
+  // La beta solo registra sus índices al entrar: ni datos ni audio Gen 7 se añaden a la ruta crítica del PWT.
+  useEffect(() => { getAudio().register({ ...audioIndex, cries } as Partial<AudioIndex>) }, [])
+  useEffect(() => {
+    store.expireOfficials(date, new Date().toISOString())
+  }, [date, store])
+
+  useEffect(() => {
+    const changed = (event: StorageEvent) => { if (event.key === ARBOL_STORAGE_KEY || event.key === null) refresh(value => value + 1) }
+    window.addEventListener('storage', changed)
+    return () => window.removeEventListener('storage', changed)
+  }, [])
+
+  function start(mode: BattleMode) {
+    const now = new Date().toISOString()
+    store.expireOfficials(date, now)
+    const existing = store.getDay(date)
+    if (mode === 'practice' && (!existing || existing.status === 'inProgress')) return
+    let next: Omit<Session, 'client'> = { challenge, mode, seed: newBattleSeed(), lead: lead ?? 0, ai }
+    if (mode === 'official') {
+      if (!existing && lead === null) return
+      const { record: saved, created } = store.startOfficial({ date, challengeNumber: challenge.number, trainerId: challenge.trainer.id,
+        variantId: 'arbol', dataVersion: challenge.dataVersion, startedAt: now, battle: { seed: next.seed, ai, leadIndex: next.lead } })
+      if (saved.status !== 'inProgress' || !saved.battle) { refresh(value => value + 1); return }
+      if (saved.dataVersion !== challenge.dataVersion || saved.trainerId !== challenge.trainer.id || saved.battle.leadIndex >= challenge.playerTeam.length) {
+        store.voidOfficial(date, 'dataChanged', now)
+        setNotice(esArbol.resumeConsumed)
+        return
+      }
+      const battle = saved.battle
+      next = { ...next, seed: battle.seed, lead: battle.leadIndex, ai: battle.ai,
+        ...(!created ? { replay: { decisions: battle.decisions, expected: battle.checkpoint?.decisions === battle.decisions.length ? battle.checkpoint : null } } : {}) }
+    } else if (lead === null) return
+    setLead(next.lead)
+    setNotice(null)
+    setResult(null)
+    setSession({ ...next, client: createClient() })
+  }
+
+  function finish(end: EngineEnd) {
+    if (!session) return
+    if (session.mode === 'official') {
+      store.expireOfficials(date, new Date().toISOString())
+      store.finishOfficial(session.challenge.date, end, new Date().toISOString())
+    }
+    setResult({ session, end })
+    setSession(null)
+  }
+
+  if (session && !result) {
+    const official = session.mode === 'official'
+    const battleDate = session.challenge.date
+    // A medianoche se cierra el oficial anterior antes de mostrar el nuevo día, como en el PWT.
+    if (!official || battleDate === date) return <BattleDescriptions.Provider value={descriptions}><BattleScreen key={session.seed} client={session.client} data={data}
+      challenge={arbolBattleChallenge(session.challenge)} spriteBoxes={spriteBoxes} generation={7} musicOverride={session.challenge.trainer.music ?? undefined}
+      trainerName={playerName} playerLead={session.lead} battleSeed={session.seed} ai={session.ai} mode={session.mode} replay={session.replay}
+      initialSpeed={settings.speed} animations={settings.animations} sound={settings}
+      onSpeedChange={speed => onSettingsChange({ ...settings, speed })} onSoundChange={sound => onSettingsChange({ ...settings, ...sound })}
+      onDecision={official ? decision => store.recordDecision(battleDate, decision) : undefined}
+      onSettled={official ? state => store.recordCheckpoint(battleDate, { ...state, decisions: store.getDay(battleDate)?.battle?.decisions.length ?? 0 }) : undefined}
+      onReplayFailed={() => { if (official) store.voidOfficial(battleDate, 'replayFailed', new Date().toISOString()); setSession(null); setNotice(esArbol.resumeFailed) }}
+      onFinish={finish} onExit={() => setSession(null)} /></BattleDescriptions.Provider>
+  }
+
+  const practiceLocked = !record || record.status === 'inProgress'
+  return <div className="arbol-page">
+    <a className="skip-link" href="#arbol-main">{esArbol.skipToContent}</a>
+    <header className="arbol-header"><h1>{esArbol.title}{' '}<small>{esArbol.beta}</small></h1><button type="button" onClick={onExit}>{esArbol.backToPwt}</button></header>
+    <main id="arbol-main">
+      {notice && <p role="alert">{notice}</p>}
+      {!store.persistent && <p role="status">{esArbol.storageWarning}</p>}
+      {result ? <ArbolResult challenge={result.session.challenge} data={data} end={result.end} mode={result.session.mode}
+        onPractice={() => { setResult(null); start('practice') }} onToday={() => setResult(null)} /> : <>
+        <section aria-labelledby="arbol-rival-heading"><h2 id="arbol-rival-heading">{esArbol.rivalToday}{' '}<small>· #{challenge.number} · {date}</small></h2>
+          <div className="arbol-card arbol-rival"><div className="arbol-vs"><img src={`${import.meta.env.BASE_URL}ui/usum/vs/${challenge.trainer.id}.png`} alt="" width={300} height={180} /></div>
+            <div><h3>{challenge.trainer.nameEs}</h3><p>{challenge.trainer.classEs} · {esArbol.venue}</p><p>{esArbol.betaProgress}</p></div></div>
+          <p>{esArbol.rivalTeam}</p><div className="arbol-rival-team">{challenge.rivalTeam.map(member => <div className="arbol-card" key={member.species}><ArbolSprite member={member} data={data} /><span>{member.nameEs}</span></div>)}</div>
+          <button type="button" aria-expanded={openRival} aria-controls="arbol-rival-details" onClick={() => setOpenRival(!openRival)}>{openRival ? esArbol.hideRivalDetails : esArbol.showRivalDetails}</button>
+          {openRival && <div id="arbol-rival-details" className="arbol-team">{challenge.rivalTeam.map(member => <ArbolTeamCard key={member.species} member={member} data={data} />)}</div>}
+        </section>
+        <section aria-labelledby="arbol-team-heading"><h2 id="arbol-team-heading">{esArbol.yourTeam}</h2><p>{esArbol.chooseLead}</p>
+          <div className="arbol-team">{challenge.playerTeam.map((member, index) => <ArbolTeamCard key={member.species} member={member} data={data} selected={lead === index} onSelect={() => setLead(index)} />)}</div>
+        </section>
+        <div className="arbol-actions"><button type="button" className="arbol-primary" disabled={record ? record.status !== 'inProgress' : lead === null} onClick={() => start('official')}>
+          {esArbol.official}{record?.status === 'inProgress' ? ` · ${esArbol.resume}` : record ? ` · ${record.status === 'won' ? esArbol.victory : record.status === 'lost' ? esArbol.defeat : esArbol.consumed}` : ''}</button>
+          <button type="button" disabled={!record || record.status === 'inProgress' || lead === null} aria-describedby={practiceLocked ? 'arbol-practice-hint' : undefined} onClick={() => start('practice')}>{esArbol.practice}</button></div>
+        {/* El aviso solo mientras la práctica está cerrada: tras el oficial decía «se abre al terminar…» con la práctica ya abierta. */}
+        {practiceLocked && <p id="arbol-practice-hint">{esArbol.practiceHint}</p>}
+        <details className="arbol-history"><summary>{esArbol.history}</summary>{store.listDays().length ? <ul>{store.listDays().map(day => <li key={day.date}>{day.date} · #{day.challengeNumber} · {source.trainers.find(trainer => trainer.id === day.trainerId)?.nameEs ?? day.trainerId} · {day.status === 'won' ? esArbol.victory : day.status === 'lost' || (day.status === 'inProgress' && day.date < date) ? esArbol.defeat : day.status === 'inProgress' ? esArbol.inProgress : esArbol.consumed}</li>)}</ul> : <p>{esArbol.emptyHistory}</p>}</details>
+      </>}
+    </main>
+  </div>
+}

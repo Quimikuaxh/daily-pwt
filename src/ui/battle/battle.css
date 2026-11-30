@@ -2672,3 +2672,9 @@
 
 /* La campaña conserva la cabecera del portal; el combate usa solo el alto restante. */
 .bt-root[data-campaign="unova"] { min-height: calc(100dvh - 150px); width: 100%; }
+
+/* Controles de la beta Gen 7: K4 los integra en el menú USUM. */
+.bt-gimmicks { position: absolute; top: 4px; left: 6px; right: 6px; display: flex; justify-content: center; gap: 6px; z-index: 3; }
+.bt-touch .bt-gimmicks button { position: static; font-size: 10px; padding: 2px 6px; border: 1px solid #e9c46a; background: #1d3326; }
+.bt-touch .bt-gimmicks button[aria-pressed="true"] { background: #795914; }
+.bt-touch[data-mode="moves"]:has(.bt-gimmicks button) .bt-touch-weather { display: none; }

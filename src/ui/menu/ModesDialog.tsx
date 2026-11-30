@@ -14,6 +14,11 @@ const base = import.meta.env.BASE_URL
  * Sin miniatura propia, ninguna.
  */
 function ModeArt({ id }: { id: string }) {
+  if (id === 'arbol') {
+    return <span className="modes-art modes-art-arbol" aria-hidden="true">
+      {['rojo', 'azul'].map(id => <span key={id}><img src={`${base}ui/usum/vs/${id}.png`} alt="" /></span>)}
+    </span>
+  }
   if (id === 'daily') {
     return (
       <span className="modes-art modes-art-daily" aria-hidden="true">

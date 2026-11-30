@@ -1537,3 +1537,8 @@ img.sprite,
 .settings-help {
   width: 100%;
 }
+
+/* Miniatura aprobada de la beta: Rojo y Azul sobre los rayos de la intro. */
+.modes-art-arbol { display: flex; background: repeating-linear-gradient(-14deg, transparent 0 5px, #ffffff88 5px 6px, transparent 6px 12px), linear-gradient(-14deg, #f06a10, #ffb21e 30%, #fff4c0 48%, #fff 52%, #ffd04a 66%, #f07a14); }
+.modes-art-arbol > span { position: relative; width: 50%; height: 100%; overflow: hidden; }
+.modes-art-arbol > span > img { position: absolute; left: 50%; top: 0; height: 140%; width: auto; max-width: none; transform: translateX(-50%); }

@@ -76,6 +76,8 @@ export type DexMove = {
 }
 
 export type DexData = {
+  /** Selecciona los sprites de Gen 7 sin alterar los identificadores usados por el motor y los gritos. */
+  spriteMode?: 'arbol'
   species: Record<string, DexSpecies>
   moves: Record<string, DexMove>
   /** typeChart[ataque][defensa] = multiplicador (17 tipos Gen 5, sin Hada). */
