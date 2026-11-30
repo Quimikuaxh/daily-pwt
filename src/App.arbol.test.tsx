@@ -1,7 +1,8 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
+import { fakeApi, fakeCloud, networkError } from './test-utils/cloud'
 import { makeGameData } from './test-utils/fixtures'
 import { mockClient } from './test-utils/clientMock'
 
@@ -10,7 +11,7 @@ vi.mock('./ui/campaign/CampaignScreen', () => ({ default: () => null }))
 vi.mock('./ui/campaign-unova/unovaKit', () => ({ unovaKit: {} }))
 vi.mock('./ui/arbol/ArbolScreen', () => ({ default: () => <h1>Árbol beta cargado</h1> }))
 beforeEach(() => { window.history.replaceState(null, '', '/'); localStorage.clear() })
-afterEach(() => window.history.replaceState(null, '', '/'))
+afterEach(() => { window.history.replaceState(null, '', '/'); vi.unstubAllEnvs() })
 
 describe('entrada beta del Árbol', () => {
   it('acepta ?modo=arbol sin alterar la entrada normal del PWT', async () => {
@@ -19,7 +20,7 @@ describe('entrada beta del Árbol', () => {
     expect(await screen.findByRole('heading', { name: 'Árbol beta cargado' })).toBeInTheDocument()
   })
 
-  it('ofrece el Árbol siempre en Modos con las ilustraciones aprobadas y lo abre', async () => {
+  it('ofrece el Árbol en desarrollo en Modos con las ilustraciones aprobadas y lo abre', async () => {
     const user = userEvent.setup()
     const { container } = render(<App data={makeGameData()} createClient={mockClient} />)
     await user.click(screen.getByRole('button', { name: /Modos de juego/i }))
@@ -28,5 +29,58 @@ describe('entrada beta del Árbol', () => {
     expect(container.querySelector('img[src$="ui/usum/vs/azul.png"]')).toBeInTheDocument()
     await user.click(entry)
     expect(await screen.findByRole('heading', { name: 'Árbol beta cargado' })).toBeInTheDocument()
+  })
+})
+
+
+describe('acceso beta en producción', () => {
+  beforeEach(() => { vi.stubEnv('DEV', false); vi.stubEnv('VITE_TEST_HOOKS', '') })
+
+  it('abre el enlace al recibir acceso, sin esperar ni bloquear Hoy', async () => {
+    let grant!: (modes: string[]) => void
+    const api = fakeApi({ getBetaModes: () => new Promise((resolve) => { grant = resolve }) })
+    const cloud = fakeCloud({ userId: 'beta', anonymous: false }, api)
+    window.history.replaceState(null, '', '/?modo=arbol')
+    render(<App data={makeGameData()} createClient={mockClient} cloud={Promise.resolve(cloud)} />)
+    await waitFor(() => expect(api.getBetaModes).toHaveBeenCalledTimes(1))
+    expect(screen.queryByRole('heading', { name: 'Árbol beta cargado' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Modos de juego/i })).toBeInTheDocument()
+    grant(['arbol'])
+    expect(await screen.findByRole('heading', { name: 'Árbol beta cargado' })).toBeInTheDocument()
+  })
+
+  it.each(['sin acceso', 'sin sesión', 'sin nube', 'error de red'])('%s: enlace y Modos cerrados', async (scenario) => {
+    const api = fakeApi({ getBetaModes: scenario === 'error de red' ? async () => { throw networkError() } : async () => [] })
+    const cloud = scenario === 'sin nube' ? null : Promise.resolve(fakeCloud(scenario === 'sin sesión' ? null : { userId: 'beta', anonymous: false }, api))
+    window.history.replaceState(null, '', '/?modo=arbol&betaAccess=allowed')
+    const user = userEvent.setup()
+    render(<App data={makeGameData()} createClient={mockClient} cloud={cloud} />)
+    if (scenario === 'sin acceso' || scenario === 'error de red') await waitFor(() => expect(api.getBetaModes).toHaveBeenCalledTimes(1))
+    await user.click(screen.getByRole('button', { name: /Modos de juego/i }))
+    expect(await screen.findByRole('button', { name: /Nuzlocke.*Hoenn/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Daily Battle Tree/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Árbol beta cargado' })).not.toBeInTheDocument()
+    if (scenario === 'sin sesión' || scenario === 'sin nube') expect(api.getBetaModes).not.toHaveBeenCalled()
+  })
+
+  it('una cuenta autorizada también tiene entrada en Modos', async () => {
+    const user = userEvent.setup()
+    const api = fakeApi({ getBetaModes: async () => ['arbol'] })
+    render(<App data={makeGameData()} createClient={mockClient} cloud={Promise.resolve(fakeCloud({ userId: 'beta', anonymous: false }, api))} />)
+    await waitFor(() => expect(api.getBetaModes).toHaveBeenCalledTimes(1))
+    await user.click(screen.getByRole('button', { name: /Modos de juego/i }))
+    await user.click(await screen.findByRole('button', { name: /^Daily Battle Tree/ }))
+    expect(await screen.findByRole('heading', { name: 'Árbol beta cargado' })).toBeInTheDocument()
+  })
+
+  it('el gancho de pruebas permite simular ausencia de acceso', async () => {
+    vi.stubEnv('VITE_TEST_HOOKS', '1')
+    window.history.replaceState(null, '', '/?modo=arbol&betaAccess=denied')
+    const user = userEvent.setup()
+    render(<App data={makeGameData()} createClient={mockClient} />)
+    await user.click(screen.getByRole('button', { name: /Modos de juego/i }))
+    expect(await screen.findByRole('button', { name: /Nuzlocke.*Hoenn/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Daily Battle Tree/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Árbol beta cargado' })).not.toBeInTheDocument()
   })
 })

@@ -80,6 +80,8 @@ export type LiveBattle =
   | { state: 'void'; date: string }
 
 export interface CloudApi {
+  /** Modos beta concedidos a la sesión; RLS limita la lectura a sus filas. */
+  getBetaModes(): Promise<string[]>
   getTower(): Promise<unknown>
   saveTower(operation: ProgressOperation<TowerRecord>): Promise<CampaignReceipt>
   getCampaign(): Promise<unknown>

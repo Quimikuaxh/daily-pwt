@@ -26,3 +26,9 @@ export function readTestHooks(search: string): TestHooks {
     ai: params.get('ai') === 'trivial' ? 'trivial' : undefined,
   }
 }
+
+/** Beta abierta en maquetas y builds de pruebas; ?betaAccess=denied simula una cuenta sin acceso. */
+export function betaAccessOverride(search: string): boolean | undefined {
+  if (!import.meta.env.DEV && import.meta.env.VITE_TEST_HOOKS !== '1') return undefined
+  return !/[?&]betaAccess=denied(?:&|$)/.test(search)
+}

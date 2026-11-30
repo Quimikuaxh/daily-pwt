@@ -23,9 +23,39 @@ Fecha de lanzamiento (`#1`): 2026-10-24 (ver [Configuración](#lanzamiento-launc
 
 ## Daily Battle Tree (beta)
 
-En «Modos de juego», elige «Daily Battle Tree (beta)», o abre `?modo=arbol`. Selecciona «Sacar primero» y empieza el combate oficial. Puedes desplegar el equipo rival y consultar movimientos, objetos y habilidades antes de jugar. En combate, «Luchar» ofrece Megaevolución o Movimiento Z cuando el motor permite usarlos; selecciona la opción y después el movimiento.
+Con una cuenta autorizada para la beta, en «Modos de juego» elige «Daily Battle Tree (beta)», o abre `?modo=arbol`. Sin autorización, sesión o nube, la entrada se oculta y el enlace presenta Hoy del PWT. Selecciona «Sacar primero» y empieza el combate oficial. Puedes desplegar el equipo rival y consultar movimientos, objetos y habilidades antes de jugar. En combate, «Luchar» ofrece Megaevolución o Movimiento Z cuando el motor permite usarlos; selecciona la opción y después el movimiento.
 
 Hay un oficial por día de Madrid, con reanudación al recargar o salir, y prácticas ilimitadas después del oficial. El oficial y su historial se guardan **solo en este navegador**, incluso con cuenta, bajo `daily-pwt:v1:arbol`; el PWT conserva sus claves y su reto. La beta tiene Hoy y Resultado con la paleta aprobada del Árbol; el combate usa la presentación del PWT hasta la entrega USUM (K4). La rotación pública queda pendiente de fecha y patrón aprobados.
+
+### Conceder y retirar acceso beta
+
+Aplica `supabase/migrations/20261130000000_pwt_beta_acceso.sql` antes de desplegar el cliente. Ejecuta las concesiones desde el
+SQL Editor de Supabase o la Management API con permisos administrativos. La cuenta debe existir en `auth.users`:
+
+```sql
+-- Conceder por correo de la cuenta; repetir no duplica el acceso.
+insert into pwt.pwt_beta_access (user_id, mode, note)
+select id, 'arbol', 'Betatester autorizado' from auth.users
+where lower(email) = lower('persona@example.com')
+on conflict (user_id, mode) do nothing;
+
+-- Consultar antes de retirar; comprueba el correo y el modo.
+select u.email, b.mode, b.granted_at
+from pwt.pwt_beta_access b join auth.users u on u.id = b.user_id
+where lower(u.email) = lower('persona@example.com') and b.mode = 'arbol';
+
+-- Retirar solo ese modo de esa cuenta.
+delete from pwt.pwt_beta_access b using auth.users u
+where b.user_id = u.id and lower(u.email) = lower('persona@example.com') and b.mode = 'arbol';
+```
+
+Comprueba que la concesión afecta a una fila (cero indica que el correo no corresponde a una cuenta). Recarga la web después
+de conceder o retirar: el cliente consulta los modos una vez al abrir la cuenta y no los persiste. El cliente solo puede leer su
+columna `mode`, con RLS sobre sus filas; no puede conceder, modificar ni retirar acceso. La lista controla la visibilidad de la
+beta; su código diferido sigue siendo descargable.
+
+Para maquetas y e2e, desarrollo (`npm run dev`) y builds con `VITE_TEST_HOOKS=1` abren la beta sin cuenta.
+Añade `&betaAccess=denied` a `?modo=arbol` para simular una cuenta sin acceso. En producción sin ganchos se ignora ese parámetro.
 
 ## Campañas Nuzlocke
 

@@ -19,7 +19,7 @@ import { readCampaignSummary } from './storage/campaignSummary'
 import { clearWelcome } from './storage/welcomePrompt'
 import type { MenuContext } from './ui/menu/AppMenu'
 import type { BattleMode, DayRecord, GameStore, VoidReason } from './storage/gameStore'
-import { readTestHooks } from './testHooks'
+import { betaAccessOverride, readTestHooks } from './testHooks'
 import { getAudio } from './audio/audio'
 import { preloadBattleImages } from './ui/battle/preloadAssets'
 import { TodayScreen } from './ui/today/TodayScreen'
@@ -101,6 +101,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
   const [account, setAccount] = useState(null as Account | null)
   const [accountFailed, setAccountFailed] = useState(false)
   const accountState = useSyncExternalStore(account?.subscribe ?? noSubscription, account?.getState ?? (() => (accountFailed ? OFFLINE : cloud ? CONNECTING : DISABLED)))
+  const arbolAllowed = betaAccessOverride(window.location.search) ?? (accountState.status === 'signedIn' && accountState.betaModes?.includes('arbol') === true)
   const campaignCloud = account && accountState.status === 'signedIn' ? account.campaign : undefined
   const campaignCloudState = useSyncExternalStore(campaignCloud?.subscribe ?? noSubscription, campaignCloud?.getState ?? (() => null))
   // Con sesión de Google, la caché de la cuenta; si no, el historial de este navegador.
@@ -208,7 +209,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     trainerName: (trainerId) => data?.trainers.find((trainer) => trainer.id === trainerId)?.nameEs ?? trainerId,
     onWatchReplay: (date) => setScreen({ name: 'replay', source: { kind: 'mine', date } }),
     modes: [
-      { id: 'arbol', label: 'Daily Battle Tree (beta)', hint: 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.', onOpen: () => setScreen({ name: 'arbol' }) },
+      ...(arbolAllowed ? [{ id: 'arbol', label: 'Daily Battle Tree (beta)', hint: 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.', onOpen: () => setScreen({ name: 'arbol' }) }] : []),
       { id: 'nuzlocke-hoenn', label: esCampaign.entry, hint: esCampaign.entryHint, progress: campaignProgress(false), onOpen: () => setScreen({ name: 'campaign', region: 'hoenn' }), prefetch: () => { void loadCampaignScreen() } },
       { id: 'nuzlocke-teselia', label: esCampaign.unovaEntry.entry, hint: esCampaign.unovaEntry.entryHint, progress: campaignProgress(true), onOpen: () => setScreen({ name: 'campaign', region: 'unova' }), prefetch: () => { void loadUnovaCampaignScreen() } },
       { id: 'tower', label: esTower.name, hint: esTower.hint, onOpen: () => setScreen({ name: 'tower' }), prefetch: () => { void loadTowerScreen() } },
@@ -290,7 +291,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     })
   }
 
-  if (screen.name === 'arbol') {
+  if (screen.name === 'arbol' && arbolAllowed) {
     return <Suspense fallback={<p role="status">Cargando el Árbol de Combate…</p>}>
       <ArbolScreen playerName={nickname} createClient={createClient} dateOverride={hooks.date}
         ai={hooks.ai === 'trivial' ? 'trivial' : 'heuristic'} settings={settings} onSettingsChange={changeSettings}

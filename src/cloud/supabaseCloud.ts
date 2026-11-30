@@ -44,6 +44,11 @@ export function supabaseApi(client: SupabaseClient, functionsUrl: string): Cloud
   const numeric = <T extends Record<string, unknown>>(rows: T[], key: keyof T) => rows.map((row) => ({ ...row, [key]: Number(row[key]) }))
 
   return {
+    getBetaModes: async () => {
+      const { data, error } = await client.from('pwt_beta_access').select('mode')
+      if (error) throw toCloudError(error)
+      return (data ?? []).map((row: { mode: string }) => row.mode)
+    },
     getTower: async () => fromCloudJson(await rpc('get_tower')),
     saveTower: ({ operationId, expectedRevision, record }) => rpc('save_tower', {
       p_operation_id: operationId, p_expected_revision: expectedRevision,

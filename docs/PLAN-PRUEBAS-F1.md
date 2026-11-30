@@ -499,7 +499,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 
 ## Beta del Árbol · K5a
 
-- UT-258 `src/App.arbol.test.tsx`: entrada siempre visible en Modos, miniatura de Rojo/Azul, carga diferida y acceso por `?modo=arbol`.
+- UT-258 `src/App.arbol.test.tsx`, `src/cloud/betaAccess.test.ts` y `supabase/betaAccess.test.ts`: por la decisión de acceso beta por cuenta (30/11/2026, ARBOL-BATALLA §2.1), sustituye la entrada siempre visible por entrada y URL condicionadas a concesión. Cubre cuenta autorizada/sin acceso, sin sesión/nube, fallo de red cerrado, consulta pendiente sin bloquear Hoy, respuesta tardía tras salir, lectura de modos propios con RLS, ausencia de escrituras cliente e idempotencia de la migración. Conserva miniatura Rojo/Azul y apertura en desarrollo/ganchos; prueba `betaAccess=denied`.
 - UT-259 `src/ui/arbol/ArbolScreen.test.tsx`: reto real, detalle rival, bloqueo de práctica antes del oficial, elección del inicial, inicio Gen 7, Resultado, reanudación con la misma semilla, decisión Z completa, exclusión mutua mega/Z, práctica sin modificar el historial y caducidad del oficial anterior. Verificar aislamiento de `daily-pwt:v1:arbol` frente a la clave PWT.
-- E2E-93 `e2e/arbol.spec.ts` (`@smoke`): entrar por URL, desplegar rival y seleccionar inicial; práctica bloqueada hasta terminar el oficial.
+- E2E-93 `e2e/arbol.spec.ts` (`@smoke`): con ganchos, entrar por URL, desplegar rival y seleccionar inicial; práctica bloqueada hasta terminar el oficial. Con `betaAccess=denied`, el enlace presenta Hoy del PWT y Modos no ofrece la entrada beta.
 - VIS-22: comparar Hoy con rival plegado/desplegado y Resultado de victoria/derrota con `docs/maquetas/arbol/`, a 360 px y escritorio; comprobar además los selectores provisionales mega/Z en Luchar. La revisión USUM del combate completo corresponde a K4. Capturas y mediciones pendientes del coordinador por `listen EPERM` en el sandbox de K5a.

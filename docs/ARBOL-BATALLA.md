@@ -44,8 +44,16 @@ documento, se copia el comportamiento del daily PWT.
   días toca un reto y otros el otro. El Árbol **no se activa para el público** hasta la fecha que fije Jose (constante de fecha, como
   `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. Queda por decidir con Jose
   el patrón de alternancia (qué días toca cada uno). La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
-- **Beta:** mientras no se active, se entra con `?modo=arbol` desde una entrada «Daily Battle Tree» en Modos de juego con su miniatura.
-  La entrada «Daily Battle Tree (beta)» es siempre visible en Modos durante la beta (K5a, 30/11/2026). Esa entrada y su miniatura solo existen para las pruebas (betatesting); no son la forma final de acceso.
+- **Beta por cuenta (Jose, 30/11/2026):** muestra «Daily Battle Tree (beta)» en Modos y acepta `?modo=arbol` solo para cuentas
+  registradas con el modo `arbol` concedido en `pwt.pwt_beta_access`. Sin sesión, nube o concesión, y ante un error de consulta,
+  oculta la entrada y presenta Hoy del PWT. Lee los modos con una consulta al abrir la cuenta, en el bloque diferido de nube,
+  sin esperar a ella para usar Hoy. Las concesiones no se guardan en el navegador; concede o retira por SQL administrativo
+  (README, «Daily Battle Tree (beta)»). Recarga la página para recoger cambios de concesión.
+  El motivo es limitar la visibilidad a las cuentas elegidas por Jose y permitir retirar el acceso individualmente.
+  Descarta un enlace con código guardado en el navegador: se puede compartir y no permite retirar el acceso a una persona.
+  El bloque diferido del modo sigue siendo descargable: esta lista controla la visibilidad, no protege el código como secreto.
+  En desarrollo o builds con `VITE_TEST_HOOKS=1`, abre la beta para maquetas y e2e; `?betaAccess=denied` simula ausencia de acceso.
+  La entrada y su miniatura son exclusivas del betatesting; no son la forma final de acceso.
 - Test de regresión: snapshot propio `src/core/__snapshots__/arbol.reference.json`. El snapshot del PWT y `reto-intacto.test.ts`
   deben seguir en verde sin regenerarse: es la prueba de que el modo nuevo no toca retos publicados.
 
