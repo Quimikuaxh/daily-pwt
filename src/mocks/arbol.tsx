@@ -4,9 +4,12 @@
  * de `npm run gen:usum-ui` y `npm run gen:arbol-field` (no versionada): hay que generarlas antes de abrir la maqueta. Textos de ejemplo.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import fontGeneral from '../../scripts/.cache/arbol/usum-font/general.json'
-import fontCombate from '../../scripts/.cache/arbol/usum-font/combate.json'
-import fontNumeros from '../../scripts/.cache/arbol/usum-font/numeros.json'
+
+// Tablas de glifos de la caché (`gen:usum-font`, no versionada). Con `import.meta.glob` y no con `import`: en un clon limpio (CI) la caché no
+// existe y un import estático rompería `tsc`; aquí solo queda vacío y la maqueta no se puede abrir, que es lo esperado sin la ROM.
+type FontMeta = { cellWidth: number; cellHeight: number; glyphs: Record<string, Glyph> }
+const FONT_META = import.meta.glob<FontMeta>('../../scripts/.cache/arbol/usum-font/*.json', { eager: true, import: 'default' })
+const fontMeta = (name: string): FontMeta => FONT_META[`../../scripts/.cache/arbol/usum-font/${name}.json`] ?? { cellWidth: 0, cellHeight: 0, glyphs: {} }
 
 const UI = '/scripts/.cache/arbol/usum-ui'
 const FIELD = '/scripts/.cache/arbol/field'
@@ -15,7 +18,7 @@ const SPRITES_3D = '/scripts/.cache/arbol/sprites3d'
  * menos saturados). Provisional hasta renderizar los modelos 3D de la ROM con la luz de la escena. */
 const NIGHT_LIGHT: CSSProperties = { filter: 'brightness(0.72) saturate(0.9)' }
 const SCALE = 2
-const FONTS = { general: { meta: fontGeneral, src: '/scripts/.cache/arbol/usum-font/general.png' }, combate: { meta: fontCombate, src: '/scripts/.cache/arbol/usum-font/combate.png' }, numeros: { meta: fontNumeros, src: '/scripts/.cache/arbol/usum-font/numeros.png' } }
+const FONTS = { general: { meta: fontMeta('general'), src: '/scripts/.cache/arbol/usum-font/general.png' }, combate: { meta: fontMeta('combate'), src: '/scripts/.cache/arbol/usum-font/combate.png' }, numeros: { meta: fontMeta('numeros'), src: '/scripts/.cache/arbol/usum-font/numeros.png' } }
 type FontName = keyof typeof FONTS
 type Glyph = { x: number; y: number; left: number; width: number; advance: number }
 

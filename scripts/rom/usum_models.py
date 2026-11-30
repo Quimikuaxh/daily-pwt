@@ -1,0 +1,346 @@
+"""Extrae modelos animados de combate de USUM a la caché local, sin copiar la ROM.
+
+Uso: python3 scripts/rom/usum_models.py RUTA_ROM [--out DIRECTORIO]
+Requiere Python 3, Pillow y NumPy. Consulte docs/ARBOL-MODELOS.md.
+"""
+import argparse
+import base64
+import binascii
+import json
+import os
+import struct
+
+from n3ds import Rom, maybe_lz
+from gfanim import animated_gltf, model_pack, motion, dogars_effect_loop
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, 'scripts', '.cache', 'arbol', 'models')
+POKEMON_GARC = 'a/0/9/4'
+TRAINER_GARC = 'a/1/7/4'
+TRAINERS = {
+    'rojo': (33, 'tr0037_00'), 'azul': (34, 'tr0038_00'),
+    'destra': (38, 'tr0049_00'), 'acromo': (40, 'tr0051_00'),
+    'cintia': (41, 'tr0052_00'), 'dexio': (43, 'tr0056_00'),
+    'aza': (37, 'tr0048_00'), 'guzman': (13, 'tr0013_00'),
+    'kiawe': (20, 'tr0020_00'), 'kukui': (5, 'tr0004_00'),
+    'lulu': (22, 'tr0022_00'), 'francine': (15, 'tr0015_00'),
+    'sina': (73, 'tr0105_00'), 'blasco': (39, 'tr0050_00'),
+}
+
+
+# No inventar escalas ni prestar esperas con compensación de huesos distinta.
+GIF_FALLBACKS = {
+    'gourgeistsmall': 'Modelo y texturas vacíos; reutilización y escala sin verificar: conservar GIF de la forma Small',
+    'gourgeistlarge': 'Modelo y texturas vacíos; reutilización y escala sin verificar: conservar GIF de la forma Large',
+    'wormadamsandy': 'Modelo y texturas presentes, espera slot 0 vacía; flags de esqueleto distintos de Plant: conservar GIF Sandy',
+    'wormadamtrash': 'Modelo y texturas presentes, espera slot 0 vacía; flags de esqueleto distintos de Plant: conservar GIF Trash',
+}
+
+
+class Archive:
+    """Índice GARC con lectura diferida: no carga los 1,3 GB de Pokémon en memoria.
+
+    Usa la misma FATB que n3ds.garc, pero lee solo las entradas seleccionadas.
+    """
+    def __init__(self, rom, path):
+        self.rom = rom
+        self.offset, self.size = rom.files[path]
+        h = rom._read(self.offset, 0x24)
+        if h[:4] != b'CRAG':
+            raise ValueError('No es un GARC')
+        header_size, = struct.unpack_from('<I', h, 4)
+        data_offset, = struct.unpack_from('<I', h, 16)
+        fato = rom._read(self.offset + header_size, 12)
+        if fato[:4] != b'OTAF':
+            raise ValueError('GARC sin FATO')
+        fato_size, count = struct.unpack_from('<IH', fato, 4)
+        fat_offset = self.offset + header_size + fato_size
+        fat_head = rom._read(fat_offset, 12)
+        if fat_head[:4] != b'BTAF':
+            raise ValueError('GARC sin FATB')
+        fat_size, = struct.unpack_from('<I', fat_head, 4)
+        fat = rom._read(fat_offset, fat_size)
+        self.entries = []
+        cursor = 12
+        for _ in range(count):
+            bits, = struct.unpack_from('<I', fat, cursor)
+            cursor += 4
+            subs = []
+            for bit in range(32):
+                if bits >> bit & 1:
+                    start, end, length = struct.unpack_from('<III', fat, cursor)
+                    cursor += 12
+                    if not 0 <= start <= end or length > end - start or data_offset + end > self.size:
+                        raise ValueError('Entrada GARC fuera del archivo')
+                    subs.append((self.offset + data_offset + start, length))
+            self.entries.append(subs)
+
+    def read(self, index, sub=0):
+        offset, length = self.entries[index][sub]
+        return maybe_lz(self.rom._read(offset, length))
+
+
+def parts(data, magic):
+    """PC/CM: magic ASCII, contador u16 y count+1 offsets absolutos."""
+    if data[:2] != magic:
+        raise ValueError(f'No es un contenedor {magic!r}')
+    count, = struct.unpack_from('<H', data, 2)
+    offsets = struct.unpack_from(f'<{count + 1}I', data, 4)
+    if list(offsets) != sorted(offsets) or offsets[-1] > len(data) or offsets[0] < 4 + (count + 1) * 4:
+        raise ValueError('Tabla PC/CM inválida')
+    return [maybe_lz(data[s:e]) for s, e in zip(offsets, offsets[1:])]
+
+
+def pokemon_entry(table, species, form=0):
+    """La tabla se indexa por especie−1; cada forma ocupa nueve entradas."""
+    if species < 1 or (species - 1) * 4 + 4 > len(table):
+        raise ValueError(f'Especie fuera de la tabla: {species}')
+    base, count, _flags = struct.unpack_from('<HBB', table, (species - 1) * 4)
+    if not 0 <= form < count:
+        raise ValueError(f'Forma {form} no disponible para {species}')
+    return 1 + (base + form) * 9
+
+
+def pokemon_sources(archive, species, form=0):
+    entry = pokemon_entry(archive.read(0), species, form)
+    container = parts(archive.read(entry), b'PC')
+    model = container[0]
+    shaders = parts(container[2], b'PS')
+    textures = parts(archive.read(entry + 1), b'PC')
+    idle = parts(archive.read(entry + 4), b'PC')[0]
+    if not model:
+        raise ValueError('Modelo principal vacío: reutilización de recursos/escala sin resolver')
+    if not any(textures):
+        raise ValueError('Bloque de texturas vacío: reutilización de recursos sin resolver')
+    if not idle:
+        raise ValueError('Espera slot 0 vacía: reutilización de animaciones sin resolver')
+    animation = motion(idle)
+    source = {'garc': POKEMON_GARC, 'entry': entry, 'variant': form, 'motion_entry': entry + 4, 'motion_slot': 0}
+    if b'FireSten_dogars' in model:
+        # The idle resets effect UVs; the additional ROM loop drives the puffs.
+        effect_slot = 25
+        effect = motion(parts(archive.read(entry + 4), b'PC')[effect_slot])
+        animation = dogars_effect_loop(animation, effect)
+        source['effect_motion_slot'] = effect_slot
+    return model_pack(model, textures, shaders), animation, source
+
+
+def trainer_idle(pack):
+    """Primer bucle esquelético del paquete de combate, omitiendo slots ausentes.
+
+    El orden distingue la espera de combate de los bucles secundarios; no impone
+    ni slot ni duración (hay esperas de 40 y 120 fotogramas).
+    """
+    if len(pack) < 4:
+        raise ValueError('GFMotionPack truncado')
+    count, = struct.unpack_from('<I', pack)
+    table_end = 4 + count * 4
+    if table_end > len(pack):
+        raise ValueError('Tabla GFMotionPack truncada')
+    offsets = struct.unpack_from(f'<{count}I', pack, 4)
+    starts = sorted(set(4 + offset for offset in offsets if offset))
+    if any(start < table_end or start >= len(pack) for start in starts):
+        raise ValueError('Offset GFMotionPack fuera del paquete')
+    ends = dict(zip(starts, starts[1:] + [len(pack)]))
+    for slot, offset in enumerate(offsets):
+        if not offset:
+            continue
+        start = 4 + offset
+        animation = motion(pack[start:ends[start]])
+        if animation['loop'] and animation['frames'] > 0 and animation['tracks']:
+            return slot, animation
+    raise ValueError('Paquete de entrenador sin bucle esquelético de espera')
+
+
+def trainer_sources(archive, name):
+    if name not in TRAINERS:
+        raise ValueError(f'Entrenador sin mapear: {name}')
+    entry, expected = TRAINERS[name]
+    if entry is None:
+        raise ValueError(f'Entrenador sin identidad verificable: {name}')
+    container = parts(archive.read(entry), b'CM')
+    from gfmodel import pack_entries
+    if not any(kind == 'model' and model_name == expected for kind, model_name, _ in pack_entries(container[0])):
+        raise ValueError(f'La entrada {entry} no contiene {expected}')
+    idle_slot, animation = trainer_idle(container[1])
+    return container[0], animation, {'garc': TRAINER_GARC, 'entry': entry, 'model': expected, 'motion_slot': idle_slot}
+
+
+def extract(rom_path, out=OUT, pokemon=(727, 445), trainers=('cintia',)):
+    """Escribe un JSON glTF autónomo por identificador y devuelve su validación numérica."""
+    rom = Rom(rom_path)
+    reports = {}
+    try:
+        os.makedirs(out, exist_ok=True)
+        groups = [(pokemon, POKEMON_GARC, pokemon_sources), (trainers, TRAINER_GARC, trainer_sources)]
+        for identifiers, path, loader in groups:
+            if not identifiers:
+                continue
+            archive = Archive(rom, path)
+            for identifier in identifiers:
+                pack, animation, source = loader(archive, identifier)
+                gltf, report = animated_gltf(pack, animation)
+                report['source'] = source
+                gltf['extras']['source'] = source
+                destination = os.path.join(out, f'{identifier}.gltf')
+                temporary = destination + '.tmp'
+                with open(temporary, 'w', encoding='utf-8') as handle:
+                    json.dump(gltf, handle, allow_nan=False, separators=(',', ':'))
+                os.replace(temporary, destination)
+                reports[str(identifier)] = report
+                print(f'{identifier}: {json.dumps(report, ensure_ascii=False)}', flush=True)
+    finally:
+        rom.file.close()
+    return reports
+
+
+def write_json(destination, value):
+    temporary = destination + '.tmp'
+    with open(temporary, 'w', encoding='utf-8') as handle:
+        json.dump(value, handle, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+    os.replace(temporary, destination)
+
+
+def plan_manifest(pool, catalog):
+    """Contrato del lote sin ROM: todos los ids aparecen, incluso sin resolver."""
+    entries = {row['id']: row for row in catalog['pokemon']}
+    models = []
+    for requirement in pool['requirements']:
+        row = entries.get(requirement['id'])
+        models.append({**requirement, 'source': row, 'status': 'dudoso' if row else 'fallo',
+                       'reason': row['reason'] if row else 'Especie sin catálogo', 'file': None, 'pending': True})
+    for identifier in pool['trainers']:
+        entry, model = TRAINERS.get(identifier, (None, None))
+        models.append(dict(id=identifier, kind='trainer', sides=['front'], file=None, pending=True,
+                           status='dudoso' if entry is not None else 'fallo',
+                           reason=('Identidad contrastada visualmente; primer bucle esquelético de combate' if entry is not None
+                                   else 'Sina sin localizar; tr0055_00 es Máscara Real, no usar como sustituto'),
+                           source=dict(garc=TRAINER_GARC, entry=entry, model=model,
+                                       motion_selection='first-skeletal-loop-v1')))
+    for row in models:
+        if row['id'] in GIF_FALLBACKS:
+            row.update(fallback='gif', status='fallo', pending=False, file=None, reason=GIF_FALLBACKS[row['id']])
+    return dict(version=1, models=models)
+
+
+def reusable_model(path, source):
+    """No salta JSON truncado, modelos antiguos ni recursos de otra forma."""
+    try:
+        with open(path, encoding='utf-8') as handle:
+            model = json.load(handle)
+        buffer = model['buffers'][0]
+        prefix = 'data:application/octet-stream;base64,'
+        if not buffer['uri'].startswith(prefix):
+            return False
+        if len(base64.b64decode(buffer['uri'][len(prefix):], validate=True)) != buffer['byteLength']:
+            return False
+        return (model['asset']['version'] == '2.0' and bool(model['skins']) and
+                bool(model['animations'][0]['channels']) and
+                bool(model['materials']) and
+                all(m.get('extras', {}).get('gfMaterial', {}).get('tev', {}).get('version') == 1
+                    for m in model['materials']) and
+                model['extras']['catalogSource'] == source)
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, binascii.Error):
+        return False
+
+
+def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=None):
+    from model_catalog import pool_data, load_catalog
+    pool = pool if pool is not None else pool_data()
+    catalog = catalog if catalog is not None else load_catalog()
+    manifest = plan_manifest(pool, catalog)
+    os.makedirs(out, exist_ok=True)
+    manifest_path = os.path.join(out, 'manifest.json')
+    selected = set(only.split(',')) if only else {row['id'] for row in manifest['models']}
+    unknown = selected - {row['id'] for row in manifest['models']}
+    if unknown:
+        raise ValueError(f'Ids fuera del pool: {sorted(unknown)}')
+    if only and os.path.isfile(manifest_path):
+        with open(manifest_path, encoding='utf-8') as handle:
+            previous = {row['id']: row for row in json.load(handle)['models']}
+        manifest['models'] = [previous.get(row['id'], row) if row['id'] not in selected and
+                              previous.get(row['id'], {}).get('source') == row['source'] and
+                              previous.get(row['id'], {}).get('fallback') == row.get('fallback') else row
+                              for row in manifest['models']]
+    rom = Rom(rom_path)
+    archives = {}
+    skipped = 0
+    try:
+        # Publica el plan completo antes de extraer: un corte nunca oculta ids pendientes.
+        write_json(manifest_path, manifest)
+        for row in manifest['models']:
+            if row['id'] not in selected:
+                continue
+            source = row['source']
+            if row.get('fallback') == 'gif':
+                continue
+            try:
+                if source is None or source['entry'] is None:
+                    raise ValueError(row['reason'])
+                destination = os.path.join(out, row['id'] + '.gltf')
+                if not force and reusable_model(destination, source):
+                    skipped += 1
+                    with open(destination, encoding='utf-8') as handle:
+                        row['validation'] = json.load(handle)['extras'].get('validation', {})
+                else:
+                    garc = source['garc']
+                    if garc not in archives:
+                        archives[garc] = Archive(rom, garc)
+                    archive = archives[garc]
+                    if row['kind'] == 'pokemon':
+                        actual = pokemon_entry(archive.read(0), source['species'], source['variant'])
+                        if actual != source['entry']:
+                            raise ValueError('Catálogo incompatible con la tabla de esta ROM')
+                        pack, animation, origin = pokemon_sources(archive, source['species'], source['variant'])
+                    else:
+                        pack, animation, origin = trainer_sources(archive, row['id'])
+                    gltf, report = animated_gltf(pack, animation)
+                    gltf['extras']['source'] = origin
+                    gltf['extras']['catalogSource'] = source
+                    write_json(destination, gltf)
+                    row['validation'] = report
+                row['file'] = row['id'] + '.gltf'
+                row['status'] = source['status'] if row['kind'] == 'pokemon' else 'ok'
+            except Exception as error:
+                reason = f'{type(error).__name__}: {error}'
+                if source and source.get('status') == 'dudoso':
+                    reason += '; catálogo: ' + source['reason']
+                row.update(status='fallo', reason=reason, file=None)
+            row['pending'] = False
+            write_json(manifest_path, manifest)
+            print(f"{row['id']}: {row['status']}" + (f" — {row['reason']}" if row['status'] != 'ok' else ''), flush=True)
+    finally:
+        rom.file.close()
+    manifest['summary'] = {status: sum(r['status'] == status for r in manifest['models'])
+                           for status in ('ok', 'dudoso', 'fallo')}
+    manifest['summary'].update(pokemon=len(pool['requirements']), trainers=len(pool['trainers']), skipped=skipped)
+    write_json(manifest_path, manifest)
+    print(json.dumps(manifest['summary'], ensure_ascii=False), flush=True)
+    return manifest
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('rom')
+    parser.add_argument('--out', default=OUT)
+    parser.add_argument('--pool', action='store_true', help='Todo el pool y los 14 entrenadores')
+    parser.add_argument('--force', action='store_true', help='Regenera también los modelos válidos')
+    parser.add_argument('--only', help='Ids semánticos separados por comas; requiere --pool')
+    parser.add_argument('--catalog', action='store_true', help='Regenera la tabla semántica versionada')
+    args = parser.parse_args()
+    if args.only and not args.pool:
+        parser.error('--only requiere --pool')
+    if args.catalog:
+        from model_catalog import build_catalog, pool_data, write_catalog
+        rom = Rom(args.rom)
+        try:
+            catalog = build_catalog(Archive(rom, POKEMON_GARC), pool_data()['species'])
+            write_catalog(catalog)
+        finally:
+            rom.file.close()
+    if args.pool:
+        result = extract_pool(args.rom, args.out, force=args.force, only=args.only)
+        if any(row['status'] == 'fallo' and row.get('fallback') != 'gif' for row in result['models'] if not args.only or row['id'] in args.only.split(',')):
+            raise SystemExit(1)
+    elif not args.catalog:
+        extract(args.rom, args.out)

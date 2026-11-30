@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Sprites de combate USUM</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><canvas id="c" aria-label="Modelo animado de combate"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { generateMaterialTevGLSL, generateMaterialLightingGLSL, tevPassOrder, tevStencilProducers, tevFramebufferWrites, tevRenderState } from '/tev.mjs';
+import { cameraSettings, frameTimes, animationFit, materialPolicy, materialSide, gasBillboardLayout } from '/settings.mjs';
+try {
+  const p = new URLSearchParams(location.search);
+  const settings = cameraSettings(p.get('view') || 'front', p.get('trainer') === '1', Number(p.get('size') || 384));
+  const brightness = Number(p.get('brightness') || 1), saturation = Number(p.get('saturation') || 1);
+  const tint = new THREE.Color(p.get('tint') || '#ffffff');
+  const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), alpha: true, stencil: true, antialias: true, preserveDrawingBuffer: true});
+  renderer.setPixelRatio(1); renderer.setSize(settings.size, settings.size);
+  renderer.setClearColor(0, 0); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(settings.fov, 1, 1, 3000);
+  camera.position.fromArray(settings.position); camera.lookAt(...settings.target);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-250, 500, 600); scene.add(sun);
+  const gradient = new THREE.DataTexture(new Uint8Array([60, 160, 255]), 3, 1, THREE.RedFormat);
+  gradient.minFilter = gradient.magFilter = THREE.NearestFilter; gradient.needsUpdate = true;
+  const gltf = await new GLTFLoader().loadAsync(p.get('model'));
+  const meshes = []; gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+  const materialFamily = meshes.map(mesh => mesh.material.userData);
+  if (materialFamily.some(m => /^FireSten_dogars/.test(m.gfMaterial?.fragmentShader || '')) &&
+      !materialFamily.some(m => /^FireGeom_/.test(m.gfMaterial?.fragmentShader || '') &&
+        m.textureUnits?.some(unit => unit.gfUvAnimation)))
+    throw new Error('glTF dogars sin bucle UV de gas: reextraer Weezing con --force');
+  const passOrders = tevPassOrder(materialFamily.map(material => material.gfState || {}));
+  const stencilProducers = tevStencilProducers(materialFamily.map(material => material.gfState || {}));
+  const uvAnimations = [];
+  for (const o of meshes) {
+    const old = o.material;
+    const state = old.userData.gfState && tevRenderState(old.userData, materialFamily);
+    if (!state) throw new Error('glTF sin GFMaterial: vuelve a ejecutar usum_models.py');
+    if (!old.userData.gfMaterial) throw new Error('glTF sin identidad de shader GF: extraer de nuevo con --force');
+    const policy = materialPolicy(old.userData, materialFamily);
+    const producer = stencilProducers[meshes.indexOf(o)];
+    if ((policy.helper && !producer) || policy.idleHidden) { o.userData.gfHelper = true; o.visible = false; continue; }
+    if (policy.gasBillboard) {
+      const original = o.geometry;
+      const layout = gasBillboardLayout(original.index ? Array.from(original.index.array) :
+        Array.from({length: original.attributes.position.count}, (_, i) => i));
+      const expanded = new THREE.BufferGeometry();
+      for (const [name, attribute] of Object.entries(original.attributes)) {
+        const values = layout.source.flatMap(i => ['getX', 'getY', 'getZ', 'getW'].slice(0, attribute.itemSize).map(get => attribute[get](i)));
+        expanded.setAttribute(name, new THREE.Float32BufferAttribute(values, attribute.itemSize));
+      }
+      expanded.setAttribute('gfCorner', new THREE.Float32BufferAttribute(layout.corners, 2));
+      expanded.setIndex(layout.triangles); o.geometry = expanded;
+    }
+    const geometry = o.geometry;
+    if (!old.userData.gfMaterial.tev) throw new Error('glTF sin TEV: reextraer todo con --force');
+    if (!geometry.attributes.normal) geometry.computeVertexNormals();
+    // Preserve all four vertex channels: TEV may explicitly select vertex alpha.
+    const src = geometry.attributes.color;
+    const colors = new Float32Array(geometry.attributes.position.count * 4);
+    for (let i = 0; i < colors.length / 4; i++) colors.set(src
+      ? [src.getX(i), src.getY(i), src.getZ(i), src.itemSize === 4 ? src.getW(i) : 1] : [1, 1, 1, 1], i*4);
+    geometry.setAttribute('gfColor', new THREE.BufferAttribute(colors, 4));
+    geometry.setAttribute('gfUv1', geometry.attributes.uv1 || geometry.attributes.uv ||
+      new THREE.BufferAttribute(new Float32Array(colors.length / 2), 2));
+    geometry.setAttribute('gfUv2', geometry.attributes.uv2 || geometry.attributes.uv || geometry.attributes.gfUv1);
+    const depth = state.depthColorMask;
+    const depthFunctions = [THREE.NeverDepth, THREE.AlwaysDepth, THREE.EqualDepth, THREE.NotEqualDepth,
+      THREE.LessDepth, THREE.LessEqualDepth, THREE.GreaterDepth, THREE.GreaterEqualDepth];
+    const mat = new THREE.MeshToonMaterial({name: old.name, gradientMap: gradient, color: 0xffffff,
+      side: {double: THREE.DoubleSide, front: THREE.FrontSide, back: THREE.BackSide}[materialSide(state)],
+      transparent: state.alphaMode === 'BLEND', alphaTest: 0,
+      depthTest: !!(depth & 1), depthFunc: depthFunctions[(depth >> 4) & 7],
+      ...tevFramebufferWrites(old.userData, producer)});
+    if (state.stencilTest & 1) {
+      const funcs = [THREE.NeverStencilFunc, THREE.AlwaysStencilFunc, THREE.EqualStencilFunc, THREE.NotEqualStencilFunc,
+        THREE.LessStencilFunc, THREE.LessEqualStencilFunc, THREE.GreaterStencilFunc, THREE.GreaterEqualStencilFunc];
+      const ops = [THREE.KeepStencilOp, THREE.ZeroStencilOp, THREE.ReplaceStencilOp, THREE.IncrementStencilOp,
+        THREE.DecrementStencilOp, THREE.InvertStencilOp, THREE.IncrementWrapStencilOp, THREE.DecrementWrapStencilOp];
+      mat.stencilWrite = true; mat.stencilFunc = funcs[(state.stencilTest >> 4) & 7];
+      mat.stencilWriteMask = ((state.bufferAccess?.['0x115'] ?? 1) & 1) ? (state.stencilTest >> 8) & 255 : 0; mat.stencilRef = (state.stencilTest >> 16) & 255;
+      mat.stencilFuncMask = (state.stencilTest >>> 24) & 255;
+      [mat.stencilFail, mat.stencilZFail, mat.stencilZPass] = [0,4,8].map(n => ops[(state.stencilOperation >> n) & 7]);
+    }
+    const factors = [THREE.ZeroFactor, THREE.OneFactor, THREE.SrcColorFactor, THREE.OneMinusSrcColorFactor,
+      THREE.DstColorFactor, THREE.OneMinusDstColorFactor, THREE.SrcAlphaFactor, THREE.OneMinusSrcAlphaFactor,
+      THREE.DstAlphaFactor, THREE.OneMinusDstAlphaFactor, THREE.ConstantColorFactor,
+      THREE.OneMinusConstantColorFactor, THREE.ConstantAlphaFactor, THREE.OneMinusConstantAlphaFactor,
+      THREE.SrcAlphaSaturateFactor];
+    const equations = [THREE.AddEquation, THREE.SubtractEquation, THREE.ReverseSubtractEquation, THREE.MinEquation, THREE.MaxEquation];
+    if (mat.transparent) {
+      if (!equations[state.blendFunction & 7] || !equations[(state.blendFunction >> 8) & 7] || state.blendFactors.some(f => factors[f] === undefined))
+        throw new Error('Mezcla PICA desconocida: ' + old.name);
+      mat.blending = THREE.CustomBlending;
+      [mat.blendSrc, mat.blendDst, mat.blendSrcAlpha, mat.blendDstAlpha] = state.blendFactors.map(f => factors[f]);
+      mat.blendEquation = equations[state.blendFunction & 7]; mat.blendEquationAlpha = equations[(state.blendFunction >> 8) & 7];
+      mat.blendColor.setRGB(...state.blendColor.slice(0,3).map(v => v/255)); mat.blendAlpha = state.blendColor[3]/255;
+    } else mat.blending = THREE.NoBlending;
+    const textureUnits = old.userData.textureUnits || [];
+    const units = new Map();
+    for (const unit of textureUnits) {
+      if (/^Fire/.test(old.userData.gfMaterial.fragmentShader) && (unit.magFilter === undefined || unit.minFilter === undefined))
+        throw new Error('glTF de fuego sin filtros GF: reextraer con --force');
+      const tex = (await gltf.parser.getDependency('texture', unit.texture)).clone();
+      // The exporter supplies only level zero and explicit non-mip GF filters.
+      if (unit.magFilter !== undefined && unit.minFilter !== undefined) tex.generateMipmaps = false;
+      // The GPU combines encoded texture components. Convert only the final TEV RGB to linear.
+      tex.colorSpace = THREE.NoColorSpace; tex.needsUpdate = true;
+      units.set(unit.unit, {tex, unit});
+    }
+    const gf = old.userData.gfMaterial;
+    // Keep the ROM LUT storage order; the shader addresses signed/absolute inputs per slot.
+    const lutPixels = new Float32Array(256 * 4);
+    for (let x = 0; x < 256; x++) {
+      for (let c = 0; c < 3; c++) lutPixels[x*4+c] = gf.luts.find(l => l.hash === gf.lutHashes[c])?.table[x] ?? (/^Fire|_FireBelt/.test(gf.fragmentShader) ? Math.pow(x/255, 24) : 0);
+      lutPixels[x*4+3] = 1;
+    }
+    const lutTexture = new THREE.DataTexture(lutPixels, 256, 1, THREE.RGBAFormat, THREE.FloatType);
+    lutTexture.minFilter = lutTexture.magFilter = THREE.NearestFilter; lutTexture.needsUpdate = true;
+    const tevCode = generateMaterialTevGLSL(old.userData, materialFamily);
+    const lightingCode = generateMaterialLightingGLSL(old.userData);
+    const sampleCode = [];
+    const uniforms = {gfLut: {value: lutTexture}};
+    for (let i = 0; i < 3; i++) {
+      const entry = units.get(i);
+      uniforms['gfMap'+i] = {value: entry?.tex || null};
+      uniforms['gfMatrix'+i] = {value: new THREE.Matrix3().set(...(entry?.unit.matrix || [1,0,0,0,1,0]), 0,0,1)};
+      if (entry?.unit.gfUvAnimation) uvAnimations.push({uniform: uniforms['gfMatrix'+i], frames: entry.unit.gfUvAnimation});
+      // Projection mapping is approximated by the normal; ordinary units use the UV selected by GF.
+      const uv = ['gfUv', 'gfUvSecond', 'gfUvThird'][gf.textureSources[i]];
+      const coord = (entry?.unit.mappingType || gf.textureSources[i] >= 3) ? '(normal.xy * 0.5 + 0.5)' : uv;
+      sampleCode.push(`vec4 gfTex${i} = ${entry ? `texture2D(gfMap${i}, (gfMatrix${i} * vec3(${coord}, 1.0)).xy)` : 'vec4(1.0)'};`);
+    }
+    const color = key => 'vec3(' + (gf.lightingColors[key] || [0,0,0]).slice(0,3).map(v => v/255).map(v => Number.isInteger(v) ? v+'.0' : v).join(',') + ')';
+    mat.customProgramCacheKey = () => JSON.stringify([gf, state, textureUnits]);
+    mat.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, uniforms, {spriteBrightness: {value: brightness}, spriteSaturation: {value: saturation}, spriteTint: {value: tint}});
+      shader.vertexShader = 'attribute vec4 gfColor; attribute vec2 gfUv1; attribute vec2 gfUv2; varying vec4 gfVColor; varying vec2 gfUv, gfUvSecond, gfUvThird;\n' + shader.vertexShader;
+      shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngfVColor = gfColor; gfUv = uv; gfUvSecond = gfUv1; gfUvThird = gfUv2;');
+      if (policy.gasBillboard) {
+        shader.vertexShader = 'attribute vec2 gfCorner;\n' + shader.vertexShader;
+        // Compatibility for the missing geometry program: 8 atlas cells and
+        // diameter from vertex size (100 world units at normalized size 1).
+        // The size multiplier still needs comparison against the game's capture.
+        shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
+          #include <project_vertex>
+          float gfPointScale = 1.0;
+          #ifdef USE_SKINNING
+            mat4 gfPointSkin = boneMatX * skinWeight.x + boneMatY * skinWeight.y + boneMatZ * skinWeight.z + boneMatW * skinWeight.w;
+            gfPointScale = length(gfPointSkin[0].xyz);
+          #endif
+          mvPosition.xy += gfCorner * gfColor.r * 100.0 * gfPointScale;
+          gl_Position = projectionMatrix * mvPosition;
+          gfUv = vec2(uv.x + (gfCorner.x + 0.5) / 8.0, gfCorner.y + 0.5);
+        `);
+      }
+      shader.fragmentShader = `varying vec4 gfVColor; varying vec2 gfUv, gfUvSecond, gfUvThird;
+        uniform sampler2D gfMap0, gfMap1, gfMap2, gfLut; uniform mat3 gfMatrix0, gfMatrix1, gfMatrix2;
+        uniform float spriteBrightness, spriteSaturation; uniform vec3 spriteTint;\n` + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        ${sampleCode.join('\n')}
+        vec4 gfTex3 = vec4(1.0);
+        vec4 gfVertex = gfVColor;
+        ${lightingCode}
+        // Primary scene lighting remains an approximation; reflection channels
+        // above retain the independently selected material LUT controls.
+        float gfNL = max(dot(normal, gfLight), 0.0);
+        float gfToon = gfNL < 0.2 ? 0.24 : gfNL < 0.65 ? 0.63 : 1.0;
+        vec4 gfPrimary = vec4(clamp(${color('emission')} + ${color('ambient')} * 0.65 + ${color('diffuse')} * gfToon, 0.0, 1.0), 1.0);
+        ${tevCode}
+        // PICA shades in encoded RGB; three.js output conversion expects linear RGB.
+        // three@0.160 no expone en este punto la conversión sRGB→lineal (sRGBTransferEOTF es de versiones posteriores): va en línea.
+        outgoingLight = mix(gfOutput.rgb / 12.92, pow((gfOutput.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), gfOutput.rgb)) * spriteTint;
+        diffuseColor.a = gfOutput.a;
+        float gray = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+        outgoingLight = mix(vec3(gray), outgoingLight, spriteSaturation) * spriteBrightness;
+        #include <opaque_fragment>`);
+    };
+    o.material = mat;
+    mat.userData.gfPolicy = policy;
+    o.frustumCulled = false;
+    o.renderOrder = passOrders[meshes.indexOf(o)];
+    if (mat.colorWrite && !/eye|iris|mouth/i.test(old.name) && policy.outline) {
+      const outlineMat = new THREE.MeshBasicMaterial({color: '#100e16', side: THREE.BackSide,
+        map: old.alphaTest > 0 ? old.map : null, alphaTest: old.alphaTest});
+      outlineMat.onBeforeCompile = shader => {
+        // Extruir después de skinning conserva el grosor durante la espera, sin escalar el esqueleto.
+        shader.vertexShader = shader.vertexShader.replace('#include <skinning_vertex>',
+          '#include <skinning_vertex>\ntransformed += normalize(objectNormal) * 0.6;');
+      };
+      const outline = o.clone(false); outline.material = outlineMat;
+      if (o.isSkinnedMesh) outline.bind(o.skeleton, o.bindMatrix);
+      outline.renderOrder = -1; outline.frustumCulled = false; o.parent.add(outline);
+    }
+  }
+  scene.add(gltf.scene);
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const clip = gltf.animations[0];
+  if (!clip || !(clip.duration > 0)) throw new Error('Falta la animación de espera');
+  mixer.clipAction(clip).setLoop(THREE.LoopRepeat, Infinity).play();
+  // Ajustar ambas vistas con todos los vértices y todos los fotogramas de salida.
+  // No usar Box3 de reposo: no incluye desplazamientos del esqueleto.
+  const fitCameras = ['front', 'back'].map(view => {
+    const config = cameraSettings(view, p.get('trainer') === '1', settings.size);
+    const c = new THREE.PerspectiveCamera(settings.fov, 1, 1, 3000);
+    c.position.fromArray(config.position); c.lookAt(...config.target); c.updateMatrixWorld(true);
+    return c;
+  });
+  const visibilityMeshes = [];
+  gltf.scene.traverse(o => { if (o.userData.gfVisibility) visibilityMeshes.push(o); });
+  const applyVisibility = time => {
+    const frame = Math.floor(((time % clip.duration) + clip.duration) % clip.duration * 30 + 1e-6);
+    for (const o of visibilityMeshes) o.visible = !o.userData.gfHelper && (o.userData.gfVisibility[frame] ?? false);
+    for (const {uniform, frames} of uvAnimations) {
+      const position = ((time % clip.duration) + clip.duration) % clip.duration * 30;
+      const index = Math.floor(position), fraction = position - index;
+      const a = frames[index], b = frames[Math.min(index + 1, frames.length - 1)];
+      uniform.value.set(...a.map((v, i) => v + (b[i] - v) * fraction), 0, 0, 1);
+    }
+  };
+  let fit = {fov: settings.fov, spriteScale: 1, padding: 4};
+  let nearDepth = Infinity, farDepth = 0;
+  const point = new THREE.Vector3();
+  const fitMeshes = []; gltf.scene.traverse(o => { if (o.isMesh && !o.userData.gfHelper) fitMeshes.push(o); });
+  const fitTimes = [...new Set([...frameTimes(clip.duration, 30), ...frameTimes(clip.duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
+  for (const time of fitTimes) {
+    mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
+    for (const o of fitMeshes) {
+      if (!o.visible) continue;
+      if (o.isSkinnedMesh) o.skeleton.update();
+      for (let i = 0; i < o.geometry.attributes.position.count; i++) {
+        o.getVertexPosition(i, point); point.applyMatrix4(o.matrixWorld);
+        let billboardSize = 0;
+        const corner = o.geometry.attributes.gfCorner;
+        if (corner) {
+          const indices = o.geometry.attributes.skinIndex, weights = o.geometry.attributes.skinWeight;
+          const column = new THREE.Vector3();
+          if (o.isSkinnedMesh) {
+            for (const get of ['getX', 'getY', 'getZ', 'getW']) {
+              const offset = indices[get](i) * 16;
+              column.addScaledVector(new THREE.Vector3().fromArray(o.skeleton.boneMatrices, offset), weights[get](i));
+            }
+          }
+          billboardSize = o.geometry.attributes.gfColor.getX(i) * 100 * (o.isSkinnedMesh ? column.length() : 1);
+        }
+        for (const c of fitCameras) {
+          const v = point.clone().applyMatrix4(c.matrixWorldInverse);
+          if (corner) { v.x += corner.getX(i) * billboardSize; v.y += corner.getY(i) * billboardSize; }
+          nearDepth = Math.min(nearDepth, -v.z); farDepth = Math.max(farDepth, -v.z);
+          // 1 unidad adicional cubre extrusión y antialias del contorno.
+          const next = animationFit([[Math.abs(v.x) + 1, Math.abs(v.y) + 1, -v.z - 1]], settings.fov, settings.size);
+          if (next.spriteScale < fit.spriteScale) fit = next;
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(nearDepth)) throw new Error('Modelo sin geometría visible');
+  camera.fov = fit.fov; camera.near = Math.max(0.01, nearDepth / 2);
+  camera.far = Math.max(3000, farDepth * 2); camera.updateProjectionMatrix();
+  const framing = {...fit, originalFov: settings.fov, worldHeight: settings.worldHeight / fit.spriteScale,
+    worldUnitsPerPixel: settings.worldHeight / fit.spriteScale / settings.size,
+    sampledFrames: fitTimes.length};
+  window.spriteInfo = {duration: clip.duration, camera: {...settings, fov: fit.fov, worldHeight: framing.worldHeight}, spriteScale: fit.spriteScale, framing, materials: meshes.map(o => ({name:o.material.name, transparent:o.material.transparent, alphaTest:o.material.alphaTest, policy:o.material.userData.gfPolicy}))};
+  window.renderFrame = time => {
+    mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/png');
+  };
+  window.renderFrame(0); window.renderDone = true;
+} catch (error) { window.renderError = String(error.stack || error); }
+</script></body></html>

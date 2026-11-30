@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "checkedAtUtc": "2026-11-30T16:01:10.595327+00:00",
+  "accepted": false,
+  "scope": "Read-only validation of the completed sprite batch; no extraction or renderer code changes.",
+  "snapshot": {
+    "manifestSha256": "fb3116f94b34a73b0c97d1b7636986e5d616f92f2a0134d5c6302c89224dbd95",
+    "spriteIndexSha256": "487ef3a00b5f7c552aec88ec71b0df58bd07b66dfc1ec128c5597bc6a4043d7d",
+    "spriteSetSha256": "392358890767266d6df429b8ab3c6f62d37989e90ad2bd0ab18e78028c329f30",
+    "sourceFilesAtReviewSha256": {
+      "scripts/rom/model-render.html": "596982c47baacebb240fc9fc9724bdd3a706dc8964218033e3787713ce6e30f8",
+      "scripts/lib/model-render.mjs": "1335ac62a11eadeb927af508dbbff4a3cc8c3c3a47656e3f8a94d456a6052ebc",
+      "scripts/lib/model-tev.mjs": "ec7964e017a03d3bfb9df35dfba5a560af40179b2ee1af13d48d587cbe037fba",
+      "scripts/rom/gfanim.py": "df9408ce7e204091d9a8a2033b6c82fbfcd1fc34766245ae4975005ba3fa34ad",
+      "scripts/rom/usum_models.py": "7bb64eae485e60c47d18cde6f0821c27b568c90e609116efd32701965695102f"
+    }
+  },
+  "coverage": {
+    "spritesDecoded": 614,
+    "framesDecoded": 36280,
+    "blankFrames": 0,
+    "edgeTouchingFrames": 0,
+    "dimensionMismatches": [],
+    "singleFramePackedOutputs": [
+      "azul-front",
+      "darmanitanzen-back",
+      "destra-front",
+      "rojo-front",
+      "sina-front"
+    ],
+    "pokemonViewsCompared": 600,
+    "wikidexReferences": 543,
+    "missingPokemonReferences": [
+      "aegislash-back",
+      "aegislashblade-back",
+      "basculin-back",
+      "castformrainy-back",
+      "castformsnowy-back",
+      "castformsunny-back",
+      "cherrim-back",
+      "cherrimsunshine-back",
+      "darmanitanzen-back",
+      "florges-back",
+      "gastrodon-back",
+      "gourgeistsuper-back",
+      "greninjaash-back",
+      "landorus-back",
+      "landorustherian-back",
+      "lycanroc-back",
+      "lycanrocdusk-back",
+      "lycanrocmidnight-back",
+      "lycanrocmidnight-front",
+      "meowsticf-back",
+      "mimikyubusted-back",
+      "minior-back",
+      "miniormeteor-back",
+      "oricorio-back",
+      "oricoriopau-back",
+      "oricoriopompom-back",
+      "oricoriosensu-back",
+      "rotomfan-back",
+      "rotomfrost-back",
+      "rotomheat-back",
+      "rotommow-back",
+      "rotomwash-back",
+      "sawsbuck-back",
+      "silvallybug-back",
+      "silvallydark-back",
+      "silvallydragon-back",
+      "silvallyelectric-back",
+      "silvallyfairy-back",
+      "silvallyfighting-back",
+      "silvallyfire-back",
+      "silvallyflying-back",
+      "silvallyghost-back",
+      "silvallygrass-back",
+      "silvallyground-back",
+      "silvallyice-back",
+      "silvallypoison-back",
+      "silvallypsychic-back",
+      "silvallyrock-back",
+      "silvallysteel-back",
+      "silvallywater-back",
+      "thundurus-back",
+      "thundurustherian-back",
+      "tornadus-back",
+      "tornadustherian-back",
+      "wishiwashi-back",
+      "wishiwashischool-back",
+      "wormadam-back"
+    ],
+    "contactSheetsVisuallyReviewed": 25,
+    "trainersVisuallyReviewed": 14,
+    "limits": "A contact-sheet frame is not a complete temporal or lighting match. Fourteen trainer renders lack an equivalent 3D GIF comparison. Three phases were inspected for the four critical Pokemon cases.",
+    "preservedGifFallbacks": [
+      "gourgeistlarge",
+      "gourgeistsmall",
+      "wormadamsandy",
+      "wormadamtrash"
+    ]
+  },
+  "findings": [
+    {
+      "id": "SINA-IDENTITY",
+      "status": "rejected",
+      "sprites": [
+        "sina-front"
+      ],
+      "detail": "Assigned tr0105_00, a/1/7/4 entry 73, renders a child in a blue dress and cap. It does not match Sina in the existing reference sprite. File-name identity and a successful export do not establish character identity.",
+      "reference": "public/sprites/trainers/arbol/sina.png",
+      "referenceUrl": "https://play.pokemonshowdown.com/sprites/trainers/sina.png"
+    },
+    {
+      "id": "REUNICLUS-CELL",
+      "status": "rejected",
+      "sprites": [
+        "reuniclus-back"
+      ],
+      "detail": "Entire cellular silhouette renders white, without the green/translucent cell and visible body of the reference. Confirmed at frames 0, 30, 59."
+    },
+    {
+      "id": "WING-COLOR",
+      "status": "rejected",
+      "sprites": [
+        "vivillon-back",
+        "masquerain-back"
+      ],
+      "detail": "Vivillon wings and one Masquerain wing are washed out to white and lose their pattern. Persists across start, middle and end frames; do not compensate by tinting per species."
+    },
+    {
+      "id": "TORKOAL-SMOKE",
+      "status": "rejected",
+      "sprites": [
+        "torkoal-back"
+      ],
+      "detail": "The smoke plume visible in the reference is absent at frames 0, 40, 79. FireSten_cotoiseGRE is treated as an auxiliary helper by the renderer."
+    },
+    {
+      "id": "STATIC-TRAINER-LOOPS",
+      "status": "needs-review",
+      "sprites": [
+        "rojo-front",
+        "azul-front",
+        "destra-front",
+        "sina-front"
+      ],
+      "detail": "Each has 40 identical source PNG frames and a single-frame packed WebP. Exported skeletal channels have no varying outputs at tolerance 1e-5. Do not validate these as animated idle loops based on positive source-key counts alone."
+    },
+    {
+      "id": "BACK-LIGHTING",
+      "status": "needs-review",
+      "sprites": [
+        "gengar-back",
+        "clefable-back",
+        "blissey-back",
+        "quagsire-back"
+      ],
+      "detail": "Many back views are appreciably brighter or lose shading compared with their WikiDex references. A histogram distance orders the review; it does not prove an incorrect atlas or justify a global exposure change."
+    }
+  ],
+  "expectedStaticSprites": [
+    "darmanitanzen-back"
+  ],
+  "tests": {
+    "previousFullUnitRun": {
+      "passed": 4051,
+      "failed": 12,
+      "skipped": 6
+    },
+    "failedFilesRecheck": {
+      "files": 7,
+      "passed": 95,
+      "failed": 0,
+      "workers": 1,
+      "thresholdsChanged": false
+    },
+    "previousFullE2eRun": {
+      "passed": 258,
+      "failed": 1
+    },
+    "failedE2eRecheck": {
+      "test": "E2E-65",
+      "project": "webkit",
+      "passed": 1,
+      "failed": 0,
+      "thresholdsChanged": false
+    },
+    "timing": {
+      "passed": 25,
+      "skipped": 1,
+      "complete": true,
+      "initialRun": {
+        "passed": 16,
+        "skipped": 1,
+        "termination": "SIGTERM (143); no test failure reported before interruption"
+      },
+      "remainingRun": {
+        "passed": 9,
+        "complete": true
+      }
+    },
+    "limits": "Rechecks cover the previous failures; they are not a new single full-suite green run. Tests of the existing app do not validate the fidelity of these cached 3D sprites."
+  },
+  "nextOrder": [
+    "Resolve the incorrect Sina identity before integration.",
+    "Fix the rejected cell, wing and smoke passes using their original material inputs.",
+    "Select and verify non-static trainer idle loops, or explicitly agree static behavior.",
+    "Review lighting and missing references before accepting color fidelity.",
+    "Regenerate affected sprites and repeat comparison against this rejected snapshot."
+  ]
+}
