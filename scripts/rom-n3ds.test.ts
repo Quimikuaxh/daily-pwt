@@ -41,7 +41,8 @@ describe('lector de ROM de 3DS', () => {
     expect(gltf.meshes.some((m: { name: string }) => /_all_(rain|snow)/.test(m.name))).toBe(false)
     // Las runas del suelo se repiten en espejo (DEC-113): con repetición normal las piezas no casan.
     const runes = gltf.materials.find((m: { name: string }) => m.name === 'btl_G_b_t1_grd03').extras.secondTexture
-    expect(gltf.samplers[gltf.textures[runes].sampler]).toEqual({ wrapS: 33648, wrapT: 33648 })
+    // Desde 40c6113 el glTF lleva también el filtrado de la ROM (las runas, NEAREST = 9728).
+    expect(gltf.samplers[gltf.textures[runes].sampler]).toEqual({ magFilter: 9728, minFilter: 9728, wrapS: 33648, wrapT: 33648 })
   }, 120_000)
 })
 
