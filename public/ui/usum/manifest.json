@@ -1,0 +1,334 @@
+{
+ "interfaz/fondo-menu.png": {
+  "source": "ROM USUM, a-0-6-7-0/Battle_BG_00_mmj.png",
+  "sha256": "f8598938bb02b928c537743481b55d4a95a6189baf79a222e26714a6dd877760"
+ },
+ "interfaz/categorias.png": {
+  "source": "ROM USUM, a-0-6-7-1/waza_icon_all.png",
+  "sha256": "b540d0b027b049a3f3e3f030c905a7fb2c025fae09ed05f200783e88f87dfcc9"
+ },
+ "interfaz/iris.png": {
+  "source": "ROM USUM, a-0-6-7-2/Battle_intro_00.png",
+  "sha256": "6c4d06e3650693d4f1f1204d21a8f31f7bd46e0203ffa32f97d660434a0bd623"
+ },
+ "interfaz/atras.png": {
+  "source": "ROM USUM, a-0-6-7-3/BackButton_Basic_00.png",
+  "sha256": "aeb1977746f992b217f717a3822da0e464485eacf5474492509130903dfc30a6"
+ },
+ "interfaz/atras-mascara.png": {
+  "source": "ROM USUM, a-0-6-7-3/BackButton_Basic_Alpha_00.png",
+  "sha256": "c886c0ee7042deff4b4e05829a618ac04b6db9d50c907bffb4f8b3682fe267ad"
+ },
+ "interfaz/boton-b.png": {
+  "source": "ROM USUM, a-0-6-7-3/ButtonIcon_B.png",
+  "sha256": "815f67c5d4dad8cb444356205eefef36d43d9d1fcb71655358d04dbf60d11c84"
+ },
+ "interfaz/menu-botones.png": {
+  "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_diario.png",
+  "sha256": "cb5a836ba85b858894a6b770bba55b3b8262114663ae7cc8b9ae07525ff1768d"
+ },
+ "interfaz/menu-botones-mascara.png": {
+  "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_alpha.png",
+  "sha256": "e132412ea33e8816374a302f98dd72729b730f0e095f398ad864dc9101211619"
+ },
+ "interfaz/menu-bandeja-icono.png": {
+  "source": "ROM USUM, a-0-6-7-4/Battle_IconBG_00_mmj.png",
+  "sha256": "23fe223ffb952d08d8ac9683bc53cc7d1af2d34fe21c3cdbe72f3ad7e7d65d21"
+ },
+ "interfaz/menu-info.png": {
+  "source": "ROM USUM, a-0-6-7-4/Battle_info.png",
+  "sha256": "7449f7552e26c3ab89b162cfa4e697327a4945367d35cb0b80fd2ca241acac5b"
+ },
+ "interfaz/titulo-victoria.png": {
+  "source": "ROM USUM, a-0-6-7-4/Titulo_Victoria.png",
+  "sha256": "5298b28abdcdc85419b945344c14ddb7476fa7105d8efd29d77d848fb4ee4503"
+ },
+ "interfaz/titulo-derrota.png": {
+  "source": "ROM USUM, a-0-6-7-4/Titulo_Derrota.png",
+  "sha256": "c07cbf66ac151de0c8715dcd32ac4a17924db1d6abb0f46b807f5dc3e37b0c1f"
+ },
+ "interfaz/movimiento-cuerpo.png": {
+  "source": "ROM USUM, a-0-6-7-8/Battle_Button_BG_01a.png",
+  "sha256": "4dfde5de4609de296639237cf606ee03343cc8598617de5391540157a8d0833c"
+ },
+ "interfaz/movimiento-marco.png": {
+  "source": "ROM USUM, a-0-6-7-8/Battle_Button_BG_01b.png",
+  "sha256": "ca1d24e60f9a8ec911bdc613e1127bef6b2a581a203f9b1a201d1c49e3c70d52"
+ },
+ "interfaz/info.png": {
+  "source": "ROM USUM, a-0-6-7-8/Common_Button_Info_00.png",
+  "sha256": "7324d030dd709d9de397a2e6752952a59d3e8cb4080480e69a3b96c60099a516"
+ },
+ "interfaz/poder-z.png": {
+  "source": "ROM USUM, a-0-6-7-8/Grpfont_Battle_Zenryoku.png",
+  "sha256": "aacb2ff643637ded71bb688282d9fe58ec4a0325a8d52ba2a0c0cabb4458e082"
+ },
+ "interfaz/ps-rival.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_HPBG_00.png",
+  "sha256": "09b0624d28ffc5278bdb4d48014f7e47135255d348fe7f0990b2bd39718a5f06"
+ },
+ "interfaz/ps-jugador.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_HPBG_01.png",
+  "sha256": "544060c3998c9b251d58dd86b108daab1e111517b7ae2c9d844a3ec7134c4031"
+ },
+ "interfaz/ps-fondo.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_Hpgauge_00.png",
+  "sha256": "166e9444f474a05a0640e506550f88a75a88c5d6ad71e14d85fc84bf328ea2c1"
+ },
+ "interfaz/ball.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_IcnBall_00.png",
+  "sha256": "a767d653e127b01d6bac217f2b417830ffe11ea6163dcc46f5c71417035b32ea"
+ },
+ "interfaz/ball-estado.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_IcnBall_01.png",
+  "sha256": "f211c30bf6fb873c69b27b646133436a757fc17e3abb9b4de7870a973238fb3b"
+ },
+ "interfaz/ball-debilitado.png": {
+  "source": "ROM USUM, a-0-6-8-0/Battle_IcnBall_02.png",
+  "sha256": "2323075bc4239fadb39fbe87ffd2270d24bc004630ebac3b571d01db590385df"
+ },
+ "interfaz/mensaje.png": {
+  "source": "ROM USUM, a-0-6-8-0/BG_Msg.png",
+  "sha256": "3bbe41d080663e3af8605d88dd1fca1ca7de001014f9b041ca77f368d4fbecc4"
+ },
+ "interfaz/lista-fondo-cambio.png": {
+  "source": "ROM USUM, a-0-7-9-0/FieldStatus_BG_06.png",
+  "sha256": "24255148195a44c02e45cbe6b58dc2eb294bb8cb97f868147a3e88fe3ae96378"
+ },
+ "interfaz/lista-fondo-datos.png": {
+  "source": "ROM USUM, a-0-7-9-0/FieldStatus_BG_05.png",
+  "sha256": "6055282c2876b6fcee2d556470e80ecd4e59a8e6c424ca44eb3f6817e403864f"
+ },
+ "interfaz/lista-ps-marco.png": {
+  "source": "ROM USUM, a-0-7-9-0/Battle_Hpgauge_01.png",
+  "sha256": "70b18145b805ebe9b037e8f4e2a8b32c5794edf75d95572cf9d95932c74fefb8"
+ },
+ "interfaz/lista-exp-marco.png": {
+  "source": "ROM USUM, a-0-7-9-0/Battle_Hpgauge_04.png",
+  "sha256": "1f229cb51c774d7a647f6332d28e364c46d7d38eeb347e7a0673d5c4b784876c"
+ },
+ "interfaz/sexo-m.png": {
+  "source": "ROM USUM, a-0-7-9-0/Icon_Gender_M.png",
+  "sha256": "1382753a3760382b0264963c9c9526e1e181fe86ac2274c957fe6cf18a35a92d"
+ },
+ "interfaz/sexo-f.png": {
+  "source": "ROM USUM, a-0-7-9-0/Icon_Gender_F.png",
+  "sha256": "52f08532d2eb44f2753bf8fd3fccc9706528c8a86e184971aba7dc4dc5a7fe8d"
+ },
+ "interfaz/objeto.png": {
+  "source": "ROM USUM, a-0-7-9-0/Icon_Item.png",
+  "sha256": "68d8d16eb0788392447f988e6372d8d87b24ec7c4cbfb223829be4e9ea93973b"
+ },
+ "interfaz/boton-blanco-izquierda.png": {
+  "source": "ROM USUM, a-0-7-9-0/SelectButton_Basic_White_00.png",
+  "sha256": "47968b11a2c831b3b422c893ac283b31491b65a318bdfecc74b896ed8ef0c608"
+ },
+ "interfaz/boton-blanco-derecha.png": {
+  "source": "ROM USUM, a-0-7-9-0/SelectButton_Basic_White_02.png",
+  "sha256": "6d9e1d1570eea1906b257f0124fbd07347c02af7b87b7e99bbcddfe27a739f4a"
+ },
+ "interfaz/ventana-esquina.png": {
+  "source": "ROM USUM, a-0-7-9-0/Window_Basic_00.png",
+  "sha256": "2f33a800fce0b4068633669043d0da3bd3a1899f29f57f82cc07c24fe4b97c2f"
+ },
+ "interfaz/ventana-relleno.png": {
+  "source": "ROM USUM, a-0-7-9-0/Window_Basic_01.png",
+  "sha256": "cb5129cdb3c6492f625782da2812c470d6e5812e99f40ea31844bd7dfa223029"
+ },
+ "interfaz/estado-fondo-propio.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_BG_02.png",
+  "sha256": "216e6f2a0c29f542437a7c469c2b7c424208825a067f6c2621bf80bb59ddcb52"
+ },
+ "interfaz/estado-fondo-rival.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_BG_02b.png",
+  "sha256": "2bb389a50e363a5312a356ba31213e6ac438f8a7f8e7c2871fa7df964fd25aec"
+ },
+ "interfaz/estado-dibujo.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_BG_pattern_00.png",
+  "sha256": "688ce5532857a8554536da5d337d4f72a3ac28ca121fb5ea2f78620d42a5d9e0"
+ },
+ "interfaz/estado-baja.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_Cur_00a.png",
+  "sha256": "c56931846a6888c2c25adb765ddbf62c1f0e0c10b70ef8b1c3a51d891f92dd42"
+ },
+ "interfaz/estado-sube.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_Cur_00b.png",
+  "sha256": "0ecb34c7bbd7092e0a1dfa58af9cdd527168fe635b6feac2aea217cdbe6546ac"
+ },
+ "interfaz/estado-puntos.png": {
+  "source": "ROM USUM, a-0-6-7-9/Battle_Icon_BallNull_00a.png",
+  "sha256": "87bcd3edec0bf2ea9a536cf1ebf7bdfe06c8ea550d6ab995b9daf33aff7762f3"
+ },
+ "interfaz/punto-pagina.png": {
+  "source": "ROM USUM, a-0-6-7-9/battle_pagedot.png",
+  "sha256": "e33a3c1ee099f4d2f5b7a0665575fa8508c1ea3377deb99b2c033afc45958e48"
+ },
+ "interfaz/flecha.png": {
+  "source": "ROM USUM, a-0-6-7-9/Common_Cursor_03_blue.png",
+  "sha256": "ef7170fb3962516c78a8721c27dee8d17fc4e83b2f5822513caf7aead553be66"
+ },
+ "tipos/normal.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "3cf3a76eb84d728dffdbd95f81c70e159770a03a6ab64884924e91396d63460c"
+ },
+ "tipos/lucha.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "e6631bdb3a0fb720557b96da4f40e2c6f7da4dd339784d67d8579652a522bac8"
+ },
+ "tipos/volador.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "418896ffbf7e89cd0ccb78278cb4bfa9157f7ea8fb288f049300ed13a85ef7b0"
+ },
+ "tipos/veneno.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "4299416f441af48559f6d6b504dfb5a2e7755ff9853ea63e4b61de22b145495f"
+ },
+ "tipos/tierra.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "9d85a4bb4107f07a50768d57b5a60f90986b0fa2aae0597a1cb9351e6e0bbb55"
+ },
+ "tipos/roca.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "ac3b458a436dcc0eb2bfca4aa091fb8d7ece8fd2b9329adca781c7a84f7ef85f"
+ },
+ "tipos/bicho.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "3e853f8132dfecb518204be19d29e5615ce55ecabedf537fcad36cb10c4551f6"
+ },
+ "tipos/fantasma.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "b889de5ccbffce4d9c735d012154b99da4b74f41798a88b159a52145adbd1443"
+ },
+ "tipos/acero.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "a856e1d64d167188146ac8ed899e6d2c409982736ff6cf88dd2369cca39b21ec"
+ },
+ "tipos/fuego.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "dc373adb90b54ba98a34d86db6fbb3a7dea3cac8b550ed5e3a7084cc69705717"
+ },
+ "tipos/agua.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "e4435a66be4b7031e179eee8ba690feaaedf8282f43e53eb5bcd64d76a744cda"
+ },
+ "tipos/planta.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "ff94fc9abbce8b9012f1bf19486fc6aa06ed9edda2c4714950b1e42894d6af17"
+ },
+ "tipos/electrico.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "c050a7fddfd588d751f97895925c50d115fd5a1a5d9e498118c53fce4945f066"
+ },
+ "tipos/psiquico.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "db1914976e757e1e4749f4bc4862305f185082a18729ba82372a6a2b11a50cce"
+ },
+ "tipos/hielo.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "c4f7e65f0b801c399445a7d9a152eb753ef5f4aeaaaf96fc71fe79619ee6712b"
+ },
+ "tipos/dragon.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "d993dd515b56b12bf0faa622495334ac5db12d239a0e1bb91deb4fa86557338e"
+ },
+ "tipos/siniestro.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "8b3d06eeac89951601963746151225cdc8eabbda0c5d0b1c491536bd3ed336aa"
+ },
+ "tipos/hada.png": {
+  "source": "ROM USUM, a/1/2/5",
+  "sha256": "49cdb7295c46569db97375ac02569d02f57a2ddfec750fa1fdedf9fc46600f01"
+ },
+ "fuentes/general.png": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "3fc4af242b0e0ec7bc9514f4a526744504a93be11ab33fc6fcda9c1d2b5cca26"
+ },
+ "fuentes/general.json": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "8b386c0296ca43f8f82c28f97aa55343054cd7c4f8de30205a0270602ebdb01d"
+ },
+ "fuentes/combate.png": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "68b896f63f8dcd251eeb91224cfe8c690ad5652efcebeb6dba4b41fce9ae1ad7"
+ },
+ "fuentes/combate.json": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "ba111bf5d993295c53a805b9c47425dc0711a78a621de07a453c61dfc8ddabbe"
+ },
+ "fuentes/numeros.png": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "7c6ca1b350920c6b81c3b41bf768ac049ba87d92d6ce5a23845914f05123ce8a"
+ },
+ "fuentes/numeros.json": {
+  "source": "ROM USUM, a/0/2/5",
+  "sha256": "15d2e831d3bc517e0983c8b2a9b358ecb7b8cbc4e1d4119872d66246ed55020d"
+ },
+ "escenario/t1.png": {
+  "source": "ROM USUM, a/0/8/1 (render)",
+  "sha256": "79dc74d0824a75015c1f554ffcb46302d7e20261e291933dab314ee180d4c64a"
+ },
+ "escenario/t2.png": {
+  "source": "ROM USUM, a/0/8/1 (render)",
+  "sha256": "3ac71d7b46b96e2ce77ac3e6aba8c47e236144b4e285bf16e714228ae37bf4ca"
+ },
+ "escenario/tw.png": {
+  "source": "ROM USUM, a/0/8/1 (render)",
+  "sha256": "04c34933e3225d8692f1dc9f0214910ce83a467f093cb92ea3facf8c61fad593"
+ },
+ "vs/rojo.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Rojo_SL.png",
+  "sha256": "b19017a0f796beef3b09c61557cd07281cc73abe3396fa4bcc40907dfebea8b7"
+ },
+ "vs/azul.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Azul_SL.png",
+  "sha256": "6f670ab33b5ca3293ac378aa9aae4d9836b34303cdaa6cd71bbbcb82444bd1fc"
+ },
+ "vs/destra.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Destra_SL.png",
+  "sha256": "f7c29fe7c39e0dba39cde4d3fcad4a77dc8e62b317581de569a26df766c4410f"
+ },
+ "vs/acromo.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Acromo_SL.png",
+  "sha256": "45ca8f68e9236392244c77d064f9bc79ab44645883e166303284728e6a5b5aeb"
+ },
+ "vs/cintia.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Cintia_SL.png",
+  "sha256": "1430c31259568320c95155953d0ab56ed009e6f4c2f4c19999c954599e412e9a"
+ },
+ "vs/dexio.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Dexio_SL.png",
+  "sha256": "7a5a7e687f482e706021d82e4e8aaf9f03a0c5c41623989aa106c0d626bd497c"
+ },
+ "vs/aza.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Aza_SL.png",
+  "sha256": "d7f398283765d09c9dbbc19beb575998be29abe8699a588680e5e889743d620d"
+ },
+ "vs/guzman.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Guzm%C3%A1n_SL.png",
+  "sha256": "8e32a0452b5f5601f559046c1afb404e98f0fa0d4e80f7ceada712adc87f4000"
+ },
+ "vs/kiawe.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Kiawe_SL.png",
+  "sha256": "e35847409708b6de1e7ab5205f0d16011348044a775df82d910c0911cd3d5fa0"
+ },
+ "vs/kukui.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Kukui_USUL.png",
+  "sha256": "ca74c9beaaa687e363629e952fc1279a5fa9227123a662e3f346c4947c35f2e2"
+ },
+ "vs/lulu.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Lul%C3%BA_SL.png",
+  "sha256": "c42a3b554b96db441eabd129233dcbc2c03b3ccd71963d5a3a86f9d3517aa44b"
+ },
+ "vs/francine.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Francine_SL.png",
+  "sha256": "112da077a45247dd0b4969c52d89457034bb51c463c76d7c1bf35ebfca3d1b11"
+ },
+ "vs/sina.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Sina_SL.png",
+  "sha256": "7889453996e34e04ba315dc4f327a0439e4b4415c7316e5b4cd51d8e209bf331"
+ },
+ "vs/blasco.png": {
+  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Blasco_SL.png",
+  "sha256": "b48eb72e51db9edee853e02d9d405f38130ecdbb9abb714daa9aa2c0a6272934"
+ }
+}

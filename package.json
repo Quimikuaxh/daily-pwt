@@ -45,6 +45,7 @@
     "gen:usum-field": "python3 scripts/rom/usum_field.py",
     "gen:usum-font": "python3 scripts/rom/usum_font.py",
     "gen:usum-relabel": "python3 scripts/rom/usum_relabel.py",
+    "gen:usum-assets": "python3 scripts/rom/usum_assets.py",
     "gen:arbol-field": "node scripts/render-arbol-field.mjs",
     "gen:emerald-progression": "node scripts/import-emerald-progression.mjs",
     "simulate:emerald-draft": "node scripts/simulate-nuzlocke-draft.mjs",
