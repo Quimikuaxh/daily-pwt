@@ -3,8 +3,9 @@ import { gzipSync } from 'node:zlib'
 import { TodayPage } from './pages/TodayPage'
 import { DEFAULT_SCENARIO, LAUNCH_DATE, addDays, scenarioQuery } from './support'
 
-// Era 200 KB con 6 entrenadores; 230 KB con el roster de 53 (ARQUITECTURA DEC-40). El requisito real es el tiempo (< 3 s en 4G).
-const CRITICAL_PATH_BUDGET_KB = 230
+// Era 200 KB con 6 entrenadores; 230 KB con el roster de 53 (ARQUITECTURA DEC-40); 235 KB con la entrada del Daily Battle Tree en Modos
+// (30/11/2026: la base ya rozaba los 230 y los textos del Árbol ya van aparte, en `esArbol.ts`). El requisito real es el tiempo (< 3 s en 4G).
+const CRITICAL_PATH_BUDGET_KB = 235
 const PORT_PROD = Number(process.env.E2E_PORT_PROD ?? 4392)
 const PROD = `http://127.0.0.1:${PORT_PROD}`
 

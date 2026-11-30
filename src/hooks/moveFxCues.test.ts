@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { conditionFx, createMultiHitTracker, usedMove } from './moveFxCues'
+import { conditionFx, createMultiHitTracker, orderMegaPresentation, usedMove } from './moveFxCues'
 
 // UT-70 · Qué movimiento se anima, quién lo usa y a quién va (DEC-53).
 describe('usedMove', () => {
@@ -103,5 +103,24 @@ describe('createMultiHitTracker', () => {
 
   it('los movimientos sobre uno mismo no se repiten', () => {
     expect(run(['|move|p1a: Snorlax|Curse|p1a: Snorlax', '|-damage|p1a: Snorlax|50/100', '|-damage|p1a: Snorlax|40/100'])).toEqual([null, null, null])
+  })
+})
+
+
+describe('orderMegaPresentation', () => {
+  it('adelanta solo el anuncio de la mega del mismo Pokémon y conserva las demás líneas', () => {
+    const details = '|detailschange|p2a: charizard|Charizard-Mega-Y, L50'
+    const other = '|-ability|p1a: garchomp|Rough Skin'
+    const mega = '|-mega|p2a: charizard|Charizard|Charizardite Y'
+    expect(orderMegaPresentation([details, other, mega])).toEqual([mega, details, other])
+  })
+
+  it('no cruza acciones ni adelanta anuncios ajenos o cambios de forma sin mega', () => {
+    for (const lines of [
+      ['|detailschange|p1a: charizard|Charizard-Mega-X, L50', '|move|p1a: charizard|Flamethrower|p2a: X', '|-mega|p1a: charizard|Charizard|Charizardite X'],
+      ['|detailschange|p1a: charizard|Charizard-Mega-X, L50', '|-mega|p2a: charizard|Charizard|Charizardite X'],
+      ['|-formechange|p1a: castform|Castform-Sunny'],
+      ['|move|p1a: X|Tackle|p2a: Y', '|-damage|p2a: Y|50/100'],
+    ]) expect(orderMegaPresentation(lines)).toEqual(lines)
   })
 })

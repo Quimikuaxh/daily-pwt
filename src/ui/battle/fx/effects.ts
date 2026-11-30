@@ -1,3 +1,5 @@
+import { GIMMICK_EFFECTS, Z_EFFECTS } from './gimmickEffects'
+
 /**
  * Animaciones de movimientos (DEC-53): dibujadas por código en el lienzo de la pantalla de arriba (256x192), en píxeles enteros y sin
  * suavizado, con los colores del tipo. Cada efecto es una función pura del progreso (0 a 1): se puede probar fotograma a fotograma.
@@ -28,7 +30,7 @@ export type Painter = {
 }
 
 export type Effect = {
-  /** Duración a x1 en ms (la velocidad del combate la divide). Cabe en el tiempo del mensaje «X usó Y». */
+  /** Duración a x1 en ms (la velocidad del combate la divide). La cola debe reservar este tiempo; los movimientos normales caben en «X usó Y». */
   duration: number
   draw: (paint: Painter, progress: number, context: FxContext) => void
   shake?: (progress: number) => Shake | null
@@ -4270,6 +4272,8 @@ export const CUSTOM_EFFECTS: Record<string, Effect> = {
  * resto según su clase.
  */
 export function effectFor(moveId: string, kind: FxKind, type?: string): Effect {
+  const gimmick = GIMMICK_EFFECTS[moveId] ?? Z_EFFECTS[moveId]
+  if (gimmick) return gimmick
   const condition = CONDITION_EFFECTS[moveId]
   if (condition) return condition
   const custom = CUSTOM_EFFECTS[moveId.startsWith('hiddenpower') ? 'hiddenpower' : moveId]

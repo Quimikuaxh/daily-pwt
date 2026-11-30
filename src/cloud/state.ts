@@ -10,7 +10,7 @@ import type { Summary } from './api'
  */
 export type AccountState =
   | { status: 'disabled' | 'connecting' | 'offline' }
-  | { status: 'guest' | 'signedIn'; userId: string; nickname: string | null; summary: Summary | null }
+  | { status: 'guest' | 'signedIn'; userId: string; nickname: string | null; summary: Summary | null; betaModes?: string[] }
 
 /** Con sesión (con cuenta o sin ella): tiene perfil, puntos y rankings. */
 export const isPlayer = (state: AccountState): state is Extract<AccountState, { userId: string }> => state.status === 'guest' || state.status === 'signedIn'

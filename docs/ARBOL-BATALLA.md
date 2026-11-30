@@ -44,8 +44,16 @@ documento, se copia el comportamiento del daily PWT.
   días toca un reto y otros el otro. El Árbol **no se activa para el público** hasta la fecha que fije Jose (constante de fecha, como
   `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. Queda por decidir con Jose
   el patrón de alternancia (qué días toca cada uno). La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
-- **Beta:** mientras no se active, se entra con `?modo=arbol` desde una entrada «Daily Battle Tree» en Modos de juego con su miniatura.
-  Esa entrada y su miniatura solo existen para las pruebas (betatesting); no son la forma final de acceso.
+- **Beta por cuenta (Jose, 30/11/2026):** muestra «Daily Battle Tree (beta)» en Modos y acepta `?modo=arbol` solo para cuentas
+  registradas con el modo `arbol` concedido en `pwt.pwt_beta_access`. Sin sesión, nube o concesión, y ante un error de consulta,
+  oculta la entrada y presenta Hoy del PWT. Lee los modos con una consulta al abrir la cuenta, en el bloque diferido de nube,
+  sin esperar a ella para usar Hoy. Las concesiones no se guardan en el navegador; concede o retira por SQL administrativo
+  (README, «Daily Battle Tree (beta)»). Recarga la página para recoger cambios de concesión.
+  El motivo es limitar la visibilidad a las cuentas elegidas por Jose y permitir retirar el acceso individualmente.
+  Descarta un enlace con código guardado en el navegador: se puede compartir y no permite retirar el acceso a una persona.
+  El bloque diferido del modo sigue siendo descargable: esta lista controla la visibilidad, no protege el código como secreto.
+  En desarrollo o builds con `VITE_TEST_HOOKS=1`, abre la beta para maquetas y e2e; `?betaAccess=denied` simula ausencia de acceso.
+  La entrada y su miniatura son exclusivas del betatesting; no son la forma final de acceso.
 - Test de regresión: snapshot propio `src/core/__snapshots__/arbol.reference.json`. El snapshot del PWT y `reto-intacto.test.ts`
   deben seguir en verde sin regenerarse: es la prueba de que el modo nuevo no toca retos publicados.
 
@@ -92,6 +100,7 @@ documento, se copia el comportamiento del daily PWT.
   las RPC y sus permisos; ver «Duplicar es una señal»).
 - Rankings, Estado, historial y repeticiones: un selector de modo. Los puntos de cada modo van por separado.
 - Almacenamiento local: claves con sufijo de modo para el Árbol; las del PWT no cambian.
+- **Beta K5a (30/11/2026):** `src/ui/arbol/ArbolScreen.tsx` carga el reto y los índices Gen 7 en diferido al entrar, sin precargarlos desde Modos. Reutiliza `LocalStorageStore` con `daily-pwt:v1:arbol` para el oficial y su historial; conserva decisiones mega/Z, checkpoints, reanudación, invalidación y cierre a medianoche de Madrid. No recibe la cuenta ni envía resultados o repeticiones a las RPC del PWT. Motivo: K6 debe añadir primero `mode` a la nube. Hoy y Resultado siguen las maquetas aprobadas; el combate reutiliza `BattleScreen` con `generation: 7`, sprites Gen 7 y música del rival registrada desde el índice del Árbol. Sus selectores mega/Z son provisionales hasta el menú USUM de K4. Los textos de detalle en combate usan el proveedor de descripciones del Árbol; fuera de él se conserva la tabla del PWT.
 
 ## 3. Datos
 
@@ -434,3 +443,11 @@ aceptación y los `CLAUDE.md`/`AGENTS.md` del repo; las largas se parten en entr
 3. **Especies añadidas:** tabla de §3.2.
 4. **Música:** el tema propio de cada personaje.
 5. **Nombre:** «Daily Battle Tree».
+
+### K5a · Ajuste de sprites en la beta N2/B2
+
+Inyectar `generated/arbol/sprite-boxes.json` desde `ArbolScreen` al combate provisional. Recortar el lienzo transparente con los seis valores de X4a antes de escalar: límites visibles y dimensiones del GIF completo. Ajustar el contenido de espaldas a un máximo de 72 × 64 píxeles lógicos antes del 2x del jugador, y el frontal a 88 × 72. Usar las mismas medidas para sombra, pies, llegada de la bola y centro de efectos, también al megaevolucionar. El límite de alto Gen 5 por sí solo no controla el ancho ni los márgenes de los GIF Gen 7. El PWT conserva el índice y la escala Gen 5; no importar el índice del Árbol desde módulos compartidos de ejecución para preservar su carga perezosa.
+
+En Resultado, fijar por CSS la altura de los 14 entrenadores a 114 px, con ancho automático y pies a 18 px del borde inferior del escenario de 150 px. Contener el escenario con `overflow: hidden`. Los atributos HTML de tamaño no bastan: el preflight de Tailwind impone `height: auto` y conserva la proporción respecto al ancho, desbordando el escenario con sprites altos.
+
+En Hoy móvil, mantener ilustración y datos en la misma fila, reducir la ventana de ilustración a 76 × 72 px y conservar el equipo rival compacto en dos columnas de tarjetas de 120 px de alto.

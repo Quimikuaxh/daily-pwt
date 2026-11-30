@@ -427,7 +427,7 @@ Las fechas "D0", "3 fechas" y "5 fechas" de abajo son, desde DEC-35, escenarios 
 - E2E-18 Táctil en espera durante animación y turno rival; cinco clics = una decisión; «Turno N» no sale en pantalla. (RF-77, RF-78)
 - E2E-19 Solo peticiones del mismo origen; fuente local.
 - E2E-20 Resultado mínimo (RF-60/61).
-- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 230 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
+- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 235 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
 - E2E-22 E2E-01, 05, 07, 10 y 12 pasan en chromium y webkit; Firefox si el entorno lo permite.
 - E2E-23 Mochila atenuada: `aria-disabled`, motivo accesible y aviso en la caja de texto. (RF-73)
 - E2E-24 El sprite del jugador asoma sobre la caja de mensajes. (RF-44)
@@ -496,3 +496,10 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - Node ≥ 22.12; `@pkmn/sim` 0.10.11 y `@smogon/calc` 0.12.0 exactas; `@axe-core/playwright` como devDependency; Playwright con chromium y webkit (`npx playwright install`).
 - `VITE_TEST_HOOKS=1` para el build de E2E; segundo build sin ella para E2E-17. `TZ` controlable por proceso en UT-03/05.
 - Limitaciones: Safari iOS real, Firefox y móviles modestos quedan como prueba manual; rendimiento con throttling simulado; axe cubre solo parte de WCAG; RF-57 (fidelidad N2/B2) y el criterio 12 son revisión visual; los datos se validan en forma y legalidad, no en exactitud frente al juego (revisión manual con dos fuentes); el sim puede diferir de N2/B2 en casos concretos; el pool provisional es pequeño y puede forzar la relajación de RF-14.
+
+## Beta del Árbol · K5a
+
+- UT-258 `src/App.arbol.test.tsx`, `src/cloud/betaAccess.test.ts` y `supabase/betaAccess.test.ts`: por la decisión de acceso beta por cuenta (30/11/2026, ARBOL-BATALLA §2.1), sustituye la entrada siempre visible por entrada y URL condicionadas a concesión. Cubre cuenta autorizada/sin acceso, sin sesión/nube, fallo de red cerrado, consulta pendiente sin bloquear Hoy, respuesta tardía tras salir, lectura de modos propios con RLS, ausencia de escrituras cliente e idempotencia de la migración. Conserva miniatura Rojo/Azul y apertura en desarrollo/ganchos; prueba `betaAccess=denied`.
+- UT-259 `src/ui/arbol/ArbolScreen.test.tsx`: reto real, detalle rival, bloqueo de práctica antes del oficial, elección del inicial, inicio Gen 7, Resultado, reanudación con la misma semilla, decisión Z completa, exclusión mutua mega/Z, práctica sin modificar el historial y caducidad del oficial anterior. Verificar aislamiento de `daily-pwt:v1:arbol` frente a la clave PWT.
+- E2E-93 `e2e/arbol.spec.ts` (`@smoke`): con ganchos, entrar por URL, desplegar rival y seleccionar inicial; práctica bloqueada hasta terminar el oficial. Con `betaAccess=denied`, el enlace presenta Hoy del PWT y Modos no ofrece la entrada beta.
+- VIS-22: comparar Hoy con rival plegado/desplegado y Resultado de victoria/derrota con `docs/maquetas/arbol/`, a 360 px y escritorio; comprobar además los selectores provisionales mega/Z en Luchar. La revisión USUM del combate completo corresponde a K4. Capturas y mediciones pendientes del coordinador por `listen EPERM` en el sandbox de K5a.

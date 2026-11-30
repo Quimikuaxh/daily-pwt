@@ -36,6 +36,7 @@ export class Account {
   private readonly listeners = new Set<() => void>()
   private readonly conflictListeners = new Set<ConflictListener>()
   private cloud: Cloud | null = null
+  private betaRequest = 0
   /** La sesión de Google de este navegador se perdió al abrir la web (RF-96b): App lo avisa en Hoy. */
   sessionLost = false
   private sync: CloudSync | null = null
@@ -146,7 +147,22 @@ export class Account {
     if (finished.length > 0) await cloud.api.importDays(finished)
     this.accountStore.replaceDays(await cloud.api.myDays())
     this.set({ status: 'signedIn', userId: session.userId, nickname: claimed?.nickname ?? profile.nickname, summary: null })
+    // Una consulta aparte: no retrasa la sesión, el resumen ni la ruta crítica del daily.
+    void this.loadBetaModes(session.userId)
     await this.refreshSummary()
+  }
+
+  private async loadBetaModes(userId: string): Promise<void> {
+    const request = ++this.betaRequest
+    let betaModes: string[] = []
+    try {
+      betaModes = await this.cloud!.api.getBetaModes()
+    } catch {
+      // Sin red, tabla o permiso: beta cerrada, sin conservar accesos del navegador.
+    }
+    if (request === this.betaRequest && this.state.status === 'signedIn' && this.state.userId === userId) {
+      this.set({ ...this.state, betaModes })
+    }
   }
 
   /** Canjea el código guardado antes de ir a Google (una sola vez: se borra aunque falle). */
@@ -217,6 +233,8 @@ export class Account {
       }
     }
     let session: Session
+    this.betaRequest += 1
+    if (this.state.status === 'signedIn') this.set({ ...this.state, betaModes: [] })
     this.campaignSuspended = true
     this.setProgressAccount(null)
     try {
@@ -246,6 +264,8 @@ export class Account {
   /** RF-96: vuelve al modo local (con una sesión anónima nueva); lo guardado en el navegador no se borra. */
   async signOut(): Promise<void> {
     if (!this.cloud) return
+    this.betaRequest += 1
+    if (this.state.status === 'signedIn') this.set({ ...this.state, betaModes: [] })
     this.campaignSuspended = true
     this.setProgressAccount(null)
     try {

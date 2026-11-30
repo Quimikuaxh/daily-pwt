@@ -1,3 +1,4 @@
+import { battleSpriteFit, type BattleSpriteBoxes } from './battleSpriteFit'
 import { presentedActive } from '../../battle/presented'
 import type { BattleChallenge } from './battleTypes'
 import { Suspense, lazy, useRef, useState, type CSSProperties } from 'react'
@@ -17,13 +18,14 @@ import { resolveHiddenPowerId } from '../../core/hiddenPower'
 import type { MoveFxEvent } from './fx/MoveFx'
 import { genderOfSpecies, speciesLabel } from './battleModel'
 import { uiAsset, type Avatar } from './introAssets'
-import { backSpriteHeight, PLAYER_SPRITE_SCALE, playerSpriteBottom, playerSpriteScale, substituteBackHeight } from './playerSpriteAnchor'
+import { backSpriteHeight, MESSAGE_BOX_TOP, PLAYER_SPRITE_CENTER_X, PLAYER_SPRITE_SCALE, playerSpriteBottom, playerSpriteScale, substituteBackHeight } from './playerSpriteAnchor'
 import { playerHandPoint, playerLandingPoint, rivalHandPoint, rivalLandingPoint } from './throwGeometry'
 
 // Las animaciones de movimientos (DEC-53) van en su propio trozo: no pesan en la ruta crítica de Hoy (E2E-21) y se cargan durante la intro.
 const MoveFx = lazy(() => import('./fx/MoveFx').then((module) => ({ default: module.MoveFx })))
 
 type TopScreenProps = {
+  spriteBoxes?: BattleSpriteBoxes
   campaign?: boolean
   view: BattleView | null
   data: GameData
@@ -56,7 +58,8 @@ function activeMon(side: BattleView['player']): MonView | null {
 /** Tipo del movimiento animado; Poder Oculto, el real del Pokémon que lo usa (sale de sus IV). */
 function moveFxType(event: MoveFxEvent, mon: MonView | null, team: BattleChallenge['playerTeam'], data: GameData): string | null {
   const set = mon ? team.find((candidate) => candidate.species === mon.species) : undefined
-  return data.dex.moves[resolveHiddenPowerId(event.moveId, set?.ivs)]?.type ?? null
+  return data.dex.moves[resolveHiddenPowerId(event.moveId, set?.ivs)]?.type
+    ?? (event.moveId.startsWith('z') ? data.dex.moves[event.moveId.slice(1)]?.type : null) ?? null
 }
 
 
@@ -64,12 +67,26 @@ function moveFxType(event: MoveFxEvent, mon: MonView | null, team: BattleChallen
  * Sprite del Pokémon en el campo o, si tiene un sustituto en pie, el muñeco del sustituto (como N2/B2; decisión de Jose). Si el muñeco no
  * está descargado (`gen:sprites`), se sigue viendo el Pokémon.
  */
-function MonSprite({ mon, side, data }: { mon: MonView; side: 'front' | 'back'; data: GameData }) {
+function MonSprite({ mon, side, data, box }: { mon: MonView; side: 'front' | 'back'; data: GameData; box?: number[] }) {
   const [substituteMissing, setSubstituteMissing] = useState(false)
   if (mon.substitute && !substituteMissing) {
     return <img className="bt-sprite bt-substitute" src={substituteSprite(side)} alt={es.battle.substitute(speciesLabel(data.names, mon.species))} onError={() => setSubstituteMissing(true)} />
   }
-  return <Sprite src={speciesSprite(data.dex, mon.species, side)} name={speciesLabel(data.names, mon.species)} width={FALLBACK_BOX} height={FALLBACK_BOX} className="bt-sprite" />
+  if (box) {
+    return <FittedSprite mon={mon} side={side} data={data} box={box} />
+  }
+  return <Sprite src={speciesSprite(data.dex, mon.forme ?? mon.species, side)} name={speciesLabel(data.names, mon.species)} width={FALLBACK_BOX} height={FALLBACK_BOX} className="bt-sprite" />
+}
+
+/** Recorta el lienzo transparente antes de aplicar la escala compartida de sprite y sombra. */
+function FittedSprite({ mon, side, data, box, shadow = false }: { mon: MonView; side: 'front' | 'back'; data: GameData; box: number[]; shadow?: boolean }) {
+  const fit = battleSpriteFit(box, side)
+  const [failedSrc, setFailedSrc] = useState(null as string | null)
+  const src = speciesSprite(data.dex, mon.forme ?? mon.species, side)
+  return <span className={shadow ? 'bt-shadow-img' : 'bt-sprite'} style={{ position: 'relative', overflow: 'hidden', width: fit.width, height: fit.height }}>
+    {src && failedSrc !== src && <img src={src} alt={shadow ? '' : speciesLabel(data.names, mon.species)} style={{ position: 'absolute', maxWidth: 'none', ...fit.image }} onError={() => setFailedSrc(src)} />}
+    {(!src || failedSrc === src) && !shadow && <span className="sprite-fallback">{speciesLabel(data.names, mon.species)}</span>}
+  </span>
 }
 
 /** Destello blanco y chispas naranjas al abrirse la escena tras la cortinilla, como en la presentación del PWT. */
@@ -88,25 +105,30 @@ function IntroFlash() {
  * los cambios y el KO. Decorativa: sin texto alternativo. Su imagen no lleva `bt-sprite`: no es un sprite del campo (los E2E de
  * escala y posición, E2E-16/23/24, miden solo los sprites).
  */
-function MonShadow({ mon, side, data }: { mon: MonView; side: 'front' | 'back'; data: GameData }) {
-  const src = mon.substitute ? substituteSprite(side) : speciesSprite(data.dex, mon.species, side)
+function MonShadow({ mon, side, data, box }: { mon: MonView; side: 'front' | 'back'; data: GameData; box?: number[] }) {
+  const src = mon.substitute ? substituteSprite(side) : speciesSprite(data.dex, mon.forme ?? mon.species, side)
   if (!src) return null
   return (
     <span className="bt-shadow" aria-hidden="true">
-      <img className="bt-shadow-img" src={src} alt="" />
+      {box && !mon.substitute ? <FittedSprite mon={mon} side={side} data={data} box={box} shadow /> : <img className="bt-shadow-img" src={src} alt="" />}
     </span>
   )
 }
 
 /** Pantalla superior (256x192): fondo del PWT, Pokémon, cajas de datos, clima y caja de mensajes. */
-export function TopScreen({ view, data, challenge, introPhase, switchAnim, avatar, message, onAdvance, speed, reducedMotion, moveFx = null, playerName, campaign = false }: TopScreenProps) {
+export function TopScreen({ view, data, challenge, introPhase, switchAnim, avatar, message, onAdvance, speed, reducedMotion, moveFx = null, playerName, campaign = false, spriteBoxes }: TopScreenProps) {
   const fieldRef = useRef(null as HTMLElement | null)
   const rivalMon = view ? activeMon(view.rival) : null
   const playerMon = view ? activeMon(view.player) : null
-  const playerSpriteId = playerMon ? data.dex.species[playerMon.species]?.spriteId ?? playerMon.species : ''
-  const rivalSpriteId = rivalMon ? data.dex.species[rivalMon.species]?.spriteId ?? rivalMon.species : ''
+  // La especie del set conserva nombre e identidad; la forma en combate elige sprite, sombra y anclaje tras la mega.
+  const playerSpriteId = playerMon ? data.dex.species[playerMon.forme ?? playerMon.species]?.spriteId ?? playerMon.forme ?? playerMon.species : ''
+  const rivalSpriteId = rivalMon ? data.dex.species[rivalMon.forme ?? rivalMon.species]?.spriteId ?? rivalMon.forme ?? rivalMon.species : ''
   // Con un sustituto en pie se ve el muñeco: el jugador se apoya por su alto (DEC-61).
-  const playerSpriteHeight = playerMon?.substitute ? substituteBackHeight() : backSpriteHeight(playerSpriteId)
+  const playerBox = playerMon?.substitute ? undefined : spriteBoxes?.back[playerSpriteId]
+  const rivalBox = rivalMon?.substitute ? undefined : spriteBoxes?.front[rivalSpriteId]
+  const playerSpriteHeight = playerMon?.substitute ? substituteBackHeight() : playerBox ? battleSpriteFit(playerBox, 'back').height : backSpriteHeight(playerSpriteId)
+  const playerLanding = playerBox ? { x: PLAYER_SPRITE_CENTER_X, y: Math.min(MESSAGE_BOX_TOP - 6, playerSpriteBottom(playerSpriteHeight) - playerSpriteHeight * playerSpriteScale(playerSpriteHeight) / 2) } : playerLandingPoint(playerSpriteId)
+  const rivalLanding = rivalBox ? { x: 186, y: 97 - battleSpriteFit(rivalBox, 'front').height / 2 } : rivalLandingPoint(rivalSpriteId)
 
   return (
     <section ref={fieldRef} data-testid="field" className="bt-top bt-field" data-intro={introPhase} data-switch={switchAnim ?? undefined} aria-label={es.battle.fieldLabel}>
@@ -118,14 +140,14 @@ export function TopScreen({ view, data, challenge, introPhase, switchAnim, avata
 
       {rivalMon && (
         <div className="bt-mon bt-mon-rival" data-fainted={rivalMon.fainted} style={{ visibility: rivalMon.semiInvulnerable ? 'hidden' : undefined }}>
-          <MonShadow mon={rivalMon} side="front" data={data} />
-          <MonSprite mon={rivalMon} side="front" data={data} />
+          <MonShadow mon={rivalMon} side="front" data={data} box={rivalBox} />
+          <MonSprite mon={rivalMon} side="front" data={data} box={rivalBox} />
         </div>
       )}
       {playerMon && (
         <div className="bt-mon bt-mon-player" data-fainted={playerMon.fainted} data-oversize={playerSpriteScale(playerSpriteHeight) < PLAYER_SPRITE_SCALE || undefined} style={{ ...playerSpriteStyle(playerSpriteHeight), visibility: playerMon.semiInvulnerable ? 'hidden' : undefined }}>
-          <MonShadow mon={playerMon} side="back" data={data} />
-          <MonSprite mon={playerMon} side="back" data={data} />
+          <MonShadow mon={playerMon} side="back" data={data} box={playerBox} />
+          <MonSprite mon={playerMon} side="back" data={data} box={playerBox} />
         </div>
       )}
 
@@ -135,15 +157,15 @@ export function TopScreen({ view, data, challenge, introPhase, switchAnim, avata
           trainerSpriteUrl={trainerSprite(challenge.trainer.sprite)}
           trainerSpriteStyle={trainerSpriteFit(challenge.trainer.sprite)}
           avatar={avatar}
-          player={{ hand: playerHandPoint(avatar), landing: playerLandingPoint(playerSpriteId) }}
-          rival={{ hand: rivalHandPoint(challenge.trainer.sprite), landing: rivalLandingPoint(rivalSpriteId) }}
+          player={{ hand: playerHandPoint(avatar), landing: playerLanding }}
+          rival={{ hand: rivalHandPoint(challenge.trainer.sprite), landing: rivalLanding }}
         />
       )}
       <Suspense fallback={null}>
         <MoveFx
           event={moveFx}
           type={moveFx ? moveFxType(moveFx, moveFx.user === 'player' ? playerMon : rivalMon, moveFx.user === 'player' ? challenge.playerTeam : challenge.rivalTeam, data) : null}
-          points={{ player: playerLandingPoint(playerSpriteId), rival: rivalLandingPoint(rivalSpriteId) }}
+          points={{ player: playerLanding, rival: rivalLanding }}
           speed={speed ?? 1}
           fieldRef={fieldRef}
         />
