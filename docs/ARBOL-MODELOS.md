@@ -1,5 +1,198 @@
 # Modelos de combate de USUM: extracción local
 
+## Catálogo de espera: selección explícita (30/11/2026)
+
+**Para la selección de animación, este apartado sustituye las instrucciones
+anteriores que indican «primer bucle esquelético», slots variables o slot 3.**
+Usa `+4 / slot 0` para Pokémon y el **slot físico 4** de la parte 1 del CM para
+los paquetes de `TRAINERS`. No compactes los huecos ni busques el bucle más corto,
+el que menos se mueve o el más próximo al reposo. Son comprobaciones auxiliares,
+no identificadores de animación.
+
+### Fuentes y alcance de la evidencia
+
+- [Pokemon3DStoUnity, `AnimationNaming.cs`](https://github.com/opeious/Pokemon3DStoUnity/blob/main/Editor/AnimationNaming.cs):
+  catálogo comunitario de los bloques `Fight`, `Pet` y `Movement`. `Fight/Idle`
+  ocupa el índice 0. No contiene un catálogo de entrenadores ni nombres oficiales
+  extraídos del ejecutable.
+- [SPICA, `MotionLexicon.cs` de Wambosa](https://github.com/Wambosa/SPICA/blob/master/SPICA.CLI/MotionLexicon.cs):
+  identifica `Motion_0` como idle. Sus otros números de exportación no deben
+  trasladarse a slots físicos sin contrastar el lector y los huecos.
+- [SPICA, `GFMotionPack.cs`](https://github.com/gdkchan/SPICA/blob/master/SPICA/Formats/GFL2/GFMotionPack.cs)
+  conserva `Index` al saltar offsets cero y resuelve las direcciones respecto a +4.
+  [GFMotion.cs](https://github.com/gdkchan/SPICA/blob/master/SPICA/Formats/GFL2/Motion/GFMotion.cs)
+  documenta el contador de fotogramas, el bit de bucle y las secciones.
+- [pk3DS, GARC](https://github.com/kwsch/pk3DS/blob/master/pk3DS.Core/CTR/GARC.cs)
+  sirve para desempaquetar; no acredita el significado de cada movimiento.
+  [pkNX](https://github.com/kwsch/pkNX) cubre juegos de Switch: no traslades sus
+  índices a USUM.
+- El [tutorial de sustitución de animaciones de SuMo](https://gbatemp.net/threads/mini-tutorial-replacing-textures-in-sumo.457806/page-10)
+  corrobora que la primera animación del primer bloque es el idle de Pokémon.
+  Es evidencia de ripeo, no un catálogo nominal de entrenadores.
+
+**No se ha localizado un catálogo público completo que nombre los 19 slots de
+entrenadores de USUM.** No atribuyas a SPICA ni a pk3DS la identificación del 4:
+su elección se apoya en el inventario de la ROM y en el contraste local de las
+poses, especialmente Guzmán. El resto de acciones de entrenador queda sin nombre
+cuando no hay evidencia suficiente; no inventes una etiqueta de entrada, orden,
+resultado o lanzamiento solo a partir de su duración.
+
+### Pokémon: catálogo del bloque de combate +4
+
+Los nombres siguientes son los del catálogo comunitario, traducidos. Los slots
+conservan su posición incluso vacíos; la disponibilidad depende de especie/forma.
+
+| Slot físico | Función |
+| --- | --- |
+| 0 | Idle: espera de combate |
+| 1 | Aparecer |
+| 2 | Transformarse |
+| 3 | Liberación |
+| 4 | Caída |
+| 5 | Aterrizaje |
+| 6 | Liberación sin aterrizaje |
+| 7 | Megaevolución |
+| 8–11 | Ataques, variantes 1–4 |
+| 12–15 | Ataques sin contacto, variantes 1–4 |
+| 16 | Recibir ataque |
+| 17 | Debilitamiento |
+| 18 | Vacío/control; no interpretar como GFMotion esquelético |
+| 19–21 | Expresiones de ojos |
+| 22–24 | Expresiones de boca |
+| 25–28 | Estados/efectos auxiliares, específicos del modelo |
+
+Registra también el slot 29 si aparece: la ROM de control contiene datos que no
+son GFMotion en esa posición; no asignes un nombre ausente en la fuente. En +5
+(`Pet`) y +6 (`Movement`) hay otros slots 0 de reposo; no son intercambiables con
+la espera de combate. En +6, 2 es caminar y 3 correr.
+
+La premisa de que slot 0 era necesariamente incorrecto **no queda confirmada**:
+las fuentes coinciden con la selección existente. El contraste de los GIF de
+WikiDex de Garchomp, Incineroar, Weezing y Pheromosa con la caché permite conservar
+ese catálogo; no acredita fidelidad de todos sus detalles. Pheromosa conserva un
+defecto visual pendiente que no se resuelve escogiendo otra animación sin prueba.
+
+| Control | Bloque/slot | Fotogramas ROM | Bucle | RMS al reposo | RMS temporal |
+| --- | --- | ---: | --- | ---: | ---: |
+| Incineroar | +4/0 | 40 | Sí | 0,19915 | 0,03079 |
+| Garchomp | +4/0 | 60 | Sí | 0,12962 | 0,02364 |
+| Pheromosa | +4/0 | 45 | Sí | 0,23731 | 0,00333 |
+| Darmanitan-Zen | +4/0 | 1 | Sí | 0 | 0 |
+| Weezing, cuerpo | +4/0 | 80 | Sí | 0,23951 | 0,03789 |
+
+Conserva el idle estático de Darmanitan-Zen: no exijas pistas ni movimiento a un
+clip explícito de pose estática. Conserva los cuatro fallbacks GIF de Gourgeist y
+Wormadam; este catálogo no resuelve sus recursos compartidos.
+
+**Weezing:** mantén el slot 25 adicional, bucle de 100 fotogramas para gas/UV,
+y la composición existente de 400 fotogramas. No sustituyas el cuerpo por ese
+clip. Las cifras de la tabla miden el cuerpo original, antes de componer efectos.
+
+### Entrenadores: catálogo observado en los 14 paquetes
+
+| Slot físico | Fotogramas | Bucle | Identificación |
+| --- | ---: | --- | --- |
+| 0 | 26 | No | Acción sin nombre verificado |
+| 1 | 48 | No | Acción sin nombre verificado |
+| 2 | 70 | No | Acción sin nombre verificado |
+| 3 | 40 | Sí | Otro bucle/pose; no usar como standing |
+| 4 | 40 | Sí | Standing seleccionado explícitamente |
+| 5 | 75 o 90 | No | Acción sin nombre verificado |
+| 6–8 | 90, 80, 47 | No | Presentes en Kukui; sin nombre verificado |
+| 9 | — | — | Ausente |
+| 10 | 35 | No | Acción sin nombre verificado |
+| 11–14 | 90, 80, 47, 120 | No | Presentes en Kukui; sin nombre verificado |
+| 15 | 44 | No | Acción sin nombre verificado |
+| 16–18 | — | — | Ausentes |
+
+El selector anterior devuelve **3 en los catorce paquetes del pool**. Los casos
+0/1/4 descritos antes corresponden a otras entradas exploradas, no a estos rivales.
+El hecho de que 3 sea el primer bucle no acredita que sea la espera deseada.
+
+| Id del paquete | RMS temporal slot 3 | RMS temporal standing 4 |
+| --- | ---: | ---: |
+| rojo | 0 | 0,00468 |
+| azul | 0 | 0,00499 |
+| destra | 0 | 0,00430 |
+| acromo | 0,00314 | 0,00470 |
+| cintia | 0,00087 | 0,00418 |
+| dexio | 0,00167 | 0,00921 |
+| aza | 0,00133 | 0,00364 |
+| guzman | 0,00126 | 0,00548 |
+| kiawe | 0,00203 | 0,00839 |
+| kukui | 0,00062 | 0,00324 |
+| lulu | 0,00498 | 0,00525 |
+| francine | 0,00113 | 0,00741 |
+| sina (identidad rechazada) | 0 | 0,01499 |
+| blasco | 0,00096 | 0,00401 |
+
+Contrasta `scripts/.cache/arbol/trainer-slot-poses.png`: muestra esqueleto 3/4 y
+las referencias estáticas locales de Rojo, Cintia, Guzmán y Kukui. Guzmán está
+erguido en 3 y agachado en 4; Rojo cambia también la postura de las piernas.
+Las referencias locales proceden de Showdown, según
+`src/generated/arbol/sprites-manifest.json`; no las presentes como GIF de WikiDex.
+Las páginas de [Cintia](https://www.wikidex.net/wiki/Cintia) y
+[Guzmán](https://www.wikidex.net/wiki/Guzm%C3%A1n) aportan contexto visual de SL,
+pero no documentan índices de animación.
+
+La caché WikiDex disponible contiene GIF de Pokémon, no clips de entrenadores.
+`wikidex_compare.py` solo recorre Pokémon. Falta comparar el standing renderizado
+con clips reales de combate de los entrenadores; un gráfico VS aislado no prueba
+una espera animada. **La entrada 73 sigue sin acreditar la identidad de Sina**:
+seleccionar el standing de ese modelo no corrige su identidad. No aceptes su
+re-render como asset de Sina.
+
+### Inventario reproducible, pruebas y re-render
+
+Consulta [`model-motion-audit.csv`](../data/arbol/model-motion-audit.csv): contiene
+cada slot de los cinco Pokémon de control (+4/+5/+6) y los catorce entrenadores,
+con duración, bucle, pistas, dos distancias y SHA-256 del clip sin publicar assets.
+El informe de los **555 registros Pokémon del catálogo** y los 14 paquetes de
+entrenadores queda en `scripts/.cache/arbol/motion-audit.json`: 17.578 slots
+inventariados. Hay 14 registros sin esqueleto accesible (incluidas formas fuera
+del pool); entre los 541 con modelo, 539 slots 0 son bucles de 1–160 fotogramas
+y dos están vacíos (Wormadam Sandy/Trash). No confundas esos recuentos con los
+501 requisitos Pokémon del manifiesto del pool.
+Las distancias son RMS de los orígenes globales de todos los huesos, divididas
+por la diagonal del esqueleto de enlace. Usa nueve fases uniformes, incluidos
+ambos extremos: `restRms` compara con enlace y `travelRms` con la fase cero.
+No son máximos, no miden el giro de un hueso terminal sin desplazar su origen
+y no deben comparar especies como si compartiesen proporciones o huesos de efecto.
+
+```sh
+ROM='/home/quimi/Escritorio/github/daily-pwt/scripts/.cache/arbol/rom/Pokemon Ultra Moon (Europe) (En,Ja,Fr,De,Es,It,Zh,Ko).3ds'
+python3 scripts/rom/audit_usum_motions.py "$ROM"
+python3 scripts/rom/audit_usum_motions.py "$ROM" --only incineroar,garchomp,weezing,darmanitanzen,pheromosa,rojo,azul,destra,acromo,cintia,dexio,aza,guzman,kiawe,kukui,lulu,francine,sina,blasco --blocks 4,5,6 --out scripts/.cache/arbol/motion-audit-controls.json --csv data/arbol/model-motion-audit.csv
+IDS=$(node -p 'require("./data/arbol/model-motion-rerender.json").ids.join(",")')
+python3 scripts/rom/usum_models.py "$ROM" --pool --force --only "$IDS"
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --force --only "$IDS"
+```
+
+La lista separada [`model-motion-rerender.json`](../data/arbol/model-motion-rerender.json)
+incluye los 14 paquetes afectados y cinco Pokémon de control; no reemplaza los
+pendientes de `model-rerender.json`. Reextrae antes de renderizar. La política
+`standing-slot-4-v2` invalida la caché anterior de entrenadores, y la reanudación
+comprueba también el slot real del glTF. Los Pokémon no cambian de clip ni
+requieren un re-render por esta selección.
+
+Las pruebas sustituyen el requisito anterior «primer bucle» por «slot físico 4»:
+cubren bucles anteriores, huecos, ausencia/clip inválido, caché antigua, inventario
+numérico, los 14 paquetes con ROM opcional, el idle estático y el efecto de Weezing.
+El coordinador ejecuta las suites y revisa el render, según el reparto del encargo:
+
+```sh
+USUM_ROM="$ROM" python3 -m unittest discover -s scripts/rom -p 'test_*.py'
+```
+
+La inspección directa del selector devuelve 4/40/bucle en los 14 paquetes y
+rechaza los 14 glTF antiguos para reanudación. Los cinco controles Pokémon
+conservan +4/0; Weezing devuelve el compuesto de 400 fotogramas y efecto 25.
+La sintaxis de los cuatro ficheros Python editados se ha comprobado con `ast.parse`.
+No se han ejecutado suites, abierto Chromium, regenerado glTF ni renderizado
+sprites en esta edición. La inspección de ROM y hojas de caché no sustituye las
+pruebas del coordinador ni la revisión visual final del lote.
+
+
 ## Entrega 15: cara abierta y controles celulares (30/11/2026)
 
 Renderiza con `--force` los cinco ids de `data/arbol/model-rerender.json` v9.
@@ -595,9 +788,9 @@ La máscara se conserva como dato observado; no se interpreta para seleccionar.
 | +1 | PC de texturas normales, cabeceras GFTexture `13 12 04 15` |
 | +2 | PC de texturas alternativas; corresponde al conjunto variocolor por la organización del archivo, pendiente contraste visual |
 | +3 | PC con tabla de nombres/materiales y texturas auxiliares; no se usa para el PBR básico |
-| +4 | PC de movimientos; espera de combate seleccionada en slot 0, marcada como bucle |
-| +5 | Otro PC de movimientos; no se interpreta su catálogo semántico |
-| +6 | Otro PC de movimientos; no se interpreta su catálogo semántico |
+| +4 | PC de combate: `Fight/Idle`, slot físico 0 (catálogo de espera del apartado inicial) |
+| +5 | PC de interacción (`Pet`); su slot 0 no sustituye al de combate |
+| +6 | PC de locomoción (`Movement`); 0 reposo, 2 caminar, 3 correr |
 | +7 | PC de movimientos adicionales, con numerosos slots vacíos |
 | +8 | PC de dos partes de parámetros; no se interpreta |
 
@@ -608,9 +801,9 @@ La máscara se conserva como dato observado; no se interpreta para seleccionar.
 
 El nombre interno de Incineroar no coincide con su número de dex; no busques
 `pm0727`. El recurso contiene nombres `pm0846` y la referencia de shader `tora3`.
-La identificación de espera se basa en la organización del primer paquete de
-combate y su marca de bucle; contrástala visualmente con el juego al integrar el
-visor, antes de fijar un catálogo de movimientos para todas las especies.
+La espera de combate corresponde a `Fight/Idle`, slot físico 0 del bloque +4.
+Consulta las fuentes y las limitaciones visuales en «Catálogo de espera»; no
+selecciones por duración, recorrido ni por la posición en una lista compactada.
 
 ## Entrenadores: `a/1/7/4`
 
@@ -622,11 +815,12 @@ No confundas los números de entrada GARC con los nombres internos de entrenador
 
 El CM contiene seis partes. La parte 0 es el GFModelPack con modelo y texturas;
 la parte 1 es GFMotionPack: contador u32 y ese número de offsets u32 **relativos
-a +4**, con cero como slot ausente. Selecciona el primer slot presente con
-bucle, duración positiva y pistas esqueléticas. El orden del paquete prioriza
-la espera de combate frente a los bucles secundarios. No fijes slot ni duración:
-las entradas 3, 6, 7 y 32 usan el 4 (32 dura 120 fotogramas), la 29 usa el 1
-y la 8 usa el 0. Las partes auxiliares restantes no se exportan.
+a +4**, con cero como slot ausente. Conserva los índices físicos y selecciona
+el **slot 4** de standing. El slot 3 también es un bucle y no equivale al 4:
+Guzmán queda erguido en el 3 y agachado en el 4. Falla si falta el slot catalogado,
+sin buscar otro bucle. Esta regla cubre los paquetes de `TRAINERS`; no acredita
+la semántica de otros entrenadores ni corrige la identidad rechazada de Sina.
+Las partes auxiliares restantes no se exportan.
 No uses aquí el parser PC: sus offsets tienen otra base.
 
 ## Offsets y estructuras
@@ -1547,3 +1741,201 @@ de un supuesto bucle de entrenador cuyo render no cambia.
 Repite las pruebas de tiempos sin el render del lote ni otras suites concurrentes. Conserva los
 umbrales originales. Registra las repeticiones de fallos por separado de una pasada completa:
 una repetición focalizada satisfactoria no sustituye la evidencia de una nueva suite completa.
+
+## Kukui: contraste de gafas y diagnóstico pendiente (30/11/2026)
+
+**Incidencia abierta; esta entrega no corrige ni acredita el render final.**
+Conserva la espera slot 4 y los materiales originales hasta localizar la
+discrepancia en WebGL. No sustituyas colores, elimines los ojos ni fuerces
+opacidad para aproximar una captura.
+
+Evidencia obtenida mediante lectura de `a/1/7/4`, entrada 5 (`tr0004_00`):
+
+- `BodyD` y `BodyE` contienen los cristales, con las mismas posiciones y
+  triángulos de orientación opuesta. Usan `CDC_ba_Body_TraGRE`, mezcla
+  `[6,7,6,7]`, test alfa 97, lectura de profundidad y ninguna escritura de
+  profundidad (`0x115=0`). `logicOperation=6` está exportado, pero la mezcla
+  está habilitada (`colorOperation=256`); ese registro no demuestra que deba
+  aplicarse una operación lógica adicional.
+- Ambas unidades 0 apuntan a `tr0004_00_BodyA.tga`, con UV0 y matriz identidad.
+  Sus UV de vértice muestrean RGB `(84,59,39)` y `(102,75,51)`, alfa 127–130:
+  marrón/ámbar semitransparente. El mismo atlas contiene verde de la montura.
+  Los cinco PNG incrustados coinciden con la decodificación de la ROM. No falta
+  una textura de cristales o montura.
+- El TEV toma el RGB del atlas, interpola con la constante `(178,162,160)`,
+  multiplica por `1 + secondary.g` y suma `Chara_Rim_2`. La tabla seleccionada
+  para verde no supera `0,046887`; el mapa de rim no supera 16/255. Esos datos
+  no justifican reemplazar el marrón por gris claro. Los materiales no reciben
+  escrituras TEV adicionales de la lista PICA de GFMaterial.
+- Una proyección local del albedo con skinning de fotograma 0 recupera los
+  cristales marrones y la montura verde. Es un diagnóstico por software, no
+  una validación de Three/WebGL ni una reproducción completa del TEV.
+- Guzmán, Acromo y Dexio no contienen materiales BLEND ni
+  `CDC_ba_Body_TraGRE` en sus paquetes. Conserva sus estados OPAQUE/MASK;
+  compartir gafas como accesorio no implica compartir el material de Kukui.
+
+La causa de la discrepancia entre esa evidencia y el render WebGL queda sin
+demostrar. Para localizarla, usa `--diagnostic albedo|secondary|tev`:
+`albedo` sustituye solo el RGB final por el atlas de unidad 0; `secondary`
+visualiza la entrada de iluminación secundaria; `tev` conserva el TEV.
+Los tres omiten el casco de contorno y conservan geometría, UV, descartes,
+profundidad y mezcla. `albedo` conserva el alfa calculado por TEV;
+`secondary` usa el alfa de la entrada secundaria. Por tanto, no son modos
+de aceptación visual ni una emulación alternativa del juego.
+
+Las salidas diagnósticas se guardan en
+`scripts/.cache/arbol/sprites3d-diagnostics/<modo>/`, con índices y sellos
+propios; no sobrescriben los sprites de producción. No requieren reextraer
+los glTF ni modificar el catálogo de espera.
+
+Ids para contraste: **`kukui,guzman,acromo,dexio`**. Ejecuta primero Kukui y
+compara los tres diagnósticos; después, los otros tres como controles. Si el
+albedo WebGL ya difiere del atlas, inspecciona el muestreo/unidades/UV; si solo
+difiere TEV, inspecciona las entradas de iluminación y los valores del fragmento.
+Comprueba también el efecto del contorno frente al render normal.
+
+```sh
+IDS=kukui,guzman,acromo,dexio
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --diagnostic albedo --size 768 --fps 1 --force
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --diagnostic secondary --size 768 --fps 1 --force
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --diagnostic tev --size 768 --fps 1 --force
+# Render normal para comparación; no se presenta como un arreglo.
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --force
+python3 -m unittest discover -s scripts/rom -p 'test_trainer_glasses.py'
+npx vitest run scripts/lib/model-render.test.ts
+```
+
+Las pruebas nuevas fijan el contrato de diagnóstico y el contraste de la ROM
+(opcional si no está disponible). Se ha comprobado la sintaxis de los módulos
+JavaScript, del script del visor y del test Python; las suites y Chromium
+quedan a cargo del coordinador según el alcance de edición. No se acredita
+el cierre de esta incidencia. No hay cambios en la interfaz de la web.
+
+## Expresiones de los 14 entrenadores: UV y contorno (30/11/2026)
+
+Conserva el estado UV del fotograma 0 del standing slot 4; no selecciones otra
+celda por el grosor aparente de los labios. La lectura de los 14 paquetes de la
+ROM identifica dos superficies de expresión por entrenador: `Eye` y `Mouth`,
+excepto Kukui, que usa **`Eye` y `BodyB`**. Blasco no tiene sección de material
+en su standing: usa el estado inicial de GFMaterial. En los otros 13 las pistas
+de unidad 0 conservan las escalas del material y fijan las traslaciones en cero.
+En las 28 superficies el resultado es escala `(1,1)`, matriz identidad, fuente
+UV0, wrap REPEAT y filtros NEAREST (mag 0, min 2, sin mipmaps exportados).
+
+Las celdas están delimitadas por las UV de la malla, no por una escala global
+omitida. Por ejemplo, Kukui tiene ojos en `tr0004_00_Eye.tga` (256×256), con UV
+aproximadas U `0,082…0,418`, V `2,765…2,987`; al repetir V corresponden a
+`0,765…0,987`. Su cara/boca usa `tr0004_00_BodyB.tga` (128×128), U
+`0,008…0,959`, V `1,008…1,991`. Conserva la repetición: fijar clamp recortaría
+esas coordenadas fuera de `[0,1]`. BodyB incluye la cara completa, la barba y el
+atlas de boca; no comparte el atlas de ojos. No se ha encontrado un cambio de
+celda ni una escala pendiente de aplicar en el fotograma inicial de estos modelos.
+
+Excluye del casco negro extruido las superficies marcadas
+`extras.gfExpressionSurface`. El exportador obtiene esta marca de las pistas
+GFMotion de unidad 0 de los entrenadores y del atlas `tr…_Eye.tga` (también cubre
+el standing sin pistas de Blasco); excluye los bucles UV de efectos. Usa esta
+marca en `materialPolicy`, sin una excepción por id o por nombre BodyB.
+La exclusión anterior del visor solo comprobaba los nombres Eye/Iris/Mouth y
+dejaba pasar la cara de Kukui. Ese pase añadido usa BackSide y extrusión de
+0,6 unidades: puede engrosar los bordes interiores de la boca. No pertenece al
+atlas ni al TEV original. Retirarlo de la cara corrige esa capa artificial;
+el aspecto final de labios, mandíbula y barba debe confirmarse al renderizar.
+No reduzcas líneas del atlas ni escales la boca para compensar el contorno.
+
+`apply_material_motion` conserva los valores del material cuando una curva está
+ausente y sincroniza la matriz completa con `KHR_texture_transform`. Busca las
+unidades por su índice GF, no por su posición en la lista. Las pruebas nuevas
+cubren escala no unitaria, cambio de celda por curva, unidad fuera de orden,
+BodyB sin nombre Mouth, Blasco sin pistas, control de cuerpo/Pokémon y contraste
+opcional de las 28 superficies con la ROM.
+
+Regenera el informe local para inspeccionar materiales, atlas, límites UV,
+matrices, fuentes y samplers. No contiene imágenes y se deja en caché ignorada:
+
+```sh
+python3 scripts/rom/audit_trainer_expressions.py "$ROM"
+```
+
+Reextrae y renderiza los **14 ids** para revisar ojos y boca, incluida la silueta
+de mandíbula de Kukui. La extracción es necesaria para incorporar la marca;
+no basta con volver a renderizar un glTF anterior:
+
+```sh
+IDS=rojo,azul,destra,acromo,cintia,dexio,aza,guzman,kiawe,kukui,lulu,francine,sina,blasco
+python3 scripts/rom/usum_models.py "$ROM" --pool --force --only "$IDS"
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --force
+USUM_ROM="$ROM" python3 -m unittest discover -s scripts/rom -p 'test_trainer_expressions.py'
+npx vitest run scripts/lib/model-render.test.ts
+```
+
+Verificación de esta entrega de edición: inspección local de los 14 paquetes,
+lectura de los atlas de Kukui y revisión de sintaxis. Las suites, la compilación
+y las capturas quedan a cargo del coordinador. La retirada del contorno está
+implementada; no se acredita la corrección visual hasta comparar los renders.
+La incidencia de gafas conserva su diagnóstico independiente.
+
+## Montura de Kukui: excluir el componente del casco (30/11/2026)
+
+Aplica esta corrección sobre la exclusión de expresiones anterior. La comparación
+`tev`/producción del coordinador conserva la montura verde sin el casco artificial;
+los cambios de ojos y boca ya están contrastados por separado. No cambies el
+albedo, TEV, opacidad ni atlas para corregir la montura.
+
+La montura pertenece a un componente de **40 vértices y 76 triángulos** de la
+primera primitiva `BodyA_OptMesh`/`BodyA`, compartida con ropa y cuerpo. Sus
+posiciones coinciden con vértices del borde de los cristales `BodyD` y `BodyE`;
+ambos comparten el atlas de unidad 0 `tr0004_00_BodyA.tga`. Los cristales BLEND
+ya carecen de casco. `BodyA` es OPAQUE, EdgeType 0, por lo que la política por
+material permitía un casco también sobre la montura. No excluyas `BodyA` entero:
+conserva los **1088 triángulos restantes** de su primera primitiva y las otras
+tres primitivas del material.
+
+`accessoryOutlineIndices` limita la exclusión a componentes por conectividad de
+índices de materiales OPAQUE con programa `BattleChara`, atlas de unidad 0 común
+y posiciones de vértice exactamente compartidas con una superficie BLEND.
+Aplica el filtro únicamente al índice de la geometría clonada para el casco;
+conserva posiciones, atributos de skinning y geometría de color. Usa las
+posiciones originales del exportador GF en espacio común de modelo, antes del
+skinning. La regla no depende de ids, nombres BodyA ni del color verde.
+No unas componentes por proximidad ni por cajas solapadas: la caja de `BodyF`
+también solapa los cristales, aunque su vértice más cercano dista 11,82 unidades;
+ese criterio eliminaría un casco ajeno a las gafas. La regla requiere vértices
+compartidos y no pretende cubrir accesorios construidos con una separación.
+
+Distingue los estados extraídos del mecanismo artificial: la ROM proporciona
+EdgeType y colores por vértice; la montura tiene alfa de vértice 255. En los
+materiales de Kukui el stencil está desactivado; cuerpo y montura prueban y
+escriben profundidad, mientras los cristales prueban sin escribir. El casco
+local añade BackSide, extrusión constante de 0,6, profundidad con escritura y
+orden -1, sin el TEV del material. No hereda un programa original de contorno.
+No interpretes el alfa de vértice como grosor sin decodificar ese programa: esta
+corrección es una exclusión geométrica del casco añadido, no una emulación del
+postprocesado, máscara o grosor de contorno de USUM. Las reglas de contorno de
+Pokémon y las exclusiones de la entrega 10 se conservan.
+
+Las pruebas añadidas cubren componentes unidos a cristales, ropa en la misma
+primitiva, dos pases de cristal, material renombrado, unidad 0 fuera de orden,
+solapamiento sin vértices comunes, atlas distinto, ausencia de cristal y control
+Pokémon. No acreditan fidelidad visual ni reconstrucción del contorno del juego.
+Las suites, el re-render y la comparación visual corresponden al coordinador.
+No hace falta reextraer para este filtro; sí debe estar incorporada la extracción
+anterior de `gfExpressionSurface` para conservar el arreglo de boca.
+
+Verificación local de edición: sintaxis de ambos módulos JavaScript y
+`git diff --check` correctos. La auditoría de índices sobre los glTF disponibles
+del manifiesto (14 entrenadores y 497 Pokémon) identifica un único cambio:
+los 40 vértices/76 triángulos del casco de montura descrito. `BodyF`, los otros
+13 entrenadores y los índices de todos los Pokémon quedan intactos. Esta
+comprobación de geometría no sustituye capturas ni pruebas de WebGL.
+
+Re-render de los **14 entrenadores** y muestra de Pokémon de las exclusiones
+anteriores (contrasta frente/espalda y fotogramas de espera):
+
+```sh
+IDS=rojo,azul,destra,acromo,cintia,dexio,aza,guzman,kiawe,kukui,lulu,francine,sina,blasco
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --size 768 --fps 1 --force
+IDS=spiritomb,rotom,moltres,weezing,guzzlord,buzzwole,muk
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --force
+npx vitest run scripts/lib/model-render.test.ts
+```

@@ -7,10 +7,11 @@ import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
 import { fromRoot } from './lib/paths.mjs'
 import { isMain } from './lib/cli.mjs'
-import { cameraSettings, frameTimes, manifestJobs, selectJobs, reconcileSpriteIndex } from './lib/model-render.mjs'
+import { cameraSettings, frameTimes, manifestJobs, selectJobs, reconcileSpriteIndex, materialDiagnosticGLSL } from './lib/model-render.mjs'
 
 export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384, fps = 30,
-  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only } = {}) {
+  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only, diagnostic = '' } = {}) {
+  materialDiagnosticGLSL(diagnostic)
   cameraSettings('front', false, size)
   frameTimes(1, fps)
   if (![brightness, saturation].every(n => Number.isFinite(n) && n >= 0)) throw new Error('Luz y saturación deben ser finitas y positivas')
@@ -24,7 +25,8 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
     pipeline.update(readFileSync(fromRoot(...path.split('/'))))
   }
   const pipelineHash = pipeline.digest('hex')
-  const out = fromRoot('scripts', '.cache', 'arbol', 'sprites3d')
+  const out = diagnostic ? fromRoot('scripts', '.cache', 'arbol', 'sprites3d-diagnostics', diagnostic)
+    : fromRoot('scripts', '.cache', 'arbol', 'sprites3d')
   const routes = new Map([
     ['/index.html', [fromRoot('scripts', 'rom', 'model-render.html'), 'text/html']],
     ['/tev.mjs', [fromRoot('scripts', 'lib', 'model-tev.mjs'), 'text/javascript']],
@@ -69,7 +71,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
     for (const { id, trainer, sides } of jobs) {
       for (const view of sides) {
         const name = `${id}-${view}`, dir = join(out, name)
-        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint }
+        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint, ...(diagnostic ? { diagnostic } : {}) }
         const stampPath = join(out, `${name}.render.json`)
         if (!force && existsSync(join(out, `${name}.webp`)) && existsSync(stampPath) &&
           readFileSync(stampPath, 'utf8') === JSON.stringify(stamp)) { console.log(`${name}: omitido`); results.push({ name, status: 'skipped' }); continue }
@@ -78,7 +80,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
           rmSync(stampPath, { force: true })
           mkdirSync(dir, { recursive: true })
           const query = new URLSearchParams({ model: `/${id}.gltf`, view, trainer: trainer ? '1' : '0',
-            size, fps, brightness, saturation, tint })
+            size, fps, brightness, saturation, tint, diagnostic })
           await page.goto(`http://sprites.local/index.html?${query}`)
           await page.waitForFunction(() => window.renderDone || window.renderError, null, { timeout: 60_000 })
           const error = await page.evaluate(() => window.renderError)
@@ -133,7 +135,8 @@ if (isMain(import.meta.url)) {
     tint: { type: 'string', default: '#ffffff' },
     manifest: { type: 'string' }, 'include-doubtful': { type: 'boolean', default: false },
     force: { type: 'boolean', default: false }, only: { type: 'string' },
+    diagnostic: { type: 'string', default: '' },
   } })
   await renderModels({ ...(positionals.length ? { ids: positionals } : {}), size: Number(values.size),
-    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only })
+    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only, diagnostic: values.diagnostic })
 }

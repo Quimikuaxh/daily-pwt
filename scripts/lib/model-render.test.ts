@@ -3,6 +3,67 @@ import { importScript } from '../../src/test-utils/paths'
 
 const load = () => importScript('scripts/lib/model-render.mjs')
 
+describe('Diagnóstico aislado de materiales', () => {
+  it('separates sampled albedo and secondary lighting while preserving normal TEV', async () => {
+    const { materialDiagnosticGLSL } = await load()
+    expect(materialDiagnosticGLSL()).toBe('')
+    expect(materialDiagnosticGLSL('tev')).toBe('')
+    expect(materialDiagnosticGLSL('albedo')).toBe('gfOutput.rgb = gfTex0.rgb;')
+    expect(materialDiagnosticGLSL('secondary')).toBe('gfOutput = gfSecondary;')
+    expect(() => materialDiagnosticGLSL('../sprites3d')).toThrow('desconocido')
+    expect(() => materialDiagnosticGLSL('typo')).toThrow('desconocido')
+  })
+})
+
+describe('Superficies de expresión de entrenadores', () => {
+  it('omits synthetic lip hulls from ROM-tagged faces, including unnamed Mouth materials', async () => {
+    const { materialPolicy } = await load()
+    const body = {gfMaterial: {fragmentShader: 'CDC_ba_BodyALW', edgeType: 0, tev: {version: 1}},
+      gfState: {alphaMode: 'OPAQUE'}}
+    // Kukui's BodyB receives the tag from its unit-zero GFMotion track;
+    // other trainers' Eye/Mouth surfaces also receive it, even without tracks.
+    expect(materialPolicy(body).outline).toBe(true)
+    expect(materialPolicy({...body, gfExpressionSurface: true}).outline).toBe(false)
+    expect(materialPolicy({...body, gfExpressionSurface: false}).outline).toBe(true)
+    expect(body.gfState.alphaMode).toBe('OPAQUE')
+  })
+})
+
+describe('Contorno de accesorios translúcidos de entrenadores', () => {
+  it('excludes the connected frame, preserving clothes in the same primitive and the color pass', async () => {
+    const { accessoryOutlineIndices } = await load()
+    const material = {gfMaterial: {vertexShader: 'BattleChara'}, gfState: {alphaMode: 'OPAQUE'},
+      textureUnits: [{unit: 1, name: 'rim'}, {unit: 0, name: 'shared-atlas'}]}
+    const body = {material, positions: [0,0,0, 1,0,0, 0,1,0, 0,0,0.1, 1,0,0.1, 0,1,0.1,
+      0,10,0, 1,10,0, 0,11,0], indices: [0,1,2, 1,3,2, 3,4,5, 6,7,8]}
+    const lens = {material: {...material, gfState: {alphaMode: 'BLEND'}},
+      positions: [0,0,0, 0.8,0.2,0.1, 0.2,0.8,0], indices: [0,1,2]}
+    const snapshot = structuredClone([body, lens])
+    // Both sides of the lenses may be separate passes. Names/colors are irrelevant.
+    expect(accessoryOutlineIndices([body, lens, lens])).toEqual([[6,7,8], [0,1,2], [0,1,2]])
+    expect([body, lens]).toEqual(snapshot)
+    expect(accessoryOutlineIndices([body])).toEqual([body.indices])
+    const otherAtlas = {...lens, material: {...lens.material, textureUnits: [{unit: 0, name: 'other'}]}}
+    expect(accessoryOutlineIndices([body, otherAtlas])[0]).toEqual(body.indices)
+    // Overlapping bounds alone are insufficient (e.g. Kukui's long BodyF).
+    const detached = {...lens, positions: [0.2,0.2,0, 0.8,0.2,0.1, 0.2,0.8,0]}
+    expect(accessoryOutlineIndices([body, detached])[0]).toEqual(body.indices)
+    const pokemon = {...body, material: {...material, gfMaterial: {vertexShader: 'PokeNormal'}}}
+    expect(accessoryOutlineIndices([pokemon, lens])[0]).toEqual(body.indices)
+    const noAtlas = {...body, material: {...material, textureUnits: []}}
+    expect(accessoryOutlineIndices([noAtlas, lens])[0]).toEqual(body.indices)
+  })
+
+  it('allows a whole accessory primitive to have no synthetic hull', async () => {
+    const { accessoryOutlineIndices } = await load()
+    const material = {gfMaterial: {vertexShader: 'BattleChara'}, gfState: {alphaMode: 'OPAQUE'},
+      textureUnits: [{unit: 0, name: 'atlas'}]}
+    const frame = {material, positions: [0,0,0, 1,0,0, 0,1,0], indices: [0,1,2]}
+    const lens = {...frame, material: {...material, gfState: {alphaMode: 'BLEND'}}}
+    expect(accessoryOutlineIndices([frame, lens])).toEqual([[], [0,1,2]])
+  })
+})
+
 describe('Nubecillas dogars', () => {
   it('expands every indexed anchor, including incomplete triangle groups, preserving skin sources', async () => {
     const { gasBillboardLayout } = await load()

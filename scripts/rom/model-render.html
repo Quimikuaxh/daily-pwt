@@ -7,9 +7,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { generateMaterialTevGLSL, generateMaterialLightingGLSL, tevPassOrder, tevStencilProducers, tevFramebufferWrites, tevRenderState } from '/tev.mjs';
-import { cameraSettings, frameTimes, animationFit, materialPolicy, materialSide, gasBillboardLayout } from '/settings.mjs';
+import { cameraSettings, frameTimes, animationFit, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices } from '/settings.mjs';
 try {
   const p = new URLSearchParams(location.search);
+  const diagnostic = p.get('diagnostic') || '';
+  const diagnosticCode = materialDiagnosticGLSL(diagnostic);
   const settings = cameraSettings(p.get('view') || 'front', p.get('trainer') === '1', Number(p.get('size') || 384));
   const brightness = Number(p.get('brightness') || 1), saturation = Number(p.get('saturation') || 1);
   const tint = new THREE.Color(p.get('tint') || '#ffffff');
@@ -26,6 +28,13 @@ try {
   const gltf = await new GLTFLoader().loadAsync(p.get('model'));
   const meshes = []; gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
   const materialFamily = meshes.map(mesh => mesh.material.userData);
+  const outlineIndices = accessoryOutlineIndices(meshes.map(mesh => ({
+    material: mesh.material.userData,
+    positions: Array.from({length: mesh.geometry.attributes.position.count}, (_, i) =>
+      ['getX', 'getY', 'getZ'].map(get => mesh.geometry.attributes.position[get](i))).flat(),
+    indices: mesh.geometry.index ? Array.from(mesh.geometry.index.array) :
+      Array.from({length: mesh.geometry.attributes.position.count}, (_, i) => i),
+  })));
   if (materialFamily.some(m => /^FireSten_dogars/.test(m.gfMaterial?.fragmentShader || '')) &&
       !materialFamily.some(m => /^FireGeom_/.test(m.gfMaterial?.fragmentShader || '') &&
         m.textureUnits?.some(unit => unit.gfUvAnimation)))
@@ -133,7 +142,7 @@ try {
       sampleCode.push(`vec4 gfTex${i} = ${entry ? `texture2D(gfMap${i}, (gfMatrix${i} * vec3(${coord}, 1.0)).xy)` : 'vec4(1.0)'};`);
     }
     const color = key => 'vec3(' + (gf.lightingColors[key] || [0,0,0]).slice(0,3).map(v => v/255).map(v => Number.isInteger(v) ? v+'.0' : v).join(',') + ')';
-    mat.customProgramCacheKey = () => JSON.stringify([gf, state, textureUnits]);
+    mat.customProgramCacheKey = () => JSON.stringify([gf, state, textureUnits, diagnostic]);
     mat.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, uniforms, {spriteBrightness: {value: brightness}, spriteSaturation: {value: saturation}, spriteTint: {value: tint}});
       shader.vertexShader = 'attribute vec4 gfColor; attribute vec2 gfUv1; attribute vec2 gfUv2; varying vec4 gfVColor; varying vec2 gfUv, gfUvSecond, gfUvThird;\n' + shader.vertexShader;
@@ -169,6 +178,7 @@ try {
         float gfToon = gfNL < 0.2 ? 0.24 : gfNL < 0.65 ? 0.63 : 1.0;
         vec4 gfPrimary = vec4(clamp(${color('emission')} + ${color('ambient')} * 0.65 + ${color('diffuse')} * gfToon, 0.0, 1.0), 1.0);
         ${tevCode}
+        ${diagnosticCode}
         // PICA shades in encoded RGB; three.js output conversion expects linear RGB.
         // three@0.160 no expone en este punto la conversión sRGB→lineal (sRGBTransferEOTF es de versiones posteriores): va en línea.
         outgoingLight = mix(gfOutput.rgb / 12.92, pow((gfOutput.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), gfOutput.rgb)) * spriteTint;
@@ -181,7 +191,7 @@ try {
     mat.userData.gfPolicy = policy;
     o.frustumCulled = false;
     o.renderOrder = passOrders[meshes.indexOf(o)];
-    if (mat.colorWrite && !/eye|iris|mouth/i.test(old.name) && policy.outline) {
+    if (!diagnostic && mat.colorWrite && !/eye|iris|mouth/i.test(old.name) && policy.outline) {
       const outlineMat = new THREE.MeshBasicMaterial({color: '#100e16', side: THREE.BackSide,
         map: old.alphaTest > 0 ? old.map : null, alphaTest: old.alphaTest});
       outlineMat.onBeforeCompile = shader => {
@@ -189,7 +199,10 @@ try {
         shader.vertexShader = shader.vertexShader.replace('#include <skinning_vertex>',
           '#include <skinning_vertex>\ntransformed += normalize(objectNormal) * 0.6;');
       };
+      const indices = outlineIndices[meshes.indexOf(o)];
+      if (!indices.length) continue;
       const outline = o.clone(false); outline.material = outlineMat;
+      outline.geometry = o.geometry.clone(); outline.geometry.setIndex(indices);
       if (o.isSkinnedMesh) outline.bind(o.skeleton, o.bindMatrix);
       outline.renderOrder = -1; outline.frustumCulled = false; o.parent.add(outline);
     }

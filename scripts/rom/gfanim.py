@@ -338,6 +338,39 @@ def dogars_effect_loop(idle, effect):
     return result
 
 
+def apply_material_motion(gltf, animation):
+    """Apply frame-zero UVs and identify trainer expression surfaces from ROM data."""
+    for mat in gltf['materials']:
+        tracks = animation.get('material_tracks', {}).get(mat['name'], [])
+        for track in tracks:
+            unit = next(u for u in mat['extras']['textureUnits'] if u['unit'] == track['unit'])
+            defaults = [*unit['scale'], unit['rotation'], *unit['translation']]
+            values = [sample(c, 0, d) for c, d in zip(track['curves'], defaults)]
+            unit.update(scale=values[:2], rotation=values[2], translation=values[3:])
+            unit['matrix'] = gfmodel.uv_transform(unit)
+            if mat['name'] in animation.get('animated_materials', []):
+                matrices = []
+                for frame in range(animation['frames'] + 1):
+                    v = [sample(c, frame, d) for c, d in zip(track['curves'], defaults)]
+                    matrices.append(gfmodel.uv_transform(dict(scale=v[:2], rotation=v[2], translation=v[3:])))
+                unit['gfUvAnimation'] = matrices
+            if track['unit'] == 0 and 'baseColorTexture' in mat['pbrMetallicRoughness']:
+                mat['pbrMetallicRoughness']['baseColorTexture']['extensions']['KHR_texture_transform'] = {
+                    'scale': unit['scale'], 'offset': [unit['matrix'][2], unit['matrix'][5]], 'rotation': -unit['rotation']}
+        if tracks:
+            mat['extras']['expression'] = ('espera: bucle UV de efecto a 30 Hz' if
+                                         mat['name'] in animation.get('animated_materials', []) else
+                                         'espera: fotograma UV 0 (neutra, sin animar expresiones)')
+        # Trainer expressions are not always named Mouth: Kukui animates BodyB.
+        # Blasco's standing has no material section; his Eye atlas still identifies
+        # both expression surfaces. Do not classify Pokemon effects as faces.
+        units = mat['extras']['textureUnits']
+        trainer = any(u['name'].startswith('tr') and u['name'][2:6].isdigit() for u in units)
+        expression_track = any(t['unit'] == 0 for t in tracks) and mat['name'] not in animation.get('animated_materials', [])
+        if trainer and (expression_track or any(u['name'].endswith('_Eye.tga') for u in units)):
+            mat['extras']['gfExpressionSurface'] = True
+
+
 def animated_gltf(pack, animation):
     """glTF incrustado con skin y espera muestreada a 30 Hz; devuelve también la validación."""
     model_address = next(a for k, _, a in gfmodel.pack_entries(pack) if k == 'model')
@@ -358,27 +391,7 @@ def animated_gltf(pack, animation):
             name = 'pm0824_11_CoreSkin'
         if name in visibility:
             node.setdefault('extras', {})['gfVisibility'] = visibility[name]
-    for mat in gltf['materials']:
-        tracks = animation.get('material_tracks', {}).get(mat['name'], [])
-        for track in tracks:
-            unit = mat['extras']['textureUnits'][track['unit']]
-            defaults = [*unit['scale'], unit['rotation'], *unit['translation']]
-            values = [sample(c, 0, d) for c, d in zip(track['curves'], defaults)]
-            unit.update(scale=values[:2], rotation=values[2], translation=values[3:])
-            unit['matrix'] = gfmodel.uv_transform(unit)
-            if mat['name'] in animation.get('animated_materials', []):
-                matrices = []
-                for frame in range(animation['frames'] + 1):
-                    v = [sample(c, frame, d) for c, d in zip(track['curves'], defaults)]
-                    matrices.append(gfmodel.uv_transform(dict(scale=v[:2], rotation=v[2], translation=v[3:])))
-                unit['gfUvAnimation'] = matrices
-            if track['unit'] == 0 and 'baseColorTexture' in mat['pbrMetallicRoughness']:
-                mat['pbrMetallicRoughness']['baseColorTexture']['extensions']['KHR_texture_transform'] = {
-                    'scale': unit['scale'], 'offset': [unit['matrix'][2], unit['matrix'][5]], 'rotation': -unit['rotation']}
-        if tracks:
-            mat['extras']['expression'] = ('espera: bucle UV de efecto a 30 Hz' if
-                                         mat['name'] in animation.get('animated_materials', []) else
-                                         'espera: fotograma UV 0 (neutra, sin animar expresiones)')
+    apply_material_motion(gltf, animation)
     blob = bytearray(base64.b64decode(gltf['buffers'][0]['uri'].split(',')[1]))
 
     def add(values, kind, component=5126, target=None):

@@ -1,5 +1,13 @@
 import { tevMaterialInputs } from './model-tev.mjs'
 
+/** Isolate GPU sampling from TEV/lighting without changing production materials. */
+export function materialDiagnosticGLSL(mode = '') {
+  if (mode === '' || mode === 'tev') return ''
+  if (mode === 'albedo') return 'gfOutput.rgb = gfTex0.rgb;'
+  if (mode === 'secondary') return 'gfOutput = gfSecondary;'
+  throw new Error(`Diagnóstico de material desconocido: ${mode}`)
+}
+
 /** FireGeom emits one camera-facing quad per indexed point, not triangles
  * between crater anchors. Keep source indices so skin/color attributes survive.
  */
@@ -12,6 +20,49 @@ export function gasBillboardLayout(indices) {
     triangles.push(base, base + 1, base + 2, base, base + 2, base + 3)
   }
   return {source, corners, triangles}
+}
+
+/** Omit synthetic hulls on opaque components touching translucent accessories.
+ * GF exports these trainer positions in the same model space, before skinning.
+ * Shared albedo plus shared vertices keeps the exclusion local to the frame,
+ * even when a single material also paints the clothes. Never changes the TEV mesh.
+ */
+export function accessoryOutlineIndices(surfaces) {
+  const trainer = m => m.gfMaterial?.vertexShader === 'BattleChara'
+  const atlas = m => m.textureUnits?.find(u => u.unit === 0)?.name
+  const positionKey = (positions, i) => positions.slice(i * 3, i * 3 + 3).join(',')
+  const lenses = surfaces.filter(s => trainer(s.material) && atlas(s.material) &&
+    s.material.gfState?.alphaMode === 'BLEND').map(s => ({
+    atlas: atlas(s.material), vertices: new Set(s.indices.map(i => positionKey(s.positions, i))),
+  }))
+  return surfaces.map(surface => {
+    const {material, positions, indices} = surface
+    const nearby = lenses.filter(s => s.atlas === atlas(material))
+    if (!trainer(material) || material.gfState?.alphaMode !== 'OPAQUE' || !nearby.length) return indices
+    // Components use index connectivity, not proximity: do not absorb the face
+    // or a neighbouring garment into the frame across a small spatial gap.
+    const parent = Array.from({length: positions.length / 3}, (_, i) => i)
+    const root = i => {
+      while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i] }
+      return i
+    }
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = root(indices[i])
+      parent[root(indices[i + 1])] = a
+      parent[root(indices[i + 2])] = a
+    }
+    const components = new Map()
+    for (const i of indices) {
+      const key = root(i)
+      if (!components.has(key)) components.set(key, new Set())
+      components.get(key).add(i)
+    }
+    const excluded = new Set()
+    for (const [key, vertices] of components) {
+      if ([...vertices].some(i => nearby.some(s => s.vertices.has(positionKey(positions, i))))) excluded.add(key)
+    }
+    return indices.filter((_, i) => !excluded.has(root(indices[i - i % 3])))
+  })
 }
 
 /** Cámara común: conserva las unidades del modelo y evita igualar alturas por especie. */
@@ -109,7 +160,8 @@ export function materialPolicy(material, family = []) {
         material.gfState.blendFactors?.join(',') === '6,1,6,1'),
       // The incandescent disks are layered open surfaces, not closed bodies:
       // an opaque back-face hull writes depth over their interior, leaving rings.
-      outline: shader !== 'PDC_pm_mikaruge_IncALW' &&
+      // An extruded back-face hull thickens open expression geometry (e.g. lips).
+      outline: !material.gfExpressionSurface && shader !== 'PDC_pm_mikaruge_IncALW' &&
         !(shader === 'PDC_pm_rotom_BodyALW' && family.some(m => m.gfMaterial?.fragmentShader === 'PDC_pm_mikaruge_IncALW')) &&
         !flameFamily && !inputs.incandescent && !inputs.layeredAlbedo &&
         !/^Fire|_FireBelt/.test(shader) && material.gfMaterial.edgeType === 0 && material.gfState.alphaMode === 'OPAQUE',

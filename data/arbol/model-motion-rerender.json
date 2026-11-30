@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scope": "trainer-standing-slot-4",
+  "reextract": true,
+  "ids": [
+    "rojo",
+    "azul",
+    "destra",
+    "acromo",
+    "cintia",
+    "dexio",
+    "aza",
+    "guzman",
+    "kiawe",
+    "kukui",
+    "lulu",
+    "francine",
+    "sina",
+    "blasco"
+  ],
+  "validationIds": [
+    "incineroar",
+    "garchomp",
+    "weezing",
+    "darmanitanzen",
+    "pheromosa"
+  ],
+  "identityRejected": [
+    "sina"
+  ],
+  "reason": "Reextraer los 14 paquetes de entrenadores con standing físico 4; el selector anterior elegía 3 en todos. Sina conserva una identidad rechazada y solo se incluye como diagnóstico, no como asset aceptado. Pokémon mantiene +4/slot 0; Weezing mantiene el efecto aparte en 25. No sustituye model-rerender.json ni cierra sus pendientes."
+}

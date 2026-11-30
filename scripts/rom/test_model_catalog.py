@@ -64,30 +64,44 @@ class CatalogTest(unittest.TestCase):
             archive.assert_not_called()
             reusable.assert_not_called()
 
-    def test_idle_uses_present_skeletal_loops_in_pack_order(self):
-        # Offsets relativos a +4, con huecos y un bucle secundario posterior.
-        for slot, frames in ((0, 40), (1, 40), (3, 40), (4, 120)):
-            count = 6
-            offsets = [0] * count
-            offsets[slot], offsets[5] = 4 * count, 4 * count + 1
-            pack = struct.pack('<I6I', count, *offsets) + b'AB'
-            idle = dict(loop=True, frames=frames, tracks={'root': {}})
-            with patch('usum_models.motion', side_effect=[idle, dict(idle, frames=80)]):
-                chosen, animation = trainer_idle(pack)
-            self.assertEqual(chosen, slot)
-            self.assertEqual(animation['frames'], frames)
-        pack = struct.pack('<I3I', 3, 12, 13, 14) + b'ABC'
-        with patch('usum_models.motion', side_effect=[
-                dict(loop=False, frames=40, tracks={'root': {}}),
-                dict(loop=True, frames=40, tracks={}),
-                dict(loop=True, frames=40, tracks={'root': {}})]):
-            self.assertEqual(trainer_idle(pack)[0], 2)
-        with patch('usum_models.motion', return_value=dict(loop=False, frames=40, tracks={'root': {}})):
-            with self.assertRaisesRegex(ValueError, 'sin bucle esquelético'):
+    def test_standing_uses_physical_slot_four_even_with_earlier_loops(self):
+        # Un bucle anterior más corto/inmóvil no debe sustituir el standing.
+        offsets = [24, 0, 0, 25, 26, 27]
+        pack = struct.pack('<I6I', 6, *offsets) + b'ABCD'
+        idle = dict(loop=True, frames=40, tracks={'root': {}})
+        with patch('usum_models.motion', return_value=idle) as decode:
+            self.assertEqual(trainer_idle(pack), (4, idle))
+        decode.assert_called_once_with(b'C')
+        for invalid in (dict(idle, loop=False), dict(idle, frames=0), dict(idle, tracks={})):
+            with patch('usum_models.motion', return_value=invalid):
+                with self.assertRaisesRegex(ValueError, 'Standing.*inválido'):
+                    trainer_idle(pack)
+
+    def test_standing_missing_does_not_fall_back_to_another_loop(self):
+        pack = struct.pack('<I6I', 6, 24, 0, 0, 25, 0, 26) + b'ABC'
+        with patch('usum_models.motion') as decode:
+            with self.assertRaisesRegex(ValueError, 'Standing.*ausente'):
                 trainer_idle(pack)
+            decode.assert_not_called()
         for broken in (b'', struct.pack('<I', 6), struct.pack('<2I', 1, 1), struct.pack('<2I', 1, 999)):
             with self.assertRaises(ValueError):
                 trainer_idle(broken)
+
+    def test_standing_invalidates_old_trainer_cache(self):
+        from usum_models import TRAINER_GARC, TRAINER_MOTION_SELECTION
+        source = dict(garc=TRAINER_GARC, entry=41, model='tr0052_00',
+                      motion_selection=TRAINER_MOTION_SELECTION)
+        model = dict(asset=dict(version='2.0'), skins=[{}], animations=[dict(channels=[{}])],
+                     extras=dict(catalogSource=source, source=dict(motion_slot=3)),
+                     materials=[dict(extras=dict(gfMaterial=dict(tev=dict(version=1))))],
+                     buffers=[dict(uri='data:application/octet-stream;base64,AA==', byteLength=1)])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'trainer.gltf'
+            path.write_text(json.dumps(model))
+            self.assertFalse(reusable_model(path, source))
+            model['extras']['source']['motion_slot'] = 4
+            path.write_text(json.dumps(model))
+            self.assertTrue(reusable_model(path, source))
 
     def test_every_catalog_entry_is_bounded_and_has_evidence(self):
         catalog = load_catalog()
@@ -189,7 +203,7 @@ class CatalogTest(unittest.TestCase):
 
 @unittest.skipUnless(Path(os.environ.get('USUM_ROM', 'missing.3ds')).is_file(), 'USUM_ROM no disponible')
 class CatalogRomTest(unittest.TestCase):
-    def test_all_fourteen_trainer_requirements_and_variable_idle_slots(self):
+    def test_all_fourteen_trainer_standing_slots(self):
         from usum_models import Rom, Archive, TRAINER_GARC, parts
         rom = Rom(os.environ['USUM_ROM'])
         try:
@@ -201,13 +215,10 @@ class CatalogRomTest(unittest.TestCase):
                             trainer_sources(archive, name)
                         continue
                     _, animation, source = trainer_sources(archive, name)
-                    self.assertEqual(source['motion_slot'], 3)
+                    self.assertEqual(source['motion_slot'], 4)
                     self.assertEqual(animation['frames'], 40)
                     self.assertTrue(animation['loop'])
                     self.assertTrue(animation['tracks'])
-            for entry, expected in ((3, 4), (6, 4), (7, 4), (32, 4), (29, 1), (8, 0)):
-                with self.subTest(entry=entry):
-                    self.assertEqual(trainer_idle(parts(archive.read(entry), b'CM')[1])[0], expected)
         finally:
             rom.file.close()
 

@@ -17,6 +17,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'scripts', '.cache', 'arbol', 'models')
 POKEMON_GARC = 'a/0/9/4'
 TRAINER_GARC = 'a/1/7/4'
+# Índices físicos, incluidos los huecos; véase el catálogo en ARBOL-MODELOS.md.
+POKEMON_BATTLE_MOTION_ENTRY = 4
+POKEMON_BATTLE_IDLE_SLOT = 0
+TRAINER_STANDING_SLOT = 4
+TRAINER_MOTION_SELECTION = 'standing-slot-4-v2'
 TRAINERS = {
     'rojo': (33, 'tr0037_00'), 'azul': (34, 'tr0038_00'),
     'destra': (38, 'tr0049_00'), 'acromo': (40, 'tr0051_00'),
@@ -107,7 +112,9 @@ def pokemon_sources(archive, species, form=0):
     model = container[0]
     shaders = parts(container[2], b'PS')
     textures = parts(archive.read(entry + 1), b'PC')
-    idle = parts(archive.read(entry + 4), b'PC')[0]
+    motion_entry = entry + POKEMON_BATTLE_MOTION_ENTRY
+    motions = parts(archive.read(motion_entry), b'PC')
+    idle = motions[POKEMON_BATTLE_IDLE_SLOT]
     if not model:
         raise ValueError('Modelo principal vacío: reutilización de recursos/escala sin resolver')
     if not any(textures):
@@ -115,22 +122,21 @@ def pokemon_sources(archive, species, form=0):
     if not idle:
         raise ValueError('Espera slot 0 vacía: reutilización de animaciones sin resolver')
     animation = motion(idle)
-    source = {'garc': POKEMON_GARC, 'entry': entry, 'variant': form, 'motion_entry': entry + 4, 'motion_slot': 0}
+    if not animation['loop'] or animation['frames'] <= 0:
+        raise ValueError('Idle de combate sin bucle válido en el slot catalogado')
+    source = {'garc': POKEMON_GARC, 'entry': entry, 'variant': form,
+              'motion_entry': motion_entry, 'motion_slot': POKEMON_BATTLE_IDLE_SLOT}
     if b'FireSten_dogars' in model:
         # The idle resets effect UVs; the additional ROM loop drives the puffs.
         effect_slot = 25
-        effect = motion(parts(archive.read(entry + 4), b'PC')[effect_slot])
+        effect = motion(motions[effect_slot])
         animation = dogars_effect_loop(animation, effect)
         source['effect_motion_slot'] = effect_slot
     return model_pack(model, textures, shaders), animation, source
 
 
-def trainer_idle(pack):
-    """Primer bucle esquelético del paquete de combate, omitiendo slots ausentes.
-
-    El orden distingue la espera de combate de los bucles secundarios; no impone
-    ni slot ni duración (hay esperas de 40 y 120 fotogramas).
-    """
+def trainer_motion_slots(pack):
+    """GFMotionPack: conserva los índices físicos y los slots ausentes."""
     if len(pack) < 4:
         raise ValueError('GFMotionPack truncado')
     count, = struct.unpack_from('<I', pack)
@@ -142,14 +148,22 @@ def trainer_idle(pack):
     if any(start < table_end or start >= len(pack) for start in starts):
         raise ValueError('Offset GFMotionPack fuera del paquete')
     ends = dict(zip(starts, starts[1:] + [len(pack)]))
-    for slot, offset in enumerate(offsets):
-        if not offset:
-            continue
-        start = 4 + offset
-        animation = motion(pack[start:ends[start]])
-        if animation['loop'] and animation['frames'] > 0 and animation['tracks']:
-            return slot, animation
-    raise ValueError('Paquete de entrenador sin bucle esquelético de espera')
+    return [pack[4 + offset:ends[4 + offset]] if offset else b'' for offset in offsets]
+
+
+def trainer_idle(pack):
+    """Standing de los paquetes de combate USUM: slot físico 4, sin búsqueda.
+
+    El slot 3 también es un bucle, a menudo inmóvil y con otra pose. No sustituir
+    un standing ausente por ese bucle ni por otro de menor recorrido.
+    """
+    slots = trainer_motion_slots(pack)
+    if len(slots) <= TRAINER_STANDING_SLOT or not slots[TRAINER_STANDING_SLOT]:
+        raise ValueError('Standing de entrenador ausente en el slot 4 catalogado')
+    animation = motion(slots[TRAINER_STANDING_SLOT])
+    if not animation['loop'] or animation['frames'] <= 0 or not animation['tracks']:
+        raise ValueError('Standing de entrenador inválido en el slot 4 catalogado')
+    return TRAINER_STANDING_SLOT, animation
 
 
 def trainer_sources(archive, name):
@@ -163,7 +177,8 @@ def trainer_sources(archive, name):
     if not any(kind == 'model' and model_name == expected for kind, model_name, _ in pack_entries(container[0])):
         raise ValueError(f'La entrada {entry} no contiene {expected}')
     idle_slot, animation = trainer_idle(container[1])
-    return container[0], animation, {'garc': TRAINER_GARC, 'entry': entry, 'model': expected, 'motion_slot': idle_slot}
+    return container[0], animation, {'garc': TRAINER_GARC, 'entry': entry, 'model': expected,
+                                    'motion_slot': idle_slot, 'motion_selection': TRAINER_MOTION_SELECTION}
 
 
 def extract(rom_path, out=OUT, pokemon=(727, 445), trainers=('cintia',)):
@@ -213,10 +228,10 @@ def plan_manifest(pool, catalog):
         entry, model = TRAINERS.get(identifier, (None, None))
         models.append(dict(id=identifier, kind='trainer', sides=['front'], file=None, pending=True,
                            status='dudoso' if entry is not None else 'fallo',
-                           reason=('Identidad contrastada visualmente; primer bucle esquelético de combate' if entry is not None
+                           reason=('Identidad por revisar; standing de combate en el slot 4' if entry is not None
                                    else 'Sina sin localizar; tr0055_00 es Máscara Real, no usar como sustituto'),
                            source=dict(garc=TRAINER_GARC, entry=entry, model=model,
-                                       motion_selection='first-skeletal-loop-v1')))
+                                       motion_selection=TRAINER_MOTION_SELECTION)))
     for row in models:
         if row['id'] in GIF_FALLBACKS:
             row.update(fallback='gif', status='fallo', pending=False, file=None, reason=GIF_FALLBACKS[row['id']])
@@ -233,6 +248,10 @@ def reusable_model(path, source):
         if not buffer['uri'].startswith(prefix):
             return False
         if len(base64.b64decode(buffer['uri'][len(prefix):], validate=True)) != buffer['byteLength']:
+            return False
+        if source.get('garc') == TRAINER_GARC and (
+                source.get('motion_selection') != TRAINER_MOTION_SELECTION or
+                model['extras']['source'].get('motion_slot') != TRAINER_STANDING_SLOT):
             return False
         return (model['asset']['version'] == '2.0' and bool(model['skins']) and
                 bool(model['animations'][0]['channels']) and
