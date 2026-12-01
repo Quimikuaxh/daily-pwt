@@ -1,7 +1,115 @@
 import { describe, expect, it } from 'vitest'
-import { importScript } from '../../src/test-utils/paths'
+import { createHash } from 'node:crypto'
+import { importScript, readJson } from '../../src/test-utils/paths'
 
 const load = () => importScript('scripts/lib/model-render.mjs')
+
+describe('Control de sombra de PokeNormal/pururill', () => {
+  // Captured Eye/BodyAPururill00 program; no ROM/cache/browser dependency.
+  const material = () => ({
+    gfState: {alphaMode: 'OPAQUE', alphaTest: 16},
+    gfMaterial: {vertexShader: 'PokeNormal', fragmentShader: 'PDC_pm_pururill_BodyALW', edgeType: 0,
+      tev: {version: 1, bufferColor: [0, 0, 0, 255], stages: [
+        [1, [3,14,14], [0,0,2], 4, [2,2,14], [2,6,1], [213,201,200,0]],
+        [4, [3,15,15], [0,0,2], 0, [3,15,15], [0,0,0], [213,201,200,0]],
+        [8, [2,15,15], [8,0,0], 8, [0,14,2], [4,0,4], [0,0,0,0]],
+        [4, [13,15,0], [0,0,12], 2, [0,15,15], [0,0,0], [0,0,0,0]],
+        [8, [14,15,15], [0,2,0], 0, [4,15,15], [0,0,0], [112,83,112,0]],
+        [1, [15,14,0], [0,0,2], 0, [15,15,15], [0,0,0], [255,255,255,0]],
+      ].map(([colorOperation, colorSources, colorOperands, alphaOperation, alphaSources, alphaOperands, constant], i) => ({
+        colorOperation, colorSources, colorOperands, alphaOperation, alphaSources, alphaOperands, constant,
+        colorScale: 1, alphaScale: 1, updateColorBuffer: i === 1, updateAlphaBuffer: false,
+      }))}},
+  })
+
+  it('releases the forced tinted buffer while preserving all TEV stages, alpha and LUT lighting', async () => {
+    const {generateMaterialTevGLSL, generateTevGLSL, tevMaterialInputs,
+      generateMaterialLightingGLSL, generateLightingLutGLSL} = await importScript('scripts/lib/model-tev.mjs')
+    const m = material(), snapshot = structuredClone(m)
+    const raw = generateTevGLSL(m.gfMaterial.tev, m.gfState.alphaTest, m.gfState.alphaMode)
+    expect(tevMaterialInputs(m).vertexShadowOverride).toBe(true)
+    expect(generateMaterialTevGLSL(m)).toBe('gfVertex.b = 0.0;\n' + raw)
+    expect(raw).toContain('mix(gfPrevious.rgb, gfBuffer.rgb, gfVertex.bbb)')
+    expect(generateMaterialLightingGLSL(m)).toBe(generateLightingLutGLSL(m.gfState))
+    expect(m).toEqual(snapshot)
+  })
+
+  it('keeps ordinary ShadowALW, other vertex programs and other combiners unchanged', async () => {
+    const {generateMaterialTevGLSL, generateTevGLSL, tevMaterialInputs} = await importScript('scripts/lib/model-tev.mjs')
+    const controls = Array.from({length: 6}, material)
+    controls[0].gfMaterial.fragmentShader = 'PDC_Body_ShadowALW'
+    controls[1].gfMaterial.vertexShader = 'Poke'
+    controls[2].gfMaterial.tev.stages[3].colorOperands = [0,0,2]
+    controls[3].gfMaterial.tev.stages[3].colorSources = [15,13,0]
+    controls[4].gfMaterial.tev.stages[1].updateColorBuffer = false
+    controls[5].gfMaterial.tev.stages[3].colorOperation = 0
+    for (const m of controls) {
+      expect(tevMaterialInputs(m).vertexShadowOverride).toBe(false)
+      expect(generateMaterialTevGLSL(m)).toBe(generateTevGLSL(m.gfMaterial.tev, 16, 'OPAQUE'))
+    }
+  })
+
+  // Captured family palettes: all 13 intentionally change alongside Tsareena.
+  // SHA-256 of generateMaterialTevGLSL from origin/main at
+  // 5b132f057d17c89dab3119050e10880c5245975a, computed from the actual glTFs.
+  const regressions = [
+    {id: 'masquerain', names: ['Eye', 'BodyPururill00'], tint: [193,197,204,0], alpha: 51,
+      highlight: [255,248,178,0], hash: '1c1f66f8621c93510daabc716687bafaa20e29c289756fca5e65a6e37da90178'},
+    {id: 'masquerain', names: ['BodyPururill01'], tint: [204,204,204,0], alpha: 0,
+      highlight: [255,248,178,0], hash: 'aa740f923c78d40ce5ae8b9b964b4c34324a4c7a042a38227ed713d08f314e3b'},
+    {id: 'jellicent', names: ['BodyPururill00', 'Eye'], tint: [165,205,230,0], alpha: 76,
+      highlight: [73,82,83,0], hash: 'a3d6002b9db5c3a3926576f0f38f19d2882c8ecee7735266eb328593efb1f391'},
+    {id: 'jellicent', names: ['BodyPururill02'], tint: [165,205,230,0], alpha: 153,
+      highlight: [73,82,83,0], hash: '4524b122731f525410219aa55798f7107aca2295fa8e513abad5448c3a251e10'},
+    {id: 'jellicent', names: ['BodyPururill01'], tint: [196,205,235,0], alpha: 76,
+      highlight: [73,82,83,0], hash: '31f645e0152ca17b0347d129e0dd3e848ceba56f10a42b7490ef18d4771e8bfe'},
+    {id: 'jellicent', names: ['BodyPururillVco'], tint: [165,205,230,0], alpha: 102,
+      highlight: [73,82,83,0], hash: 'a321e5d1c73541d355e15d65b3b3260abd9366640f4dead34c4ba8d8a462e7fd'},
+    {id: 'altariamega', names: ['BodyAPururill00', 'BodyAPururill01', 'BodyAPururillVco00',
+      'BodyAPururillVco01', 'BodyBPururillVco'], tint: [227,244,249,0], alpha: 0,
+      highlight: [124,17,178,0], hash: '9da4b2fb23438760f21a2e8b51bfbdb896e55686be9fc501ed00b24a8549a5a5'},
+  ].flatMap(row => row.names.map(name => ({...row, name})))
+
+  it.each(regressions)('releases the approved family shadow for $id/$name', async ({name, tint, alpha, highlight, hash}) => {
+    const {generateMaterialTevGLSL, generateTevGLSL, tevMaterialInputs} = await importScript('scripts/lib/model-tev.mjs')
+    const m = material()
+    m.gfMaterial.edgeType = name.includes('Vco') ? 1 : 0
+    const constants = [tint, tint, [0,0,0,alpha], [0,0,0,0], highlight, [255,255,255,0]]
+    m.gfMaterial.tev.stages.forEach((s, i) => { s.constant = [...constants[i]] })
+    const glsl = generateMaterialTevGLSL(m)
+    expect(tevMaterialInputs(m).vertexShadowOverride).toBe(true)
+    const raw = generateTevGLSL(m.gfMaterial.tev, 16, 'OPAQUE')
+    expect(glsl).toBe('gfVertex.b = 0.0;\n' + raw)
+    // Keep the origin/main fingerprint of the unmodified stages/alpha.
+    expect(createHash('sha256').update(raw).digest('hex')).toBe(hash)
+  })
+
+  // Real controls from the same four models, including all wing passes. Programs
+  // are shared in the fixture; palettes remain data, never applicability filters.
+  const controls = readJson('scripts/fixtures/arbol/tev-shadow-controls.json')
+  type ControlRow = { id: string, name: string, program: string, constants: number[][], state: unknown, vertexShader: string, fragmentShader: string, edgeType: number, sha256: string }
+  it.each(controls.materials as ControlRow[])('preserves origin/main GLSL for control $id/$name', async (row: ControlRow) => {
+    const {generateMaterialTevGLSL, tevMaterialInputs} = await importScript('scripts/lib/model-tev.mjs')
+    const tev = structuredClone(controls.programs[row.program])
+    tev.stages.forEach((stage: {constant: number[]}, i: number) => { stage.constant = row.constants[i] })
+    const m = {gfState: row.state, gfMaterial: {
+      vertexShader: row.vertexShader, fragmentShader: row.fragmentShader, edgeType: row.edgeType, tev,
+    }}
+    expect(tevMaterialInputs(m).vertexShadowOverride).toBe(false)
+    expect(createHash('sha256').update(generateMaterialTevGLSL(m)).digest('hex')).toBe(row.sha256)
+  })
+
+  it('does not restrict the family fallback by palette, edge, coverage or stage zero', async () => {
+    const {tevMaterialInputs} = await importScript('scripts/lib/model-tev.mjs')
+    const controls = [material(), material(), material(), material()]
+    const firstConstant = controls[0].gfMaterial.tev.stages[4].constant as number[]
+    firstConstant[0]++
+    controls[1].gfMaterial.edgeType = 1
+    controls[2].gfState.alphaMode = 'BLEND'
+    controls[3].gfMaterial.tev.stages[0].colorOperation = 0
+    for (const m of controls) expect(tevMaterialInputs(m).vertexShadowOverride).toBe(true)
+  })
+})
 
 describe('Diagnóstico aislado de materiales', () => {
   it('separates sampled albedo and secondary lighting while preserving normal TEV', async () => {

@@ -1,0 +1,1284 @@
+{
+  "baseline": "5b132f057d17c89dab3119050e10880c5245975a",
+  "programs": [
+    {
+      "version": 1,
+      "bufferColor": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "stages": [
+        {
+          "colorSources": [
+            3,
+            14,
+            14
+          ],
+          "alphaSources": [
+            2,
+            5,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            2,
+            0,
+            1
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 1,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            3,
+            14,
+            15
+          ],
+          "alphaSources": [
+            15,
+            2,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            0,
+            6,
+            1
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 4,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            3,
+            15,
+            15
+          ],
+          "alphaSources": [
+            4,
+            2,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 4,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            2,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            8,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 8,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            14,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "bufferColor": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "stages": [
+        {
+          "colorSources": [
+            3,
+            14,
+            14
+          ],
+          "alphaSources": [
+            2,
+            2,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            2,
+            6,
+            1
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 4,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            3,
+            15,
+            15
+          ],
+          "alphaSources": [
+            3,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 4,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            2,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            2,
+            14
+          ],
+          "colorOperands": [
+            8,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 8,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            4,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            14,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "bufferColor": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "stages": [
+        {
+          "colorSources": [
+            3,
+            14,
+            14
+          ],
+          "alphaSources": [
+            2,
+            2,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            2,
+            6,
+            1
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 4,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            3,
+            15,
+            15
+          ],
+          "alphaSources": [
+            3,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 4,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            2,
+            15,
+            15
+          ],
+          "alphaSources": [
+            0,
+            14,
+            14
+          ],
+          "colorOperands": [
+            8,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            4,
+            0,
+            0
+          ],
+          "colorOperation": 8,
+          "alphaOperation": 1,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            4,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            2,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 1,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            14,
+            15
+          ],
+          "alphaSources": [
+            4,
+            15,
+            15
+          ],
+          "colorOperands": [
+            2,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 8,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            14,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "bufferColor": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "stages": [
+        {
+          "colorSources": [
+            3,
+            14,
+            14
+          ],
+          "alphaSources": [
+            2,
+            2,
+            14
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            2,
+            6,
+            1
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 4,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            3,
+            15,
+            15
+          ],
+          "alphaSources": [
+            3,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            2
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 4,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            2,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            2,
+            14
+          ],
+          "colorOperands": [
+            8,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 8,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            4,
+            5,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 1,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            15,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 0,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        },
+        {
+          "colorSources": [
+            15,
+            14,
+            15
+          ],
+          "alphaSources": [
+            15,
+            15,
+            15
+          ],
+          "colorOperands": [
+            0,
+            0,
+            0
+          ],
+          "alphaOperands": [
+            0,
+            0,
+            0
+          ],
+          "colorOperation": 1,
+          "alphaOperation": 0,
+          "colorScale": 1,
+          "alphaScale": 1,
+          "updateColorBuffer": false,
+          "updateAlphaBuffer": false
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "altariamega",
+      "name": "BodyA00",
+      "program": 0,
+      "constants": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          216,
+          232,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          216,
+          232,
+          238,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_Body_ShadowALW",
+      "edgeType": 0,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "90caaf9f40bfbf93284867c2228fbd167ace975ace8a343103a30a0b608c68db"
+    },
+    {
+      "id": "altariamega",
+      "name": "BodyASpc",
+      "program": 0,
+      "constants": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          216,
+          232,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          216,
+          232,
+          238,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_Body_ShadowALW",
+      "edgeType": 0,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "90caaf9f40bfbf93284867c2228fbd167ace975ace8a343103a30a0b608c68db"
+    },
+    {
+      "id": "altariamega",
+      "name": "Eye",
+      "program": 1,
+      "constants": [
+        [
+          216,
+          233,
+          238,
+          0
+        ],
+        [
+          216,
+          233,
+          238,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          216,
+          233,
+          238,
+          0
+        ],
+        [
+          216,
+          233,
+          238,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_BodyALW",
+      "edgeType": 0,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "0af4544d70e160142299235aa17152bae8f5b7f9252892af4d03d035db1fba5a"
+    },
+    {
+      "id": "masquerain",
+      "name": "BodyNon",
+      "program": 1,
+      "constants": [
+        [
+          204,
+          204,
+          204,
+          0
+        ],
+        [
+          204,
+          204,
+          204,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          204,
+          204,
+          204,
+          0
+        ],
+        [
+          204,
+          204,
+          204,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_BodyALW",
+      "edgeType": 2,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "a86c432a3b21c90571629a2b6f8eab68ef0703c6b243536860443c534b591618"
+    },
+    {
+      "id": "masquerain",
+      "name": "BodyRediba_WingVco00",
+      "program": 2,
+      "constants": [
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          51
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          173,
+          202,
+          216,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_pm_rediba_WingGRE",
+      "edgeType": 1,
+      "state": {
+        "alphaMode": "BLEND",
+        "alphaTest": 97
+      },
+      "sha256": "14e1a3dfbf847bf9435a11e58c00c18d634b4c65109d2bcc0d4604fbc4fe2696"
+    },
+    {
+      "id": "masquerain",
+      "name": "BodyRediba_WingVco01",
+      "program": 2,
+      "constants": [
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          51
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          173,
+          202,
+          216,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_pm_rediba_WingGRE",
+      "edgeType": 1,
+      "state": {
+        "alphaMode": "BLEND",
+        "alphaTest": 97
+      },
+      "sha256": "14e1a3dfbf847bf9435a11e58c00c18d634b4c65109d2bcc0d4604fbc4fe2696"
+    },
+    {
+      "id": "masquerain",
+      "name": "BodyRediba_WingVco02",
+      "program": 2,
+      "constants": [
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          51
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          173,
+          202,
+          216,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_pm_rediba_WingGRE",
+      "edgeType": 1,
+      "state": {
+        "alphaMode": "BLEND",
+        "alphaTest": 97
+      },
+      "sha256": "14e1a3dfbf847bf9435a11e58c00c18d634b4c65109d2bcc0d4604fbc4fe2696"
+    },
+    {
+      "id": "masquerain",
+      "name": "BodyRediba_WingVco03",
+      "program": 2,
+      "constants": [
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          51
+        ],
+        [
+          193,
+          197,
+          204,
+          0
+        ],
+        [
+          173,
+          202,
+          216,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_pm_rediba_WingGRE",
+      "edgeType": 1,
+      "state": {
+        "alphaMode": "BLEND",
+        "alphaTest": 97
+      },
+      "sha256": "14e1a3dfbf847bf9435a11e58c00c18d634b4c65109d2bcc0d4604fbc4fe2696"
+    },
+    {
+      "id": "tsareena",
+      "name": "BodyAVco",
+      "program": 0,
+      "constants": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_Body_ShadowALW",
+      "edgeType": 1,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "833ff80d26408608c2a660abe78bd0e93a0a8b7be92ca1b1eab75a74f533648f"
+    },
+    {
+      "id": "tsareena",
+      "name": "LIris",
+      "program": 3,
+      "constants": [
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          221,
+          195,
+          195,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_Def_Iris_TraGRE",
+      "edgeType": 2,
+      "state": {
+        "alphaMode": "BLEND",
+        "alphaTest": 97
+      },
+      "sha256": "21e42cedab5a8e7eeed5239b138f5e43a154b04d18b125fb0ac6fd70259a1e25"
+    },
+    {
+      "id": "tsareena",
+      "name": "BodyB00",
+      "program": 0,
+      "constants": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          189,
+          191,
+          185,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          189,
+          191,
+          185,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          0
+        ]
+      ],
+      "vertexShader": "PokeNormal",
+      "fragmentShader": "PDC_Body_ShadowALW",
+      "edgeType": 0,
+      "state": {
+        "alphaMode": "OPAQUE",
+        "alphaTest": 16
+      },
+      "sha256": "97c75db4650e769a547d9888208c73935ab411a1446bf8f7e4e78da6646bc098"
+    }
+  ]
+}
