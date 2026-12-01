@@ -1291,23 +1291,18 @@ siguen pendientes; no se sustituyen por assets aproximados.
 
 ### Encuadre de la animación completa
 
-Conserva el lienzo de 384 px y la cámara común mientras quepa la animación.
-Antes de capturar, recorre todos los vértices con skinning de todos los fotogramas
-originales de 30 Hz y de las muestras de salida, en ambas cámaras. Amplía el campo
-de visión únicamente si algún extremo invade el margen de cuatro píxeles.
-Usa el mismo factor para frente y espalda; no normalices la altura de cada especie.
-Incluye una unidad de seguridad para la extrusión del contorno y ajusta near/far.
-La caja de reposo o un único fotograma no sirven para garantizar el encuadre.
-El empaquetador rechaza cualquier fotograma nuevo cuyo alfa alcance el borde;
-un error deja el lado sin sello de render válido y sin entrada en el índice.
+Aplica el encuadre por modelo y vista descrito en «Encuadre por silueta animada».
+Conserva el lienzo de 384 px, las unidades del modelo y la perspectiva de la cámara
+de referencia. Recorre los vértices con skinning de todos los fotogramas originales
+de 30 Hz y de las muestras de salida; incluye visibilidad, billboards de gas y
+una unidad de seguridad para el contorno. El empaquetador rechaza cualquier
+fotograma cuyo alfa alcance el borde; un error deja el lado sin sello válido y
+sin entrada en el índice. La caja de reposo o un fotograma no cubren el bucle.
 
-Consulta `spriteScale` (1 conserva la escala, <1 indica reducción) y `framing`
-en `frames.json`, `<id>-<lado>.sprite.json` y el índice acumulado `sprites.json`.
-`framing.worldUnitsPerPixel` expresa la escala en el plano objetivo;
-`framing.worldHeight`, `originalFov`, `fov`, `padding` y `sampledFrames`
-permiten comprobar el ajuste. Para recuperar las proporciones relativas al pintar
-el sprite, aplica a su tamaño CSS el factor `1/spriteScale`; reserva también ese
-espacio en el contenedor para que la propia interfaz no vuelva a cortarlo.
+Consulta `spriteScale`, `anchor` y `framing` en `frames.json`,
+`<id>-<lado>.sprite.json` y `sprites.json`. Para recuperar las proporciones al
+pintar, divide el tamaño del lienzo por `spriteScale` y coloca su `anchor` sobre
+el punto de apoyo del combate. Reserva ese espacio para evitar recortes.
 El render parcial conserva las entradas del índice de los ids no seleccionados.
 
 La inspección de alfa de **todos los PNG del lote anterior**, detenida por lado
@@ -1939,3 +1934,146 @@ IDS=spiritomb,rotom,moltres,weezing,guzzlord,buzzwole,muk
 node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only "$IDS" --force
 npx vitest run scripts/lib/model-render.test.ts
 ```
+
+
+## Encuadre por silueta animada (01/12/2026)
+
+Calcula la unión de las cajas proyectadas (`x/profundidad`, `y/profundidad`) de
+todo el bucle, con la seguridad geométrica del contorno. Centra esa caja y ajusta
+el FOV para que su dimensión mayor ocupe el lienzo menos **4 px por lado**.
+Usa un único encuadre por bucle y vista, también para entrenadores. Antes del
+ajuste de FOV, limita la perspectiva con la distancia calculada desde la geometría
+animada visible (apartado «Perspectiva de modelos grandes»). Conserva orientación,
+geometría, luz y tiempos; fija distancia, FOV y desplazamiento del frustum durante
+todo el bucle para evitar bamboleo. La dimensión menor conserva el espacio sobrante; no deformes
+la silueta para llenar ambas dimensiones. La caja geométrica es conservadora:
+texturas transparentes pueden dejar margen adicional. El empaquetador comprueba
+el alfa final; no se acredita un margen visible exacto sin revisar el render.
+
+Descarta mantener el FOV común y ampliar el PNG después: los modelos pequeños
+parten de pocos píxeles y la ampliación no recupera detalle. Descarta acercar la
+cámara: cambia la perspectiva y exige resolver otra vez las profundidades.
+Descarta encuadrar cada fotograma: introduce cambios de tamaño y posición durante
+la espera. Encuadra frente y espalda por separado para aprovechar el lienzo en
+cada vista; la escala de combate procede de los metadatos, no del tamaño visible
+del WebP. Ajusta la silueta después de fijar la distancia; ampliar el FOV desde
+una cámara demasiado próxima no corrige la deformación por perspectiva.
+
+### Contrato de metadatos para K4
+
+Conserva el array de una entrada de `<id>-<lado>.sprite.json`, el índice y todos
+los campos previos. `spriteScale` mantiene su definición:
+`tan(originalFov/2) / tan(fov/2)`. **Ahora admite valores >1**, además de 1 y <1.
+El consumidor debe usar `tamañoCSS = tamañoCSSDeReferencia / spriteScale`, sin
+limitar el factor a 1. No multipliques otra vez por el FOV ni por `worldHeight`.
+
+Añade `anchor: {x, y}` en **píxeles del lienzo original**, desde arriba/izquierda:
+es la proyección del origen `(0,0,0)` del modelo con el encuadre final. Para un
+lienzo de ancho CSS `W`, sitúa su esquina en
+`(apoyoX - anchor.x * W / width, apoyoY - anchor.y * W / width)`.
+No limites el anclaje a los bordes: en modelos flotantes puede quedar fuera.
+K4 debe comprobar esta forma/unidad frente a su lector `arbolSprites3d.ts`, que
+no está en este worktree; adapta allí el lector si esperaba otra representación.
+No deduzcas el apoyo de la caja alfa: perdería la altura de los modelos flotantes.
+
+`framing.version: 3` identifica el contrato con distancia limitada por geometría. Conserva `fov`, `originalFov`,
+`padding`, `worldHeight`, `worldUnitsPerPixel`, `sampledFrames` y `spriteScale`;
+añade `center: [x,y]` y `bounds: {minX,minY,maxX,maxY}`, en coordenadas
+proyectadas anteriores al FOV. `camera.target` conserva el de referencia;
+`camera.position` registra la posición ajustada. `originalFov` corresponde a esa
+distancia y sigue abarcando 300 unidades en el plano objetivo. Para reconstruir
+la proyección usa también `framing.center`, `camera.near` y `camera.far`.
+Regenera los sprites: el hash del pipeline invalida automáticamente los sellos.
+No mezcles escalas y anclajes nuevos con WebP antiguos.
+
+### Muestra y comprobaciones del coordinador
+
+`--output` selecciona la carpeta de salida para PNG, WebP, hojas, índice e
+informes; no escribe en la carpeta de modelos. En el manifiesto local faltan
+**Cutiefly y Joltik**; no sustituyas esos ids por otras especies. El comando usa
+los cinco ids disponibles y respeta sus vistas del manifiesto (Rotom, Manectric
+y Wailord: espalda; Garchomp: ambas; Lulu: frente):
+
+```sh
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only rotom,manectric,garchomp,wailord,lulu --size 384 --fps 30 --output scripts/.cache/arbol/sprites3d-encuadre --force
+npx vitest run scripts/lib/model-render.test.ts
+```
+
+Si se incorporan Cutiefly/Joltik al manifiesto y a los glTF, añade sus ids al
+`--only`. Compara las hojas y todos los fotogramas contra los renders previos;
+comprueba detalles de los pequeños, ausencia de bordes recortados y, en K4,
+escala relativa y punto de apoyo con `spriteScale`/`anchor` (también flotantes).
+Las pruebas sin Chromium cubren ampliación, reducción, extremos tardíos, margen,
+proyección, anclaje, recuperación de escala y entradas degeneradas. Las suites,
+el render, la compilación y la validación visual corresponden al coordinador.
+
+### Perspectiva de modelos grandes (01/12/2026)
+
+Calcula el radio máximo de los vértices visibles de todo el bucle respecto al
+objetivo de cámara, incluida la envolvente del contorno. Usa
+`distancia = max(distanciaDeReferencia, 4 × radio)`. No uses posiciones de huesos:
+un joint auxiliar fuera de la malla no debe modificar la cámara. Muestrea también
+geometría detrás de la cámara inicial antes de validar la proyección. Desplaza
+la cámara sobre su eje óptico, sin cambiar objetivo, azimut ni elevación, y
+conserva esa distancia durante todo el bucle. Recalcula después las profundidades,
+los planos cercano/lejano, el FOV y el frustum centrado.
+
+El límite `radio/distancia ≤ 1/4` acota a `5/3` el aumento relativo entre los puntos
+más próximo y más lejano. Los modelos cuyo radio no supera 250 unidades conservan
+la cámara a 1.000. El radio es tridimensional para no elegir distancias distintas
+por la orientación frontal o trasera; no es una excepción por especie.
+Recalcula el FOV de referencia para conservar 300 unidades en el plano objetivo:
+mantener el FOV anterior al alejar la cámara reduciría la escala recuperada por K4.
+El contrato `spriteScale` y el anclaje en píxeles conservan su significado.
+
+**Diagnóstico local de Wailord:** su espera es `a/0/9/4`, entrada 4163, slot 0,
+120 fotogramas; todos los huesos conservan escala 1 durante el bucle. La jerarquía
+glTF, incluidas las bifurcaciones, reproduce las matrices calculadas desde la ROM
+con error absoluto máximo `9,57e-5` en los 120 fotogramas (redondeo float32).
+La caja del fotograma 0 mide aproximadamente `1006 × 583 × 1489` unidades.
+No hay un joint desviado agrandando el encuadre: se usan vértices con skinning.
+
+Las profundidades de los vértices visibles explican el defecto, antes del margen
+de contorno (mediciones del bucle completo, no de una sola captura):
+
+| Modelo | Frente: profundidad mín./máx. | Espalda: profundidad mín./máx. | Aumento relativo frente/espalda | Distancia corregida aprox. |
+| --- | --- | --- | --- | --- |
+| Wailord | 317 / 1669 | 142 / 1615 | 5,26 / 11,41 | 3900 |
+| Gyarados | 755 / 1320 | 647 / 1201 | 1,75 / 1,86 | 1571 |
+| Steelix | 531 / 1134 | 871 / 1391 | 2,14 / 1,60 | 2208 |
+| Snorlax | 930 / 1080 | 930 / 1078 | 1,16 / 1,16 | 1000 |
+
+El plano cercano previo queda a mitad de la profundidad mínima positiva: no
+recorta el cuerpo. Abrir el FOV hasta 113,29° en la espalda de Wailord encaja
+la cola próxima, pero mantiene su aumento desproporcionado respecto al cuerpo
+lejano. Descarta cambiar el idle o modificar huesos/escalas para corregir ese
+defecto: la distorsión procede de una cámara próxima a una malla de gran tamaño.
+Con la distancia corregida, el aumento relativo de Wailord es aproximadamente
+1,42 de frente y 1,48 de espalda; el FOV geométrico baja a unos 16° y 18°.
+Estas medidas no acreditan todavía la fidelidad visual del render TEV corregido.
+
+**Regeneración por el coordinador, ambas vistas:** el manifiesto del pool solo
+pide espalda de Wailord. Crea un manifiesto de revisión separado en la carpeta
+de modelos para solicitar ambos lados sin alterar el contrato del pool:
+
+```sh
+node --input-type=module <<'JS'
+import {readFileSync, writeFileSync} from 'node:fs'
+const dir = 'scripts/.cache/arbol/models'
+const manifest = JSON.parse(readFileSync(`${dir}/manifest.json`, 'utf8'))
+const row = manifest.models.find(m => m.id === 'wailord')
+if (!row) throw new Error('Falta Wailord en el manifiesto local')
+manifest.models = [{...row, sides: ['front', 'back']}]
+writeFileSync(`${dir}/wailord-camera-manifest.json`, JSON.stringify(manifest, null, 2))
+JS
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/wailord-camera-manifest.json --include-doubtful --only wailord --size 384 --fps 30 --output scripts/.cache/arbol/sprites3d-encuadre --force
+npx vitest run scripts/lib/model-render.test.ts
+```
+
+No uses el id semántico como argumento posicional sin manifiesto: ese modo de
+demostración reconoce Pokémon por id numérico y lo trataría como entrenador.
+Revisa los PNG/WebP de ambos lados y los controles grandes antes de integrar.
+Las regresiones añadidas cubren las profundidades medidas de Wailord en ambas
+vistas, conservación de cámaras pequeñas y escala mundial, geometría tardía
+detrás de la cámara inicial, margen y anclaje. Chromium y las suites quedan a
+cargo del coordinador en este encargo.

@@ -88,6 +88,56 @@ describe('Nubecillas dogars', () => {
 })
 
 describe('Cámara y muestras de sprites 3D', () => {
+  it('limits perspective for large animated meshes in both views without changing small models', async () => {
+    const { cameraSettings, animationCamera, animationFit, framingAnchor } = await load()
+    for (const view of ['front', 'back']) {
+      const base = cameraSettings(view)
+      const small = animationCamera(base, [[-50, -40, 930], [50, 100, 1080]])
+      small.position.forEach((v: number, i: number) => expect(v).toBeCloseTo(base.position[i]))
+      expect(small.fov).toBeCloseTo(base.fov)
+      // Measured Wailord frame depths: front 317..1669, back 142..1616.
+      // Identical lengths at these depths must not differ in size by 5..11x.
+      const depths = view === 'front' ? [317, 1669] : [142, 1616]
+      const points = depths.flatMap(depth => [[-100, 0, depth], [100, 0, depth]])
+      const camera = animationCamera(base, points)
+      const offset = camera.distance - camera.referenceDistance
+      const adjusted = points.map(([x, y, depth]) => [x, y, depth + offset])
+      expect(camera.distance).toBeGreaterThan(camera.referenceDistance)
+      expect(adjusted[2][2] / adjusted[0][2]).toBeLessThanOrEqual(5 / 3)
+      // Dolly only along the optical axis: keep azimuth, elevation and target.
+      expect(camera.target).toEqual(base.target)
+      camera.position.forEach((v: number, i: number) => {
+        expect((v - base.target[i]) / camera.distance)
+          .toBeCloseTo((base.position[i] - base.target[i]) / camera.referenceDistance)
+      })
+      const fit = animationFit(adjusted, camera.fov, base.size)
+      for (const point of adjusted) {
+        const pixel = framingAnchor(point, fit, base.size)
+        expect(pixel.x).toBeGreaterThanOrEqual(4 - 1e-8)
+        expect(pixel.x).toBeLessThanOrEqual(base.size - 4 + 1e-8)
+      }
+      // Restoring spriteScale must retain 300 world units per reference canvas,
+      // including after changing distance; otherwise large species shrink in K4.
+      const a = framingAnchor([0, 0, camera.distance], fit, base.size)
+      const b = framingAnchor([100, 0, camera.distance], fit, base.size)
+      expect((b.x - a.x) / fit.spriteScale).toBeCloseTo(100 / 300 * base.size)
+    }
+  })
+
+  it('uses the whole animated envelope before projection, even behind the original camera', async () => {
+    const { cameraSettings, animationCamera, animationFit } = await load()
+    const base = cameraSettings()
+    const points = [[-20, -20, 1000], [20, 20, 1000], [0, 0, -500]]
+    const camera = animationCamera(base, points.values())
+    const offset = camera.distance - camera.referenceDistance
+    expect(camera.distance).toBeCloseTo(6000)
+    const fit = animationFit(points.map(([x, y, z]) => [x, y, z + offset]), camera.fov, base.size)
+    expect(Number.isFinite(fit.fov)).toBe(true)
+    expect(() => animationCamera(base, [])).toThrow('sin geometría')
+    expect(() => animationCamera(base, [[0, 0, NaN]])).toThrow('no finita')
+    expect(() => animationCamera({...base, position: base.target}, points)).toThrow('referencia')
+  })
+
   it('gira rival y jugador para que se miren: el rival hacia la izquierda y el jugador hacia la derecha', async () => {
     const { cameraSettings } = await load()
     const front = cameraSettings('front'), back = cameraSettings('back')
@@ -135,20 +185,64 @@ describe('Cámara y muestras de sprites 3D', () => {
 
 // No necesita Three, navegador ni ROM: el encuadre se prueba en coordenadas de cámara.
 describe('Correcciones del lote USUM', () => {
-  it('conserva escala al caber y contiene también los extremos de la animación', async () => {
-    const { animationFit, cameraSettings } = await load()
+  it('amplía siluetas pequeñas y contiene extremos tardíos con margen fijo', async () => {
+    const { animationFit, cameraSettings, framingAnchor } = await load()
     const camera = cameraSettings()
     const small = [[0, 0, 1000], [50, 80, 900]]
-    expect(animationFit(small, camera.fov, 384).spriteScale).toBe(1)
+    const enlarged = animationFit(small, camera.fov, 384)
+    expect(enlarged.spriteScale).toBeGreaterThan(1)
     const frames = [...small, [-800, 1200, 700], [400, -600, 500]]
     const fit = animationFit(frames, camera.fov, 384)
     expect(fit.spriteScale).toBeLessThan(1)
-    const tan = Math.tan(fit.fov * Math.PI / 360)
-    for (const [x, y, depth] of frames) {
-      expect(Math.max(Math.abs(x), Math.abs(y)) / depth / tan).toBeLessThanOrEqual(1 - 8 / 384 + 1e-12)
+    for (const point of frames) {
+      const pixel = framingAnchor(point, fit, 384)
+      expect(pixel.x).toBeGreaterThanOrEqual(4 - 1e-10)
+      expect(pixel.x).toBeLessThanOrEqual(380 + 1e-10)
+      expect(pixel.y).toBeGreaterThanOrEqual(4 - 1e-10)
+      expect(pixel.y).toBeLessThanOrEqual(380 + 1e-10)
     }
-    expect(() => animationFit([[0, 0, 0]], camera.fov, 384)).toThrow()
-    expect(() => animationFit([[NaN, 0, 10]], camera.fov, 384)).toThrow()
+    // La dimensión dominante llena exactamente el espacio entre márgenes.
+    expect(framingAnchor(frames[2], fit, 384).y).toBeCloseTo(4)
+    expect(framingAnchor(frames[3], fit, 384).y).toBeCloseTo(380)
+    // El encuadre nuevo nunca pierde resolución frente al antiguo centrado en cero.
+    const oldRequired = Math.max(Math.tan(camera.fov * Math.PI / 360),
+      ...frames.map(([x, y, d]) => Math.max(Math.abs(x), Math.abs(y)) / d / (1 - 8 / 384)))
+    expect(Math.tan(fit.fov * Math.PI / 360)).toBeLessThanOrEqual(oldRequired)
+  })
+
+  it('centra por proyección, conserva perspectiva y recupera escala y anclaje de combate', async () => {
+    const { animationFit, cameraSettings, framingAnchor } = await load()
+    for (const trainer of [false, true]) for (const view of ['front', 'back']) {
+      const camera = cameraSettings(view, trainer)
+      const points = [[-20, -140, 800], [40, -40, 1000], [10, -70, 700]]
+      const fit = animationFit((function* () { yield* points })(), camera.fov, 384)
+      const anchorPoint = [0, -92, 1000]
+      const anchor = framingAnchor(anchorPoint, fit, 384)
+      const baseTangent = Math.tan(camera.fov * Math.PI / 360)
+      for (const point of points) {
+        const pixel = framingAnchor(point, fit, 384)
+        expect((pixel.x - anchor.x) / fit.spriteScale)
+          .toBeCloseTo(192 / baseTangent * (point[0] / point[2] - anchorPoint[0] / anchorPoint[2]))
+        expect((pixel.y - anchor.y) / fit.spriteScale)
+          .toBeCloseTo(-192 / baseTangent * (point[1] / point[2] - anchorPoint[1] / anchorPoint[2]))
+      }
+      const largerCanvas = animationFit(points, camera.fov, 768)
+      expect(largerCanvas.padding).toBe(4)
+      // El origen puede quedar fuera de la imagen en modelos flotantes: no limitarlo.
+      expect(framingAnchor([0, -500, 1000], fit, 384).y).toBeGreaterThan(384)
+    }
+  })
+
+  it('rechaza cámaras, márgenes y siluetas degeneradas sin producir factores inválidos', async () => {
+    const { animationFit, cameraSettings, framingAnchor } = await load()
+    const camera = cameraSettings()
+    for (const points of [[], [[0, 0, 1000]], [[0, 0, 0]], [[NaN, 0, 10]], [[0, 0, -1]]])
+      expect(() => animationFit(points, camera.fov, 384)).toThrow()
+    for (const padding of [-1, 192, NaN, Infinity])
+      expect(() => animationFit([[0, 0, 10], [1, 1, 10]], camera.fov, 384, padding)).toThrow()
+    for (const fov of [0, 180, NaN]) expect(() => animationFit([], fov, 384)).toThrow()
+    const fit = animationFit([[0, 0, 10], [1, 1, 10]], camera.fov, 384)
+    expect(() => framingAnchor([0, 0, 0], fit, 384)).toThrow()
   })
 
   it('selecciona ids concretos y rechaza errores sin descartar otros trabajos', async () => {

@@ -7,12 +7,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { generateMaterialTevGLSL, generateMaterialLightingGLSL, tevPassOrder, tevStencilProducers, tevFramebufferWrites, tevRenderState } from '/tev.mjs';
-import { cameraSettings, frameTimes, animationFit, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices } from '/settings.mjs';
+import { cameraSettings, animationCamera, frameTimes, animationFit, framingAnchor, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices } from '/settings.mjs';
 try {
   const p = new URLSearchParams(location.search);
   const diagnostic = p.get('diagnostic') || '';
   const diagnosticCode = materialDiagnosticGLSL(diagnostic);
-  const settings = cameraSettings(p.get('view') || 'front', p.get('trainer') === '1', Number(p.get('size') || 384));
+  let settings = cameraSettings(p.get('view') || 'front', p.get('trainer') === '1', Number(p.get('size') || 384));
   const brightness = Number(p.get('brightness') || 1), saturation = Number(p.get('saturation') || 1);
   const tint = new THREE.Color(p.get('tint') || '#ffffff');
   const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), alpha: true, stencil: true, antialias: true, preserveDrawingBuffer: true});
@@ -212,14 +212,8 @@ try {
   const clip = gltf.animations[0];
   if (!clip || !(clip.duration > 0)) throw new Error('Falta la animación de espera');
   mixer.clipAction(clip).setLoop(THREE.LoopRepeat, Infinity).play();
-  // Ajustar ambas vistas con todos los vértices y todos los fotogramas de salida.
-  // No usar Box3 de reposo: no incluye desplazamientos del esqueleto.
-  const fitCameras = ['front', 'back'].map(view => {
-    const config = cameraSettings(view, p.get('trainer') === '1', settings.size);
-    const c = new THREE.PerspectiveCamera(settings.fov, 1, 1, 3000);
-    c.position.fromArray(config.position); c.lookAt(...config.target); c.updateMatrixWorld(true);
-    return c;
-  });
+  // Sample the whole loop before choosing one fixed camera distance and frustum.
+  camera.updateMatrixWorld(true);
   const visibilityMeshes = [];
   gltf.scene.traverse(o => { if (o.userData.gfVisibility) visibilityMeshes.push(o); });
   const applyVisibility = time => {
@@ -232,49 +226,63 @@ try {
       uniform.value.set(...a.map((v, i) => v + (b[i] - v) * fraction), 0, 0, 1);
     }
   };
-  let fit = {fov: settings.fov, spriteScale: 1, padding: 4};
   let nearDepth = Infinity, farDepth = 0;
   const point = new THREE.Vector3();
   const fitMeshes = []; gltf.scene.traverse(o => { if (o.isMesh && !o.userData.gfHelper) fitMeshes.push(o); });
+  const fitVertices = new Map(fitMeshes.map(o => [o, o.geometry.index
+    ? [...new Set(o.geometry.index.array)]
+    : Array.from({length: o.geometry.attributes.position.count}, (_, i) => i)]));
   const fitTimes = [...new Set([...frameTimes(clip.duration, 30), ...frameTimes(clip.duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
-  for (const time of fitTimes) {
-    mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
-    for (const o of fitMeshes) {
-      if (!o.visible) continue;
-      if (o.isSkinnedMesh) o.skeleton.update();
-      for (let i = 0; i < o.geometry.attributes.position.count; i++) {
-        o.getVertexPosition(i, point); point.applyMatrix4(o.matrixWorld);
-        let billboardSize = 0;
-        const corner = o.geometry.attributes.gfCorner;
-        if (corner) {
-          const indices = o.geometry.attributes.skinIndex, weights = o.geometry.attributes.skinWeight;
-          const column = new THREE.Vector3();
-          if (o.isSkinnedMesh) {
-            for (const get of ['getX', 'getY', 'getZ', 'getW']) {
-              const offset = indices[get](i) * 16;
-              column.addScaledVector(new THREE.Vector3().fromArray(o.skeleton.boneMatrices, offset), weights[get](i));
+  function* animatedPoints() {
+    for (const time of fitTimes) {
+      mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
+      for (const o of fitMeshes) {
+        if (!o.visible) continue;
+        if (o.isSkinnedMesh) o.skeleton.update();
+        for (const i of fitVertices.get(o)) {
+          o.getVertexPosition(i, point); point.applyMatrix4(o.matrixWorld);
+          let billboardSize = 0;
+          const corner = o.geometry.attributes.gfCorner;
+          if (corner) {
+            const indices = o.geometry.attributes.skinIndex, weights = o.geometry.attributes.skinWeight;
+            const column = new THREE.Vector3();
+            if (o.isSkinnedMesh) {
+              for (const get of ['getX', 'getY', 'getZ', 'getW']) {
+                const offset = indices[get](i) * 16;
+                column.addScaledVector(new THREE.Vector3().fromArray(o.skeleton.boneMatrices, offset), weights[get](i));
+              }
             }
+            billboardSize = o.geometry.attributes.gfColor.getX(i) * 100 * (o.isSkinnedMesh ? column.length() : 1);
           }
-          billboardSize = o.geometry.attributes.gfColor.getX(i) * 100 * (o.isSkinnedMesh ? column.length() : 1);
-        }
-        for (const c of fitCameras) {
-          const v = point.clone().applyMatrix4(c.matrixWorldInverse);
+          const v = point.clone().applyMatrix4(camera.matrixWorldInverse);
           if (corner) { v.x += corner.getX(i) * billboardSize; v.y += corner.getY(i) * billboardSize; }
           nearDepth = Math.min(nearDepth, -v.z); farDepth = Math.max(farDepth, -v.z);
-          // 1 unidad adicional cubre extrusión y antialias del contorno.
-          const next = animationFit([[Math.abs(v.x) + 1, Math.abs(v.y) + 1, -v.z - 1]], settings.fov, settings.size);
-          if (next.spriteScale < fit.spriteScale) fit = next;
+          // Envolvente conservadora del casco (0,6 unidades) en ambas profundidades.
+          for (const dx of [-1, 1]) for (const dy of [-1, 1]) for (const dz of [-1, 1])
+            yield [v.x + dx, v.y + dy, -v.z + dz];
         }
       }
     }
   }
+  settings = animationCamera(settings, animatedPoints());
+  camera.position.fromArray(settings.position); camera.lookAt(...settings.target);
+  camera.updateMatrixWorld(true);
+  nearDepth = Infinity; farDepth = 0;
+  const fit = animationFit(animatedPoints(), settings.fov, settings.size);
   if (!Number.isFinite(nearDepth)) throw new Error('Modelo sin geometría visible');
   camera.fov = fit.fov; camera.near = Math.max(0.01, nearDepth / 2);
   camera.far = Math.max(3000, farDepth * 2); camera.updateProjectionMatrix();
-  const framing = {...fit, originalFov: settings.fov, worldHeight: settings.worldHeight / fit.spriteScale,
+  // Frustum asimétrico: centra la silueta sin mover cámara, modelo ni luz.
+  const tangent = Math.tan(fit.fov * Math.PI / 360);
+  camera.projectionMatrix.elements[8] = fit.center[0] / tangent;
+  camera.projectionMatrix.elements[9] = fit.center[1] / tangent;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  const origin = new THREE.Vector3(0, 0, 0).applyMatrix4(camera.matrixWorldInverse);
+  const anchor = framingAnchor([origin.x, origin.y, -origin.z], fit, settings.size);
+  const framing = {version: 3, ...fit, originalFov: settings.fov, worldHeight: settings.worldHeight / fit.spriteScale,
     worldUnitsPerPixel: settings.worldHeight / fit.spriteScale / settings.size,
     sampledFrames: fitTimes.length};
-  window.spriteInfo = {duration: clip.duration, camera: {...settings, fov: fit.fov, worldHeight: framing.worldHeight}, spriteScale: fit.spriteScale, framing, materials: meshes.map(o => ({name:o.material.name, transparent:o.material.transparent, alphaTest:o.material.alphaTest, policy:o.material.userData.gfPolicy}))};
+  window.spriteInfo = {duration: clip.duration, camera: {...settings, near: camera.near, far: camera.far, fov: fit.fov, worldHeight: framing.worldHeight}, spriteScale: fit.spriteScale, anchor, framing, materials: meshes.map(o => ({name:o.material.name, transparent:o.material.transparent, alphaTest:o.material.alphaTest, policy:o.material.userData.gfPolicy}))};
   window.renderFrame = time => {
     mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
     renderer.render(scene, camera);

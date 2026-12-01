@@ -1,4 +1,4 @@
-/** Render local de glTF: no normaliza cada especie, para conservar sus proporciones. */
+/** Render local de glTF: encuadre por silueta y metadatos de escala de combate. */
 import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, renameSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -10,7 +10,7 @@ import { isMain } from './lib/cli.mjs'
 import { cameraSettings, frameTimes, manifestJobs, selectJobs, reconcileSpriteIndex, materialDiagnosticGLSL } from './lib/model-render.mjs'
 
 export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384, fps = 30,
-  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only, diagnostic = '' } = {}) {
+  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only, diagnostic = '', output } = {}) {
   materialDiagnosticGLSL(diagnostic)
   cameraSettings('front', false, size)
   frameTimes(1, fps)
@@ -25,7 +25,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
     pipeline.update(readFileSync(fromRoot(...path.split('/'))))
   }
   const pipelineHash = pipeline.digest('hex')
-  const out = diagnostic ? fromRoot('scripts', '.cache', 'arbol', 'sprites3d-diagnostics', diagnostic)
+  const out = output ? resolve(output) : diagnostic ? fromRoot('scripts', '.cache', 'arbol', 'sprites3d-diagnostics', diagnostic)
     : fromRoot('scripts', '.cache', 'arbol', 'sprites3d')
   const routes = new Map([
     ['/index.html', [fromRoot('scripts', 'rom', 'model-render.html'), 'text/html']],
@@ -135,8 +135,8 @@ if (isMain(import.meta.url)) {
     tint: { type: 'string', default: '#ffffff' },
     manifest: { type: 'string' }, 'include-doubtful': { type: 'boolean', default: false },
     force: { type: 'boolean', default: false }, only: { type: 'string' },
-    diagnostic: { type: 'string', default: '' },
+    diagnostic: { type: 'string', default: '' }, output: { type: 'string' },
   } })
   await renderModels({ ...(positionals.length ? { ids: positionals } : {}), size: Number(values.size),
-    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only, diagnostic: values.diagnostic })
+    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only, diagnostic: values.diagnostic, output: values.output })
 }

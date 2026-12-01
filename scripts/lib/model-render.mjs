@@ -65,7 +65,7 @@ export function accessoryOutlineIndices(surfaces) {
   })
 }
 
-/** Cámara común: conserva las unidades del modelo y evita igualar alturas por especie. */
+/** Cámara de referencia: conserva las unidades para recuperar la escala de combate. */
 export function cameraSettings(view = 'front', trainer = false, size = 384) {
   if (!['front', 'back'].includes(view)) throw new Error(`Vista desconocida: ${view}`)
   if (!Number.isInteger(size) || size < 64 || size > 2048) throw new Error('Tamaño entre 64 y 2048 px')
@@ -80,6 +80,32 @@ export function cameraSettings(view = 'front', trainer = false, size = 384) {
       92 + Math.sin(elevation) * distance, Math.cos(azimuth) * Math.cos(elevation) * distance],
     fov: 2 * Math.atan(150 / distance) * 180 / Math.PI,
   }
+}
+
+/** Bound perspective before fitting the silhouette. Use animated visible vertices,
+ * never joints: auxiliary bones need not belong to the painted mesh. A sphere
+ * around the target makes the distance independent of front/back orientation.
+ * radius/distance <= 1/4 bounds near/far magnification to 5/3. Keep the 300-unit
+ * reference plane so spriteScale still recovers world units after the dolly.
+ */
+export function animationCamera(settings, points) {
+  const direction = settings.position.map((v, i) => v - settings.target[i])
+  const referenceDistance = Math.hypot(...direction)
+  if (!(Number.isFinite(referenceDistance) && referenceDistance > 0 &&
+    Number.isFinite(settings.worldHeight) && settings.worldHeight > 0)) throw new Error('Cámara de referencia inválida')
+  let radius = 0, count = 0
+  for (const [x, y, depth] of points) {
+    if (![x, y, depth].every(Number.isFinite)) throw new Error('Geometría no finita')
+    // Depth may be negative here: moving the camera must also recover models
+    // extending behind the reference camera, before animationFit rejects them.
+    radius = Math.max(radius, Math.hypot(x, y, depth - referenceDistance))
+    count++
+  }
+  if (!count) throw new Error('Modelo sin geometría visible')
+  const distance = Math.max(referenceDistance, radius * 4)
+  return {...settings, distance, referenceDistance, radius,
+    position: direction.map((v, i) => settings.target[i] + v * distance / referenceDistance),
+    fov: 2 * Math.atan(settings.worldHeight / (2 * distance)) * 180 / Math.PI}
 }
 
 /** No duplica el último fotograma: la muestra final coincide con la siguiente vuelta. */
@@ -115,17 +141,35 @@ export function reconcileSpriteIndex(sprites, manifest) {
   return sprites.filter(row => !known.has(row.name) || available.has(row.name))
 }
 
-/** Agranda el campo solo cuando algún vértice animado invade el margen. */
+/** Encuadra la caja proyectada de todo el bucle, sin retener todos los vértices.
+ * Los puntos son [x, y, profundidad] en espacio de cámara; el iterable puede
+ * recorrer skinning/visibilidad por fotograma. Nunca escala el modelo 3D.
+ */
 export function animationFit(points, fov, size, padding = 4) {
   if (!(Number.isFinite(fov) && fov > 0 && fov < 180 && Number.isInteger(size) && size >= 64)) throw new Error('Cámara de encuadre inválida')
-  if (!(padding >= 0 && padding < size / 2)) throw new Error('Margen de encuadre inválido')
+  if (!(Number.isFinite(padding) && padding >= 0 && padding < size / 2)) throw new Error('Margen de encuadre inválido')
   const tangent = Math.tan(fov * Math.PI / 360)
-  let required = tangent
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
   for (const [x, y, depth] of points) {
     if (![x, y, depth].every(Number.isFinite) || depth <= 0) throw new Error('Geometría fuera de la cámara')
-    required = Math.max(required, Math.max(Math.abs(x), Math.abs(y)) / depth / (1 - 2 * padding / size))
+    minX = Math.min(minX, x / depth); maxX = Math.max(maxX, x / depth)
+    minY = Math.min(minY, y / depth); maxY = Math.max(maxY, y / depth)
   }
-  return { fov: 2 * Math.atan(required) * 180 / Math.PI, spriteScale: tangent / required, padding }
+  const extent = Math.max(maxX - minX, maxY - minY)
+  if (!(Number.isFinite(extent) && extent > 0)) throw new Error('Modelo sin silueta proyectada')
+  const required = extent / 2 / (1 - 2 * padding / size)
+  return { fov: 2 * Math.atan(required) * 180 / Math.PI,
+    spriteScale: tangent / required, padding,
+    center: [(minX + maxX) / 2, (minY + maxY) / 2],
+    bounds: {minX, minY, maxX, maxY} }
+}
+
+/** Coordenadas en píxeles desde arriba/izquierda; admite anclajes fuera del lienzo. */
+export function framingAnchor([x, y, depth], fit, size) {
+  if (![x, y, depth].every(Number.isFinite) || depth <= 0) throw new Error('Anclaje fuera de la cámara')
+  const tangent = Math.tan(fit.fov * Math.PI / 360)
+  return {x: size / 2 * (1 + (x / depth - fit.center[0]) / tangent),
+    y: size / 2 * (1 - (y / depth - fit.center[1]) / tangent)}
 }
 
 /** Selección estricta, compartida por extracción/render: un typo no produce un lote vacío. */
