@@ -186,10 +186,10 @@ _FORMATS = {0: 'L8', 1: 'A8', 2: 'LA4', 3: 'LA8', 4: 'HILO8', 5: 'RGB565', 6: 'R
 
 def bflim(data):
     """Decodifica una BFLIM (cabecera al final) a una imagen RGBA de Pillow, ya orientada."""
-    from PIL import Image
     imag = data.rfind(b'imag')
     if data[-0x28:-0x24] != b'FLIM' or imag < 0:
         raise ValueError('No es una BFLIM')
+    from PIL import Image  # tras validar: el rechazo no necesita Pillow (la CI no lo instala)
     width, height, _align_, fmt = struct.unpack('<HHHB', data[imag + 8:imag + 15])
     swizzle = data[imag + 15]
     name = _FORMATS.get(fmt)
