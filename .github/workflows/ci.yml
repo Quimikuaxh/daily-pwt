@@ -31,6 +31,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pillow y NumPy para los tests de los scripts de la ROM que vitest lanza con python3 (publicación de sprites del Árbol: WebP
+      # animado, limpieza de puntos). Sin ellos fallan al importar y bloquean el despliegue. La ROM y su caché no hacen falta.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pillow>=10.2' 'numpy>=1.26'
       - run: npm run validate:data
       - run: npm test
       - run: npx tsc -b
