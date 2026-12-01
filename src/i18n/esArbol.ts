@@ -50,6 +50,12 @@ export const esArbol = {
   moveStats: (category: string | null, power: string, accuracy: string) => `${category ?? ''} · Pot. ${power} · Prec. ${accuracy}`,
   selectedLead: 'Sale primero',
   selectLead: 'Sacar primero',
+  battleField: 'Campo de combate del Árbol',
   megaEvolution: 'Megaevolución',
   zMove: 'Movimiento Z',
+  trainerClass: (gender: 'M' | 'F') => gender === 'F' ? 'Entrenadora' : 'Entrenador',
+  introChallenge: (trainerClass: string, name: string) => `¡${trainerClass} ${name} te desafía!`,
+  introSends: (trainerClass: string, name: string, pokemon: string) => `¡${trainerClass} ${name} saca a ${pokemon}!`,
+  closeDescription: 'Cerrar descripción',
+  zUnavailable: 'Este movimiento no tiene un movimiento Z disponible.',
 }

@@ -6,6 +6,8 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { generateTevGLSL } from '/model-tev.mjs';
+try {
 const params = new URLSearchParams(location.search);
 const W = Number(params.get('w') || 400), H = Number(params.get('h') || 240);
 const canvas = document.getElementById('c');
@@ -13,24 +15,89 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDraw
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(params.get('bg') || '#000');
+if (params.has('skyTop')) {
+  // Cielo propuesto, no extraído: las nubes y el horizonte sí son las mallas F de la ROM.
+  const sky = document.createElement('canvas'); sky.width = 2; sky.height = 256;
+  const ctx = sky.getContext('2d'), gradient = ctx.createLinearGradient(0, 0, 0, sky.height);
+  gradient.addColorStop(0, params.get('skyTop')); gradient.addColorStop(0.65, params.get('skyHorizon'));
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, sky.width, sky.height);
+  scene.background = new THREE.CanvasTexture(sky); scene.background.colorSpace = THREE.SRGBColorSpace;
+}
 const camera = new THREE.PerspectiveCamera(Number(params.get('fov') || 30), W / H, 10, 100000);
 const gltf = await new GLTFLoader().loadAsync(params.get('model') || 'arbol.gltf');
+const layers = [{gltf, far: false}];
+for (const name of ['near', 'far']) if (params.has(name)) {
+  layers.push({gltf: await new GLTFLoader().loadAsync(params.get(name)), far: name === 'far'});
+}
 const tint = new THREE.Color(params.get('tint') || '#ffffff');
 const fireColor = new THREE.Color(params.get('fire') || '#ff9a3c');
-const parser = gltf.parser;
 const overlays = [];
+for (const layer of layers) {
+const parser = layer.gltf.parser;
 const meshes = [];
-gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+layer.gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
 for (const o of meshes) {
   const old = o.material;
   const hasColor = !!o.geometry.attributes.color;
   const extras = old.userData || {};
   const second = extras.secondTexture !== undefined ? await parser.getDependency('texture', extras.secondTexture) : null;
   if (old.map) old.map.colorSpace = THREE.SRGBColorSpace;
+  // Filtrado lineal forzado: el glTF trae el NEAREST de la ROM (las runas), que a esta resolución, y escalado en la web, deja dientes de sierra;
+  // el render aprobado se hizo con lineal (PENDIENTE, 30/11/2026).
+  for (const t of [old.map, second]) if (t) { t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; }
+  if (layer.far) {
+    // El mar usa tres texturas y TEV; pintar el primer atlas solo produce un arcoíris.
+    // Reutilizar el combinador existente conserva el mar, las nubes y su alfa ROM.
+    const mat = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, transparent: old.transparent,
+      depthWrite: !old.transparent, color: '#ffffff'});
+    const units = extras.textureUnits || [];
+    const uniforms = {};
+    for (let i = 0; i < 3; i++) {
+      const unit = units.find(u => u.unit === i);
+      const tex = unit ? (await parser.getDependency('texture', unit.texture)).clone() : null;
+      if (tex) { tex.colorSpace = THREE.NoColorSpace; tex.flipY = false; tex.magFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearMipmapLinearFilter; tex.needsUpdate = true; }
+      uniforms['fieldMap'+i] = {value: tex};
+      uniforms['fieldMatrix'+i] = {value: new THREE.Matrix3().set(...(unit?.matrix || [1,0,0,0,1,0]), 0,0,1)};
+    }
+    const attr = o.geometry.attributes;
+    o.geometry.setAttribute('fieldSourceColor', attr.color || new THREE.Float32BufferAttribute(Array(attr.position.count).fill([1,1,1,1]).flat(), 4));
+    for (const i of [1, 2]) o.geometry.setAttribute('fieldSourceUv'+i, attr['uv'+i] || attr.uv);
+    const tev = generateTevGLSL(extras.gfMaterial.tev, extras.gfState.alphaTest, extras.gfState.alphaMode);
+    mat.customProgramCacheKey = () => JSON.stringify(extras.gfMaterial.tev);
+    mat.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, uniforms, {fieldTint: {value: /kumo/.test(old.name) ? new THREE.Color('#ffffff') : tint}});
+      shader.vertexShader = 'attribute vec4 fieldSourceColor; attribute vec2 fieldSourceUv1, fieldSourceUv2; varying vec4 fieldColor; varying vec2 fieldUv0, fieldUv1, fieldUv2;\n' + shader.vertexShader;
+      shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfieldColor = fieldSourceColor; fieldUv0 = uv; fieldUv1 = fieldSourceUv1; fieldUv2 = fieldSourceUv2;');
+      shader.fragmentShader = 'varying vec4 fieldColor; varying vec2 fieldUv0, fieldUv1, fieldUv2; uniform sampler2D fieldMap0, fieldMap1, fieldMap2; uniform mat3 fieldMatrix0, fieldMatrix1, fieldMatrix2; uniform vec3 fieldTint;\n' + shader.fragmentShader;
+      const samples = [0,1,2].map(i => `vec4 gfTex${i} = ${units.some(u => u.unit === i) ? `texture2D(fieldMap${i}, (fieldMatrix${i} * vec3(fieldUv${extras.gfMaterial.textureSources[i]}, 1.0)).xy)` : 'vec4(1.0)'};`).join('\n');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `${samples}
+        vec4 gfTex3 = vec4(1.0), gfVertex = fieldColor, gfPrimary = vec4(1.0), gfSecondary = vec4(0.0);
+        ${tev}
+        outgoingLight = mix(gfOutput.rgb / 12.92, pow((gfOutput.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), gfOutput.rgb)) * fieldTint;
+        diffuseColor.a = gfOutput.a;
+        #include <opaque_fragment>`);
+    };
+    o.material = mat;
+    continue;
+  }
   const glow = /fire|komo/.test(old.name);
+  const fire = /fire/.test(old.name);
   const mat = new THREE.MeshBasicMaterial({ map: old.map || null, vertexColors: hasColor, side: THREE.DoubleSide, transparent: true,
-    alphaTest: glow ? 0 : 0.3, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: !glow,
+    alphaTest: glow ? 0 : 0.3, blending: glow && !fire ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: !glow,
     color: glow ? (/fire/.test(old.name) ? fireColor : new THREE.Color(params.get('komo') || '#334433')) : tint });
+  if (fire) {
+    // La textura ROM es luminancia sobre negro con alfa 255. En mezcla normal
+    // el negro debe convertirse en transparencia, no en un rectángulo oscuro.
+    mat.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+        #include <map_fragment>
+        #ifdef USE_MAP
+          diffuseColor.a *= max(sampledDiffuseColor.r, max(sampledDiffuseColor.g, sampledDiffuseColor.b));
+          diffuseColor.rgb = diffuse;
+        #endif`);
+    };
+  }
   if (second && /grd05/.test(old.name)) {  // hojas: recorte con la máscara (segundo juego de UV)
     second.channel = 1; second.flipY = false; mat.alphaMap = second;
   }
@@ -44,7 +111,8 @@ for (const o of meshes) {
   }
   if (params.get('hide') && new RegExp(params.get('hide')).test(old.name + ' ' + o.name)) o.visible = false;
 }
-scene.add(gltf.scene);
+scene.add(layer.gltf.scene);
+}
 const box = new THREE.Box3().setFromObject(gltf.scene);
 const v = (k, d) => Number(params.get(k) ?? d);
 camera.position.set(v('cx', 0), v('cy', 300), v('cz', 1500));
@@ -52,4 +120,5 @@ camera.lookAt(v('tx', 0), v('ty', 0), v('tz', 0));
 renderer.render(scene, camera);
 document.getElementById('info').textContent = `box ${box.min.toArray().map(Math.round)} → ${box.max.toArray().map(Math.round)}`;
 window.renderDone = true;
+} catch (error) { window.renderError = String(error.stack || error); }
 </script></body></html>

@@ -31,7 +31,10 @@ export type ConsoleTheme = {
   /** Pantalla lógica en píxeles del juego y cuántas van apiladas. */
   screen: { w: number; h: number }
   screens: number
-  font: BitmapFont | TtfFont
+  /** Las fuentes de atlas de USUM conservan sus métricas por glifo; se pintan con UsumText (DEC-116). */
+  font: BitmapFont | TtfFont | { kind: 'atlas' }
+  /** Tamaños individuales cuando las pantallas no coinciden (3DS); `screen` es el ancho máximo del lienzo. */
+  screenSizes?: readonly { w: number; h: number }[]
   /** Marco de ventana a 9 cortes (imagen, tesela y corte), como las plantillas de ventana del juego; null si no lo usa. */
   frame: { image: string; tile: number; slice: number } | null
   colors: Readonly<Record<string, TextColor>>

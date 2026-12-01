@@ -117,11 +117,11 @@ npm install
 | `npm run gen:emerald-ui -- RUTA_POKEEMERALD [--comprobar]` | Recursos de Pokémon Esmeralda desde el decompilado de pret (ver «Recursos de Esmeralda»). Necesita Python 3.10 y Pillow 10. |
 | `npm run gen:n2b2-ui [-- RUTA_ROM]` | Piezas de interfaz de la locke de N2/B2 en `public/ui/n2b2/`: de las hojas de `scripts/.cache/n2b2-ui/`, el mapa de Teselia, la ventana, las barras, la franja de título, las medallas, la Ficha de Entrenador (sin el rótulo inglés) y su estuche y los fondos de caja; con la ROM de Negro 2 (no se copia ni se versiona), también el PC (pantalla de cajas, flechas y mano). Ver ARQUITECTURA, DEC-105. Necesita Python 3.10 y Pillow 10. |
 | `npm run gen:usum-ui -- RUTA_ROM` | Texturas de la interfaz de combate de Ultrasol / Ultraluna (Daily Battle Tree) desde la ROM descifrada (no se copia ni se versiona) a `scripts/.cache/arbol/usum-ui/`, con su índice. Ver ARQUITECTURA, DEC-112. Necesita Python 3.10 y Pillow 10. |
-| `npm run gen:usum-field -- RUTA_ROM` | Escenario de combate del Árbol de Combate (tres variantes) desde la ROM de USUM a glTF en `scripts/.cache/arbol/field/`. Ver ARQUITECTURA, DEC-113. Necesita Python 3.10 y Pillow 10. |
+| `npm run gen:usum-field -- RUTA_ROM` | Escenario de combate del Árbol de Combate (tres variantes y sus capas próximas/lejanas N/F, inventario y luces) desde la ROM de USUM a glTF en `scripts/.cache/arbol/field/`. Ver ARQUITECTURA, DEC-113. Necesita Python 3.10 y Pillow 10. |
 | `npm run gen:usum-font -- RUTA_ROM` | Fuentes de USUM (general, combate y números) desde la ROM a hojas de glifos con su tabla en `scripts/.cache/arbol/usum-font/`. Ver ARQUITECTURA, DEC-114. Necesita Python 3.10 y Pillow 10. |
 | `npm run gen:usum-relabel` | Atlas del menú principal de combate de USUM con BOLSA → RIVAL y HUIR → RENDIRSE (`Battle_MainButton_All_mmj_diario.png`); antes, `gen:usum-ui`. Ver ARQUITECTURA, DEC-114. Necesita Pillow, NumPy y OpenCV. |
-| `npm run gen:usum-assets [-- --comprobar]` | Copia a `public/ui/usum/` (versionado) las piezas de USUM que usan las pantallas del Árbol (interfaz, iconos de tipo, fuentes, renders del escenario) y las ilustraciones VS de los 14 rivales (WikiDex, se bajan a la caché la primera vez), con `manifest.json` (origen y SHA-256). Antes, los demás `gen:usum-*` y `gen:arbol-field`. Ver ARQUITECTURA, DEC-114. |
-| `npm run gen:arbol-field [-- variante ...]` | Renderiza esas variantes con three.js en Chromium (Playwright) a `scripts/.cache/arbol/field/<variante>.png`, con la cámara y el tono de `data/arbol/field-render.json`. Necesita red (three.js de jsDelivr). Ver DEC-113. |
+| `npm run gen:usum-assets [-- --comprobar]` | Copia a `public/ui/usum/` (versionado) las piezas de USUM que usan las pantallas del Árbol (interfaz, iconos de tipo, fuentes, renders del escenario) y las ilustraciones VS de los 14 rivales (WikiDex, se bajan a la caché la primera vez), con `manifest.json` (origen y SHA-256). Antes, los demás `gen:usum-*` y `gen:arbol-field`. Para leer una caché de otro worktree sin escribir en ella, antepón `USUM_ASSET_CACHE=/ruta/scripts/.cache/arbol`. Ver ARQUITECTURA, DEC-114. |
+| `npm run gen:arbol-field [-- variante ...]` | Renderiza esas variantes con three.js en Chromium (Playwright) a `scripts/.cache/arbol/field/<variante>.png`, con la cámara y el tono de `data/arbol/field-render.json`; al renderizar las tres genera también `propuesta-dia.png`. No publica los resultados. La muestra de modelos de día y su comparativa se preparan con los comandos de DEC-113; `render-arbol-models.mjs --output RUTA` permite aislar esa muestra. Necesita red (three.js de jsDelivr). Ver DEC-113. |
 | `npm run gen:trainer-side` | Sprites de mapa de pie de lado de los entrenadores (escenario previo a la pancarta VS): recorta las celdas de `data/trainer-side-sprites.json` de las hojas de The Spriters Resource vía Internet Archive. Necesita red. |
 | `npm run gen:vs-logo` | Dibuja el logo «VS.» de la pancarta en pixel art (`public/ui/battle/vs-logo.png`); sin dependencias. |
 | `npm run gen:trainer-vs` | Retratos de la pancarta VS: último fotograma de cada gif de entrenador (y del sprite de frente de Nate y Rosa) recortado por arriba, en `<sprite>-vs.png`. Necesita `ffmpeg`/`ffprobe`. |
@@ -508,3 +508,28 @@ Sin monetización.
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): decisiones técnicas y contratos.
 - [docs/PLAN-PRUEBAS-F1.md](docs/PLAN-PRUEBAS-F1.md): casos de prueba de F1.
 - [docs/PENDIENTE.md](docs/PENDIENTE.md): trabajo para F2/F3, pendientes menores y cómo sustituir la fuente.
+
+### Sprites 3D del combate del Árbol
+
+`npm run gen:arbol-sprites3d` publica los PNG renderizados de la caché como WebP
+animado q90 (method 6, alfa 100, bucle infinito, 30 Hz) en `public/sprites/arbol3d/`.
+Requiere Python con Pillow/libwebp animado y numpy. No abre un navegador ni necesita
+red; conserva glTF, PNG y renders sin pérdida en `scripts/.cache/arbol/`.
+
+```sh
+npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d
+npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d --comprobar
+```
+
+La ruta de origen contiene las carpetas de PNG y sus `.sprite.json`; el manifiesto
+de modelos está en `../models/manifest.json` (o pásalo con `--modelos`). El manifiesto
+público registra origen, parámetros, versiones y SHA-256. `--comprobar` valida también
+el índice de escala/anclaje sin recodificar. Solo se publican el pool, sus formas
+de combate y los catorce rivales. Los modelos dudosos/fallidos y los defectos
+visuales conocidos conservan X4a; detalle y lista en [ARBOL-MODELOS](docs/ARBOL-MODELOS.md#publicación-web-q90-dec-117-jose-30112026).
+El campo Gen 7 usa estos WebP; Hoy y Resultado mantienen los GIF. La precarga en
+reposo solo pide las vistas de los doce Pokémon del reto y el rival.
+
+La publicación se puede reanudar: los puntos de control quedan en la caché ignorada
+del worktree. `--procesos 1..8` ajusta la concurrencia (4 por defecto); ejecuta un
+solo generador a la vez.

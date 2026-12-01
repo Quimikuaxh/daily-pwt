@@ -38,11 +38,28 @@ export type { CampaignPresentation } from './battleTypes'
 import { esTower } from '../../i18n/esTower'
 import './battle.css'
 import { esArbol } from '../../i18n/esArbol'
+import { usumStageScaleFor, USUM_SIDE_PANEL_WIDTH, USUM_STAGE_HEIGHT, USUM_STACKED_HEIGHT } from './usum/usumStageScale'
+import { usumTheme } from '../console/themes/usum'
+import { USUM_INTRO_DURATIONS } from './usum/usumIntroTimings'
+
+// Las fuentes USUM y su HUD solo se descargan al montar un combate Gen 7.
+const UsumTouchScreen = lazy(() => import('./usum/UsumTouchScreen').then(module => ({ default: module.UsumTouchScreen })))
+const UsumPartyScreen = lazy(() => import('./usum/UsumPartyScreen').then(module => ({ default: module.UsumPartyScreen })))
+const UsumSidePanel = lazy(() => import('./usum/UsumSidePanel').then(module => ({ default: module.UsumSidePanel })))
+const UsumTopScreen = lazy(() => import('./usum/UsumTopScreen').then(module => ({ default: module.UsumTopScreen })))
 
 // Paneles laterales (RF-44c): solo se descargan con la ventana ancha (llevan las descripciones de movimientos, objetos y habilidades).
 const SidePanel = lazy(() => import('./side/SidePanel').then((module) => ({ default: module.SidePanel })))
 
 type BattleScreenProps = {
+  /** El Árbol carga su HUD con la pantalla del modo para reanudar sin un fotograma vacío (DEC-116). Solo se usa en Gen 7. */
+  topScreen?: typeof TopScreen
+  /** El Árbol inyecta sus menús ya cargados para reanudar sin ocultar el campo en un Suspense. */
+  usumScreens?: {
+    touch: typeof import('./usum/UsumTouchScreen').UsumTouchScreen
+    party: typeof import('./usum/UsumPartyScreen').UsumPartyScreen
+    side: typeof import('./usum/UsumSidePanel').UsumSidePanel
+  }
   campaign?: CampaignPresentation
   tower?: { round: number; total: number }
   /** Espera de la intro por sus imágenes (UT-181); por defecto, decodificarlas con tope (`introImagesReady`). */
@@ -101,7 +118,7 @@ type TouchChoice = { request: BattleRequest | null; mode: TouchMode }
 
 const isInteractive = (target: EventTarget | null): boolean => target instanceof HTMLElement && target.closest('button, a, input, select, textarea, [role="dialog"]') !== null
 
-export function BattleScreen({ client, data, challenge, playerLead, battleSeed, ai = 'heuristic', spriteBoxes, generation, musicOverride, mode = 'practice', replayBadge, playerLabel = es.battle.you, liveApi, controls, replay, onDecision, onSettled, onReplayFailed, paused, initialSpeed, onSpeedChange, animations = 'always', sound, onSoundChange, musicMuted = false, onFinish, onExit, trainerName, introImages = introImagesReady, campaign, tower }: BattleScreenProps) {
+export function BattleScreen({ client, data, challenge, playerLead, battleSeed, ai = 'heuristic', spriteBoxes, generation, musicOverride, mode = 'practice', replayBadge, playerLabel = es.battle.you, liveApi, controls, replay, onDecision, onSettled, onReplayFailed, paused, initialSpeed, onSpeedChange, animations = 'always', sound, onSoundChange, musicMuted = false, onFinish, onExit, trainerName, introImages = introImagesReady, campaign, tower, topScreen, usumScreens }: BattleScreenProps) {
   const { trainer, rivalTeam, playerTeam } = challenge
   const towerLabel = tower ? esTower.mode(tower.round, tower.total) : undefined
   const speciesName = (speciesId: string, fallback: string): string => data.names.species[speciesId] ?? fallback
@@ -110,13 +127,19 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
 
   const avatar = useMemo(() => campaign?.avatar ?? avatarForSeed(battleSeed), [battleSeed, campaign?.avatar])
   const reducedMotion = useReducedMotion(animations)
+  const arbolLog = useMemo(() => generation === 7 ? {
+    ...es.log,
+    challenge: (_title: string, name: string) => esArbol.introChallenge(trainer.classEs ?? esArbol.trainerClass(trainer.gender), name),
+    trainerSends: (name: string, pokemon: string) => esArbol.introSends(trainer.classEs ?? esArbol.trainerClass(trainer.gender), name, pokemon),
+  } : undefined, [generation, trainer.classEs, trainer.gender])
   const battle = useBattle({
     reducedMotion,
+    introDurations: generation === 7 ? USUM_INTRO_DURATIONS : undefined,
     client,
     init: { battleSeed, ...(generation ? { generation } : {}), player: playerTeam, playerLead, rival: rivalTeam, ai, maxTurns: MAX_TURNS,
       substituteAi: mode === 'official' ? substituteAiForSeed(battleSeed) : 'avoid-status',
     },
-    translateContext: { names: data.names, trainer: { nameEs: trainer.nameEs, category: trainer.category, gender: trainer.gender } },
+    translateContext: { names: data.names, trainer: { nameEs: trainer.nameEs, category: trainer.category, gender: trainer.gender }, log: arbolLog },
     intro: campaign?.intro ?? {
       rivalLead: speciesName(rivalTeam[0].species, rivalTeam[0].nameEs),
       playerLead: speciesName(playerTeam[playerLead].species, playerTeam[playerLead].nameEs),
@@ -132,13 +155,17 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
     onSpeedChange,
     playSfx: campaign?.playSfx,
     playCry: campaign?.playCry ?? ((species, faint) => getAudio().playCry(cryIdOf(species), { faint })),
-    introReady: () => introImages(campaign ? [avatar.front, trainerVsSprite(trainer.sprite), trainerSprite(trainer.sprite), VS_LOGO] : introImageUrls(avatar, trainer.sprite)),
+    introReady: () => introImages(generation === 7
+      ? [usumTheme.asset(`vs/${trainer.id}`), ...['general', 'combate', 'numeros'].map(name => usumTheme.asset(`fuentes/${name}`))]
+      : campaign ? [avatar.front, trainerVsSprite(trainer.sprite), trainerSprite(trainer.sprite), VS_LOGO] : introImageUrls(avatar, trainer.sprite)),
   })
 
   const layoutRef = useRef(null as HTMLDivElement | null)
   const reservedHeight = campaign?.reservedHeight ?? 0
-  const { scale, layout, frame, sideZoom } = useStageScale(layoutRef, reservedHeight)
-  const BattleSidePanel = campaign?.SidePanel ?? SidePanel
+  const { scale, layout, frame, sideZoom } = useStageScale(layoutRef, reservedHeight, generation === 7 ? usumStageScaleFor : undefined)
+  const BattleSidePanel = generation === 7 ? usumScreens?.side ?? UsumSidePanel : campaign?.SidePanel ?? SidePanel
+  const BattlePartyScreen = generation === 7 ? usumScreens?.party ?? UsumPartyScreen : PartyScreen
+  const BattleTouchScreen = generation === 7 ? usumScreens?.touch ?? UsumTouchScreen : TouchScreen
   const panels = layout === 'panels' || layout === 'panels-side'
   const [touchChoice, setTouchChoice] = useState({ request: null, mode: 'main' } as TouchChoice)
   const [dialog, setDialog] = useState(null as PendingDialog)
@@ -251,7 +278,8 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   const prompt = canActNow && !forcedSwitch && battle.introPhase === 'done' && activePlayerName ? es.battle.whatWillDo(activePlayerName) : null
   const statusOpen = mode === 'replay' ? replayStatus : touchMode === 'field'
   const note = statusOpen && fieldNote && fieldNote.over === battle.message ? fieldNote.text : null
-  const message = note ?? runNote ?? prompt ?? battle.message
+  // En USUM el menú no tapa el HUD propio con «¿Qué hará…?» (maqueta de combate).
+  const message = note ?? runNote ?? (generation === 7 && prompt ? null : prompt ?? battle.message)
   const showNote = (text: string) => setFieldNote({ text, over: battle.message })
 
   const [gimmick, setGimmick] = useState(null as { request: BattleRequest | null; kind: 'mega' | 'zmove' } | null)
@@ -271,7 +299,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
     choose({ type: 'switch', slot })
   }
 
-  const partyReady = useImagesReady(PARTY_SCREEN_IMAGES, touchMode === 'switch' || touchMode === 'rival' || replayTeam !== null)
+  const partyReady = useImagesReady(generation === 7 ? [] : PARTY_SCREEN_IMAGES, touchMode === 'switch' || touchMode === 'rival' || replayTeam !== null)
   const partyOpen = touchMode === 'switch' && partyReady && !battle.failed && members.length > 0
   const rivalOpen = touchMode === 'rival' && partyReady && !battle.failed && rivals.length > 0
   const closeToMain = () => setTouchChoice({ request: menuRequest, mode: 'main' })
@@ -291,19 +319,23 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
 
   const rootStyle = {
     '--speed': battle.speed, '--k': scale, '--side-zoom': sideZoom,
+    '--side-width': generation === 7 ? `${USUM_SIDE_PANEL_WIDTH}px` : undefined,
     '--side-height': `calc(100dvh - ${reservedHeight + OUTER_MARGIN}px)`,
   } as CSSProperties
-  const stageStyle = { width: SCREEN_WIDTH * scale, height: STAGE_HEIGHT * scale } as CSSProperties
+  const stageWidth = generation === 7 ? 400 : SCREEN_WIDTH
+  const stageHeight = generation === 7 ? (layout === 'stacked' ? USUM_STACKED_HEIGHT : USUM_STAGE_HEIGHT) : STAGE_HEIGHT
+  const BattleTopScreen = generation === 7 ? topScreen ?? UsumTopScreen : TopScreen
+  const stageStyle = { width: stageWidth * scale, height: stageHeight * scale } as CSSProperties
 
   return (
-    <div data-testid="battle-screen" data-reduced-motion={reducedMotion ? 'true' : undefined} className="bt-root" data-campaign={campaign ? 'unova' : undefined} style={rootStyle}>
+    <div data-testid="battle-screen" data-reduced-motion={reducedMotion ? 'true' : undefined} className="bt-root" data-theme={generation === 7 ? 'usum' : undefined} data-campaign={campaign ? 'unova' : undefined} style={rootStyle}>
       <main className="bt" inert={dialog !== null} aria-hidden={dialog !== null ? true : undefined}>
         <h1 className="sr-only">{es.battle.heading}</h1>
         <div ref={layoutRef} className="bt-layout" data-layout={layout}>
           {panels && (
             <div className="bt-side-col" data-side="player">
               <Suspense fallback={null}>
-                {sideMembers.length > 0 && <BattleSidePanel side="player" title={playerLabel === es.battle.you ? es.battle.side.playerTitle : playerLabel} members={sideMembers} boosts={battle.view?.field?.playerActive.boosts ?? null} opponent={rivals.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
+                {sideMembers.length > 0 && <BattleSidePanel {...(generation === 7 ? { data } : {})} side="player" title={playerLabel === es.battle.you ? es.battle.side.playerTitle : playerLabel} members={sideMembers} boosts={battle.view?.field?.playerActive.boosts ?? null} opponent={rivals.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
               </Suspense>
               {/* La solicitud de directo, al pie: así no mueve el panel ni su ficha (Jose, 05/11/2026). */}
               {battle.view && liveAsk && <LiveRequestRow nickname={liveAsk} onAnswer={(accept) => answerLive(liveAsk, accept)} />}
@@ -347,7 +379,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
           <div className="bt-stage" style={stageStyle}>
             <div
               className="bt-ds"
-              style={{ width: SCREEN_WIDTH, height: STAGE_HEIGHT }}
+              style={{ width: stageWidth, height: stageHeight }}
               onClickCapture={(event) => {
                 const sound = menuSoundFor(event.target)
                 if (sound) {
@@ -360,8 +392,9 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 {campaign ? campaign.modeLabel : towerLabel ?? (replayBadge ? replayBadge.text : mode === 'replay' ? es.battle.modeReplay : mode === 'official' ? es.battle.modeOfficial : es.battle.modePractice)}
               </span>
               {liveInbox.watching > 0 && <LiveWatching count={liveInbox.watching} />}
+              <Suspense fallback={<div aria-busy="true" style={{ width: stageWidth, height: stageHeight }} />} >
               {partyOpen && (
-                <PartyScreen
+                <BattlePartyScreen
                   members={members}
                   data={data}
                   forced={forcedSwitch}
@@ -373,7 +406,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 />
               )}
               {rivalOpen && (
-                <PartyScreen
+                <BattlePartyScreen
                   members={rivals}
                   data={data}
                   forced={false}
@@ -384,7 +417,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 />
               )}
               {(replayPartyOpen || replayRivalOpen) && (
-                <PartyScreen
+                <BattlePartyScreen
                   members={replayPartyOpen ? members : rivals}
                   data={data}
                   forced={false}
@@ -395,7 +428,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 />
               )}
               <div className="bt-underlay" inert={partyOpen || rivalOpen || replayPartyOpen || replayRivalOpen}>
-                <TopScreen spriteBoxes={spriteBoxes} campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} />
+                <Suspense fallback={<section className="usum-top" aria-busy="true" />}><BattleTopScreen spriteBoxes={spriteBoxes} campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} /></Suspense>
                 {battle.failed ? (
                   <section role="alert" className="bt-touch bt-error" style={{ height: SCREEN_HEIGHT }}>
                     <p>{es.battle.failure}</p>
@@ -416,19 +449,22 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                     </section>
                   )}
                   {mode !== 'replay' && (
-                  <TouchScreen
+                  <BattleTouchScreen
+                    {...(generation === 7 ? { data, members: sideMembers, rivals } : {})}
                     mode={touchMode}
                     // En un cambio forzado solo se elige sustituto: mientras la pantalla de equipo carga sus imágenes, Luchar y el resto no
                     // deben poder pulsarse por debajo (un movimiento ahí no es una decisión válida).
                     canAct={canActNow && !forcedSwitchPending}
                     forfeitEnabled={!ended}
-                    gimmicks={generation === 7 && canActNow && !forcedSwitchPending ? <div className="bt-gimmicks">
-                      {activeRequest?.canMegaEvo && <button type="button" aria-pressed={activeGimmick === 'mega'} onClick={() => setGimmick(activeGimmick === 'mega' ? null : { request: menuRequest, kind: 'mega' })}>{esArbol.megaEvolution}</button>}
-                      {activeRequest?.canZMove?.some(Boolean) && <button type="button" aria-pressed={activeGimmick === 'zmove'} onClick={() => setGimmick(activeGimmick === 'zmove' ? null : { request: menuRequest, kind: 'zmove' })}>{esArbol.zMove}</button>}
-                    </div> : undefined}
+                    {...(generation === 7 ? { usumGimmicks: {
+                      mega: !!activeRequest?.canMegaEvo,
+                      z: !!activeRequest?.canZMove?.some(Boolean),
+                      selected: activeGimmick,
+                      onToggle: (kind: 'mega' | 'zmove') => setGimmick(activeGimmick === kind ? null : { request: menuRequest, kind }),
+                    } } : {})}
                     moves={activeGimmick === 'zmove' ? moves.map(move => activeRequest?.canZMove?.[move.slot - 1]
                       ? { ...move, name: data.names.moves[activeRequest.canZMove[move.slot - 1]!.move.toLowerCase().replace(/[^a-z0-9]/g, '')] ?? activeRequest.canZMove[move.slot - 1]!.move }
-                      : { ...move, disabledReason: 'Este movimiento no tiene un movimiento Z disponible.' }) : moves}
+                      : { ...move, disabledReason: esArbol.zUnavailable }) : moves}
                     switchBlockedReason={blockedReason}
                     onMode={(mode) => {
                       setRunNote(null)
@@ -449,13 +485,14 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                   </>
                 )}
               </div>
+              </Suspense>
             </div>
           </div>
           </div>
           {panels && (
             <div className="bt-side-col" data-side="rival">
               <Suspense fallback={null}>
-                {rivals.length > 0 && <BattleSidePanel hidePrivate={!!campaign} trainerSpriteId={campaign ? trainer.sprite : undefined} side="rival" title={trainer.nameEs} members={rivals} boosts={battle.view?.field?.rivalActive.boosts ?? null} opponent={sideMembers.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
+                {rivals.length > 0 && <BattleSidePanel {...(generation === 7 ? { data } : {})} hidePrivate={!!campaign} trainerSpriteId={campaign ? trainer.sprite : undefined} side="rival" title={trainer.nameEs} members={rivals} boosts={battle.view?.field?.rivalActive.boosts ?? null} opponent={sideMembers.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
               </Suspense>
             </div>
           )}

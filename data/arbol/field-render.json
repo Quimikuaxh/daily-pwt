@@ -1,5 +1,5 @@
 {
-  "_nota": "Cámara y tono del render del fondo de combate del Árbol (DEC-113). Unidades del modelo; la cámara mira del lado del jugador hacia el rival. background es el color del cielo donde no hay geometría; tint multiplica el color de los materiales opacos (el shader del juego oscurece la escena); rune, el de las runas doradas del suelo; fire y komo, el del fuego y los rayos de luz (aditivos). De noche, como en el vídeo de referencia (Jose, 29/11/2026; antes se aprobó una luz de día verde clara); la cámara, provisional hasta aprobar las maquetas.",
+  "_nota": "Escenario de d\u00eda aprobado por Jose el 01/12/2026 (DEC-113). Tinte ligeramente m\u00e1s oscuro que la opci\u00f3n A. near/far cargan las piezas N/F de la ROM, sin desplazarlas. skyTop/skyHorizon son un degradado propuesto, no un cielo extra\u00eddo. Fuego con mezcla alfa normal para conservar el naranja sobre superficies claras; los rayos y runas siguen aditivos. Mantener el filtrado lineal forzado. C\u00e1mara provisional sin cambios.",
   "size": {
     "width": 800,
     "height": 480
@@ -17,11 +17,14 @@
         -600
       ],
       "fov": 34,
-      "tint": "#353f48",
-      "rune": "#2a3418",
-      "fire": "#ff9a3c",
-      "komo": "#141c14",
-      "background": "#071718"
+      "tint": "#81917e",
+      "rune": "#525d25",
+      "fire": "#ff791f",
+      "komo": "#1a251a",
+      "background": "#92bddd",
+      "skyTop": "#81b0d2",
+      "skyHorizon": "#cfdfdf",
+      "environment": true
     },
     "t2": {
       "camera": [
@@ -35,11 +38,14 @@
         -400
       ],
       "fov": 38,
-      "tint": "#353f48",
-      "rune": "#2a3418",
-      "fire": "#ff9a3c",
-      "komo": "#141c14",
-      "background": "#071718"
+      "tint": "#81917e",
+      "rune": "#525d25",
+      "fire": "#ff791f",
+      "komo": "#1a251a",
+      "background": "#92bddd",
+      "skyTop": "#81b0d2",
+      "skyHorizon": "#cfdfdf",
+      "environment": true
     },
     "tw": {
       "camera": [
@@ -53,11 +59,14 @@
         -600
       ],
       "fov": 34,
-      "tint": "#353f48",
-      "rune": "#2a3418",
-      "fire": "#ff9a3c",
-      "komo": "#141c14",
-      "background": "#071718"
+      "tint": "#81917e",
+      "rune": "#525d25",
+      "fire": "#ff791f",
+      "komo": "#1a251a",
+      "background": "#92bddd",
+      "skyTop": "#81b0d2",
+      "skyHorizon": "#cfdfdf",
+      "environment": true
     }
   }
 }

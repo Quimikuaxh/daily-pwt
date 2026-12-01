@@ -47,24 +47,26 @@ export function ConsoleStage({ theme, screens, reservedHeight = 0, scale: fixedS
   const ref = useRef(null as HTMLDivElement | null)
   const [fitted, setFitted] = useState(2)
   const { w, h } = theme.screen
-  const totalHeight = h * theme.screens
+  const totalHeight = theme.screenSizes?.reduce((sum, size) => sum + size.h, 0) ?? h * theme.screens
 
   useEffect(() => {
     if (fixedScale) return
     const update = () => {
       const width = layoutParent(ref.current)?.clientWidth ?? window.innerWidth
-      setFitted(consoleScale(width, window.innerHeight - reservedHeight, w, totalHeight))
+      // La pantalla superior de 3DS mide 400 px: en móvil debe poder bajar de x1.
+      setFitted(consoleScale(width, window.innerHeight - reservedHeight, w, totalHeight, theme.screenSizes ? 0.01 : 1))
     }
     update()
     window.addEventListener('resize', update)
     return () => window.removeEventListener('resize', update)
-  }, [fixedScale, reservedHeight, w, totalHeight])
+  }, [fixedScale, reservedHeight, w, totalHeight, theme.screenSizes])
 
   const scale = fixedScale ?? fitted
   const style = {
     '--screen-w': `${w}px`,
     '--screen-h': `${h}px`,
     '--screens': theme.screens,
+    '--console-height': `${totalHeight}px`,
     '--k': scale,
     // URL absoluta: con `base: './'`, una relativa en una variable CSS se resuelve contra la hoja de estilos (assets/) y el marco no carga.
     ...(theme.frame && { '--frame': `url("${new URL(theme.frame.image, document.baseURI).href}")`, '--frame-px': `${theme.frame.tile}px`, '--frame-slice': theme.frame.slice }),
@@ -75,7 +77,7 @@ export function ConsoleStage({ theme, screens, reservedHeight = 0, scale: fixedS
       <div ref={ref} className="console-stage" data-theme={theme.id} data-scale={scale} style={style}>
         <div className="console-canvas">
           {whole !== undefined ? <section className="console-screen-free" style={{ height: totalHeight }}>{whole}</section> : screens.map((content, i) => (
-            <section key={i} className={freeScreens.includes(i) ? 'console-screen-free' : 'console-screen'}>
+            <section key={i} className={freeScreens.includes(i) ? 'console-screen-free' : 'console-screen'} style={theme.screenSizes ? { width: theme.screenSizes[i]?.w, height: theme.screenSizes[i]?.h, marginInline: 'auto' } : undefined}>
               {content}
             </section>
           ))}

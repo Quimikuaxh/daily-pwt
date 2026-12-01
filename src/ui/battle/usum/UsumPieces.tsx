@@ -1,0 +1,145 @@
+/** Piezas compartidas por los menús USUM; coordenadas de las maquetas aprobadas. */
+import { useContext, useEffect, useRef, type CSSProperties } from 'react'
+import { es } from '../../../i18n/es'
+import { esArbol } from '../../../i18n/esArbol'
+import { usumTheme } from '../../console/themes/usum'
+import { BattleDescriptions } from '../side/BattleDetailCard'
+import { UsumText, usumTextWidth } from './UsumText'
+
+export const asset = usumTheme.asset
+export const box = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ position: 'absolute', left, top, width, height })
+export const TYPE_COLORS: Record<string, string> = {
+  Water: '#3a8fe6', Fairy: '#f070b8', Ice: '#48d0d8', Normal: '#a8a8a0', Fire: '#f0603a', Grass: '#5cc048', Dark: '#5a4a48',
+  Dragon: '#5a5ae0', Ground: '#c8a050', Fighting: '#c84838', Flying: '#88a0f0', Psychic: '#f05898', Bug: '#98b828', Rock: '#b8a058',
+  Ghost: '#6a58a8', Steel: '#98a8b8', Electric: '#f0c828', Poison: '#a050b0',
+}
+const TYPE_ASSETS: Record<string, string> = Object.fromEntries(Object.keys(TYPE_COLORS).map((type, i) => [type,
+  ['agua', 'hada', 'hielo', 'normal', 'fuego', 'planta', 'siniestro', 'dragon', 'tierra', 'lucha', 'volador', 'psiquico', 'bicho', 'roca', 'fantasma', 'acero', 'electrico', 'veneno'][i]]))
+
+export function Piece({ name, x, y, w, h, style }: { name: string; x: number; y: number; w: number; h: number; style?: CSSProperties }) {
+  return <img alt="" src={asset(`interfaz/${name}`)} style={{ ...box(x, y, w, h), ...style }} />
+}
+export function TypePiece({ type, x, y }: { type: string | null; x: number; y: number }) {
+  return type && TYPE_ASSETS[type] ? <img alt="" src={asset(`tipos/${TYPE_ASSETS[type]}`)} style={box(x, y, 50, 20)} /> : null
+}
+
+export function BackButton({ onBack }: { onBack: () => void }) {
+  const shape = `url(${asset('interfaz/atras-mascara')})`
+  return <button type="button" className="usum-control usum-back" aria-label={es.battle.back} onClick={onBack} style={box(-4, 206, 46, 34)}>
+    <span style={{ ...box(3, 3, 46, 32), background: '#0006', maskImage: shape, maskSize: '100% 100%' }} />
+    <span style={{ ...box(0, 0, 46, 32), background: `url(${asset('interfaz/atras')}) 0 0 / 100% 100%`, maskImage: shape, maskSize: '100% 100%' }} />
+    <Piece name="boton-b" x={29} y={1} w={16} h={16} />
+  </button>
+}
+
+/** Mapa de degradado para el cuerpo y marco estirado de Battle_PLT_LOW_002. No multipliques el cuerpo: apaga sus ondas (maqueta aprobada). */
+export function MoveFrame({ color, x = 0, y = 0 }: { color: string; x?: number; y?: number }) {
+  const ref = useRef(null as HTMLCanvasElement | null)
+  useEffect(() => {
+    let disposed = false
+    const body = new Image(), line = new Image()
+    function draw() {
+      if (disposed || !body.complete || !line.complete || !body.naturalWidth || !line.naturalWidth) return
+      const ctx = ref.current?.getContext('2d')
+      if (!ctx) return
+      ctx.clearRect(0, 0, 182, 48)
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.drawImage(body, 2, 0)
+      const pixels = ctx.getImageData(0, 0, 182, 48)
+      const rgb = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16))
+      const dark = rgb.map(c => c * .78), light = rgb.map(c => c * .7 + 255 * .3)
+      for (let p = 0; pixels.data.length > p; p += 4) {
+        const l = (pixels.data[p] + pixels.data[p + 1] + pixels.data[p + 2]) / 765
+        const from = .5 > l ? dark : rgb, to = .5 > l ? rgb : light
+        const f = .5 > l ? l * 2 : (l - .5) * 2
+        for (let k = 0; 3 > k; k++) pixels.data[p + k] = from[k] + (to[k] - from[k]) * f
+      }
+      ctx.putImageData(pixels, 0, 0)
+      // El marco usa su última columna para prolongar las líneas horizontales, sin estirar el pico.
+      const frame = document.createElement('canvas')
+      frame.width = 180; frame.height = 48
+      const f = frame.getContext('2d')!
+      f.drawImage(line, 0, 0)
+      f.drawImage(line, 31, 0, 1, 48, 32, 0, 148, 48)
+      const shape = document.createElement('canvas')
+      shape.width = 180; shape.height = 48
+      shape.getContext('2d')!.drawImage(frame, 0, 0)
+      const gradient = f.createLinearGradient(0, 0, 0, 48)
+      gradient.addColorStop(0, '#fff'); gradient.addColorStop(1, 'rgb(123,112,80)')
+      f.globalCompositeOperation = 'multiply'
+      f.fillStyle = gradient; f.fillRect(0, 0, 180, 48)
+      f.globalCompositeOperation = 'destination-in'
+      f.drawImage(shape, 0, 0)
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.drawImage(frame, 0, 0)
+    }
+    body.onload = line.onload = draw
+    body.src = asset('interfaz/movimiento-cuerpo'); line.src = asset('interfaz/movimiento-marco')
+    return () => { disposed = true }
+  }, [color])
+  return <canvas aria-hidden="true" ref={ref} width={182} height={48} style={{ ...box(x - 2, y, 182, 48), filter: 'drop-shadow(2px 3px 0 #0006)' }} />
+}
+
+export function ListButton({ x, y, w, label, onClick, disabled }: { x: number; y: number; w: number; label: string; onClick: () => void; disabled?: boolean }) {
+  return <button type="button" className="usum-control" style={box(x, y, w, 28)} disabled={disabled} onClick={onClick} aria-label={label}>
+    {[true, false].map(shadow => <span key={String(shadow)} style={{ ...box(shadow ? 3 : 0, shadow ? 3 : 0, w, 28), filter: shadow ? 'brightness(0)' : undefined, opacity: shadow ? .35 : 1 }}>
+      <Piece name="boton-blanco-izquierda" x={0} y={0} w={16} h={28} />
+      <span style={{ ...box(16, 0, w - 32, 28), overflow: 'hidden' }}><Piece name="boton-blanco-izquierda" x={-15} y={0} w={16} h={28} style={{ transformOrigin: '15px 0', transform: `scaleX(${w - 32})` }} /></span>
+      <Piece name="boton-blanco-derecha" x={w - 16} y={0} w={16} h={28} />
+    </span>)}
+    <UsumText text={label} x={w / 2} y={4} color="#303828" outline={null} align="center" maxWidth={w - 20} />
+  </button>
+}
+
+export function ListHp({ hp, max, percentOnly, x, y, numbers = 'below' }: { hp: number; max: number; percentOnly?: boolean; x: number; y: number; numbers?: 'below' | 'left' }) {
+  const percent = Math.max(0, Math.min(100, max ? 100 * hp / max : 0))
+  return <div style={box(x, y, 90, 27)} aria-label={percentOnly ? `${hp}%` : `${hp}/${max}`}>
+    <Piece name="ps-fondo" x={2} y={2} w={86} h={6} />
+    <span style={{ ...box(2, 2, Math.round(86 * percent / 100), 6), background: percent > 50 ? 'linear-gradient(90deg, #b8ff37, #00ff1f)' : percent > 20 ? '#f0c828' : '#f0603a' }} />
+    <Piece name="lista-ps-marco" x={0} y={0} w={8} h={10} />
+    <Piece name="lista-ps-marco" x={82} y={0} w={8} h={10} style={{ transform: 'scaleX(-1)' }} />
+    <span style={{ ...box(8, 0, 74, 10), borderBlock: '1px solid #fff', boxSizing: 'border-box' }} />
+    <UsumText text={percentOnly ? `${hp}%` : `${hp}／${max}`} x={numbers === 'left' ? -4 : 90} y={numbers === 'left' ? -1 : 10} font="numeros" align="right" />
+  </div>
+}
+
+export function InfoButton({ x, y, label, onClick }: { x: number; y: number; label: string; onClick: () => void }) {
+  return <button type="button" className="usum-control" aria-label={label} style={box(x, y, 24, 24)} onClick={onClick}><Piece name="info" x={0} y={0} w={24} h={24} /></button>
+}
+
+export function useUsumDescriptions() { return useContext(BattleDescriptions) }
+export function InfoPopup({ title, text, onClose }: { title: string; text: string; onClose: () => void }) {
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word
+    if (usumTextWidth(next) > 288 && line) { lines.push(line); line = word } else line = next
+  }
+  if (line) lines.push(line)
+  const closeRef = useRef(null as HTMLButtonElement | null)
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    return () => previous?.focus()
+  }, [])
+  const h = Math.min(230, 14 + 18 * (lines.length + 1))
+  return <div className="usum-popup-layer" onKeyDown={event => { if (event.key === 'Tab') event.preventDefault(); if (event.key === 'Escape') { event.stopPropagation(); onClose() } }}>
+    <button ref={closeRef} type="button" className="usum-control usum-popup" aria-label={`${title}. ${text}. ${esArbol.closeDescription}`} onClick={onClose} style={{ ...box(6, 4, 308, h), overflowY: 'auto' }}>
+      <span style={{ ...box(14, 0, 280, Math.max(h, 14 + 18 * (lines.length + 1))), background: `url(${asset('interfaz/ventana-relleno')})` }} />
+      {['none', 'scaleX(-1)', 'scaleY(-1)', 'scale(-1,-1)'].map((flip, i) => <Piece key={flip} name="ventana-esquina" x={i % 2 ? 294 : 0} y={i > 1 ? h - 14 : 0} w={14} h={14} style={{ transform: flip }} />)}
+      <span style={{ ...box(0, 14, 308, Math.max(h - 28, 1)), background: `url(${asset('interfaz/ventana-relleno')})` }} />
+      <UsumText text={title} x={10} y={5} color="#f0d870" maxWidth={288} />
+      {lines.map((value, i) => <UsumText key={i} text={value} x={10} y={23 + i * 18} maxWidth={288} />)}
+    </button>
+  </div>
+}
+
+
+export function HpGauge({ percent, x, y }: { percent: number; x: number; y: number }) {
+  const [light, dark] = percent <= 20 ? ['#ff7a60', '#e02a20'] : percent <= 50 ? ['#ffe050', '#f0a010'] : ['#a6f048', '#4cc020']
+  return <div style={{ ...box(x, y, 90, 10), background: '#101010', borderRadius: 3 }}>
+    <Piece name="ps-fondo" x={2} y={2} w={86} h={6} />
+    <div data-testid="usum-hp-fill" style={{ ...box(2, 2, Math.round(86 * percent / 100), 6), background: `linear-gradient(${light} 0 45%, ${dark} 45%)` }} />
+  </div>
+}
+

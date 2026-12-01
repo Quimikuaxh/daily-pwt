@@ -1302,7 +1302,8 @@ sin entrada en el índice. La caja de reposo o un fotograma no cubren el bucle.
 Consulta `spriteScale`, `anchor` y `framing` en `frames.json`,
 `<id>-<lado>.sprite.json` y `sprites.json`. Para recuperar las proporciones al
 pintar, divide el tamaño del lienzo por `spriteScale` y coloca su `anchor` sobre
-el punto de apoyo del combate. Reserva ese espacio para evitar recortes.
+el punto de apoyo del combate. Reserva ese espacio para evitar recortes. En el campo de combate aplica además los límites de
+[la colocación web](#colocación-del-campo-01122026).
 El render parcial conserva las entradas del índice de los ids no seleccionados.
 
 La inspección de alfa de **todos los PNG del lote anterior**, detenida por lado
@@ -2077,3 +2078,112 @@ Las regresiones añadidas cubren las profundidades medidas de Wailord en ambas
 vistas, conservación de cámaras pequeñas y escala mundial, geometría tardía
 detrás de la cámara inicial, margen y anclaje. Chromium y las suites quedan a
 cargo del coordinador en este encargo.
+## Publicación web q90 (DEC-117, Jose, 30/11/2026)
+
+Publica `public/sprites/arbol3d/` con `npm run gen:arbol-sprites3d`. Lee los PNG
+originales de `<id>-<lado>/frames.json` y los metadatos de `<id>-<lado>.sprite.json`;
+no uses el WebP sin pérdida como entrada de otra compresión. Conserva los modelos
+glTF, los PNG y los WebP sin pérdida en la caché ignorada: sirven para re-renderizar,
+cambiar escala o generar otra calidad sin repetir la extracción de ROM.
+
+Usa WebP con pérdida **quality=90, method=6, alpha_quality=100**, 30 Hz y bucle
+infinito. Reparte el redondeo de milisegundos por límites absolutos para no alargar
+el bucle. Reutiliza la limpieza de puntos aislados del empaquetador de renders.
+El manifiesto público identifica la ROM, los metadatos/PNG por SHA-256, el resultado
+por SHA-256, los parámetros y las versiones de Pillow/libwebp. El índice ligero de
+`src/generated/arbol/sprites3d.json` lleva solo tamaño, escala y anclaje de los
+sprites disponibles, y se carga con el modo Árbol.
+
+Descarta la publicación sin pérdida (444 MB, 15–30 MB por combate) y calidad 80
+(Jose requiere buena calidad). Las muestras aprobadas q90 reducen Camerupt Mega
+4,5 → 1,4 MB, Weezing 3,2 → 1,7 MB e Incineroar 0,84 → 0,50 MB sin diferencia
+visible en el contraste del coordinador.
+
+Conserva explícitamente el GIF X4a para **Vivillon, Pheromosa, Torkoal,
+Gourgeist Pequeño/Grande/Extragrande, Wormadam Arena/Basura, Castform Lluvia/Nieve/Sol,
+Minior núcleo y Minior Meteoro**. Las tres primeras exclusiones proceden de los
+defectos visuales revisados; las demás, del estado `dudoso`/`fallo` del manifiesto.
+No interpretes una captura existente como aprobación de un modelo dudoso.
+El manifiesto público registra esta lista y cualquier render ausente.
+
+El campo usa [la colocación compartida con la maqueta](#colocación-del-campo-01122026).
+Proyecta el origen del modelo con la cámara de `.sprite.json` para fijar el apoyo
+sin perseguir los pies de cada fotograma. Reserva el lienzo entero para no cortar alas ni efectos. Usa el WebP
+animado del rival en el campo y conserva los retratos VS y el entrenador propio
+aprobados. Ante error de descarga, vuelve al GIF y a sus límites X4a.
+Hoy y Resultado conservan sus GIF más ligeros. La precarga diferida abarca solo las
+vistas utilizadas de los doce Pokémon del reto y su rival; las transformaciones
+se cargan al mostrarlas, sin descargar el resto del pool.
+
+Para regenerar desde una caché externa sin modificarla:
+
+```sh
+npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d
+npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d --comprobar
+```
+
+El manifiesto de modelos se busca en `../models/manifest.json` respecto al origen;
+usa `--modelos /ruta/manifest.json` si está en otra ubicación. Instala Pillow con
+soporte WebP animado y numpy; no se necesita Chromium para publicar.
+`--comprobar` coteja entradas, parámetros, versiones, huellas e índice sin volver
+a comprimir; un archivo público ajeno al lote provoca error para evitar publicar
+renders rechazados de una generación anterior.
+
+La recodificación reutiliza resultados con huellas válidas y conserva puntos de
+reanudación en `scripts/.cache/arbol/published-sprites3d/`, también ignorados. Usa
+`--procesos 1..8` para ajustar el trabajo local (4 por defecto); publica desde un
+solo proceso del generador a la vez. El plan temporal se guarda en la caché del
+worktree, separado del origen externo, y se retira al terminar.
+
+### Colocación del campo (01/12/2026)
+
+Usa `src/ui/common/arbolSpritePlacement.ts` tanto en `UsumTopScreen` como en la
+maqueta de combate. Conserva los encuadres de `combate.png`: lienzo de 162 px para
+Garchomp y Cintia, y de 274 px para Incineroar. Compensa `spriteScale` y ancla por
+el origen del modelo como referencia de encuadre, sin usar las alturas de la
+Pokédex. La cámara común del render offline no reproduce por sí sola el encuadre
+de combate de USUM: los modelos pequeños necesitan acercamiento. Conserva los
+tres encuadres aprobados y exige una dimensión dominante mínima de 104 px al
+rival y 160 px al jugador, sin deformar las siluetas ni igualar sus alturas.
+Estos mínimos son una aproximación de presentación pendiente de contraste en
+navegador; no proceden de una tabla de cámaras extraída de USUM. Rotom,
+Ribombee, Lurantis y Manectric tienen pruebas con metadatos publicados; Joltik y
+Cutiefly no están publicados en el pool y los extremos diminutos se cubren con
+metadatos sintéticos, sin atribuirles renders reales.
+
+Publica `bounds` (unión alfa de todos los fotogramas del WebP) en el manifiesto y
+su índice. Tras aplicar el mínimo de combate, reduce la escala si la silueta
+desborda la zona de su bando;
+no recuperes el tamaño físico sin límite: Wailord ocupa varias pantallas al
+deshacer su encuadre offline. Mantén el rival bajo el HUD superior (y ≥ 32) y al
+menos el 60 % del cuerpo propio sobre el HUD inferior (y=198), permitiendo el
+recorte natural por la izquierda y abajo. Ajusta el conjunto una sola vez por
+bucle; no recortes ni persigas cada pose. Estos límites se aplican exclusivamente
+a los WebP del campo; conserva el ajuste X4a para los GIF y el sustituto.
+
+
+### Consumo web del encuadre v2 (01/12/2026)
+
+Publica el lote completo con `npm run gen:arbol-sprites3d -- --origen <sprites3d-v2>`
+cuando termine el render con brillo 1,18 aprobado por Jose. No mezcles imágenes de
+un lote con metadatos de otro. El publicador conserva `spriteScale`, el anclaje en
+píxeles y `framing` en el manifiesto y en `src/generated/arbol/sprites3d.json`.
+El índice v1 y sus WebP siguen siendo válidos hasta publicar el lote completo.
+
+Para v1 sin anclaje explícito, calcula el origen con la cámara común. Para v2,
+conserva `anchor: {x,y}` tal cual, aunque quede fuera del lienzo: reconstruirlo
+solo con `camera.target` ignora `framing.center` y desplaza los modelos flotantes.
+El consumidor acepta también el par `[x,y]` de los índices v1. Divide la escala
+CSS por `spriteScale` sin limitarlo a 1 y conserva los mínimos y límites de la
+colocación del campo. Así, ampliar y desplazar el render aumenta el detalle sin
+cambiar el tamaño visible ni su posición. La sombra usa el mismo anclaje.
+
+Mantén separados `framing.bounds` (coordenadas proyectadas del render) y `bounds`
+del índice (unión alfa en píxeles de todo el WebP). La colocación usa estos últimos.
+Las muestras de prueba v1/v2 en `src/test-utils/fixtures/arbol-sprites3d.json`
+proceden del índice publicado y de los renders `sprites3d-encuadre` de Rotom,
+Garchomp, Manectric, Wailord y Lulú; cubren ampliación, reducción, siluetas extremas
+y anclaje flotante. Las pruebas sintéticas verifican la invariancia exacta de
+posición y tamaño para los cuatro puestos, sin depender de Chromium. Las cajas
+CSS de los tres encuadres aprobados se prueban contra referencias v1 fijas: al
+publicar v2 cambia el tamaño del lienzo CSS, aunque su silueta conserve la escala.

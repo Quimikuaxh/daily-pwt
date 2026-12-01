@@ -4,6 +4,8 @@
  * de `npm run gen:usum-ui` y `npm run gen:arbol-field` (no versionada): hay que generarlas antes de abrir la maqueta. Textos de ejemplo.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import sprites3d from '../generated/arbol/sprites3d.json'
+import { arbolSpritePlacement } from '../ui/common/arbolSpritePlacement'
 
 // Tablas de glifos de la caché (`gen:usum-font`, no versionada). Con `import.meta.glob` y no con `import`: en un clon limpio (CI) la caché no
 // existe y un import estático rompería `tsc`; aquí solo queda vacío y la maqueta no se puede abrir, que es lo esperado sin la ROM.
@@ -194,11 +196,10 @@ function TopScreen() {
   return (
     <Screen width={400} height={240}>
       <Img src={`${FIELD}/t1.png`} x={0} y={0} w={400} h={240} />
-      {/* Sprites 3D de la ROM (rama feature/arbol-modelos): lienzo de 384 px = 300 unidades del juego, misma escala para todas las
-          especies; aquí se reduce a ojo con capturas reales (rival y entrenadora ~0,4, Pokémon del jugador ~0,7) y se apoya por los pies. */}
-      <Img src={`${SPRITES_3D}/cintia-front.webp`} x={285} y={32} w={162} h={162} style={NIGHT_LIGHT} />
-      <Img src={`${SPRITES_3D}/garchomp-front.webp`} x={219} y={24} w={162} h={162} style={NIGHT_LIGHT} />
-      <Img src={`${SPRITES_3D}/incineroar-back.webp`} x={-50} y={34} w={274} h={274} style={NIGHT_LIGHT} />
+      {/* Misma escala física, anclaje y límites que el campo real; conservar el encuadre aprobado. */}
+      <Img src={`${SPRITES_3D}/cintia-front.webp`} x={0} y={0} style={{ ...arbolSpritePlacement(sprites3d['cintia-front'], 'trainer'), ...NIGHT_LIGHT }} />
+      <Img src={`${SPRITES_3D}/garchomp-front.webp`} x={0} y={0} style={{ ...arbolSpritePlacement(sprites3d['garchomp-front'], 'front'), ...NIGHT_LIGHT }} />
+      <Img src={`${SPRITES_3D}/incineroar-back.webp`} x={0} y={0} style={{ ...arbolSpritePlacement(sprites3d['incineroar-back'], 'back'), ...NIGHT_LIGHT }} />
       {/* Rival, arriba a la derecha (medidas de una captura del juego; piezas de Battle_MIN_UPP_000 y Battle_PLT_UPP_097: nombre en
           kujira_battle, sexo y nivel en num_font, «Lv.» en amarillo #e3c549) */}
       <Img src={`${UI}/a-0-6-8-0/Battle_HPBG_00.png`} x={272} y={9} w={128} h={20} />

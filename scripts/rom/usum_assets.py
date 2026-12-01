@@ -23,7 +23,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CACHE = os.path.join(ROOT, 'scripts', '.cache', 'arbol')
+CACHE = os.environ.get('USUM_ASSET_CACHE', os.path.join(ROOT, 'scripts', '.cache', 'arbol'))
 UI = os.path.join(CACHE, 'usum-ui')
 OUT = os.path.join(ROOT, 'public', 'ui', 'usum')
 AGENT = 'daily-pwt-assets/1.0'
@@ -45,6 +45,7 @@ PIECES = {
     'interfaz/movimiento-cuerpo.png': 'a-0-6-7-8/Battle_Button_BG_01a.png',
     'interfaz/movimiento-marco.png': 'a-0-6-7-8/Battle_Button_BG_01b.png',
     'interfaz/info.png': 'a-0-6-7-8/Common_Button_Info_00.png',
+    'interfaz/megaevolucion.png': 'a-0-6-7-8/Battle_Megashinka_g.png',
     'interfaz/poder-z.png': 'a-0-6-7-8/Grpfont_Battle_Zenryoku.png',
     'interfaz/ps-rival.png': 'a-0-6-8-0/Battle_HPBG_00.png',
     'interfaz/ps-jugador.png': 'a-0-6-8-0/Battle_HPBG_01.png',
@@ -87,6 +88,8 @@ def vs_art(trainer):
     """Ruta en la caché de la ilustración VS de un rival; la baja de WikiDex si falta."""
     path = os.path.join(CACHE, 'vs', f'{trainer}.png')
     if not os.path.exists(path):
+        if os.environ.get('USUM_ASSET_CACHE'):
+            sys.exit(f'Falta la ilustración VS en la caché externa (solo lectura): {path}')
         title = 'Archivo:' + VS[trainer] + '.png'
         query = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'url', 'titles': title})
         request = urllib.request.Request(f'https://www.wikidex.net/api.php?{query}', headers={'User-Agent': AGENT})

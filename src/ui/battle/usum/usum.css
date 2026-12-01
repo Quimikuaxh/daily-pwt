@@ -1,0 +1,138 @@
+/* Solo Gen 7: las dimensiones y fuentes del PWT quedan fuera de estas reglas. */
+.bt-root[data-theme="usum"] .bt-underlay { display: flex; flex-direction: column; gap: 4px; width: 400px; }
+.bt-root[data-theme="usum"] .bt-underlay > .bt-touch { margin-left: 40px; transform: scale(1.25); transform-origin: 0 0; }
+.bt-root[data-theme="usum"] .bt-mode { z-index: 8; left: 3px; right: auto; }
+.usum-top { flex: none; position: relative; width: 400px; height: 240px; overflow: hidden; background: #000; }
+.bt-ds .usum-top img { image-rendering: auto; }
+.usum-field { position: absolute; inset: 0; width: 400px; height: 240px; }
+.usum-trainer { position: absolute; left: 342px; top: 76px; width: 50px; height: 92px; object-fit: contain; object-position: center bottom; filter: brightness(.72) saturate(.9); }
+.usum-mon { position: absolute; filter: brightness(.72) saturate(.9); }
+.usum-mon[data-fainted="true"] { visibility: hidden; }
+.usum-mon-shadow { position: absolute; bottom: -3px; left: 10%; width: 80%; height: 10px; background: #0006; border-radius: 50%; }
+.usum-top .bt-fx { width: 400px; height: 240px; }
+.usum-message { position: absolute; left: 0; bottom: 0; width: 400px; height: 46px; z-index: 6; cursor: pointer; }
+.usum-intro { position: absolute; inset: 0; z-index: 5; background: #000; }
+.usum-intro[data-phase="vs"] { background: repeating-linear-gradient(-14deg, transparent 0 9px, #ffffff80 9px 11px, transparent 11px 23px), linear-gradient(-14deg, #f06a10, #ffd04a 35%, #fff 52%, #f07a14); }
+/* La retirada y la entrada consumen la misma fase del motor; solo el Pokémon de ese bando cambia de opacidad. */
+.usum-top[data-switch="player"] .bt-mon-player,
+.usum-top[data-switch="rival"] .bt-mon-rival { opacity: 0; }
+.usum-top[data-switch="player-send"] .bt-mon-player,
+.usum-top[data-switch="rival-send"] .bt-mon-rival { animation: usum-send calc(400ms / var(--speed, 1)) ease-out both; }
+.usum-top[data-intro="loading"] .usum-mon,
+.usum-top[data-intro="vs"] .usum-mon,
+.usum-top[data-intro="iris"] .usum-mon,
+.usum-top[data-intro="enter"] .usum-mon,
+.usum-top[data-intro="challenge"] .usum-mon,
+.usum-top[data-intro="rivalSend"] .bt-mon-player { opacity: 0; }
+@keyframes usum-send { from { opacity: 0; } to { opacity: 1; } }
+.bt-root[data-reduced-motion="true"] .usum-mon { animation: none; }
+@media (prefers-reduced-motion: reduce) { .usum-mon { animation: none; } }
+.usum-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+/* Pantallas reales: no escalar la interfaz del PWT para simular una 3DS. */
+.usum-touch { flex: none; position: relative; width: 320px; height: 240px; margin-inline: auto; overflow: hidden; background: #0a3134; }
+.usum-party { position: absolute; z-index: 10; top: 244px; left: 40px; margin: 0; }
+.usum-control { position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: left; }
+.usum-control:focus-visible { outline: 2px solid #fff; outline-offset: -3px; z-index: 4; }
+.usum-control:disabled { opacity: .45; cursor: default; }
+.usum-touch img { image-rendering: auto; pointer-events: none; }
+.usum-touch .bt-move { border: 0; padding: 0; margin: 0; background: transparent; border-radius: 0; transform: none; box-shadow: none; color: #fff; }
+.usum-touch .bt-move::before, .usum-touch .bt-move::after { display: none; }
+.usum-gimmicks { position: absolute; inset: 0 auto auto 0; width: 134px; height: 204px; z-index: 1; }
+.usum-gimmicks button[aria-pressed="true"] { filter: drop-shadow(0 0 4px #ffe660); }
+.usum-mega { left: 0; top: 11px; width: 130px; height: 190px; }
+.usum-z { left: 0; top: 11px; width: 130px; height: 190px; }
+.usum-gimmicks:has(.usum-mega):has(.usum-z) .usum-mega { top: 0; height: 100px; }
+.usum-gimmicks:has(.usum-mega):has(.usum-z) .usum-mega img { height: 100px !important; object-fit: contain; }
+.usum-gimmicks:has(.usum-mega):has(.usum-z) .usum-z { top: 104px; height: 100px; }
+.usum-gimmicks:has(.usum-mega):has(.usum-z) .usum-z img { height: 100px !important; object-fit: contain; }
+.usum-popup-layer { position: absolute; inset: 0; z-index: 20; background: #0004; }
+.usum-popup { color: white; }
+.usum-back { z-index: 5; }
+.usum-status { position: absolute; inset: 0; overflow: hidden; }
+/* Las animaciones siguen el guion del motor; avanzar cambia de fase y desmonta inmediatamente el efecto. */
+.usum-vs-rays { background: repeating-linear-gradient(-14deg, transparent 0 9px, #ffffff80 9px 11px, transparent 11px 23px), linear-gradient(-14deg, #f06a10, #ffd04a 35%, #fff 52%, #f07a14); animation: usum-rays calc(900ms / var(--intro-speed, 1)) linear infinite; }
+.usum-vs-art { position: absolute; inset: 0; filter: drop-shadow(2px 0 #3fb6ff) drop-shadow(-2px 0 #3fb6ff) drop-shadow(0 2px #3fb6ff) drop-shadow(0 -2px #3fb6ff); }
+.usum-vs-silhouette { position: absolute; inset: 0; filter: brightness(0) invert(1); animation: usum-silhouette calc(3100ms / var(--intro-speed, 1)) linear both; background: #000; }
+.usum-intro[data-phase="enter"] { background: transparent; }
+.usum-poke-iris { position: absolute; inset: 0; }
+.usum-poke-iris defs circle, .usum-poke-iris > g { transform-origin: 200px 120px; animation: usum-iris-close calc(1050ms / var(--intro-speed, 1)) ease-in both; }
+.usum-poke-iris[data-opening] defs circle, .usum-poke-iris[data-opening] > g { animation: usum-iris-open calc(900ms / var(--intro-speed, 1)) ease-out both; }
+.usum-intro[data-phase="enter"] ~ .usum-message { z-index: 6; }
+@keyframes usum-rays { to { background-position: -400px 0, 0 0; } }
+@keyframes usum-silhouette { 0% { opacity: 0; transform: scale(1.08); } 8%, 20% { opacity: 1; } 23%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(0) rotate(20deg); } }
+@keyframes usum-iris-open { from { transform: scale(.04) rotate(25deg); } to { transform: scale(5) rotate(0); } }
+.usum-intro[data-reduced-motion] *, .bt-root[data-reduced-motion="true"] .usum-intro * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .usum-intro * { animation: none; } }
+.usum-side { width: var(--side-width, 380px); flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; box-sizing: border-box; border: 3px solid #e9c46a; border-radius: 14px; background: #182b1e; color: #f0f8e8; font-family: system-ui, sans-serif; font-size: 14px; }
+.usum-side[data-side="player"] { border-color: #6fd3a0; }
+.usum-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.usum-side-head > span { flex: none; display: flex; align-items: center; gap: 3px; }
+.usum-side-card { background: #0f1a14; padding: 10px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+.usum-side-id { display: flex; align-items: center; gap: 10px; }
+.usum-side p, .usum-side dl, .usum-side dd { margin: 0; }
+.usum-side-types { display: flex; gap: 4px; }
+.usum-side-types > span, .usum-side-type { display: inline-block; position: relative; width: 50px; height: 20px; flex: none; }
+.usum-side-hp { display: block; height: 6px; background: #0b130e; border-radius: 3px; overflow: hidden; }
+.usum-side-hp > span { display: block; height: 100%; background: #3ee06a; }
+.usum-side-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; text-align: center; }
+.usum-side-stats > div { background: #182b1e; border-radius: 4px; padding: 3px 0; }
+.usum-side-stats dt, .usum-side small { color: #a7c7ad; }
+.usum-stage-slot { min-height: 16px; }
+.usum-side-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+.usum-side-facts dt { color: #d7ed9b; }
+.usum-side button { color: inherit; cursor: pointer; font: inherit; }
+.usum-side button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.usum-side-facts button { border: 0; background: none; padding: 0; text-decoration: underline dotted; }
+.usum-side-moves { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.usum-side-moves button { display: flex; align-items: center; gap: 6px; background: #182b1e; border: 0; border-radius: 4px; width: 100%; padding: 3px 6px; text-align: left; }
+.usum-side-moves button > span:not(.usum-side-type) { flex: 1; }
+.usum-side-moves .category-icon { width: 20px; height: 10px; }
+.usum-side-bench { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.usum-side-bench button { position: relative; height: 40px; background: #0f1a14; border: 0; border-radius: 6px; }
+.usum-side-bench .usum-side-hp { position: absolute; inset: auto 10% 3px; height: 3px; }
+/* El icono (celda de 40×30 del atlas) va centrado en su hueco, que crece con el panel: con left fijo quedaba pegado a la izquierda. */
+.usum-side-bench button > span[aria-hidden] { left: calc(50% - 20px) !important; top: 2px !important; }
+.usum-side .bt-side-info { border-radius: 8px; background: #0f1a14; clip-path: none; }
+
+.usum-top:is([data-intro="loading"], [data-intro="vs"], [data-intro="iris"], [data-intro="enter"], [data-intro="challenge"]) .usum-hud { visibility: hidden; }
+.usum-top[data-intro="rivalSend"] .usum-hud[data-testid="player-hp"] { visibility: hidden; }
+.usum-top:is([data-intro="enter"], [data-intro="challenge"]) .usum-trainer { left: 95px; top: 10px; width: 210px; height: 210px; }
+.usum-top[data-intro="rivalSend"] .bt-mon-rival { animation: usum-reveal-rival calc(1300ms / var(--speed, 1)) both; }
+.usum-top[data-intro="playerSend"] .bt-mon-player { animation: usum-reveal-player calc(1500ms / var(--speed, 1)) both; }
+.usum-send-ball { position: absolute; width: 24px; height: 24px; z-index: 4; }
+.usum-send-ball[data-side="rival"] { left: 285px; top: 150px; animation: usum-ball-rival calc(1300ms / var(--speed, 1)) linear both; }
+.usum-send-ball[data-side="player"] { left: 73px; top: 194px; animation: usum-ball-player calc(1500ms / var(--speed, 1)) linear both; }
+@keyframes usum-reveal-rival { 0%, 40% { opacity: 0; } 55%, 100% { opacity: 1; } }
+@keyframes usum-reveal-player { 0%, 71% { opacity: 0; } 85%, 100% { opacity: 1; } }
+@keyframes usum-ball-rival { 0%, 7% { opacity: 0; transform: translate(60px,-72px); } 8% { opacity: 1; } 39% { opacity: 1; transform: translate(0,0) rotate(180deg); } 40%, 100% { opacity: 0; } }
+@keyframes usum-ball-player { 0%, 43% { opacity: 0; transform: translate(-84px,-24px); } 44% { opacity: 1; } 71% { opacity: 1; transform: translate(0,0) rotate(180deg); } 72%, 100% { opacity: 0; } }
+.bt-root[data-reduced-motion="true"] .usum-send-ball { display: none; }
+@media (prefers-reduced-motion: reduce) { .usum-send-ball { display: none; } }
+/* Estas reglas van después de las fases para que «Animaciones: nunca» también suprima la aparición y los lanzamientos. */
+.bt-root[data-reduced-motion="true"] .usum-mon { animation: none; }
+.usum-intro[data-reduced-motion] .usum-poke-iris { display: none; }
+@media (prefers-reduced-motion: reduce) { .usum-mon { animation: none; } .usum-poke-iris { display: none; } }
+.usum-vs-silhouette { filter: none; }
+.usum-vs-silhouette img { filter: brightness(0) invert(1); }
+.usum-top[data-intro="vs"] .usum-message { animation: usum-intro-message calc(3100ms / var(--speed, 1)) both; }
+.usum-transition-ball { position: absolute; left: 188px; top: 108px; z-index: 1; animation: usum-transition-ball calc(1050ms / var(--intro-speed, 1)) linear both; }
+@keyframes usum-intro-message { 0%, 23% { opacity: 0; } 24%, 100% { opacity: 1; } }
+@keyframes usum-transition-ball { 0%, 67% { opacity: 0; } 68%, 90% { opacity: 1; transform: rotate(-25deg); } 100% { opacity: 0; transform: rotate(25deg); } }
+.bt-root[data-reduced-motion="true"] .usum-top[data-intro="vs"] .usum-message { animation: none; }
+@media (prefers-reduced-motion: reduce) { .usum-top[data-intro="vs"] .usum-message { animation: none; } }
+.usum-side-hint { color: #a7c7ad; font-size: 12px; line-height: 1.6; }
+.usum-side-hp-row { display: flex; align-items: center; gap: 12px; }
+.usum-side-hp-row > .usum-side-hp { flex: 1; border: 1px solid #d5dacd; }
+.usum-side-hp-row > span { flex: none; }
+
+/* En vertical la táctil ocupa el mismo ancho disponible que el campo, sin deformar su proporción 4:3.
+   Reservar 300 px en el lienzo evita que la transformación pise los contadores. */
+.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-touch { margin-inline: 0; transform: scale(1.25); transform-origin: 0 0; }
+.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-party { left: 0; }
+/* La tinta de números excede los 11 px que quedaban bajo y=229; el HUD conserva margen dentro del campo. */
+.usum-hud[data-testid="player-hp"] > div { transform: translateY(-5px); }
+.usum-hud[data-testid="rival-hp"] > div { transform: translateY(5px); }
+
+/* La barra compacta a 1280 px conserva «Velocidad: x4» en una línea. */
+.bt-root[data-theme="usum"] .bt-layout[data-layout="panels"] .bt-chrome-btn { white-space: nowrap; }

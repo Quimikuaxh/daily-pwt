@@ -503,3 +503,35 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - UT-259 `src/ui/arbol/ArbolScreen.test.tsx`: reto real, detalle rival, bloqueo de práctica antes del oficial, elección del inicial, inicio Gen 7, Resultado, reanudación con la misma semilla, decisión Z completa, exclusión mutua mega/Z, práctica sin modificar el historial y caducidad del oficial anterior. Verificar aislamiento de `daily-pwt:v1:arbol` frente a la clave PWT.
 - E2E-93 `e2e/arbol.spec.ts` (`@smoke`): con ganchos, entrar por URL, desplegar rival y seleccionar inicial; práctica bloqueada hasta terminar el oficial. Con `betaAccess=denied`, el enlace presenta Hoy del PWT y Modos no ofrece la entrada beta.
 - VIS-22: comparar Hoy con rival plegado/desplegado y Resultado de victoria/derrota con `docs/maquetas/arbol/`, a 360 px y escritorio; comprobar además los selectores provisionales mega/Z en Luchar. La revisión USUM del combate completo corresponde a K4. Capturas y mediciones pendientes del coordinador por `listen EPERM` en el sandbox de K5a.
+
+### Sprites 3D del Árbol (DEC-117)
+
+- Selecciona la forma y el lado publicados en Gen 7; conserva X4a para ausencias,
+  estados dudosos/fallidos y defectos visuales excluidos, y conserva el sustituto.
+- Compensa `spriteScale` y coloca el origen de cámara en el apoyo del campo sin
+  usar alturas de la Pokédex ni modificar el HUD. Aplica el mínimo de encuadre
+  de combate documentado en ARBOL-MODELOS; Rotom no puede quedar como un icono.
+- Conserva los tres encuadres de `combate.png` con la función compartida de la
+  maqueta; verifica compensación de encuadre y proporciones Garchomp/Cintia y
+  Lurantis/Lulú. Prueba los límites de todas las siluetas publicadas y los extremos
+  Wailord, Steelix y Ribombee, además de Rotom y Manectric: ningún rival invade el HUD
+  superior y al menos el 60 % del cuerpo propio queda sobre el HUD inferior.
+  Joltik y Cutiefly no tienen WebP publicado en este pool; cubre dimensiones
+  diminutas con metadatos sintéticos sin confundirlas con renders reales.
+- Si falla el WebP, muestra el GIF y recupera su ajuste de límites X4a.
+- Comprueba que están publicados los 14 entrenadores y que la precarga solo enumera
+  seis vistas propias, seis rivales y el entrenador del reto.
+- Comprueba correspondencia índice/manifiesto/assets y perfil q90 con SHA-256.
+  Ejecuta `gen:arbol-sprites3d -- --comprobar` con la caché para cotejar las huellas.
+- Captura escritorio (incluido 1280 px y «Velocidad: x4»), móvil e intro con los
+  recursos de la maqueta aprobada; revisión visual a cargo del coordinador.
+
+### Texto ROM USUM
+
+- `UsumText.test.tsx`: contorno cardinal desde la máscara original, sombra del
+  HUD, tinta al final, celdas completas sin recorte y render sin suavizado.
+  Comprueba el búfer a resolución física con escala fraccionaria y DPR 2,
+  compresión de nombres largos y alineación derecha sin `transform` local.
+- Contrasta en navegador textos de cambio/Datos, movimientos, HUD y títulos
+  laterales en móvil/escritorio y DPR 1/2. Esta comprobación y las revisiones
+  visuales corresponden al coordinador; los mocks de canvas no las sustituyen.

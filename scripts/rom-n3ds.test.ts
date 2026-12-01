@@ -43,6 +43,18 @@ describe('lector de ROM de 3DS', () => {
     const runes = gltf.materials.find((m: { name: string }) => m.name === 'btl_G_b_t1_grd03').extras.secondTexture
     // Desde 40c6113 el glTF lleva también el filtrado de la ROM (las runas, NEAREST = 9728).
     expect(gltf.samplers[gltf.textures[runes].sampler]).toEqual({ magFilter: 9728, minFilter: 9728, wrapS: 33648, wrapT: 33648 })
+    // DEC-113: N/F son capas geométricas separadas; no variantes nocturnas.
+    for (const [variant, nearEntry, farEntry] of [['t1', 127, 149], ['t2', 128, 150], ['tw', 123, 137]]) {
+      const near = JSON.parse(readFileSync(join(out, `${variant}-near.gltf`), 'utf8'))
+      const far = JSON.parse(readFileSync(join(out, `${variant}-far.gltf`), 'utf8'))
+      expect(near.asset.extras).toMatchObject({ entry: nearEntry, layer: 'near' })
+      expect(far.asset.extras).toMatchObject({ entry: farEntry, layer: 'far' })
+      expect(far.meshes.map((m: { name: string }) => m.name)).toContain('btl_F_f0uw_kumo01_OptMesh')
+      expect(far.materials.find((m: { name: string }) => m.name === 'btl_A_sea_iro01').extras.textureUnits).toHaveLength(3)
+    }
+    const inventory = JSON.parse(readFileSync(join(out, 'rom-inventory.json'), 'utf8'))
+    expect(inventory).toHaveLength(168)
+    expect(readFileSync(join(out, 'environment-outside-0.bin')).subarray(0, 6).toString()).toBe('GFBENV')
   }, 120_000)
 })
 
@@ -54,6 +66,9 @@ describe('render del fondo del Árbol', () => {
     expect(query.get('model')).toBe('t1.gltf')
     expect(query.get('cz')).toBe(String(settings.variants.t1.camera[2]))
     expect(query.get('tint')).toBe(settings.variants.t1.tint)
+    expect(query.get('near')).toBe('t1-near.gltf')
+    expect(query.get('far')).toBe('t1-far.gltf')
+    expect(query.get('skyTop')).toBe(settings.variants.t1.skyTop)
     expect(() => renderQuery('t9', settings)).toThrow(/sin ajustes/)
   })
 })

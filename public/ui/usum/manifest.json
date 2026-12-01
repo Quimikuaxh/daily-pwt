@@ -25,7 +25,7 @@
  },
  "interfaz/menu-botones.png": {
   "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_diario.png",
-  "sha256": "cb5a836ba85b858894a6b770bba55b3b8262114663ae7cc8b9ae07525ff1768d"
+  "sha256": "5564797b06442e13e757861aa4fcf00ec8292314dc718198f2b1b826bf2acfc3"
  },
  "interfaz/menu-botones-mascara.png": {
   "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_alpha.png",
@@ -58,6 +58,10 @@
  "interfaz/info.png": {
   "source": "ROM USUM, a-0-6-7-8/Common_Button_Info_00.png",
   "sha256": "7324d030dd709d9de397a2e6752952a59d3e8cb4080480e69a3b96c60099a516"
+ },
+ "interfaz/megaevolucion.png": {
+  "source": "ROM USUM, a-0-6-7-8/Battle_Megashinka_g.png",
+  "sha256": "1755f7852ee768a9d78c5c88e835e8f4867731ddda2f4a9fb2de914030a2c132"
  },
  "interfaz/poder-z.png": {
   "source": "ROM USUM, a-0-6-7-8/Grpfont_Battle_Zenryoku.png",
@@ -265,15 +269,15 @@
  },
  "escenario/t1.png": {
   "source": "ROM USUM, a/0/8/1 (render)",
-  "sha256": "79dc74d0824a75015c1f554ffcb46302d7e20261e291933dab314ee180d4c64a"
+  "sha256": "57531a16e62fa9d62b4a5461948cfe3beb6324539ea11613ddd4378ca0f0048e"
  },
  "escenario/t2.png": {
   "source": "ROM USUM, a/0/8/1 (render)",
-  "sha256": "3ac71d7b46b96e2ce77ac3e6aba8c47e236144b4e285bf16e714228ae37bf4ca"
+  "sha256": "260bdf16e498dc49433bc46b5a91b3bf8cf6f2f58c8f69ddc80bac9cd71a961a"
  },
  "escenario/tw.png": {
   "source": "ROM USUM, a/0/8/1 (render)",
-  "sha256": "04c34933e3225d8692f1dc9f0214910ce83a467f093cb92ea3facf8c61fad593"
+  "sha256": "37a16c23e14f60ba6f52a959658f4e5887d7574de6e062213dbbed819a6a81d7"
  },
  "vs/rojo.png": {
   "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Rojo_SL.png",

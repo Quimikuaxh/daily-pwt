@@ -16,6 +16,11 @@ import { LocalStorageStore } from '../../storage/localStorageStore'
 import type { BattleMode, GameStore } from '../../storage/gameStore'
 import type { Settings } from '../../storage/settings'
 import { BattleScreen } from '../battle/BattleScreen'
+import { UsumTouchScreen } from '../battle/usum/UsumTouchScreen'
+import { UsumPartyScreen } from '../battle/usum/UsumPartyScreen'
+import { UsumSidePanel } from '../battle/usum/UsumSidePanel'
+import { usePreloadChallengeSprites } from '../battle/preloadAssets'
+import { UsumTopScreen } from '../battle/usum/UsumTopScreen'
 import { arbolBattleChallenge, arbolPresentationData, ARBOL_STORAGE_KEY } from './arbolModel'
 import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
 import { ArbolResult } from './ArbolResult'
@@ -45,6 +50,8 @@ export default function ArbolScreen({ createClient, playerName, settings, ai = '
   const data = useMemo(() => arbolPresentationData(source), [source])
   const date = useChallengeDay(dateOverride)
   const challenge = useMemo(() => getArbolChallenge(date, source), [date, source])
+  const presentationChallenge = useMemo(() => arbolBattleChallenge(challenge), [challenge])
+  usePreloadChallengeSprites(presentationChallenge, data)
   const [store] = useState(() => injectedStore ?? new LocalStorageStore(browserStorage(), undefined, ARBOL_STORAGE_KEY))
   const [lead, setLead] = useState(null as number | null)
   const [openRival, setOpenRival] = useState(false)
@@ -105,7 +112,7 @@ export default function ArbolScreen({ createClient, playerName, settings, ai = '
     const official = session.mode === 'official'
     const battleDate = session.challenge.date
     // A medianoche se cierra el oficial anterior antes de mostrar el nuevo día, como en el PWT.
-    if (!official || battleDate === date) return <BattleDescriptions.Provider value={descriptions}><BattleScreen key={session.seed} client={session.client} data={data}
+    if (!official || battleDate === date) return <BattleDescriptions.Provider value={descriptions}><BattleScreen topScreen={UsumTopScreen} usumScreens={{ touch: UsumTouchScreen, party: UsumPartyScreen, side: UsumSidePanel }} key={session.seed} client={session.client} data={data}
       challenge={arbolBattleChallenge(session.challenge)} spriteBoxes={spriteBoxes} generation={7} musicOverride={session.challenge.trainer.music ?? undefined}
       trainerName={playerName} playerLead={session.lead} battleSeed={session.seed} ai={session.ai} mode={session.mode} replay={session.replay}
       initialSpeed={settings.speed} animations={settings.animations} sound={settings}
