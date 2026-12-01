@@ -209,6 +209,13 @@ export function tevMaterialInputs(material, family = []) {
     // CellGRE's fixed white vertex RGB is an input to Poke, not the
     // fragment rim signal. Passing blue=1 saturates alpha before blending.
     cellRim: gf.vertexShader === 'Poke' && shader === 'PDC_pm_uniran_CellGRE',
+    // Idle shadow control belongs to this vertex/combiner family, independent
+    // of palette, edge type or coverage (four models approved on 2026-12-01).
+    vertexShadowOverride: gf.vertexShader === 'PokeNormal' && shader === 'PDC_pm_pururill_BodyALW' &&
+      gf.tev?.stages?.[1]?.updateColorBuffer === true &&
+      gf.tev?.stages?.[3]?.colorOperation === 4 &&
+      gf.tev.stages[3].colorSources?.join(',') === '13,15,0' &&
+      gf.tev.stages[3].colorOperands?.join(',') === '0,0,12',
     // Vertex alpha in these PokeNormal multiply-add stages is a scene highlight
     // input, not coverage. The idle fallback has no active scene highlight.
     sceneVertexAdd: gf.vertexShader === 'PokeNormal' && gf.tev?.stages?.some(s =>
@@ -232,6 +239,7 @@ export function generateMaterialTevGLSL(material, family = []) {
   const gf = material.gfMaterial, state = material.gfState
   const inputs = tevMaterialInputs(material, family)
   const lines = []
+  if (inputs.vertexShadowOverride) lines.push('gfVertex.b = 0.0;')
   if (inputs.cellRim) lines.push(
     // Idle compatibility for the missing vertex/scene program. Keep the
     // stored front/back alpha as rim strength and the texture's own coverage.
