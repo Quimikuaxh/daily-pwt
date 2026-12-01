@@ -1,0 +1,68 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { BattleScreen } from '../BattleScreen'
+import { UsumTopScreen } from './UsumTopScreen'
+import { UsumTouchScreen } from './UsumTouchScreen'
+import { UsumPartyScreen } from './UsumPartyScreen'
+import { UsumSidePanel } from './UsumSidePanel'
+import { getDailyChallenge } from '../../../core/challenge'
+import { makeGameData } from '../../../test-utils/fixtures'
+import { mockClient, mkUpdate } from '../../../test-utils/clientMock'
+import { settleIntro } from '../../../test-utils/ui'
+import type { BattleGeneration } from '../../../battle/protocol'
+
+beforeEach(() => vi.useFakeTimers())
+afterEach(() => vi.useRealTimers())
+
+async function mount(generation: BattleGeneration) {
+  const data = makeGameData()
+  const client = mockClient()
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  // Inyecta los pintores reales como ArbolScreen: los imports diferidos dependen del reloj real, no del de la intro.
+  const result = render(<BattleScreen topScreen={UsumTopScreen} usumScreens={{ touch: UsumTouchScreen, party: UsumPartyScreen, side: UsumSidePanel }} generation={generation} client={client} data={data} challenge={getDailyChallenge('2026-10-17', data)}
+    playerLead={0} battleSeed="test" onExit={vi.fn()} onFinish={vi.fn()} />)
+  const update = mkUpdate()
+  if (update.type !== 'update' || !update.request?.active) throw new Error('La fixture debe ofrecer movimientos')
+  Object.assign(update.request.active[0], { canMegaEvo: true, canZMove: [{ move: 'Tectonic Rage', target: 'normal' }, null, null, null] })
+  client.emit(update)
+  await settleIntro()
+  return { ...result, client, user }
+}
+
+describe('aislamiento del tema USUM', () => {
+  it.each([3, 5, 7] as const)('Gen %i selecciona su pantalla sin afectar al resto', async generation => {
+    const { container } = await mount(generation)
+    expect(screen.getByTestId('field')).toHaveClass(generation === 7 ? 'usum-top' : 'bt-top')
+    expect(screen.getByTestId('battle-screen').getAttribute('data-theme')).toBe(generation === 7 ? 'usum' : null)
+    if (generation !== 7) {
+      expect(container.querySelector('img[src*="/ui/usum/"]')).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Megaevolución' })).not.toBeInTheDocument()
+      expect(container.querySelector('.bt-ds')).toHaveStyle({ width: '256px', height: '384px' })
+    } else {
+      expect(container.querySelector('.bt-ds')).toHaveStyle({ width: '400px', height: '544px' })
+      // Al elegir la acción la caja de texto no oculta los PS del jugador, como en la maqueta.
+      expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    }
+  })
+
+  it.each([['mouse', 'mega'], ['keyboard', 'mega'], ['mouse', 'zmove'], ['keyboard', 'zmove']] as const)('mega y Z siguen enviando decisiones exclusivas usando %s (%s)', async (input, gimmick) => {
+    const { user, client, container } = await mount(7)
+    async function activate(button: HTMLElement) {
+      if (input === 'mouse') await user.click(button)
+      else { button.focus(); await user.keyboard('{Enter}') }
+    }
+    await activate(screen.getByRole('button', { name: /luchar/i }))
+    await activate(screen.getByRole('button', { name: 'Megaevolución' }))
+    expect(screen.getByRole('button', { name: 'Megaevolución' })).toHaveAttribute('aria-pressed', 'true')
+    await activate(screen.getByRole('button', { name: 'Movimiento Z' }))
+    expect(screen.getByRole('button', { name: 'Megaevolución' })).toHaveAttribute('aria-pressed', 'false')
+    expect(container.querySelector('.bt-move[data-slot="2"]')).toBeDisabled()
+    if (gimmick === 'mega') {
+      await activate(screen.getByRole('button', { name: 'Megaevolución' }))
+      expect(screen.getByRole('button', { name: 'Movimiento Z' })).toHaveAttribute('aria-pressed', 'false')
+    }
+    await activate(container.querySelector('.bt-move[data-slot="1"]')!)
+    expect(client.choose).toHaveBeenCalledWith({ type: 'move', slot: 1, [gimmick]: true })
+  })
+})

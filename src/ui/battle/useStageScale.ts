@@ -39,12 +39,12 @@ export type StageScale = { scale: number; wide: boolean; frame: boolean; layout:
 
 /**
  * Escala de un lienzo lógico de `width` x `height` en el hueco disponible, con la regla del reto diario (RNF-06): entera desde x2 y hasta
- * MAX_SCALE; por debajo, la fraccionaria que quepa (con dos decimales), nunca menos de 1. La usan también los temas de consola de otros juegos
+ * MAX_SCALE; por debajo, la fraccionaria que quepa (con dos decimales). El mínimo es 1, salvo que un tema indique otro (3DS en móvil). La usan también los temas de consola de otros juegos
  * (src/ui/console, DEC-95).
  */
-export function consoleScale(availableWidth: number, availableHeight: number, width: number, height: number): number {
+export function consoleScale(availableWidth: number, availableHeight: number, width: number, height: number, minScale = 1): number {
   const fits = Math.min(availableWidth / width, availableHeight / height)
-  return fits >= INTEGER_FROM_SCALE ? Math.min(MAX_SCALE, Math.floor(fits)) : Math.max(1, Math.floor(fits * SCALE_PRECISION) / SCALE_PRECISION)
+  return fits >= INTEGER_FROM_SCALE ? Math.min(MAX_SCALE, Math.floor(fits)) : Math.max(minScale, Math.floor(fits * SCALE_PRECISION) / SCALE_PRECISION)
 }
 
 const fitScale = (availableWidth: number, availableHeight: number): number => consoleScale(availableWidth, availableHeight, SCREEN_WIDTH, STAGE_HEIGHT)
@@ -89,7 +89,7 @@ export function stageScaleFor(containerWidth: number, viewportHeight: number): S
   return { scale, wide, frame: wide && frameFits(availableWidth, availableHeight, scale), layout: wide ? 'wide' : 'stacked', sideZoom: 1 }
 }
 
-export function useStageScale(containerRef: RefObject<HTMLElement | null>, reservedHeight = 0): StageScale {
+export function useStageScale(containerRef: RefObject<HTMLElement | null>, reservedHeight = 0, calculate = stageScaleFor): StageScale {
   const [stage, setStage] = useState({ scale: 1, wide: false, frame: false, layout: 'stacked', sideZoom: 1 } as StageScale)
 
   // Antes de pintar: con `useEffect` el primer fotograma salía a escala 1 y después saltaba a la buena, y en la repetición (que vuelve a
@@ -98,7 +98,7 @@ export function useStageScale(containerRef: RefObject<HTMLElement | null>, reser
     const container = containerRef.current
     if (!container) return
     const update = () => {
-      const next = stageScaleFor(container.clientWidth, window.innerHeight - reservedHeight)
+      const next = calculate(container.clientWidth, window.innerHeight - reservedHeight)
       setStage((previous) => (previous.scale === next.scale && previous.layout === next.layout && previous.frame === next.frame && previous.sideZoom === next.sideZoom ? previous : next))
     }
     update()
@@ -109,7 +109,7 @@ export function useStageScale(containerRef: RefObject<HTMLElement | null>, reser
       window.removeEventListener('resize', update)
       observer?.disconnect()
     }
-  }, [containerRef, reservedHeight])
+  }, [containerRef, reservedHeight, calculate])
 
   return stage
 }

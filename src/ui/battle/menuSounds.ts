@@ -1,9 +1,9 @@
 import type { SfxId } from '../../audio/audio'
 
 /** Botones que vuelven o cierran: suenan a «cancelar». */
-const CANCEL_BUTTONS = '.bt-back, .bt-party-cancel, .bt-party-back, .bt-sum-close, .bt-sum-back'
+const CANCEL_BUTTONS = '.bt-back, .bt-party-cancel, .bt-party-back, .bt-sum-close, .bt-sum-back, .usum-back'
 /** Pantallas del menú de batalla (la táctil, el equipo y los datos). */
-const MENU_SCREENS = '.bt-touch, .bt-party, .bt-summary'
+const MENU_SCREENS = '.bt-touch, .bt-party, .bt-summary, .usum-touch'
 
 /**
  * Sonido de un toque en el menú de batalla (DEC-57, decisión de Jose): «elegir» en cualquier botón activo de la pantalla táctil, el

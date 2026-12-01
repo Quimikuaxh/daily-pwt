@@ -1,13 +1,13 @@
 /* Lienzo de consola de un tema (ConsoleStage, DEC-95). Las pantallas miden --screen-w x --screen-h píxeles del juego y se escalan con --k. */
 .console-stage {
   width: calc(var(--screen-w) * var(--k, 2));
-  height: calc(var(--screen-h) * var(--screens) * var(--k, 2));
+  height: calc(var(--console-height) * var(--k, 2));
   background: #000;
 }
 
 .console-canvas {
   width: var(--screen-w);
-  height: calc(var(--screen-h) * var(--screens));
+  height: var(--console-height);
   transform: scale(var(--k, 2));
   transform-origin: 0 0;
 }

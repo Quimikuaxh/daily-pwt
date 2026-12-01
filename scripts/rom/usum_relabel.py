@@ -59,27 +59,39 @@ def text_mask(text, wide):
     return np.concatenate(parts[:-1], axis=1)
 
 
+SUPERSAMPLE = 4  # el rótulo se compone a 4 aumentos y se reduce con suavizado
+
+
 def render(text, wide, top, bottom, outline, slant=0.25):
-    """Rótulo RGBA: cursiva por filas, degradado vertical y contorno de 2 px."""
+    """Rótulo RGBA: cursiva, degradado vertical y contorno de 2 px, con bordes suavizados.
+
+    Se compone a `SUPERSAMPLE` aumentos (letras, inclinación continua con transformación afín y contorno) y se reduce con LANCZOS: los
+    rótulos originales del atlas (LUCHAR, POKÉMON) tienen el borde suavizado y los nuestros, pintados píxel a píxel con la cursiva en escalones
+    de 1 px, se veían pixelados al lado (Jose, 1/12/2026). *Descartado:* suavizar solo el resultado a 1× (emborrona sin quitar los escalones).
+    """
     import cv2
     import numpy as np
     from PIL import Image
-    m = text_mask(text, wide)
+    s = SUPERSAMPLE
+    m = np.kron(text_mask(text, wide), np.ones((s, s), np.uint8)) * 255
     h, w = m.shape
-    italic = np.zeros((h, w + int(h * slant) + 1), bool)
-    for y in range(h):
-        shift = int(round((h - 1 - y) * slant))
-        italic[y, shift:shift + w] = m[y]
-    pad = 2
-    big = np.pad(italic, pad)
-    border = cv2.dilate(big.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
-    image = np.zeros(big.shape + (4,), np.uint8)
-    image[border] = list(outline) + [255]
-    for y in range(big.shape[0]):
-        f = min(max((y - pad) / max(h - 1, 1), 0), 1)
-        image[y, big[y], :3] = [round(a + (b - a) * f) for a, b in zip(top, bottom)]
-        image[y, big[y], 3] = 255
-    return Image.fromarray(image)
+    pad = 2 * s
+    lean = int(np.ceil(h * slant))
+    canvas = np.zeros((h + 2 * pad, w + lean + 2 * pad), np.uint8)
+    canvas[pad:pad + h, pad:pad + w] = m
+    # Cursiva continua: x' = x + slant · (base − y); la base del texto no se mueve y las filas de arriba van a la derecha.
+    base = pad + h - 1
+    shear = np.float32([[1, -slant, slant * base], [0, 1, 0]])
+    fill = cv2.warpAffine(canvas, shear, (canvas.shape[1], canvas.shape[0]), flags=cv2.INTER_LINEAR)
+    border = cv2.dilate(fill, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (4 * s + 1, 4 * s + 1)))
+    rows = np.clip((np.arange(canvas.shape[0]) - pad) / max(h - 1, 1), 0, 1)[:, None, None]
+    gradient = np.array(top, float) + (np.array(bottom, float) - np.array(top, float)) * rows
+    a_fill = fill.astype(float)[..., None] / 255
+    a_border = border.astype(float)[..., None] / 255
+    rgb = gradient * a_fill + np.array(outline, float) * (1 - a_fill)
+    image = np.dstack([rgb, np.maximum(a_fill, a_border) * 255]).round().clip(0, 255).astype(np.uint8)
+    big = Image.fromarray(image, 'RGBA')
+    return big.resize((round(big.width / s), round(big.height / s)), Image.LANCZOS)
 
 
 def erase(image, box, art=None):

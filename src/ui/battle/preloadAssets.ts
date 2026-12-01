@@ -100,6 +100,11 @@ export function preloadChallengeSprites(challenge: BattleChallenge, data: GameDa
   const urls = [...challengeSpriteUrls(challenge, data), ...challengeItemIconUrls(challenge)]
   runWhenIdle(() => {
     for (const url of urls) void requestImage(url, createImage)
+    if (data.dex.spriteMode === 'arbol') {
+      void import('./usum/arbolSprites3d').then(({ arbolBattleSpriteUrls }) => {
+        for (const url of arbolBattleSpriteUrls(challenge, data.dex)) void requestImage(url, createImage)
+      })
+    }
   })
 }
 

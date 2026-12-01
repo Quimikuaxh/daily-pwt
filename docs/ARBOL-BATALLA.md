@@ -92,6 +92,22 @@ documento, se copia el comportamiento del daily PWT.
 - **Antes de programar cada pantalla hace falta su maqueta aprobada** (CLAUDE.md, «Maquetas aprobadas»), en `docs/maquetas/arbol/`:
   combate (menú de lucha, con mega y Z), cambio de Pokémon, datos, Hoy del Árbol, Resultado y miniatura de Modos.
 
+### K4: presentación USUM (30/11–01/12/2026; pendiente de validación)
+
+- `src/ui/console/themes/usum.ts` declara las pantallas 400 × 240 y 320 × 240. `ConsoleStage` admite tamaños individuales y centra la inferior; los temas sin tamaños individuales conservan su comportamiento. El combate aplica estas dimensiones solo en Gen 7, con escala inferior a uno en móvil (DEC-116). Separa las pantallas con 4 px y reserva un lienzo de 484 px de alto. En disposición vertical, amplía la táctil uniformemente ×1,25 para ocupar los 400 px del campo y reserva 544 px de alto, también al abrir Cambio o Datos; el formato de cada pantalla conserva su proporción.
+- `src/ui/battle/usum/UsumTopScreen.tsx` pinta escenario, entrenador, sprites X4a con `battleSpriteFit`, forma mega y sustituto, HUD de PS/nivel/género/estado y mensajes con las tres fuentes publicadas de la ROM. Los PS siguen la velocidad del motor; los efectos de movimientos usan el campo 400 × 240. El menú de elección deja visible el HUD propio. Los anuncios largos conservan todo su texto, con ajuste de anchura cuando supera dos líneas.
+- Cambia las futuras URL de sprites 3D del campo en `arbolBattleSprite`, sin dispersar la resolución por los componentes. Rojo/Azul usan `t2`; los demás, `t1`. **Pendiente de producto:** asignación de `tw`; no hay un campo de escenario ni una asignación de rival en el contrato de datos.
+- `ArbolScreen` carga e inyecta el HUD y los menús para que reanudar no oculte el campo al cargar un componente diferido. Las tablas de glifos quedan fuera de las importaciones estáticas del combate compartido y de Hoy del PWT. `BattleScreen` mantiene respaldos diferidos para el acceso Gen 7 directo.
+- `UsumTouchScreen` usa el atlas rotulado del menú aprobado y las piezas de movimiento teñidas por tipo. Mega y Z se seleccionan dentro del menú; conserva la exclusión mutua, los slots y las restricciones del request. La información de cada movimiento abre una ventana; los botones son nativos y admiten ratón y teclado. `UsumIcon` resuelve la hoja y el índice Gen 7, incluidos los iconos que no existen en el PWT.
+- `UsumPartyScreen` ocupa la pantalla inferior y deja el campo visible. Ofrece cambio, Datos, selector de los seis miembros, consulta del rival y ventanas de habilidad/objeto/movimiento con las descripciones del proveedor del Árbol. Bloquea el cambio de activos, debilitados y atrapados y la cancelación del cambio forzado. Datos permite volver a la selección incluso durante un cambio forzado. No inventes experiencia: el Árbol no la concede.
+- `UsumFieldPanel` muestra el lado elegido, PS, tipos, siete niveles de características y efectos/turnos de la vista presentada. Los efectos que exceden el hueco siguen disponibles mediante desplazamiento; la ventana de información conserva el foco y vuelve al control de origen al cerrarse.
+- `UsumSidePanel` usa paneles de 380 px, títulos con glifos de la ROM, Poké Balls USUM, estadísticas, tipos, iconos de categoría del PWT y detalles compartidos. El escalado del Árbol reserva ese ancho antes de mostrar los dos paneles; muéstralos cuando quede al menos el ancho nativo de 400 px para la consola (1216 px de contenedor). Así 1280 × 800 usa la barra de escritorio compartida con el PWT. Mantén las Balls del encabezado en una fila flex; las imágenes globales son bloques. No cambies el ancho de los paneles del PWT.
+- `UsumIntro` y `USUM_INTRO_DURATIONS` presentan silueta, rayos, cierre del iris con franja/anillo de Poké Ball, pausa negra y apertura sobre el entrenador. Las fases siguen bajo control del motor (avance, salto y velocidad); Gen 3/5 conserva su guion. Los lanzamientos de la intro usan los tiempos de sonido existentes. `classEs` se conserva en el adaptador del Árbol para las frases de presentación; no conviertas su clase en «Líder» al pintar el texto.
+- El botón mega usa `Battle_Megashinka_g.png` (ROM `a/0/6/7`, entrada 8), con gráfico y rótulo español, publicado como `interfaz/megaevolucion.png` por `gen:usum-assets`. `Battle_MegaButton_01.png` es una máscara blanca, no el botón rotulado. Usa las mismas dimensiones que Poder Z; si el request ofrece ambos, cada gráfico cabe en una zona separada de 100 px de alto.
+- Coloca OFICIAL/PRÁCTICA arriba a la izquierda en USUM para dejar libre el HUD rival. Mantén toda la tinta de los glifos dentro del campo: el nombre rival partía de y=−4 y los PS propios en y=229 llegaban al borde de 240 px, incluida la sombra.
+- **Límites:** `tw` está identificado como modelo `btl_G_b_tw`, entrada 51 de `a/0/8/1`; ni el extractor ni `data/arbol/trainers.json` contienen una correspondencia entre esa entrada y un rival. No asignes `tw` por parecido visual ni por su nombre; verifica la selección de escenario en los scripts de combate de la ROM antes de cambiarla. Los renders 3D y la validación visual final siguen pendientes. Las pruebas en `src/ui/battle/usum/UsumMenus.test.tsx` cubren controles, cambios forzados, consultas, descripciones, estado e intro; el coordinador debe ejecutarlas junto a `BattleScreen.usum.test.tsx` y `UsumTopScreen.test.tsx`.
+- **Verificación del coordinador antes de integrar:** capturas móvil/escritorio comparadas con `docs/maquetas/arbol/combate.png`, revisión `web-design-guidelines` y `armonia-visual`, suite completa y E2E (incluido E2E-21). Esta entrega no abre Chromium, usa servicios externos ni modifica las maquetas.
+
 ### 2.5 Cuentas, rankings e historial
 
 - Una migración añade `mode text not null default 'pwt'` a las tablas de resultados y combates del día (`day_results`,
@@ -100,7 +116,7 @@ documento, se copia el comportamiento del daily PWT.
   las RPC y sus permisos; ver «Duplicar es una señal»).
 - Rankings, Estado, historial y repeticiones: un selector de modo. Los puntos de cada modo van por separado.
 - Almacenamiento local: claves con sufijo de modo para el Árbol; las del PWT no cambian.
-- **Beta K5a (30/11/2026):** `src/ui/arbol/ArbolScreen.tsx` carga el reto y los índices Gen 7 en diferido al entrar, sin precargarlos desde Modos. Reutiliza `LocalStorageStore` con `daily-pwt:v1:arbol` para el oficial y su historial; conserva decisiones mega/Z, checkpoints, reanudación, invalidación y cierre a medianoche de Madrid. No recibe la cuenta ni envía resultados o repeticiones a las RPC del PWT. Motivo: K6 debe añadir primero `mode` a la nube. Hoy y Resultado siguen las maquetas aprobadas; el combate reutiliza `BattleScreen` con `generation: 7`, sprites Gen 7 y música del rival registrada desde el índice del Árbol. Sus selectores mega/Z son provisionales hasta el menú USUM de K4. Los textos de detalle en combate usan el proveedor de descripciones del Árbol; fuera de él se conserva la tabla del PWT.
+- **Beta K5a (30/11/2026):** `src/ui/arbol/ArbolScreen.tsx` carga el reto y los índices Gen 7 en diferido al entrar, sin precargarlos desde Modos. Reutiliza `LocalStorageStore` con `daily-pwt:v1:arbol` para el oficial y su historial; conserva decisiones mega/Z, checkpoints, reanudación, invalidación y cierre a medianoche de Madrid. No recibe la cuenta ni envía resultados o repeticiones a las RPC del PWT. Motivo: K6 debe añadir primero `mode` a la nube. Hoy y Resultado siguen las maquetas aprobadas; el combate reutiliza `BattleScreen` con `generation: 7`, sprites Gen 7 y música del rival registrada desde el índice del Árbol. El menú USUM de K4 integra los selectores mega/Z. Los textos de detalle en combate usan el proveedor de descripciones del Árbol; fuera de él se conserva la tabla del PWT.
 
 ## 3. Datos
 
@@ -451,3 +467,42 @@ Inyectar `generated/arbol/sprite-boxes.json` desde `ArbolScreen` al combate prov
 En Resultado, fijar por CSS la altura de los 14 entrenadores a 114 px, con ancho automático y pies a 18 px del borde inferior del escenario de 150 px. Contener el escenario con `overflow: hidden`. Los atributos HTML de tamaño no bastan: el preflight de Tailwind impone `height: auto` y conserva la proporción respecto al ancho, desbordando el escenario con sprites altos.
 
 En Hoy móvil, mantener ilustración y datos en la misma fila, reducir la ventana de ilustración a 76 × 72 px y conservar el equipo rival compacto en dos columnas de tarjetas de 120 px de alto.
+
+### Sprites 3D en K4 (DEC-117)
+
+Usa el render WebP q90 publicable por especie/forma y lado solo en el campo Gen 7.
+Lee escala y anclaje del índice generado; conserva el GIF X4a y su recorte cuando
+no exista el render o falle su descarga, así como el sustituto. La precarga en
+reposo se limita a las vistas de los doce Pokémon y el rival del reto. Hoy y
+Resultado conservan sus GIF; la pancarta VS y el entrenador propio conservan los
+recursos de la maqueta. Publicación, exclusiones y mediciones en
+[ARBOL-MODELOS](ARBOL-MODELOS.md#publicación-web-q90-dec-117-jose-30112026).
+
+### Nitidez de texto ROM USUM (01/12/2026)
+
+Pinta todos los `UsumText` con el atlas ROM en un bitmap, conservando el avance
+y la celda completa de cada glifo. Compón cuatro desplazamientos cardinales de
+la máscara original para el contorno, o una sombra diagonal para combate/números.
+Antes de pintar el contorno, identifica los píxeles transparentes que no están
+conectados al exterior por sus cuatro vecinos; deja esos huecos libres y repón
+la tinta original al final. El contorno de 1 px no debe rellenar los huecos de
+«o»/«e»: en el atlas general algunos solo tienen 1–2 px de ancho.
+No encadenes `drop-shadow`: cada filtro vuelve a rasterizar y expande la sombra
+anterior. Comparte la carga y el teñido de atlas con `glyphSheets`.
+
+Presenta el bitmap con **sharp bilinear** a la resolución física final
+(`getBoundingClientRect` por DPR): amplíalo primero con vecino próximo a una
+escala entera común a ambos ejes, el máximo entre 1 y el techo de las razones
+ancho/alto físicos respecto al bitmap. Reduce ese intermedio al tamaño físico
+con suavizado lineal (`imageSmoothingEnabled=true`, calidad `low`), y usa
+`image-rendering: auto` en el canvas final. No apliques vecino próximo directamente
+a una escala fraccionaria: distribuye cada píxel original en 1 o 2 px desiguales,
+deformando los trazos y huecos. El paso entero conserva su uniformidad antes de
+la reducción, también con DPR y nombres comprimidos mediante `maxWidth`.
+
+Recalcula al redimensionar la ventana o el contenedor. Mantén las cajas CSS,
+las escalas aprobadas y el PWT: cambiar la consola a `zoom` afectaría también a
+geometría y coordenadas. No se adopta únicamente `image-rendering` en máscaras
+CSS porque no elimina la rasterización intermedia de los filtros. El coordinador
+debe contrastar móvil/escritorio y DPR 1/2, especialmente cambio/Datos, HUD,
+movimientos y títulos de paneles laterales («Tu equipo», escala 1,4).
