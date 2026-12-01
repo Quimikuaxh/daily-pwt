@@ -2144,7 +2144,11 @@ el origen del modelo como referencia de encuadre, sin usar las alturas de la
 Pokédex. La cámara común del render offline no reproduce por sí sola el encuadre
 de combate de USUM: los modelos pequeños necesitan acercamiento. Conserva los
 tres encuadres aprobados y exige una dimensión dominante mínima de 104 px al
-rival y 160 px al jugador, sin deformar las siluetas ni igualar sus alturas.
+rival y al jugador, sin deformar las siluetas ni igualar sus alturas. El mínimo
+de 160 px del jugador se descarta porque agranda Manectric hasta casi igualarlo
+a Typhlosion: con los metadatos v2 publicados sus alturas naturales proyectadas
+son aproximadamente 137 y 163 px, respectivamente. Con 104 px de mínimo,
+Manectric conserva esa relación y Rotom queda por debajo de ambos.
 Estos mínimos son una aproximación de presentación pendiente de contraste en
 navegador; no proceden de una tabla de cámaras extraída de USUM. Rotom,
 Ribombee, Lurantis y Manectric tienen pruebas con metadatos publicados; Joltik y
@@ -2187,3 +2191,58 @@ y anclaje flotante. Las pruebas sintéticas verifican la invariancia exacta de
 posición y tamaño para los cuatro puestos, sin depender de Chromium. Las cajas
 CSS de los tres encuadres aprobados se prueban contra referencias v1 fijas: al
 publicar v2 cambia el tamaño del lienzo CSS, aunque su silueta conserve la escala.
+
+
+### Poké Ball: modelo y animación por programa (01/12/2026)
+
+Usa `ob0204_00`, GARC `a/1/7/4`, entrada 96: es la Poké Ball normal, no la
+Amor Ball. El catálogo contiguo empieza con `ob0201_00` (93, Master Ball,
+morada), `ob0202_00` (94, Ultra Ball, amarilla) y `ob0203_00` (95, Super Ball,
+azul). La textura `ob0204_00_Body.tga` tiene el hemisferio superior rojo
+(muestra RGBA 238/85/98/255) e inferior blanco/gris; conserva su albedo original.
+
+El render estático rosa usa `CDC_ba_MonsterBallGRE`, dos mapas de reflejo
+`Bmball_shade01/02` y proyección de normales aproximada. No cambies de bola ni
+recolorees el atlas para corregir ese resultado. Las pistas de objeto usan
+`albedo-lit`: albedo ROM multiplicado por una luz direccional acotada (0,65–1),
+sin sumar esos reflejos. Es una aproximación específica de la bola, pendiente
+de comparación visual del coordinador, no una reproducción exacta de su TEV.
+No se aplica al render de Pokémon/entrenadores sin pista de objeto.
+
+Los 19 slots físicos de movimiento del paquete están vacíos. Conserva el
+skin (9 huesos, 720 vértices), SHA-256 del paquete y la pose de diagnóstico.
+Con `--animate`, exporta dos modelos con pistas declaradas en un manifiesto
+independiente del pool: giro completo en 0,32 s sobre [1,0,1] y apertura suave
+de -100° en 0,3 s sobre el eje X del modelo, usando la bisagra `UpperParts`.
+La traslación de esa articulación ya está en el borde trasero; convierte el eje
+a su espacio padre y conserva la rotación de reposo. No separes vértices ni
+atribuyas estas pistas a movimientos ROM. La apertura debe fallar si falta la
+bisagra. El encuadre offline muestrea una envolvente común de ambas pistas,
+incluido el extremo abierto, antes de renderizar: la bola cerrada conserva
+cámara, escala y posición entre giro y apertura.
+
+Renderiza a 50 fps (16 fotogramas de giro y 15 de apertura), comprueba las dos
+hojas y publica con Pillow: WebP q90 con alfa y manifiesto de origen, huella,
+pista, duración y calidad. El publicador rechaza renders sin pista/material,
+menos de 12 fotogramas, vacíos o recortados. Ejecuta desde la raíz:
+
+```bash
+python3 scripts/rom/usum_ball.py 'scripts/.cache/arbol/rom/Pokemon Ultra Moon (Europe) (En,Ja,Fr,De,Es,It,Zh,Ko).3ds' --out scripts/.cache/encargo4/models --animate
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/encargo4/models/pokeball-manifest.json --size 128 --fps 50 --output scripts/.cache/encargo4/render --force
+python3 scripts/rom/publish_usum_ball.py scripts/.cache/encargo4/render --models scripts/.cache/encargo4/models/pokeball-manifest.json
+```
+
+La extracción y publicación solo leen archivos locales; el renderer requiere
+Chromium y usa la dependencia three.js del renderer existente. Mantén todas las
+cachés dentro del worktree, ya que `scripts/.cache/arbol` puede enlazar a una
+ruta de solo lectura. El directorio público es `public/ui/usum/bola/`.
+El manifiesto vacío conserva el 2D hasta publicar. Reinicia Vite/recompila tras
+publicar: el manifiesto se importa estáticamente, evitando peticiones WebP que
+no existen. Precarga solo las dos bolas publicadas con los recursos USUM.
+
+`UsumSendOut` conserva la trayectoria y el reloj de sonido del envío. Monta la
+apertura al abrirse, para que no avance durante la espera inicial. El instante
+de montaje y la visibilidad respetan x1/x2/x4; el reloj interno de WebP lo
+controla el navegador y no se acelera. Si falla el giro, recupera el 2D; si falta
+la apertura, conserva el destello. Revisa giro, bisagra, color, escala entre
+ambas pistas, transparencia y sincronía en intro/relevos antes de integrar.

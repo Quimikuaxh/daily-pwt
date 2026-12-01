@@ -13,9 +13,11 @@ import { battleSpriteFit } from '../battleSpriteFit'
 import { genderOfSpecies, speciesLabel } from '../battleModel'
 import { resolveHiddenPowerId } from '../../../core/hiddenPower'
 import { useAnimatedValue } from '../useAnimatedValue'
-import { UsumText, usumTextWidth } from './UsumText'
+import { UsumText, usumTextWidth, usumFitText } from './UsumText'
 import './usum.css'
-import { HpGauge } from './UsumPieces'
+import { HpGauge, StatusPiece } from './UsumPieces'
+import { UsumSendOut, type UsumSendKind } from './UsumSendOut'
+import { USUM_INTRO_DURATIONS } from './usumIntroTimings'
 import { UsumIntro } from './UsumIntro'
 import { arbolPokemonSprite, arbolTrainerSprite } from './arbolSprites3d'
 import { arbolSpriteAnchor, arbolSpritePlacement } from '../../common/arbolSpritePlacement'
@@ -39,7 +41,12 @@ function Piece({ name, x, y, w, h, style }: { name: string; x: number; y: number
   return <img src={asset(`interfaz/${name}`)} alt="" style={{ ...box(x, y, w, h), ...style }} />
 }
 
-function FieldMon({ mon, side, data, bounds }: { mon: MonView; side: 'front' | 'back'; data: GameData; bounds?: number[] }) {
+/** Mano estimada en el encuadre fijo del entrenador; no depende del tamaño del Pokémon. */
+export function usumRivalThrowOffset(targetX: number, targetY: number) {
+  return { '--rival-throw-x': `${366 - targetX}px`, '--rival-throw-y': `${106 - targetY}px` } as CSSProperties
+}
+
+function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side: 'front' | 'back'; data: GameData; bounds?: number[]; send?: UsumSendKind; speed?: number }) {
   const preferred = arbolBattleSprite(data.dex, mon, side)
   const fallback = mon.substitute ? substituteSprite(side) : speciesSprite(data.dex, mon.forme ?? mon.species, side)
   const [failedSources, setFailedSources] = useState([] as string[])
@@ -50,12 +57,14 @@ function FieldMon({ mon, side, data, bounds }: { mon: MonView; side: 'front' | '
     const placement = arbolSpritePlacement(metadata, side)
     const [anchorX, anchorY] = arbolSpriteAnchor(metadata)
     return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
-      style={{ position: 'absolute', ...placement, filter: 'none', visibility: mon.semiInvulnerable ? 'hidden' : undefined }}>
+      style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height) : {}), filter: 'none', visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
+      <UsumSendOut kind={send} side={side} speed={speed}>
       <span className="usum-mon-shadow" aria-hidden="true" style={{ left: `${anchorX / metadata.width * 100}%`, top: `${anchorY / metadata.height * 100}%`, width: 52, height: 8, transform: 'translate(-50%, -50%)' }} />
       <span className="bt-sprite" style={{ position: 'absolute', inset: 0 }}>
         <img src={src} alt={speciesLabel(data.names, mon.species)} style={{ width: '100%', height: '100%', maxWidth: 'none', imageRendering: 'auto' }}
           onError={() => setFailedSources(previous => [...previous, src])} />
       </span>
+      </UsumSendOut>
     </div>
   }
   // X4a se recorta antes de ampliar; la forma mega elige su propia caja. El apoyo de los pies es fijo como en la maqueta.
@@ -65,27 +74,42 @@ function FieldMon({ mon, side, data, bounds }: { mon: MonView; side: 'front' | '
   const width = fit?.width ?? (player ? 72 : 88)
   const height = fit?.height ?? (player ? 64 : 72)
   return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
-    style={{ ...box((player ? 85 : 297) - width * scale / 2, (player ? 240 : 174) - height * scale, width * scale, height * scale), visibility: mon.semiInvulnerable ? 'hidden' : undefined }}>
+    style={{ ...box((player ? 85 : 297) - width * scale / 2, (player ? 240 : 174) - height * scale, width * scale, height * scale), ...(!player ? usumRivalThrowOffset(297, 174 - height * scale / 2) : {}), visibility: mon.semiInvulnerable ? 'hidden' : undefined }}>
+    <UsumSendOut kind={send} side={side} speed={speed}>
     <span className="usum-mon-shadow" aria-hidden="true" />
     <span className="bt-sprite" style={{ ...box(0, 0, width, height), overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0' }}>
       {src && !failedSources.includes(src) ? <img src={src} alt={mon.substitute ? es.battle.substitute(speciesLabel(data.names, mon.species)) : speciesLabel(data.names, mon.species)}
         style={{ position: 'absolute', maxWidth: 'none', ...(fit?.image ?? { width, height, objectFit: 'contain' }) }} onError={() => setFailedSources(previous => [...previous, src])} />
         : <span>{speciesLabel(data.names, mon.species)}</span>}
     </span>
+    </UsumSendOut>
   </div>
 }
 
 
-function FieldTrainer({ id, sprite, intro }: { id: string; sprite: string; intro: boolean }) {
+function FieldTrainer({ id, sprite }: { id: string; sprite: string }) {
   const preferred = arbolTrainerSprite(id, sprite)
   const [failed, setFailed] = useState(null as string | null)
   const metadata = failed !== preferred.url ? preferred.metadata : undefined
-  const placement = metadata ? arbolSpritePlacement(metadata, intro ? 'intro' : 'trainer') : undefined
+  // Un único lienzo de espera: cambiar left/top/ancho entre fases recolocaba la silueta de golpe.
+  const placement = metadata ? arbolSpritePlacement(metadata, 'trainer') : { left: 342, top: 76, width: 50, height: 92 }
   return <img className="usum-trainer" src={metadata ? preferred.url : trainerSprite(sprite)} alt=""
-    style={placement ? { ...placement, objectFit: 'fill', filter: 'none', imageRendering: 'auto' } : undefined}
+    style={{ ...placement, ...(metadata ? { objectFit: 'fill', filter: 'none', imageRendering: 'auto' } : {}) } as CSSProperties}
     onError={() => setFailed(preferred.url)} />
 }
 
+
+/** Fila de 120 px: reserva nivel y género antes de ajustar el nombre largo. */
+export function usumHudRow(name: string, gender: 'M' | 'F' | undefined, level: number) {
+  // UsumText pinta la celda completa (14 px + contorno), no solo su avance.
+  // 12 px separan también esos lienzos al aplicar zoom y redondeo físico.
+  const gap = 12
+  const levelX = 120 - usumTextWidth(`l${level}`, 'numeros')
+  const genderX = levelX - gap - (gender ? usumTextWidth(gender, 'numeros') : 0)
+  const nameWidth = Math.min(usumTextWidth(name, 'combate'), genderX - gap - 1)
+  const nameText = usumFitText(name, 'combate', nameWidth)
+  return { nameText, nameX: 1, nameWidth, genderX, levelX, numberX: levelX + usumTextWidth('l', 'numeros') }
+}
 
 function Hud({ mon, side, data, gender, level = 50, speed = 1, reducedMotion = false }: {
   mon: MonView; side: 'player' | 'rival'; data: GameData; gender?: 'M' | 'F'; level?: number; speed?: number; reducedMotion?: boolean
@@ -99,16 +123,17 @@ function Hud({ mon, side, data, gender, level = 50, speed = 1, reducedMotion = f
   const status = mon.status ? es.battle.status[mon.status as keyof typeof es.battle.status] ?? mon.status : null
   const x = own ? 0 : 268
   const y = own ? 207 : 0
+  const row = usumHudRow(name, gender, level)
   return <div data-testid={`${side}-hp`} className="usum-hud">
     <div aria-hidden="true">
       <Piece name={own ? 'ps-jugador' : 'ps-rival'} x={own ? 0 : 272} y={own ? 214 : 9} w={own ? 120 : 128} h={own ? 26 : 20} />
-      <UsumText text={name} x={own ? 1 : 268} y={own ? 203 : -4} font="combate" maxWidth={78} />
-      {gender && <UsumText text={gender} x={x + 80} y={y} font="numeros" color={gender === 'M' ? '#4a9cff' : '#ff7ad0'} />}
-      <UsumText text="l" x={x + 89} y={y} font="numeros" color="#e3c549" />
-      <UsumText text={String(level)} x={x + 100} y={y - 1} font="numeros" />
+      <UsumText text={row.nameText} x={x + row.nameX} y={own ? 203 : -4} font="combate" maxWidth={row.nameWidth} />
+      {gender && <UsumText text={gender} x={x + row.genderX} y={y} font="numeros" color={gender === 'M' ? '#4a9cff' : '#ff7ad0'} />}
+      <UsumText text="l" x={x + row.levelX} y={y} font="numeros" color="#e3c549" />
+      <UsumText text={String(level)} x={x + row.numberX} y={y - 1} font="numeros" />
       <HpGauge percent={percent} x={own ? 2 : 284} y={own ? 219 : 10} />
       {hasHp && <UsumText text={`${Math.round(shown)}／${mon.maxHp}`} x={10} y={229} font="numeros" />}
-      {status && <UsumText text={status} x={own ? 122 : 272} y={own ? 219 : 25} font="combate" />}
+      <StatusPiece status={mon.status} x={own ? 94 : 256} y={own ? 219 : 10} compact />
     </div>
     <span className="sr-only">{name} {es.battle.party.levelLong(level)}. {es.battle.hpLabel} {hasHp ? `${Math.round(shown)}/${mon.maxHp}` : `${Math.round(percent)}%`}{status ? `. ${status}` : ''}</span>
   </div>
@@ -126,23 +151,24 @@ export function usumMessageLines(text: string): string[] {
     }
     lines.push(line)
   }
-  // Los anuncios largos conservan todo el texto en la segunda línea; UsumText ajusta su ancho, sin truncar el mensaje.
+  // Conserva el anuncio completo también en su versión accesible.
   return lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines
 }
 
 function Message({ text, onAdvance }: { text: string | null; onAdvance: () => void }) {
+  const lines = text ? usumMessageLines(text) : []
   return <div className="usum-message" onClick={onAdvance}>
     {text && <div aria-hidden="true" style={{ ...box(0, 0, 400, 46), opacity: 230 / 255 }}>
       <Piece name="mensaje" x={0} y={0} w={16} h={46} style={{ objectFit: 'cover', objectPosition: 'left' }} />
       <div style={{ ...box(16, 0, 368, 46), background: `url(${asset('interfaz/mensaje')}) center / 100% 100%` }} />
       <Piece name="mensaje" x={384} y={0} w={16} h={46} style={{ objectFit: 'cover', objectPosition: 'left', transform: 'scaleX(-1)' }} />
-      {usumMessageLines(text).map((line, i) => <UsumText key={i} text={line} x={15} y={3 + i * 20} maxWidth={370} />)}
+      {lines.map((line, i) => <UsumText key={i} text={line} x={15} y={(lines.length === 1 ? 12 : 5) + i * 18} maxWidth={370} />)}
     </div>}
     <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{text}</span>
   </div>
 }
 
-export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, message, onAdvance, speed, reducedMotion, moveFx, spriteBoxes }: Props) {
+export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, switchStage, message, onAdvance, speed, reducedMotion, moveFx, spriteBoxes }: Props) {
   const ref = useRef(null as HTMLElement | null)
   const own = view ? presentedActive(view.player) : null
   const rival = view ? presentedActive(view.rival) : null
@@ -152,17 +178,22 @@ export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, m
   const set = user ? team[user.teamIndex ?? 0] : undefined
   const moveId = moveFx ? resolveHiddenPowerId(moveFx.moveId, set?.ivs) : ''
   const type = data.dex.moves[moveId]?.type ?? (moveId.startsWith('z') ? data.dex.moves[moveId.slice(1)]?.type : null) ?? null
-  return <section ref={ref} className="usum-top" data-testid="field" data-intro={introPhase} data-switch={switchAnim ?? undefined} aria-label={esArbol.battleField}>
+  const sendFor = (side: 'player' | 'rival'): UsumSendKind | undefined => {
+    if (introPhase === (side === 'player' ? 'playerSend' : 'rivalSend')) return side === 'player' ? 'playerSend' : 'rivalSend'
+    if (switchAnim?.startsWith(side) && (switchAnim.endsWith('-send') || switchStage === 'send')) return 'switch'
+    return undefined
+  }
+  return <section ref={ref} className="usum-top" data-testid="field" data-intro={introPhase} data-switch={switchAnim ?? undefined} data-switch-stage={switchStage ?? undefined} data-reduced-motion={reducedMotion || undefined}
+    style={{ '--speed': speed ?? 1, '--trainer-send': `${USUM_INTRO_DURATIONS.rivalSend}ms` } as CSSProperties} aria-label={esArbol.battleField}>
     <img className="usum-field" src={asset(`escenario/${arbolField(challenge.trainer.id)}`)} alt="" />
-    <FieldTrainer id={challenge.trainer.id} sprite={challenge.trainer.sprite} intro={introPhase === 'enter' || introPhase === 'challenge'} />
-    {rival && <FieldMon mon={rival} side="front" data={data} bounds={bounds(rival, 'front')} />}
-    {own && <FieldMon mon={own} side="back" data={data} bounds={bounds(own, 'back')} />}
+    <FieldTrainer id={challenge.trainer.id} sprite={challenge.trainer.sprite} />
+    {rival && <FieldMon speed={speed} key={`rival-${rival.teamIndex ?? rival.species}`} send={sendFor('rival')} mon={rival} side="front" data={data} bounds={bounds(rival, 'front')} />}
+    {own && <FieldMon speed={speed} key={`player-${own.teamIndex ?? own.species}`} send={sendFor('player')} mon={own} side="back" data={data} bounds={bounds(own, 'back')} />}
     <Suspense fallback={null}><MoveFx event={moveFx ?? null} type={type} points={{ player: { x: 85, y: 176 }, rival: { x: 297, y: 115 } }}
       speed={speed ?? 1} fieldRef={ref} width={400} height={240} /></Suspense>
     {rival && <Hud mon={rival} side="rival" data={data} gender={genderOfSpecies(challenge.rivalTeam, rival.species)} level={challenge.rivalTeam[rival.teamIndex ?? view?.rival.active ?? 0]?.level} speed={speed} reducedMotion={reducedMotion} />}
     {own && <Hud mon={own} side="player" data={data} gender={genderOfSpecies(challenge.playerTeam, own.species)} level={challenge.playerTeam[own.teamIndex ?? view?.player.active ?? 0]?.level} speed={speed} reducedMotion={reducedMotion} />}
     <UsumIntro phase={introPhase} trainerId={challenge.trainer.id} trainerName={challenge.trainer.nameEs} speed={speed} reducedMotion={reducedMotion} />
-    {(introPhase === 'rivalSend' || introPhase === 'playerSend') && <img className="usum-send-ball" data-side={introPhase === 'playerSend' ? 'player' : 'rival'} src={asset('interfaz/ball')} alt="" />}
     <Message text={introPhase === 'vs' ? esArbol.introChallenge(challenge.trainer.classEs ?? esArbol.trainerClass(challenge.trainer.gender), challenge.trainer.nameEs) : message} onAdvance={onAdvance} />
   </section>
 }

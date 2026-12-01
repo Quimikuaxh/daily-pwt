@@ -171,6 +171,30 @@
   "source": "ROM USUM, a-0-6-7-9/Common_Cursor_03_blue.png",
   "sha256": "ef7170fb3962516c78a8721c27dee8d17fc4e83b2f5822513caf7aead553be66"
  },
+ "estados/par.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (1, 72)",
+  "sha256": "db4b89d1d82dfdc60e3ede36d14d72ccada860d2bf15de983664b39adc51bea5"
+ },
+ "estados/slp.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (55, 72)",
+  "sha256": "d8b91f51680ffccc485ad29018b35eab6c7548c9631d0efe4c4bc2c70478b139"
+ },
+ "estados/frz.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (109, 72)",
+  "sha256": "136a8f6637a7254788a6a3e880ce736994c5346ad5c296abc7bf360160ad8c83"
+ },
+ "estados/brn.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (163, 72)",
+  "sha256": "976047933d6ccf93f3876b9c2ee3aea7aea633c27dc745aed8c66fbde768c111"
+ },
+ "estados/tox.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (55, 94)",
+  "sha256": "04859c3c0568770c8221a25cf95290f11eeadfd28b6b80060c3cce5bee67c8bc"
+ },
+ "estados/psn.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (1, 94)",
+  "sha256": "ce65c4e275e0e908bb7834f335a09691200c5572175ee025d160855b1f9df950"
+ },
  "tipos/normal.png": {
   "source": "ROM USUM, a/1/2/5",
   "sha256": "3cf3a76eb84d728dffdbd95f81c70e159770a03a6ab64884924e91396d63460c"
@@ -245,27 +269,27 @@
  },
  "fuentes/general.png": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "3fc4af242b0e0ec7bc9514f4a526744504a93be11ab33fc6fcda9c1d2b5cca26"
+  "sha256": "bd732ddadceab793490538caad5048fc9ce5aeb3f0cce4a772de9604ab1e30ec"
  },
  "fuentes/general.json": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "8b386c0296ca43f8f82c28f97aa55343054cd7c4f8de30205a0270602ebdb01d"
+  "sha256": "cd78f1f8ae931af441bea74e9e2037271ae9565322dee90140595f54a74cabb9"
  },
  "fuentes/combate.png": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "68b896f63f8dcd251eeb91224cfe8c690ad5652efcebeb6dba4b41fce9ae1ad7"
+  "sha256": "fab1b244d3f60360855f2319ee64a10fe43481958255b288aeea3fe8c0aba86f"
  },
  "fuentes/combate.json": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "ba111bf5d993295c53a805b9c47425dc0711a78a621de07a453c61dfc8ddabbe"
+  "sha256": "a904e00d689054971bd989d8a98e88a371d1d767239e972df624e201e2e88ffc"
  },
  "fuentes/numeros.png": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "7c6ca1b350920c6b81c3b41bf768ac049ba87d92d6ce5a23845914f05123ce8a"
+  "sha256": "efe0aea10de8b935c76aaaeb9a46934d08fc9bc599ae1c4d3deb77554a6deaca"
  },
  "fuentes/numeros.json": {
   "source": "ROM USUM, a/0/2/5",
-  "sha256": "15d2e831d3bc517e0983c8b2a9b358ecb7b8cbc4e1d4119872d66246ed55020d"
+  "sha256": "d279a4dd39c7505d4d411e692f942768d8279e47302977bfe42acec212c304ef"
  },
  "escenario/t1.png": {
   "source": "ROM USUM, a/0/8/1 (render)",

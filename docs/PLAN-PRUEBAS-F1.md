@@ -535,3 +535,80 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - Contrasta en navegador textos de cambio/Datos, movimientos, HUD y títulos
   laterales en móvil/escritorio y DPR 1/2. Esta comprobación y las revisiones
   visuales corresponden al coordinador; los mocks de canvas no las sustituyen.
+
+### Ajustes de beta del Árbol (DEC-118)
+
+- `ArbolScreen.test.tsx`: objeto y habilidad abren la ficha con un toque, muestran
+  la descripción Gen 7 y cierran con Escape; los movimientos conservan desplegable.
+- `UsumMenus.test.tsx`: comprueba blanco sobre el fondo oscuro de las dos fichas
+  laterales, contraste ≥4,5:1 y categoría de 48 × 16 sin invadir PP/tipo/nombre.
+- `UsumTopScreen.test.tsx`: conserva sprite y encuadre del entrenador entre fases
+  a x1/x2/x4; comparte aparición en intro y relevos de ambos lados; mantiene el
+  debilitado para su caída, separa retirada/envío y suprime los efectos sin animaciones.
+- `preloadUsumAssets.test.ts`: coteja el inventario con todos los PNG públicos,
+  espera `decode()` y excluye USUM del inventario PWT y los sprites 3D del lote.
+  `BattleScreen.usum.test.tsx` comprueba la espera antes de la intro sin pasar por Hoy.
+- Ejecuta los estados visuales y la prueba con caché vacía de
+  [ARBOL-BATALLA](ARBOL-BATALLA.md#ajustes-de-la-beta-hoy-intro-y-recursos-01122026)
+  en móvil 375 px y escritorio. Los tests DOM no verifican fotogramas ni fluidez.
+
+
+### Texto y menú de cambio USUM (DEC-119)
+
+- `UsumText.test.tsx`: origen y caja coinciden con píxeles físicos a escala
+  fraccionaria/DPR 2; celda completa para «Gigadrenado», sin mover la línea base.
+- `UsumMenus.test.tsx`: PS/nivel con estilo y línea común, barra inferior alineada,
+  misma pieza en Cambio/Datos y estados accesibles; centro del botón de una sola
+  columna, solape de remates y zoom exclusivo de USUM.
+- `UsumTopScreen.test.tsx`: cajas de una/dos líneas enteramente dentro de la placa
+  de 46 px; seis estados en ambos lados mediante PNG y anuncio oculto conservado.
+- `python -m unittest discover -s scripts/rom -p test_usum_font_status.py`: extracción
+  de la fila de borde con una fuente sintética, tinta publicada de g/j/p/q/y,
+  contraste ≥4,5 sobre todos los píxeles de fondo bajo PS/nivel y seis placas con
+  procedencia española.
+- Captura los estados, tamaños y DPR indicados en
+  [ARBOL-BATALLA](ARBOL-BATALLA.md#cambio-mensajes-y-placas-de-estado-usum-01122026-dec-119)
+  y verifica posición, foco y toque tras cambiar entre paneles y vertical.
+
+
+### Regresión USUM: revelación, escala, HUD y foco (01/12/2026)
+
+- `useBattle.usumIntro.test.tsx`: comprueba fases y reloj con revelación de 450 ms,
+  x1/x2/x4 y animaciones activadas/desactivadas.
+- `UsumTopScreen.test.tsx`: conserva entrenador/lienzo/URL entre fases, revela
+  sin desplazamiento ni escala durante todas las fases y omite efectos con movimiento reducido.
+  Comprueba separación de nombre/género/nivel con avances reales de la ROM para
+  Typhlosion, Talonflame y Manectric, géneros M/F/ausente y niveles 50/100.
+- `arbolSpritePlacement.test.ts`: usa metadatos publicados v2 de Manectric,
+  Typhlosion y Rotom para verificar escala relativa, cuerpo sin recorte superior
+  o izquierdo en Manectric y al menos el 60 % sobre el HUD. El mínimo propio
+  pasa de 160 a 104 px por el requisito de conservar escala entre especies.
+- `UsumMenus.test.tsx`: no enfoca LUCHAR al habilitar acciones; Tab y Enter
+  permiten seleccionarlo. Captura adicional obligatoria con ratón y teclado:
+  sin contorno inicial, indicador visible siguiendo la silueta tras Tab.
+- Coordinador: ejecutar pruebas focalizadas y cierre completo, render diagnóstico
+  de la bola y capturas móvil/escritorio. Revisar iris, anuncio, retirada y envío
+  a las tres velocidades, movimiento reducido, HUD con nombres largos y foco.
+  La pose fija de diagnóstico no valida ni sustituye las animaciones de bola.
+
+
+### Regresión USUM: encargo 5 (01/12/2026, DEC-120)
+
+- `translate.test.ts`: líneas reales `-singleturn` de Pico Cañón, Coraza Trampa,
+  Capa Mágica, Robo y demás efectos presentes en el pool; quemadura por contacto
+  con `-status` y ausencia de mensaje redundante de Respiro.
+- `UsumText.test.tsx`: contorno posterior a la rasterización con desplazamientos
+  de ±1 píxel físico, huecos conservados y ausencia de compresión horizontal
+  aunque `maxWidth` sea inferior al avance. Conserva alineación física/DPR 2.
+- `UsumMenus.test.tsx`: ancho natural de PP, categoría sin solape, un solo grupo
+  animado del iris en cierre/apertura y bola central dentro del mismo grupo.
+- `UsumTopScreen.test.tsx`: posición/escala definitivas y ninguna animación de
+  entrenador en todas las fases a x1/x2/x4; origen de lanzamiento fijo ante
+  distintos encuadres de Pokémon. Conserva supresión por movimiento reducido.
+- `ArbolScreen.test.tsx`: cuatro filas `MoveList`, categoría/tipo/PP y fichas con
+  descripción y PP de Gen 7; sin desplegables ni aviso de progreso local.
+- Coordinador: ejecutar pruebas focalizadas y cierre completo; capturas de Hoy,
+  cabecera (reposo/hover/foco/pulsado), menú de movimientos y mega, intro a las
+  tres velocidades y movimiento reducido en Chromium/WebKit, móvil/escritorio
+  y DPR 1/2. Revisar con `web-design-guidelines` y `armonia-visual`; no atribuir
+  fidelidad visual basándose solo en DOM o mocks de canvas.

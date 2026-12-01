@@ -32,7 +32,9 @@ def extract(rom_path, out=OUT):
 def extract_font(font, name, out):
     from PIL import Image, ImageChops
     sheets = font.sheets()
-    cell_w, cell_h = font.cell_width, font.cell_height
+    # TGLP cuenta la celda sin su fila/columna de borde; la tinta de g/j/p/q/y
+    # ocupa también la última fila. Consérvala sin desplazar el origen ni el ascenso.
+    cell_w, cell_h = font.cell_width + 1, font.cell_height + 1
     chars = [c for c in CHARS if ord(c) in font.charmap] if name != 'numeros' else [chr(c) for c in sorted(font.charmap) if c > 0x20]
     has_luminance = font.sheet_format in ('LA4', 'LA8')
     rows = (len(chars) + COLUMNS - 1) // COLUMNS

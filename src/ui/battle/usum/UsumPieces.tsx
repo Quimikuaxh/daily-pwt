@@ -1,10 +1,11 @@
 /** Piezas compartidas por los menús USUM; coordenadas de las maquetas aprobadas. */
-import { useContext, useEffect, useRef, type CSSProperties } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import { usumTheme } from '../../console/themes/usum'
 import { BattleDescriptions } from '../side/BattleDetailCard'
 import { UsumText, usumTextWidth } from './UsumText'
+import { loadedImage, loadImage } from '../../console/glyphSheets'
 
 export const asset = usumTheme.asset
 export const box = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ position: 'absolute', left, top, width, height })
@@ -80,26 +81,56 @@ export function MoveFrame({ color, x = 0, y = 0 }: { color: string; x?: number; 
   return <canvas aria-hidden="true" ref={ref} width={182} height={48} style={{ ...box(x - 2, y, 182, 48), filter: 'drop-shadow(2px 3px 0 #0006)' }} />
 }
 
+/** Compón las tres piezas en un único bitmap: el centro toma solo una columna,
+ * no una imagen transformada cuyo borde puede sangrar al muestrear a escala fraccionaria. */
+export function paintListButton(context: CanvasRenderingContext2D, left: HTMLImageElement, right: HTMLImageElement, width: number) {
+  context.clearRect(0, 0, width, 28)
+  context.drawImage(left, 15, 0, 1, 28, 15, 0, width - 30, 28)
+  context.drawImage(left, 0, 0, 16, 28, 0, 0, 16, 28)
+  context.drawImage(right, 0, 0, 16, 28, width - 16, 0, 16, 28)
+}
+
 export function ListButton({ x, y, w, label, onClick, disabled }: { x: number; y: number; w: number; label: string; onClick: () => void; disabled?: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(() => {
+    let disposed = false
+    const paths = ['izquierda', 'derecha'].map(side => asset(`interfaz/boton-blanco-${side}`))
+    const draw = (images: HTMLImageElement[]) => {
+      const context = ref.current?.getContext('2d')
+      if (!disposed && context) paintListButton(context, images[0], images[1], w)
+    }
+    const ready = paths.map(loadedImage)
+    if (ready.every((image): image is HTMLImageElement => !!image)) draw(ready)
+    else void Promise.all(paths.map(loadImage)).then(draw).catch(() => undefined)
+    return () => { disposed = true }
+  }, [w])
   return <button type="button" className="usum-control" style={box(x, y, w, 28)} disabled={disabled} onClick={onClick} aria-label={label}>
-    {[true, false].map(shadow => <span key={String(shadow)} style={{ ...box(shadow ? 3 : 0, shadow ? 3 : 0, w, 28), filter: shadow ? 'brightness(0)' : undefined, opacity: shadow ? .35 : 1 }}>
-      <Piece name="boton-blanco-izquierda" x={0} y={0} w={16} h={28} />
-      <span style={{ ...box(16, 0, w - 32, 28), overflow: 'hidden' }}><Piece name="boton-blanco-izquierda" x={-15} y={0} w={16} h={28} style={{ transformOrigin: '15px 0', transform: `scaleX(${w - 32})` }} /></span>
-      <Piece name="boton-blanco-derecha" x={w - 16} y={0} w={16} h={28} />
-    </span>)}
-    <UsumText text={label} x={w / 2} y={4} color="#303828" outline={null} align="center" maxWidth={w - 20} />
+    <canvas ref={ref} aria-hidden="true" width={w} height={28} style={{ ...box(0, 0, w, 28), imageRendering: 'auto', filter: 'drop-shadow(3px 3px 0 #0006)' }} />
+    <UsumText text={label} x={w / 2} y={2} color="#303828" outline={null} align="center" maxWidth={w - 20} />
   </button>
 }
 
-export function ListHp({ hp, max, percentOnly, x, y, numbers = 'below' }: { hp: number; max: number; percentOnly?: boolean; x: number; y: number; numbers?: 'below' | 'left' }) {
+export const PARTY_INK = '#303828'
+export function StatusPiece({ status, x, y, compact = false }: { status: string | null; x: number; y: number; compact?: boolean }) {
+  if (!status || !['par', 'brn', 'psn', 'tox', 'slp', 'frz'].includes(status)) return null
+  return <img alt={es.battle.status[status as keyof typeof es.battle.status] ?? status} data-usum-status={status}
+    src={asset(`estados/${status}`)} style={box(x, y, compact ? 25 : 50, compact ? 10 : 20)} />
+}
+
+/** Separa nivel y PS en dos líneas: incluso 100 y 999／999 conservan su ancho natural. */
+export function ListHp({ hp, max, percentOnly, x, y, level }: { hp: number; max: number; percentOnly?: boolean; x: number; y: number; level: number }) {
   const percent = Math.max(0, Math.min(100, max ? 100 * hp / max : 0))
-  return <div style={box(x, y, 90, 27)} aria-label={percentOnly ? `${hp}%` : `${hp}/${max}`}>
-    <Piece name="ps-fondo" x={2} y={2} w={86} h={6} />
-    <span style={{ ...box(2, 2, Math.round(86 * percent / 100), 6), background: percent > 50 ? 'linear-gradient(90deg, #b8ff37, #00ff1f)' : percent > 20 ? '#f0c828' : '#f0603a' }} />
-    <Piece name="lista-ps-marco" x={0} y={0} w={8} h={10} />
-    <Piece name="lista-ps-marco" x={82} y={0} w={8} h={10} style={{ transform: 'scaleX(-1)' }} />
-    <span style={{ ...box(8, 0, 74, 10), borderBlock: '1px solid #fff', boxSizing: 'border-box' }} />
-    <UsumText text={percentOnly ? `${hp}%` : `${hp}／${max}`} x={numbers === 'left' ? -4 : 90} y={numbers === 'left' ? -1 : 10} font="numeros" align="right" />
+  return <div data-usum-party-hp style={box(x, y, 100, 42)} aria-label={percentOnly ? `${hp}%` : `${hp}/${max}`}>
+    <UsumText text="l" x={0} y={0} font="numeros" color={PARTY_INK} outline={null} />
+    <UsumText text={String(level)} x={10} y={0} font="numeros" color={PARTY_INK} outline={null} />
+    <UsumText text={percentOnly ? `${hp}%` : `${hp}／${max}`} x={100} y={16} font="numeros" color={PARTY_INK} outline={null} align="right" />
+    <div data-usum-party-gauge style={box(10, 32, 90, 10)}>
+      <Piece name="ps-fondo" x={2} y={2} w={86} h={6} />
+      <span style={{ ...box(2, 2, Math.round(86 * percent / 100), 6), background: percent > 50 ? 'linear-gradient(90deg, #b8ff37, #00ff1f)' : percent > 20 ? '#f0c828' : '#f0603a' }} />
+      <Piece name="lista-ps-marco" x={0} y={0} w={8} h={10} />
+      <Piece name="lista-ps-marco" x={82} y={0} w={8} h={10} style={{ transform: 'scaleX(-1)' }} />
+      <span style={{ ...box(8, 0, 74, 10), borderBlock: '1px solid #fff', boxSizing: 'border-box' }} />
+    </div>
   </div>
 }
 

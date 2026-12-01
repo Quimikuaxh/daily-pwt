@@ -174,7 +174,7 @@ img.sprite,
   position: absolute;
   inset: var(--bw);
   z-index: -1;
-  background: radial-gradient(circle at 2px 2px, var(--dots) 1px, transparent 1.5px) 0 0 / 4px 4px, var(--fill);
+  background: var(--plate-texture, radial-gradient(circle at 2px 2px, var(--dots) 1px, transparent 1.5px) 0 0 / 4px 4px), var(--fill);
   clip-path: polygon(
     calc(var(--cut) - 1px) 0,
     calc(100% - var(--cut) + 1px) 0,
@@ -1542,3 +1542,11 @@ img.sprite,
 .modes-art-arbol { display: flex; background: repeating-linear-gradient(-14deg, transparent 0 5px, #ffffff88 5px 6px, transparent 6px 12px), linear-gradient(-14deg, #f06a10, #ffb21e 30%, #fff4c0 48%, #fff 52%, #ffd04a 66%, #f07a14); }
 .modes-art-arbol > span { position: relative; width: 50%; height: 100%; overflow: hidden; }
 .modes-art-arbol > span > img { position: absolute; left: 50%; top: 0; height: 140%; width: auto; max-width: none; transform: translateX(-50%); }
+
+/* Tema de la cabecera compartida: el PWT conserva sus valores y su trama. */
+.today-header[data-theme="arbol"] { --header-surface: #1d3326; --header-hover: #27492f; --header-active: #285533; --header-ink: #e9c46a; }
+.today-header[data-theme="arbol"] :is(.header-action, .countdown-value) { --plate-texture: none; --fill: var(--header-surface); --icon-hole: var(--header-surface); background: var(--header-surface); color: var(--header-ink); }
+.today-header[data-theme="arbol"] .header-action:hover:not(:disabled) { --icon-hole: var(--header-hover); background: var(--header-hover); }
+.today-header[data-theme="arbol"] .header-action:active:not(:disabled),
+.today-header[data-theme="arbol"] .header-action[aria-pressed="true"] { --icon-hole: var(--header-active); background: var(--header-active); }
+.today-header[data-theme="arbol"] .header-action:focus-visible { outline: 3px solid var(--header-ink); outline-offset: 3px; }

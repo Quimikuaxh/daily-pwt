@@ -11,7 +11,11 @@ import { moveOptions } from '../battleModel'
 import { UsumPartyScreen } from './UsumPartyScreen'
 import { UsumTouchScreen } from './UsumTouchScreen'
 import { UsumFieldPanel } from './UsumFieldPanel'
+import { UsumSidePanel } from './UsumSidePanel'
+import { readFileSync } from 'node:fs'
+import { usumTextWidth } from './UsumText'
 import { UsumIntro } from './UsumIntro'
+import { ListHp, PARTY_INK, paintListButton } from './UsumPieces'
 import { menuSoundFor } from '../menuSounds'
 
 const view = realView()
@@ -40,6 +44,20 @@ describe('menús USUM con datos de combate', () => {
     expect(menuSoundFor(fight)).toBe('menu-select')
   })
 
+  it('no roba el foco al terminar la intro y permite llegar a LUCHAR con Tab', async () => {
+    const user = userEvent.setup()
+    const p = props()
+    const { rerender } = render(<UsumTouchScreen {...p} canAct={false} />)
+    rerender(<UsumTouchScreen {...p} canAct />)
+    const fight = screen.getByRole('button', { name: es.battle.fight })
+    expect(fight).not.toHaveFocus()
+    for (let i = 0; i < 8 && document.activeElement !== fight; i++) await user.tab()
+    expect(fight).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(p.onMode).toHaveBeenCalledWith('moves')
+    expect(fight).toHaveClass('usum-fight')
+  })
+
   it('la espera y el cambio forzado no permiten elegir movimientos ni abrir el equipo propio', () => {
     render(<UsumTouchScreen {...props()} canAct={false} />)
     expect(screen.getByRole('button', { name: es.battle.fight })).toBeDisabled()
@@ -52,6 +70,9 @@ describe('menús USUM con datos de combate', () => {
     render(<UsumTouchScreen {...p} mode="moves" usumGimmicks={{ mega: true, z: true, selected: 'mega', onToggle: toggle }} />)
     expect(screen.getByRole('button', { name: esArbol.megaEvolution })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: esArbol.megaEvolution }).querySelector('img')).toHaveAttribute('src', expect.stringContaining('/interfaz/megaevolucion.png'))
+    const mega = screen.getByRole('button', { name: esArbol.megaEvolution })
+    expect(mega.querySelector('.usum-mega-label')).toBeNull()
+    expect((mega.querySelector('img') as HTMLImageElement).style.clipPath).toBe('')
     const z = screen.getByRole('button', { name: esArbol.zMove })
     z.focus()
     await user.keyboard('{Enter}')
@@ -63,6 +84,43 @@ describe('menús USUM con datos de combate', () => {
     expect(menuSoundFor(back)).toBe('menu-cancel')
     await user.click(back)
     expect(p.onMode).toHaveBeenCalledWith('main')
+  })
+
+  it('reserva PP sin deformar y amplía la categoría sin invadir tipo ni PP', () => {
+    const { container } = render(<UsumTouchScreen {...props()} data={realData} mode="moves" />)
+    const button = container.querySelector('.bt-move')!
+    const category = button.querySelector('.usum-move-category') as HTMLElement
+    expect(category).toHaveStyle({ width: '36px', height: '12px', imageRendering: 'pixelated', backgroundSize: '36px 36px' })
+    // El PP más largo conserva sus 62 px: x=62..124. La categoría empieza en x=130.
+    const pp = button.querySelectorAll('canvas[data-usum-font]')[1] as HTMLCanvasElement
+    expect(parseFloat(pp.style.width)).toBe(pp.width)
+    expect(pp.style.transform).toBe('')
+    expect(parseFloat(pp.style.left) + usumTextWidth('PP 32/32') + 2).toBeLessThan(parseFloat(category.style.left))
+    const type = button.querySelector('img[src*="tipos/"]') as HTMLImageElement
+    expect(parseFloat(type.style.left) + parseFloat(type.style.width) + 2).toBeLessThanOrEqual(parseFloat(pp.style.left))
+    expect(parseFloat(category.style.top)).toBeGreaterThanOrEqual(24)
+    expect(parseFloat(category.style.left)).toBeGreaterThanOrEqual(120)
+    expect(parseFloat(category.style.left) + parseFloat(category.style.width) + 150).toBeLessThanOrEqual(320)
+  })
+
+  it('las fichas laterales de objeto y habilidad muestran tinta blanca con contraste AA', async () => {
+    const user = userEvent.setup()
+    const style = document.createElement('style')
+    style.textContent = readFileSync('src/ui/battle/side/side.css', 'utf8') + readFileSync('src/ui/battle/usum/usum.css', 'utf8')
+    document.head.append(style)
+    try {
+      const { container } = render(<UsumSidePanel side="player" title="Tu equipo" members={members} boosts={null} data={realData} opponent={members[0]} chart={realData.dex.typeChart} />)
+      const facts = container.querySelector('.usum-side-facts')!
+      for (const button of within(facts as HTMLElement).getAllByRole('button')) {
+        await user.click(button)
+        const detail = container.querySelector('.bt-side-info')!
+        expect(getComputedStyle(detail).backgroundColor).toBe('rgb(15, 26, 20)')
+        expect(getComputedStyle(detail.querySelector('p')!).color).toBe('rgb(255, 255, 255)')
+      }
+      const linear = [15, 26, 20].map(value => value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4)
+      const luminance = linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722
+      expect(1.05 / (luminance + .05)).toBeGreaterThanOrEqual(4.5)
+    } finally { style.remove() }
   })
 
   it('el cambio forzado conserva Datos y bloquea volver; un activo o debilitado no puede entrar', async () => {
@@ -120,5 +178,92 @@ describe('menús USUM con datos de combate', () => {
     if (phase === 'done') expect(container).toBeEmptyDOMElement()
     else expect(container.querySelector('.usum-intro')).toHaveAttribute('data-reduced-motion', 'true')
     expect(!!container.querySelector('.usum-poke-iris')).toBe(phase === 'iris' || phase === 'enter')
+  })
+})
+
+
+describe('PS y botones del cambio USUM', () => {
+  it.each([{ level: 50, hp: 154, max: 154 }, { level: 100, hp: 999, max: 999 }])(
+    'separa nivel $level y PS $hp/$max con las medidas reales de UsumText', ({ level, hp, max }) => {
+    const { container } = render(<ListHp hp={hp} max={max} level={level} x={0} y={0} />)
+    const block = container.querySelector('[data-usum-party-hp]')!
+    const texts = block.querySelectorAll('canvas')
+    expect(texts).toHaveLength(3)
+    for (const text of texts) expect(text).toHaveAttribute('data-usum-color', PARTY_INK)
+    const [badge, levelText, hpText] = [...texts]
+    const bottom = (text: HTMLCanvasElement) => parseFloat(text.style.top) + parseFloat(text.style.height)
+    expect(parseFloat(hpText.style.top) - Math.max(bottom(badge), bottom(levelText))).toBeGreaterThanOrEqual(2)
+    expect(parseFloat(levelText.style.width)).toBeGreaterThanOrEqual(usumTextWidth(String(level), 'numeros'))
+    expect(parseFloat(hpText.style.width)).toBeGreaterThanOrEqual(usumTextWidth(`${hp}／${max}`, 'numeros'))
+    expect(usumTextWidth(`${hp}／${max}`, 'numeros')).toBeLessThanOrEqual(100)
+    for (const text of texts) expect(text.style.transform).toBe('')
+    const gauge = block.querySelector('[data-usum-party-gauge]') as HTMLElement
+    expect(parseFloat(gauge.style.left) + parseFloat(gauge.style.width)).toBe(100)
+    expect(parseFloat(gauge.style.top)).toBeGreaterThanOrEqual(parseFloat(texts[2].style.top) + parseFloat(texts[2].style.height))
+  })
+
+  it('usa la misma pieza en Cambio y Datos y conserva estado accesible en ambos', async () => {
+    const user = userEvent.setup()
+    const team = members.map(m => ({ ...m, status: 'par' }))
+    const { container } = render(<UsumPartyScreen members={team} data={realData} forced={false} enabled onChoose={vi.fn()} onClose={vi.fn()} />)
+    expect(container.querySelector('[data-usum-party-hp]')).toBeInTheDocument()
+    expect(screen.getByAltText(es.battle.status.par)).toHaveAttribute('src', expect.stringContaining('estados/par.png'))
+    await user.click(screen.getByRole('button', { name: es.battle.party.options.summary }))
+    expect(container.querySelectorAll('[data-usum-party-hp]')).toHaveLength(1)
+    expect(screen.getByAltText(es.battle.status.par)).toBeInTheDocument()
+  })
+
+  it('el centro del botón muestrea solo la última columna y solapa ambos remates', () => {
+    const context = { clearRect: vi.fn(), drawImage: vi.fn() }
+    const left = new Image(), right = new Image()
+    paintListButton(context as unknown as CanvasRenderingContext2D, left, right, 252)
+    expect(context.drawImage.mock.calls).toEqual([
+      [left, 15, 0, 1, 28, 15, 0, 222, 28],
+      [left, 0, 0, 16, 28, 0, 0, 16, 28],
+      [right, 0, 0, 16, 28, 236, 0, 16, 28],
+    ])
+  })
+
+  it('la tinta común supera AA contra el verde claro del menú', () => {
+    const luminance = (hex: string) => {
+      const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+      return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]
+    }
+    expect((luminance('#6befef') + .05) / (luminance(PARTY_INK) + .05)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('USUM usa zoom para rasterizar a tamaño final y conserva filtrado suave en los gráficos', () => {
+    const css = readFileSync('src/ui/battle/usum/usum.css', 'utf8')
+    expect(css).toContain('.bt-root[data-theme="usum"] .bt-ds { transform: none; zoom: var(--k, 1); image-rendering: auto; }')
+    expect(css).toContain('.console-stage[data-theme="usum"] > .console-canvas { transform: none; zoom: var(--k, 1); }')
+    expect(css).not.toContain('will-change')
+    const partyRule = css.match(/stacked"\] \.usum-party \{ left: 0; top: ([\d.]+)px;/)
+    expect(partyRule).not.toBeNull()
+    expect(Number(partyRule![1]) * 1.25).toBe(244)
+    expect(css).toContain('.bt-ds .usum-top img { image-rendering: auto; }')
+  })
+})
+
+
+describe('iris USUM de una sola pieza', () => {
+  it.each(['iris', 'enter'] as const)('anima un único grupo en %s con centro solidario y sin defs transformados', phase => {
+    const css = document.createElement('style')
+    css.textContent = readFileSync('src/ui/battle/usum/usum.css', 'utf8')
+    document.head.append(css)
+    try {
+      const { container } = render(<UsumIntro phase={phase} trainerId="cintia" trainerName="Cintia" speed={2} />)
+      const iris = container.querySelector('.usum-poke-iris')!
+      expect(iris.querySelector('defs, mask, clipPath')).toBeNull()
+      expect(iris.querySelectorAll('g')).toHaveLength(1)
+      expect(iris.querySelector('g > path')).toHaveAttribute('fill-rule', 'evenodd')
+      expect(iris.querySelector('image, img')).toBeNull() // sin bola en el centro (Jose, 01/12/2026)
+      const animated = [...iris.querySelectorAll('*')].filter(el => {
+        const animation = getComputedStyle(el).animation
+        return animation && animation !== 'none'
+      })
+      expect(animated).toEqual([iris.querySelector('g')])
+      expect(getComputedStyle(animated[0]).animation).toContain(phase === 'iris' ? 'usum-iris-close' : 'usum-iris-open')
+    } finally { css.remove() }
   })
 })

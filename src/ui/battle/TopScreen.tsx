@@ -33,6 +33,8 @@ type TopScreenProps = {
   introPhase: IntroPhase
   /** Cambio de Pokémon en curso (retirada y envío) de ese bando; `null` si no hay. */
   switchAnim: SwitchAnimation | null
+  /** Separa retirada y envío sin inferirlos del Pokémon activo, que cambia entre ambas etapas. */
+  switchStage?: 'recall' | 'send' | null
   avatar: Avatar
   /** Nombre del jugador en la pancarta VS (su nickname); sin él, el del protagonista (Nate o Rosa). */
   playerName?: string

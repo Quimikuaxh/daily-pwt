@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { translateLine, translateLines, introLines } from './translate'
+import arbolNames from '../generated/arbol/names-es.json'
 import type { NamesEs } from '../test-utils/types'
 
 // UT-45, UT-47 · RF-51, RF-53 · DEC-13. Traducción del registro del sim (inglés) a español.
@@ -241,5 +242,34 @@ describe('introducción (UT-47, RF-53)', () => {
 
   it('ninguna línea de la introducción contiene inglés ni marcadores', () => {
     expect(intro().every(clean)).toBe(true)
+  })
+})
+
+
+describe('preparación de movimientos Gen 7 (protocolo del motor)', () => {
+  it.each([
+    ['move: Beak Blast', '¡Garchomp empieza a calentar su pico!'],
+    ['move: Shell Trap', '¡Garchomp ha preparado una trampa!'],
+    ['move: Magic Coat', '¡Garchomp se ha cubierto con una capa mágica!'],
+    ['Snatch', '¡Garchomp espera a que su rival haga un movimiento!'],
+  ])('traduce -singleturn de %s', (effect, expected) => {
+    expect(tr(`|-singleturn|p1a: Garchomp|${effect}`)).toBe(expected)
+  })
+  it('anuncia la quemadura por contacto mientras se calienta el pico', () => {
+    const messages = translateLines([
+      '|-singleturn|p1a: Garchomp|move: Beak Blast',
+      '|-status|p2a: Starmie|brn',
+    ], ctx)
+    expect(messages).toHaveLength(2)
+    expect(messages[1]).toMatch(/Starmie.*quemad/i)
+  })
+  it.each(['move: Follow Me', 'Helping Hand', 'move: Instruct', 'Mat Block', 'Quick Guard', 'move: Rage Powder', 'Wide Guard'])('traduce el resto de avisos de un turno presentes en el pool: %s', effect => {
+    const translated = translateLine(`|-singleturn|p1a: Garchomp|${effect}`, { ...ctx, names: arbolNames })
+    const id = effect.replace('move: ', '').toLowerCase().replace(/ /g, '')
+    expect(translated).toContain(arbolNames.moves[id as keyof typeof arbolNames.moves])
+    expect(translated).not.toContain('|')
+  })
+  it('Respiro no duplica el mensaje de recuperación', () => {
+    expect(tr('|-singleturn|p1a: Garchomp|move: Roost')).toBeNull()
   })
 })

@@ -35,9 +35,9 @@ export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot) {
   // Deshacer spriteScale sin tope agrandaría Wailord unas veinte veces.
   // La cámara común del render offline deja diminutos los modelos pequeños.
   // Conserva la referencia aprobada y acerca la cámara hasta que la dimensión
-  // dominante ocupe al menos 104 px (rival) o 160 px (jugador). No iguala alturas:
+  // dominante ocupe al menos 104 px en ambos bandos. No iguala alturas:
   // las siluetas anchas siguen siendo bajas. Entrenadores e intro no se acercan.
-  const minimum = slot === 'front' ? 104 : slot === 'back' ? 160 : 0
+  const minimum = slot === 'front' || slot === 'back' ? 104 : 0
   const battleFactor = Math.max(scene.scale / metadata.spriteScale, minimum / Math.max(width, height))
   const factor = slot === 'intro' ? scene.scale / metadata.spriteScale : Math.min(battleFactor,
     (scene.right - scene.left) / width, (scene.bottom - scene.top) / height,

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BattleScreen } from '../BattleScreen'
 import { UsumTopScreen } from './UsumTopScreen'
@@ -31,6 +31,25 @@ async function mount(generation: BattleGeneration) {
 }
 
 describe('aislamiento del tema USUM', () => {
+  it('espera al inventario completo USUM antes de la intro, también sin pasar por Hoy', async () => {
+    const data = makeGameData(), client = mockClient()
+    let release = () => {}
+    const ready = vi.fn((_urls: string[]) => new Promise<void>(resolve => { release = resolve }))
+    render(<BattleScreen topScreen={UsumTopScreen} generation={7} client={client} data={data} challenge={getDailyChallenge('2026-10-17', data)}
+      playerLead={0} battleSeed="preload-usum" introImages={ready} onExit={vi.fn()} onFinish={vi.fn()} />)
+    client.emit(mkUpdate())
+    await act(() => vi.dynamicImportSettled())
+    expect(ready).toHaveBeenCalledOnce()
+    const [urls] = ready.mock.calls[0]
+    for (const resource of ['interfaz/fondo-menu.png', 'interfaz/menu-botones.png', 'interfaz/categorias.png', 'tipos/agua.png', 'escenario/t1.png', 'fuentes/general.png', 'pokemonicons-sheet.png']) {
+      expect(urls).toContainEqual(expect.stringContaining(`/ui/usum/${resource}`))
+    }
+    expect(screen.getByTestId('field')).toHaveAttribute('data-intro', 'loading')
+    release()
+    await settleIntro()
+    expect(screen.getByTestId('field')).toHaveAttribute('data-intro', 'done')
+  })
+
   it.each([3, 5, 7] as const)('Gen %i selecciona su pantalla sin afectar al resto', async generation => {
     const { container } = await mount(generation)
     expect(screen.getByTestId('field')).toHaveClass(generation === 7 ? 'usum-top' : 'bt-top')

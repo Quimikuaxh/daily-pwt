@@ -4,12 +4,14 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body><canvas id="c" aria-label="Modelo animado de combate"></canvas>
 <script type="module">
+import { ballTrack, ballAngle, BALL_SURFACE_GLSL } from '/ball-render.mjs';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { generateMaterialTevGLSL, generateMaterialLightingGLSL, tevPassOrder, tevStencilProducers, tevFramebufferWrites, tevRenderState } from '/tev.mjs';
 import { cameraSettings, animationCamera, frameTimes, animationFit, framingAnchor, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices } from '/settings.mjs';
 try {
   const p = new URLSearchParams(location.search);
+  const track = p.has('ballTrack') ? ballTrack(JSON.parse(p.get('ballTrack'))) : null;
   const diagnostic = p.get('diagnostic') || '';
   const diagnosticCode = materialDiagnosticGLSL(diagnostic);
   let settings = cameraSettings(p.get('view') || 'front', p.get('trainer') === '1', Number(p.get('size') || 384));
@@ -178,6 +180,7 @@ try {
         float gfToon = gfNL < 0.2 ? 0.24 : gfNL < 0.65 ? 0.63 : 1.0;
         vec4 gfPrimary = vec4(clamp(${color('emission')} + ${color('ambient')} * 0.65 + ${color('diffuse')} * gfToon, 0.0, 1.0), 1.0);
         ${tevCode}
+        ${track ? BALL_SURFACE_GLSL : ''}
         ${diagnosticCode}
         // PICA shades in encoded RGB; three.js output conversion expects linear RGB.
         // three@0.160 no expone en este punto la conversión sRGB→lineal (sRGBTransferEOTF es de versiones posteriores): va en línea.
@@ -212,6 +215,26 @@ try {
   const clip = gltf.animations[0];
   if (!clip || !(clip.duration > 0)) throw new Error('Falta la animación de espera');
   mixer.clipAction(clip).setLoop(THREE.LoopRepeat, Infinity).play();
+  const duration = track?.duration ?? clip.duration;
+  const framingTracks = track ? (track.envelope ?? [track]).map(ballTrack) : [];
+  const needsHinge = framingTracks.some(sample => sample.kind === 'opening') || track?.kind === 'opening';
+  const hinge = needsHinge ? gltf.scene.getObjectByName('UpperParts') : null;
+  if (needsHinge && !hinge) throw new Error('Falta la bisagra UpperParts');
+  const restRotation = hinge?.quaternion.clone();
+  gltf.scene.updateMatrixWorld(true);
+  // El eje de apertura se declara en espacio modelo; UpperParts ya está sobre la bisagra.
+  const hingeParentInverse = hinge?.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const applyTrack = (time, active = track) => {
+    if (!active) return;
+    gltf.scene.quaternion.identity();
+    if (hinge) hinge.quaternion.copy(restRotation);
+    const axis = new THREE.Vector3(...active.axis).normalize();
+    const angle = ballAngle(active, time);
+    if (active.kind === 'opening') {
+      axis.applyQuaternion(hingeParentInverse);
+      hinge.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(axis, angle));
+    } else gltf.scene.quaternion.setFromAxisAngle(axis, angle);
+  };
   // Sample the whole loop before choosing one fixed camera distance and frustum.
   camera.updateMatrixWorld(true);
   const visibilityMeshes = [];
@@ -232,10 +255,14 @@ try {
   const fitVertices = new Map(fitMeshes.map(o => [o, o.geometry.index
     ? [...new Set(o.geometry.index.array)]
     : Array.from({length: o.geometry.attributes.position.count}, (_, i) => i)]));
-  const fitTimes = [...new Set([...frameTimes(clip.duration, 30), ...frameTimes(clip.duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
+  const fitTimes = [...new Set([...frameTimes(duration, 30), ...frameTimes(duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
+  // Ambas pistas usan la misma cámara: la bola cerrada no cambia de tamaño al abrirse.
+  const fitSamples = track ? framingTracks.flatMap(sample => [...new Set([
+    ...frameTimes(sample.duration, 30), ...frameTimes(sample.duration, Number(p.get('fps') || 30)), sample.duration,
+  ])].sort((a, b) => a - b).map(time => ({time, track: sample}))) : fitTimes.map(time => ({time, track: null}));
   function* animatedPoints() {
-    for (const time of fitTimes) {
-      mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
+    for (const {time, track: sample} of fitSamples) {
+      mixer.setTime(time); applyVisibility(time); applyTrack(time, sample); gltf.scene.updateMatrixWorld(true);
       for (const o of fitMeshes) {
         if (!o.visible) continue;
         if (o.isSkinnedMesh) o.skeleton.update();
@@ -281,10 +308,10 @@ try {
   const anchor = framingAnchor([origin.x, origin.y, -origin.z], fit, settings.size);
   const framing = {version: 3, ...fit, originalFov: settings.fov, worldHeight: settings.worldHeight / fit.spriteScale,
     worldUnitsPerPixel: settings.worldHeight / fit.spriteScale / settings.size,
-    sampledFrames: fitTimes.length};
-  window.spriteInfo = {duration: clip.duration, camera: {...settings, near: camera.near, far: camera.far, fov: fit.fov, worldHeight: framing.worldHeight}, spriteScale: fit.spriteScale, anchor, framing, materials: meshes.map(o => ({name:o.material.name, transparent:o.material.transparent, alphaTest:o.material.alphaTest, policy:o.material.userData.gfPolicy}))};
+    sampledFrames: fitSamples.length};
+  window.spriteInfo = {duration, ...(track ? {proceduralTrack: track, surface: 'albedo-lit'} : {}), camera: {...settings, near: camera.near, far: camera.far, fov: fit.fov, worldHeight: framing.worldHeight}, spriteScale: fit.spriteScale, anchor, framing, materials: meshes.map(o => ({name:o.material.name, transparent:o.material.transparent, alphaTest:o.material.alphaTest, policy:o.material.userData.gfPolicy}))};
   window.renderFrame = time => {
-    mixer.setTime(time); applyVisibility(time); gltf.scene.updateMatrixWorld(true);
+    mixer.setTime(time); applyVisibility(time); applyTrack(time); gltf.scene.updateMatrixWorld(true);
     renderer.render(scene, camera);
     return renderer.domElement.toDataURL('image/png');
   };

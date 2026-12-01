@@ -21,7 +21,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
   const jobs = selectJobs(manifestData ? manifestJobs(manifestData, { includeDoubtful })
     : ids.map(id => ({ id, trainer: !/^\d+$/.test(id), sides: ['front', 'back'] })), only)
   const pipeline = createHash('sha256')
-  for (const path of ['scripts/render-arbol-models.mjs', 'scripts/rom/model-render.html', 'scripts/lib/model-render.mjs', 'scripts/lib/model-tev.mjs', 'scripts/rom/pack_model_sprites.py']) {
+  for (const path of ['scripts/render-arbol-models.mjs', 'scripts/rom/model-render.html', 'scripts/lib/model-render.mjs', 'scripts/lib/ball-render.mjs', 'scripts/lib/model-tev.mjs', 'scripts/rom/pack_model_sprites.py']) {
     pipeline.update(readFileSync(fromRoot(...path.split('/'))))
   }
   const pipelineHash = pipeline.digest('hex')
@@ -31,6 +31,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
     ['/index.html', [fromRoot('scripts', 'rom', 'model-render.html'), 'text/html']],
     ['/tev.mjs', [fromRoot('scripts', 'lib', 'model-tev.mjs'), 'text/javascript']],
     ['/model-tev.mjs', [fromRoot('scripts', 'lib', 'model-tev.mjs'), 'text/javascript']],
+    ['/ball-render.mjs', [fromRoot('scripts', 'lib', 'ball-render.mjs'), 'text/javascript']],
     ['/settings.mjs', [fromRoot('scripts', 'lib', 'model-render.mjs'), 'text/javascript']],
   ])
   for (const { id } of jobs) {
@@ -68,10 +69,10 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
       if (!resource) return request.fulfill({ status: 404, body: '' })
       await request.fulfill({ contentType: resource[1], body: readFileSync(resource[0]) })
     })
-    for (const { id, trainer, sides } of jobs) {
+    for (const { id, trainer, sides, track } of jobs) {
       for (const view of sides) {
         const name = `${id}-${view}`, dir = join(out, name)
-        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint, ...(diagnostic ? { diagnostic } : {}) }
+        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint, ...(track ? { track } : {}), ...(diagnostic ? { diagnostic } : {}) }
         const stampPath = join(out, `${name}.render.json`)
         if (!force && existsSync(join(out, `${name}.webp`)) && existsSync(stampPath) &&
           readFileSync(stampPath, 'utf8') === JSON.stringify(stamp)) { console.log(`${name}: omitido`); results.push({ name, status: 'skipped' }); continue }
@@ -80,7 +81,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
           rmSync(stampPath, { force: true })
           mkdirSync(dir, { recursive: true })
           const query = new URLSearchParams({ model: `/${id}.gltf`, view, trainer: trainer ? '1' : '0',
-            size, fps, brightness, saturation, tint, diagnostic })
+            size, fps, brightness, saturation, tint, diagnostic, ...(track ? { ballTrack: JSON.stringify(track) } : {}) })
           await page.goto(`http://sprites.local/index.html?${query}`)
           await page.waitForFunction(() => window.renderDone || window.renderError, null, { timeout: 60_000 })
           const error = await page.evaluate(() => window.renderError)

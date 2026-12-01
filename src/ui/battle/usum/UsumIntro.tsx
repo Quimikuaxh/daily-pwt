@@ -1,29 +1,26 @@
-import { useId, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import type { IntroPhase } from '../../../hooks/useBattle'
+import { USUM_INTRO_DURATIONS } from './usumIntroTimings'
 import { asset, box } from './UsumPieces'
 
 
 export function UsumIntro({ phase, trainerId, trainerName, reducedMotion, speed = 1 }: { phase: IntroPhase; trainerId: string; trainerName: string; reducedMotion?: boolean; speed?: number }) {
-  const id = useId().replace(/:/g, '')
   if (!['loading', 'vs', 'iris', 'enter'].includes(phase)) return null
   const art = asset(`vs/${trainerId}`)
   const opening = phase === 'enter'
-  return <div className="usum-intro" data-phase={phase} data-reduced-motion={reducedMotion || undefined} style={{ '--intro-speed': speed } as CSSProperties}>
+  return <div className="usum-intro" data-phase={phase} data-reduced-motion={reducedMotion || undefined} style={{ '--intro-speed': speed, '--intro-reveal': `${USUM_INTRO_DURATIONS.enter}ms` } as CSSProperties}>
     {(phase === 'vs' || phase === 'iris') && <>
       <div className="usum-vs-rays" style={box(0, 0, 400, 240)} />
       <img className="usum-vs-art" src={art} alt={trainerName} width={400} height={240} />
       {phase === 'vs' && !reducedMotion && <div className="usum-vs-silhouette"><img src={art} alt="" width={400} height={240} /></div>}
     </>}
-    {phase === 'iris' && <img className="usum-transition-ball" src={asset('interfaz/ball')} alt="" width={24} height={24} />}
     {(phase === 'iris' || opening) && <svg aria-hidden="true" width={400} height={240} className="usum-poke-iris" data-opening={opening || undefined}>
-      <defs>
-        <mask id={`mask-${id}`}><rect width={400} height={240} fill="white" /><circle cx={200} cy={120} r={240} fill="black" /></mask>
-        <clipPath id={`clip-${id}`}><circle cx={200} cy={120} r={240} /></clipPath>
-      </defs>
-      <rect width={400} height={240} fill="black" mask={`url(#mask-${id})`} />
-      <g clipPath={`url(#clip-${id})`}>
-        <rect x={-42} y={98.4} width={484} height={43.2} fill="black" />
-        <circle cx={200} cy={120} r={64.8} fill="none" stroke="black" strokeWidth={28.8} />
+      {/* Un solo grupo visible anima la silueta. No transforma defs, máscaras ni recortes. Sin bola en el centro (Jose, 01/12/2026). */}
+      <g className="usum-iris-shape">
+        <path fill="black" fillRule="evenodd" d="M -1000000 -1000000 H 1000000 V 1000000 H -1000000 Z
+          M -39.026 98.4 A 240 240 0 0 1 439.026 98.4 L 276.198 98.4 A 79.2 79.2 0 0 0 123.802 98.4 Z
+          M -39.026 141.6 A 240 240 0 0 0 439.026 141.6 L 276.198 141.6 A 79.2 79.2 0 0 1 123.802 141.6 Z
+          M 250.4 120 A 50.4 50.4 0 1 1 149.6 120 A 50.4 50.4 0 1 1 250.4 120 Z" />
       </g>
     </svg>}
   </div>

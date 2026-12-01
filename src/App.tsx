@@ -293,7 +293,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
 
   if (screen.name === 'arbol' && arbolAllowed) {
     return <Suspense fallback={<p role="status">Cargando el Árbol de Combate…</p>}>
-      <ArbolScreen playerName={nickname} createClient={createClient} dateOverride={hooks.date}
+      <ArbolScreen menu={menu} playerName={nickname} createClient={createClient} dateOverride={hooks.date}
         ai={hooks.ai === 'trivial' ? 'trivial' : 'heuristic'} settings={settings} onSettingsChange={changeSettings}
         onExit={() => setScreen({ name: 'today' })} />
     </Suspense>

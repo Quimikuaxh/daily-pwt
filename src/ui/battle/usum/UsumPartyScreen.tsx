@@ -4,7 +4,7 @@ import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import { memberHpText } from '../party/partyModel'
 import { UsumText } from './UsumText'
-import { asset, BackButton, box, InfoButton, InfoPopup, ListButton, ListHp, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
+import { asset, BackButton, box, InfoButton, InfoPopup, ListButton, ListHp, StatusPiece, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
 import { UsumIcon } from './UsumIcon'
 
 type Props = ComponentProps<typeof PartyScreen>
@@ -36,28 +36,25 @@ export function UsumPartyScreen({ members, forced, enabled, onChoose, onClose, o
     {mon.gender && <Piece name={mon.gender === 'M' ? 'sexo-m' : 'sexo-f'} x={146} y={7} w={12} h={12} />}
     {mon.types.map((type, i) => <TypePiece key={type.id} type={type.id} x={45 + i * 47} y={24} />)}
     {!detail ? <>
-      <UsumText text="l" x={212} y={7} font="numeros" color="#e3c549" />
-      <UsumText text={String(mon.level)} x={222} y={6} font="numeros" color="#303828" />
-      <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} x={226} y={20} numbers="left" />
+      <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} level={mon.level} x={216} y={3} />
       {mon.moves.map((move, i) => <div key={i}>
         <TypePiece type={move.typeName} x={45} y={47 + 20 * i} />
         <UsumText text={move.name} x={97} y={47 + 20 * i} color="#303828" outline={null} maxWidth={216} />
       </div>)}
       <Piece name="objeto" x={78} y={127} w={20} h={20} />
       <UsumText text={mon.itemName} x={97} y={127} color="#303828" outline={null} maxWidth={216} />
-      {mon.status && <UsumText text={es.battle.status[mon.status as keyof typeof es.battle.status] ?? mon.status} x={57} y={147} color="#303828" outline={null} />}
+      <StatusPiece status={mon.status} x={57} y={147} />
       {!readOnly && <ListButton x={57} y={167} w={252} label={es.battle.party.options.switch} disabled={blocked} onClick={() => { if (!blocked) onChoose(mon.slot) }} />}
       <ListButton x={57} y={199} w={124} label={es.battle.party.options.summary} onClick={() => setDetail(true)} />
       {!forced && <ListButton x={185} y={199} w={124} label={es.battle.party.options.cancel} onClick={onClose} />}
       {forced && onRival && <ListButton x={185} y={199} w={124} label={es.battle.rivalTeam} onClick={onRival} />}
       <span className="sr-only" role="status">{readOnly?.prompt ?? (forced ? es.battle.party.forcedPrompt : es.battle.party.choosePrompt)} {switchBlocked}</span>
     </> : <>
-      <UsumText text="l" x={62} y={46} font="numeros" color="#e3c549" />
-      <UsumText text={String(mon.level)} x={72} y={45} font="numeros" color="#303828" />
-      <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} x={46} y={59} />
+      <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} level={mon.level} x={46} y={45} />
+      <StatusPiece status={mon.status} x={105} y={45} compact />
       {(['atk', 'def', 'spa', 'spd', 'spe'] as const).map((stat, i) => <div key={stat}>
-        <UsumText text={es.battle.fieldStatus.statsLong[stat]} x={46} y={80 + i * 20} color="#303828" outline={null} maxWidth={82} />
-        <UsumText text={String(mon.stats[stat])} x={146} y={80 + i * 20} color="#303828" outline={null} align="right" />
+        <UsumText text={es.battle.fieldStatus.statsLong[stat]} x={46} y={90 + i * 20} color="#303828" outline={null} maxWidth={82} />
+        <UsumText text={String(mon.stats[stat])} x={146} y={90 + i * 20} color="#303828" outline={null} align="right" />
       </div>)}
       {mon.moves.map((move, i) => <button key={i} type="button" className="usum-control" style={box(163, 3 + 48 * i, 180, 48)} aria-label={es.battle.side.showMove(move.name)} onClick={() => setPopup({ title: move.name, text: descriptions.moves[move.id] ?? esArbol.noDescription })}>
         <MoveFrame color={TYPE_COLORS[move.typeName ?? 'Normal'] ?? TYPE_COLORS.Normal} />
@@ -74,6 +71,6 @@ export function UsumPartyScreen({ members, forced, enabled, onChoose, onClose, o
     {popup && <InfoPopup {...popup} onClose={() => setPopup(null)} />}
     <span className="sr-only">{mon.name} {memberHpText(mon)}</span>
     {/* No hay experiencia en el Árbol: no se inventa una barra con un porcentaje de la maqueta. */}
-    <span aria-hidden="true" style={{ ...box(46, 184, detail ? 98 : 0, 4), background: detail ? `url(${asset('interfaz/lista-exp-marco')}) 0 0 / 100% 100%` : undefined }} />
+    <span aria-hidden="true" style={{ ...box(46, 194, detail ? 98 : 0, 4), background: detail ? `url(${asset('interfaz/lista-exp-marco')}) 0 0 / 100% 100%` : undefined }} />
   </section>
 }

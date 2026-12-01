@@ -39,7 +39,6 @@ import { esTower } from '../../i18n/esTower'
 import './battle.css'
 import { esArbol } from '../../i18n/esArbol'
 import { usumStageScaleFor, USUM_SIDE_PANEL_WIDTH, USUM_STAGE_HEIGHT, USUM_STACKED_HEIGHT } from './usum/usumStageScale'
-import { usumTheme } from '../console/themes/usum'
 import { USUM_INTRO_DURATIONS } from './usum/usumIntroTimings'
 
 // Las fuentes USUM y su HUD solo se descargan al montar un combate Gen 7.
@@ -155,9 +154,9 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
     onSpeedChange,
     playSfx: campaign?.playSfx,
     playCry: campaign?.playCry ?? ((species, faint) => getAudio().playCry(cryIdOf(species), { faint })),
-    introReady: () => introImages(generation === 7
-      ? [usumTheme.asset(`vs/${trainer.id}`), ...['general', 'combate', 'numeros'].map(name => usumTheme.asset(`fuentes/${name}`))]
-      : campaign ? [avatar.front, trainerVsSprite(trainer.sprite), trainerSprite(trainer.sprite), VS_LOGO] : introImageUrls(avatar, trainer.sprite)),
+    introReady: () => generation === 7
+      ? import('./usum/preloadUsumAssets').then(({ USUM_UI_IMAGES }) => introImages([...USUM_UI_IMAGES]))
+      : introImages(campaign ? [avatar.front, trainerVsSprite(trainer.sprite), trainerSprite(trainer.sprite), VS_LOGO] : introImageUrls(avatar, trainer.sprite)),
   })
 
   const layoutRef = useRef(null as HTMLDivElement | null)
@@ -428,7 +427,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                 />
               )}
               <div className="bt-underlay" inert={partyOpen || rivalOpen || replayPartyOpen || replayRivalOpen}>
-                <Suspense fallback={<section className="usum-top" aria-busy="true" />}><BattleTopScreen spriteBoxes={spriteBoxes} campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} /></Suspense>
+                <Suspense fallback={<section className="usum-top" aria-busy="true" />}><BattleTopScreen spriteBoxes={spriteBoxes} campaign={!!campaign} view={battle.view} data={data} challenge={challenge} introPhase={battle.introPhase} switchAnim={battle.switchAnim} switchStage={battle.switchStage} avatar={avatar} playerName={playerLabel !== es.battle.you ? playerLabel : trainerName} message={message} onAdvance={advance} speed={battle.speed} reducedMotion={reducedMotion} moveFx={reducedMotion ? null : battle.moveFx} /></Suspense>
                 {battle.failed ? (
                   <section role="alert" className="bt-touch bt-error" style={{ height: SCREEN_HEIGHT }}>
                     <p>{es.battle.failure}</p>

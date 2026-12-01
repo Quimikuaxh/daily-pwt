@@ -52,7 +52,20 @@ describe('colocación 3D compartida entre maqueta y combate', () => {
 
   it.each(['rotom-back', 'ribombee-back', 'lurantis-back', 'manectric-back', 'wailord-back'])('da un tamaño de combate legible a %s', id => {
     const box = ink(sprites[id], 'back')
-    expect(Math.max(box.right - box.left, box.height)).toBeGreaterThanOrEqual(160 - 1e-8)
+    expect(Math.max(box.right - box.left, box.height)).toBeGreaterThanOrEqual(104 - 1e-8)
+  })
+
+  it('conserva la escala relativa real de Manectric frente a Typhlosion y Rotom', () => {
+    const manectric = ink(sprites['manectric-back'], 'back')
+    const typhlosion = ink(sprites['typhlosion-back'], 'back')
+    const rotom = ink(sprites['rotom-back'], 'back')
+    expect(sprites['manectric-back'].spriteScale).toBeCloseTo(1.9460897149977812)
+    expect(manectric.height).toBeLessThan(typhlosion.height)
+    expect(manectric.height).toBeGreaterThan(rotom.height)
+    expect(manectric.height / typhlosion.height).toBeCloseTo(1.640715393478476 / 1.9460897149977812)
+    expect(manectric.left).toBeGreaterThanOrEqual(0)
+    expect(manectric.top).toBeGreaterThanOrEqual(36)
+    expect(manectric.bottom - manectric.height * .4).toBeLessThanOrEqual(198)
   })
 
   it('acerca modelos diminutos sin deformarlos ni cambiar las referencias grandes', () => {
@@ -62,7 +75,7 @@ describe('colocación 3D compartida entre maqueta y combate', () => {
       const small: Sprite3d = { width: 384, height: 384, spriteScale: 1, anchor: [192, 307], bounds: [192 - size, 307 - size, 192 + size, 307] }
       for (const slot of ['front', 'back'] as const) {
         const box = ink(small, slot)
-        expect(box.right - box.left).toBeCloseTo(slot === 'front' ? 104 : 160)
+        expect(box.right - box.left).toBeCloseTo(104)
         expect((box.right - box.left) / box.height).toBeCloseTo(2)
       }
     }
@@ -118,7 +131,7 @@ describe('contrato de encuadre v1/v2', () => {
     if (sample.name === 'rotom-back') {
       expect(sprite.spriteScale).toBeGreaterThan(1)
       expect(arbolSpriteAnchor(sprite)[1]).toBeGreaterThan(sprite.height)
-      expect(Math.max(box.right - box.left, box.height)).toBeCloseTo(160)
+      expect(Math.max(box.right - box.left, box.height)).toBeCloseTo(104)
     }
   })
 })

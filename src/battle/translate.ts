@@ -192,6 +192,14 @@ function translateSingleTurn(f: Fields, ctx: TranslateContext): string | null {
   const id = toId((f.args[1] ?? '').replace(/^move:\s*/, ''))
   if (id === 'protect' || id === 'detect' || id === 'endure') return log.protectedItself(mon)
   if (id === 'focuspunch') return log.bracing(mon)
+  if (id === 'beakblast') return log.heatingBeak(mon)
+  if (id === 'shelltrap') return log.settingShellTrap(mon)
+  if (id === 'magiccoat') return log.magicCoat(mon)
+  if (id === 'snatch') return log.awaitingSnatch(mon)
+  // Respiro solo notifica la pérdida temporal del tipo Volador: la curación ya tiene mensaje.
+  if (id === 'roost') return null
+  if (['electrify', 'powder', 'followme', 'ragepowder', 'spotlight', 'instruct', 'helpinghand',
+    'craftyshield', 'matblock', 'quickguard', 'wideguard'].includes(id)) return log.effectActivated(mon, moveName(ctx, id))
   return null
 }
 

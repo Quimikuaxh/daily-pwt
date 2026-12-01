@@ -9,7 +9,9 @@ import { getAudio } from '../../audio/audio'
 import type { AudioIndex } from '../../audio/audioEngine'
 import audioIndex from '../../generated/arbol/audio-index.json'
 import cries from '../../generated/arbol/cries-index.json'
-import { useChallengeDay } from '../../hooks/useToday'
+import { TodayHeader } from '../today/TodayHeader'
+import type { MenuContext } from '../menu/AppMenu'
+import { useCountdown, useChallengeDay } from '../../hooks/useToday'
 import type { ReplayPlan } from '../../hooks/useBattle'
 import { browserStorage } from '../../storage/browserStorage'
 import { LocalStorageStore } from '../../storage/localStorageStore'
@@ -23,6 +25,7 @@ import { usePreloadChallengeSprites } from '../battle/preloadAssets'
 import { UsumTopScreen } from '../battle/usum/UsumTopScreen'
 import { arbolBattleChallenge, arbolPresentationData, ARBOL_STORAGE_KEY } from './arbolModel'
 import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
+import { DetailInspection } from '../common/DetailInspection'
 import { ArbolResult } from './ArbolResult'
 import descriptions from '../../generated/arbol/descriptions-es.json'
 import { BattleDescriptions } from '../battle/side/BattleDetailCard'
@@ -33,6 +36,7 @@ import { esArbol } from '../../i18n/esArbol'
 type ArbolAi = Extract<AiKind, 'heuristic' | 'trivial'>
 
 type Props = {
+  menu?: MenuContext
   createClient: () => BattleClient
   playerName?: string
   settings: Settings
@@ -45,10 +49,11 @@ type Props = {
 }
 type Session = { challenge: ArbolChallenge; mode: BattleMode; seed: string; lead: number; ai: AiKind; client: BattleClient; replay?: ReplayPlan }
 
-export default function ArbolScreen({ createClient, playerName, settings, ai = 'heuristic', dateOverride, onSettingsChange, onExit, store: injectedStore }: Props) {
+export default function ArbolScreen({ menu, createClient, playerName, settings, ai = 'heuristic', dateOverride, onSettingsChange, onExit, store: injectedStore }: Props) {
   const [source] = useState(loadArbolData)
   const data = useMemo(() => arbolPresentationData(source), [source])
   const date = useChallengeDay(dateOverride)
+  const countdown = useCountdown()
   const challenge = useMemo(() => getArbolChallenge(date, source), [date, source])
   const presentationChallenge = useMemo(() => arbolBattleChallenge(challenge), [challenge])
   usePreloadChallengeSprites(presentationChallenge, data)
@@ -124,17 +129,18 @@ export default function ArbolScreen({ createClient, playerName, settings, ai = '
   }
 
   const practiceLocked = !record || record.status === 'inProgress'
-  return <div className="arbol-page">
+  return <BattleDescriptions.Provider value={descriptions}><DetailInspection><div className="arbol-page">
     <a className="skip-link" href="#arbol-main">{esArbol.skipToContent}</a>
-    <header className="arbol-header"><h1>{esArbol.title}{' '}<small>{esArbol.beta}</small></h1><button type="button" onClick={onExit}>{esArbol.backToPwt}</button></header>
+    <TodayHeader title={esArbol.title} beta={esArbol.beta} theme="arbol" challengeNumber={challenge.number} countdown={countdown} date={date} menu={menu} onHome={onExit} homeLabel={esArbol.backToPwt} />
     <main id="arbol-main">
+      <button type="button" className="arbol-back" onClick={onExit}>{esArbol.backToPwt}</button>
       {notice && <p role="alert">{notice}</p>}
       {!store.persistent && <p role="status">{esArbol.storageWarning}</p>}
       {result ? <ArbolResult challenge={result.session.challenge} data={data} end={result.end} mode={result.session.mode}
         onPractice={() => { setResult(null); start('practice') }} onToday={() => setResult(null)} /> : <>
         <section aria-labelledby="arbol-rival-heading"><h2 id="arbol-rival-heading">{esArbol.rivalToday}{' '}<small>· #{challenge.number} · {date}</small></h2>
           <div className="arbol-card arbol-rival"><div className="arbol-vs"><img src={`${import.meta.env.BASE_URL}ui/usum/vs/${challenge.trainer.id}.png`} alt="" width={300} height={180} /></div>
-            <div><h3>{challenge.trainer.nameEs}</h3><p>{challenge.trainer.classEs} · {esArbol.venue}</p><p>{esArbol.betaProgress}</p></div></div>
+            <div><h3>{challenge.trainer.nameEs}</h3><p>{challenge.trainer.classEs} · {esArbol.venue}</p></div></div>
           <p>{esArbol.rivalTeam}</p><div className="arbol-rival-team">{challenge.rivalTeam.map(member => <div className="arbol-card" key={member.species}><ArbolSprite member={member} data={data} /><span>{member.nameEs}</span></div>)}</div>
           <button type="button" aria-expanded={openRival} aria-controls="arbol-rival-details" onClick={() => setOpenRival(!openRival)}>{openRival ? esArbol.hideRivalDetails : esArbol.showRivalDetails}</button>
           {openRival && <div id="arbol-rival-details" className="arbol-team">{challenge.rivalTeam.map(member => <ArbolTeamCard key={member.species} member={member} data={data} />)}</div>}
@@ -150,5 +156,5 @@ export default function ArbolScreen({ createClient, playerName, settings, ai = '
         <details className="arbol-history"><summary>{esArbol.history}</summary>{store.listDays().length ? <ul>{store.listDays().map(day => <li key={day.date}>{day.date} · #{day.challengeNumber} · {source.trainers.find(trainer => trainer.id === day.trainerId)?.nameEs ?? day.trainerId} · {day.status === 'won' ? esArbol.victory : day.status === 'lost' || (day.status === 'inProgress' && day.date < date) ? esArbol.defeat : day.status === 'inProgress' ? esArbol.inProgress : esArbol.consumed}</li>)}</ul> : <p>{esArbol.emptyHistory}</p>}</details>
       </>}
     </main>
-  </div>
+  </div></DetailInspection></BattleDescriptions.Provider>
 }

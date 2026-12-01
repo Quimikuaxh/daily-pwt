@@ -19,6 +19,7 @@ import os
 import shutil
 import sys
 import time
+import tempfile
 import urllib.parse
 import urllib.request
 
@@ -76,6 +77,9 @@ PIECES = {
 }
 TYPES = ['normal', 'lucha', 'volador', 'veneno', 'tierra', 'roca', 'bicho', 'fantasma', 'acero', 'fuego', 'agua', 'planta', 'electrico',
          'psiquico', 'hielo', 'dragon', 'siniestro', 'hada']
+# Rótulos españoles ya grabados en la hoja a/1/2/5; no redibujarlos ni traducirlos.
+STATUS_CELLS = {'par': (1, 72), 'slp': (55, 72), 'frz': (109, 72), 'brn': (163, 72),
+                'psn': (1, 94), 'tox': (55, 94)}
 FONTS = ['general', 'combate', 'numeros']
 FIELDS = ['t1', 't2', 'tw']
 # id de `data/arbol/trainers.json` → nombre del fichero en WikiDex.
@@ -102,9 +106,19 @@ def vs_art(trainer):
     return path, 'https://www.wikidex.net/wiki/' + urllib.parse.quote('Archivo:' + VS[trainer] + '.png')
 
 
-def plan():
+def status_pieces(folder):
+    """Recorta los seis estados de la hoja localizada; conserva la placa original de 50×20."""
+    from PIL import Image
+    os.makedirs(folder, exist_ok=True)
+    with Image.open(os.path.join(UI, 'iconos.png')) as sheet:
+        for status, (x, y) in STATUS_CELLS.items():
+            sheet.crop((x, y, x + 50, y + 20)).save(os.path.join(folder, f'{status}.png'), optimize=True)
+
+
+def plan(status_folder):
     """[(destino relativo a public/ui/usum, origen absoluto, procedencia)]."""
     rows = [(dst, os.path.join(UI, src), f'ROM USUM, {src}') for dst, src in PIECES.items()]
+    rows += [(f'estados/{s}.png', os.path.join(status_folder, f'{s}.png'), f'ROM USUM, a/1/2/5 español, celda {xy}') for s, xy in STATUS_CELLS.items()]
     rows += [(f'tipos/{t}.png', os.path.join(UI, 'tipos', f'{t}.png'), 'ROM USUM, a/1/2/5') for t in TYPES]
     for name in FONTS:
         for ext in ('png', 'json'):
@@ -122,7 +136,12 @@ def digest(path):
 
 
 def run(check=False):
-    rows = plan()
+    with tempfile.TemporaryDirectory(prefix='usum-status-') as folder:
+        status_pieces(folder)
+        publish(plan(folder), check)
+
+
+def publish(rows, check=False):
     missing = [src for _, src, _ in rows if not os.path.exists(src)]
     if missing:
         sys.exit('Falta en la caché (lanza antes los gen:usum-* y gen:arbol-field):\n' + '\n'.join(missing))

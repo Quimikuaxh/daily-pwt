@@ -500,9 +500,164 @@ a una escala fraccionaria: distribuye cada píxel original en 1 o 2 px desiguale
 deformando los trazos y huecos. El paso entero conserva su uniformidad antes de
 la reducción, también con DPR y nombres comprimidos mediante `maxWidth`.
 
-Recalcula al redimensionar la ventana o el contenedor. Mantén las cajas CSS,
-las escalas aprobadas y el PWT: cambiar la consola a `zoom` afectaría también a
-geometría y coordenadas. No se adopta únicamente `image-rendering` en máscaras
-CSS porque no elimina la rasterización intermedia de los filtros. El coordinador
-debe contrastar móvil/escritorio y DPR 1/2, especialmente cambio/Datos, HUD,
-movimientos y títulos de paneles laterales («Tu equipo», escala 1,4).
+Usa `zoom` en el lienzo y en la ampliación táctil **solo USUM**, conservando los
+anchos y alturas lógicos y la reserva física del contenedor. En Cambio apilado,
+compensa el `top` absoluto por el zoom táctil (195,2 × 1,25 = 244), porque zoom
+escala también ese desplazamiento. Ajusta origen y tamaño
+de cada canvas al píxel de dispositivo y vuelve a pintar al cambiar ventana,
+contenedor o atributos de escala/diseño de sus antepasados. Un búfer con DPR
+correcto dentro de `transform: scale()` aún puede sufrir una segunda interpolación
+de la capa del padre; por eso no basta con aumentar su resolución. No cambies la
+escala aprobada ni el PWT. No uses vecino próximo fraccionario o `will-change` para
+el texto, ni filtros encadenados: deforman trazos o fuerzan rasterizados intermedios.
+
+Extrae la celda TGLP completa, incluida su fila/columna de borde (`cellHeight + 1`,
+`cellWidth + 1`). Las descendentes de g/j/p/q/y ocupan la fila final: ampliar solo
+el canvas consumidor no recupera esa tinta. Conserva el origen, el ascenso y los
+avances de la fuente, y reserva además un píxel por lado para sombra/contorno.
+Regenera `gen:usum-font -- RUTA_ROM` antes de `gen:usum-assets`; no publiques las
+fuentes antiguas de una caché que no se haya regenerado. En una caché de solo
+lectura, extrae las fuentes a un directorio temporal con `usum_font.extract`
+y pasa sus rutas a `usum_assets.publish`, sin escribir en la caché original.
+
+### Cambio, mensajes y placas de estado USUM (01/12/2026, DEC-119)
+
+Usa `ListHp` para Cambio y Datos: nivel y PS con tinta `#303828`, sombra común y
+líneas separadas (nivel en y=0, PS en y=16); coloca la barra en y=32 y alinea
+su borde derecho con los PS. Reserva 42 px de alto para admitir nivel 100 y
+999／999 sin juntar las cifras ni comprimirlas. En Datos, sitúa el estado
+junto al nivel y las estadísticas desde y=90 para dejar libre la barra.
+El contraste mínimo medido contra todos los píxeles de la fila en los fondos
+publicados es 8,83:1 en Cambio y 9,45:1 en Datos. Evita números blancos sobre verde
+claro y el indicador amarillo del nivel: dificultan leer el conjunto.
+
+Compón los botones de lista en un solo canvas. Muestrea la última columna de la
+pieza izquierda para el centro y solapa un píxel bajo cada remate; no estires una
+imagen completa mediante `scaleX` dentro de una caja recortada, porque el filtro
+puede incorporar la columna vecina y dibujar costuras verticales.
+
+Sitúa el mensaje superior dentro de su placa de 46 px: origen lógico y=12 con
+una línea, y=5/23 con dos, conservando las celdas y descendentes completas. Los
+anuncios accesibles mantienen el mensaje completo, incluidos los saltos.
+
+Publica las seis placas españolas de `a/1/2/5` desde `iconos.png`, con celdas
+registradas en `usum_assets.STATUS_CELLS` y huellas en el manifiesto. Usa esas
+placas en ambos HUD (25×10, junto a la barra), Cambio y Datos; conserva el nombre
+del estado en el anuncio oculto del HUD y en el `alt` del menú. El atlas ya está
+localizado y no requiere redibujar rótulos ni abreviaturas (criterio DEC-114).
+`gen:usum-assets` recorta los estados en temporal, también con caché de solo
+lectura. Veneno y veneno grave usan sus dos variantes de color del atlas.
+
+Antes de integrar, captura móvil 375 px, escritorio con escenario ~1,5× y
+1280×800, con DPR 1/2: Cambio voluntario/forzado, Datos, nombres/objetos largos,
+«Gigadrenado»/«Voltiocambio», botones activos/desactivados, PS lleno/bajo/0 y
+porcentaje rival. Captura mensajes de una/dos líneas con descendentes y los seis
+estados en ambos HUD. Redimensiona entre paneles y disposición vertical para
+comprobar nitidez, alineaciones, interacción y ausencia de recortes o costuras.
+El coordinador debe ejecutar `web-design-guidelines` y `armonia-visual` en esas
+capturas; los tests DOM y de bitmap no acreditan el resultado visual final.
+
+### Ajustes de la beta: Hoy, intro y recursos (01/12/2026)
+
+Aplica [DEC-118](ARQUITECTURA.md): objeto y habilidad de Hoy abren la ficha compartida con los textos de Gen 7; los paneles muestran sus descripciones en blanco. La intro y los relevos comparten la aparición en el encuadre final, y el inventario de imágenes USUM se precarga exclusivamente al entrar en el Árbol. Conserva los GIF de Hoy/Resultado y la precarga 3D limitada al reto.
+
+Antes de integrar, revisa capturas y grabación a 375 px y en escritorio: entrada del entrenador y envío de ambos Pokémon a x1/x4, relevo propio y rival tras caer, cambio voluntario, animaciones desactivadas y movimiento reducido del sistema. Con caché vacía, abre inmediatamente el combate y recorre Luchar, Cambio, Datos y Estado, sus ventanas y ambos paneles; comprueba fuentes, fondos, máscaras e iconos desde el primer fotograma y las categorías con nombres largos y PP de tres cifras. Revisa las fichas de Hoy con toque, teclado, Escape y cierre exterior. Ejecuta e2e completo, E2E-21 (<235 KB gzip), `web-design-guidelines` y `armonia-visual`. No atribuyas al sprite de espera del entrenador una pose corporal de lanzamiento.
+
+
+### Revelación, fila del HUD y foco USUM (01/12/2026)
+
+Revela al entrenador en su posición y escala definitivas de combate, sin
+transformaciones ni desplazamientos en ninguna fase. Usa 450 ms para abrir el
+iris y conserva el anuncio y el envío;
+divide las duraciones por x1/x2/x4. Con animaciones desactivadas, elimina los
+efectos y conserva las fases del guion. No hay sprite del entrenador propio en
+este campo. El gesto corporal del lanzamiento sigue requiriendo su animación.
+
+Reserva la fila de 120 px del HUD desde la derecha: nivel según los avances de
+`numeros`, separación de 12 px, género, otros 12 px y nombre ajustado con
+`combate`. Reserva la celda completa de 14 px más el contorno de `UsumText`,
+no solo los 10 px de avance del género: el lienzo excede ese avance y se
+redondea al píxel físico bajo `zoom`. Comprueba las cajas de los lienzos
+publicados además de los avances. No fijes el género en x=80 y el nivel en x=89: esas posiciones no
+reservan separación suficiente entre glifos de la ROM y nombres largos.
+
+No enfoques LUCHAR automáticamente al habilitar las acciones: el foco
+programático puede activar `:focus-visible` sin pulsación de teclado. Conserva
+Tab/Enter sobre el botón nativo y aplica el indicador solo con
+`:focus-visible`; usa sombras sobre su alfa para que siga la silueta del atlas.
+Los demás controles conservan su indicador de teclado.
+
+La Poké Ball nativa y la limitación de animaciones están documentadas en
+[ARBOL-MODELOS](ARBOL-MODELOS.md#poké-ball-modelo-y-animación-por-programa-01122026).
+
+
+### Cabecera compartida con el PWT (01/12/2026)
+
+Reutiliza `TodayHeader` y `AppMenu`: logo/bola, número del reto, cuenta atrás y
+accesos en una fila. Aplica la paleta del Árbol (fondo verde oscuro, bordes
+verdes y acento amarillo), conserva la marca beta también en móvil y ofrece
+la bola como botón «Volver al PWT», con nombre accesible y tooltip. Conserva
+también un botón visible con ese texto al principio del contenido: el tooltip
+no basta para descubrir la vuelta desde un móvil.
+
+Muestra los mismos cuatro iconos de Cuenta, Historial, Estadísticas/rankings y
+Ajustes del PWT; el Árbol no necesita el acceso Modos. Mantén Historial visible
+a 360 px y oculta allí el nombre de la cuenta para reservar sus 44 px táctiles.
+Recibe el contexto del menú PWT desde `App` y abre sus paneles y su historial
+PWT hasta que K6 aporte los del Árbol. No les pases el almacén local del Árbol:
+mezclaría estadísticas e historiales de ambos modos. No copies iconos ni paneles.
+Esta distribución y los destinos provisionales son decisión de Jose; sustituye
+la cabecera de título y botón aislados para conservar el patrón de navegación
+entre modos sin perder la estética del Árbol.
+
+Verifica con el coordinador E2E-67 a 360 px, nombre de cuenta largo, reto de
+cinco cifras, vuelta al PWT, los cuatro paneles, escritorio, HUD de ambos sexos
+y nombres largos a zoom/DPR distintos. Los tests DOM de separación de lienzos
+no sustituyen las capturas de la tinta final. Para la bola, renderiza y publica
+con los comandos de ARBOL-MODELOS y reinicia Vite tras cambiar el manifiesto;
+sin assets publicados o ante un fallo de carga, conserva vuelo 2D y destello.
+
+
+### Preparación de movimientos y presentación USUM (01/12/2026, DEC-120)
+
+Traduce los avisos `-singleturn` de Pico Cañón, Coraza Trampa, Capa Mágica y
+Robo. Conserva los avisos de Protección, Aguante y Puño Certero y traduce los
+restantes efectos de un turno presentes en el pool mediante su nombre español.
+No anuncies `Roost`: comunica solo la pérdida temporal de Volador, mientras
+que `-heal` ya anuncia la recuperación. La quemadura por contacto de Pico Cañón
+llega como `-status|…|brn` y usa el mensaje compartido de quemadura.
+Verifica la frase de calentamiento con la ROM antes de acreditarla como oficial.
+
+Pinta el contorno después de rasterizar la tinta a resolución física final:
+cuatro desplazamientos de un píxel físico, preservando los huecos interiores.
+No comprimas texto en horizontal para cumplir `maxWidth`: abrevia con elipsis
+en los huecos limitados y conserva el contenido completo en la capa accesible. Redistribuye la fila
+de movimientos: tipo de 50 × 20 desde x=8, PP desde x=62 y categoría de
+36 × 12 desde x=130 (atlas de 36 × 36, filas de 12 px). Reserva los 62 px
+naturales de «PP 32/32», con 4 px tras el tipo y 6 px antes de la categoría.
+Usa íntegra `Battle_Megashinka_g.png`: el original ya lleva «MEGAEVOLUCIÓN»
+en español. No tapes ni reescribas ese rótulo con CSS o `UsumText`: el fondo
+superpuesto produce un parche visible. No necesita inpainting ni otra textura. En el HUD,
+abrevia con elipsis el nombre que exceda el hueco; conserva el nombre completo
+en el texto accesible, sin invadir género o nivel.
+
+Construye el iris con un solo path `evenodd` y un grupo visible que contenga
+la silueta y la bola central. Anima únicamente ese grupo, sin transformar
+`mask` o `clipPath` dentro de `defs`. Conserva cierre de 1050 ms, apertura de
+450 ms, división por velocidad y supresión con movimiento reducido. Usa una
+escala mínima de 0,001 y un exterior grande para mantener negro el campo al
+cerrarse sin degenerar el path. Sitúa el lanzamiento rival desde (366, 106)
+en coordenadas del campo: calcula los desplazamientos respecto al centro de
+cada Pokémon para que el origen no dependa de su encuadre.
+
+Reutiliza `MoveList` y `DetailTrigger` en Hoy del Árbol. Activa los PP opcionales
+y proporciona `BattleDescriptions` de Gen 7 a toda la pantalla, incluidos los
+portales de fichas. Obtén tipo, categoría, potencia, precisión y PP del mismo
+modelo de tarjeta con el dex del Árbol. Conserva únicamente la marca beta de
+la cabecera; elimina el aviso de guardado local del rival.
+
+Configura el tema de `TodayHeader` mediante variables de superficie, hover,
+pulsado y tinta. Desactiva su textura de placa con `--plate-texture: none`.
+La tinta `#e9c46a` sobre superficies `#1d3326`, `#27492f` y `#285533` mantiene
+contraste AA en reposo, hover y pulsado; conserva el foco visible. Los valores
+por defecto y la textura del PWT se mantienen en el componente compartido.

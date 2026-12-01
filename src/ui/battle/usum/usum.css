@@ -1,30 +1,32 @@
 /* Solo Gen 7: las dimensiones y fuentes del PWT quedan fuera de estas reglas. */
 .bt-root[data-theme="usum"] .bt-underlay { display: flex; flex-direction: column; gap: 4px; width: 400px; }
-.bt-root[data-theme="usum"] .bt-underlay > .bt-touch { margin-left: 40px; transform: scale(1.25); transform-origin: 0 0; }
+.bt-root[data-theme="usum"] .bt-underlay > .bt-touch { margin-left: 0; transform: none; zoom: 1.25; }
 .bt-root[data-theme="usum"] .bt-mode { z-index: 8; left: 3px; right: auto; }
 .usum-top { flex: none; position: relative; width: 400px; height: 240px; overflow: hidden; background: #000; }
 .bt-ds .usum-top img { image-rendering: auto; }
 .usum-field { position: absolute; inset: 0; width: 400px; height: 240px; }
 .usum-trainer { position: absolute; left: 342px; top: 76px; width: 50px; height: 92px; object-fit: contain; object-position: center bottom; filter: brightness(.72) saturate(.9); }
 .usum-mon { position: absolute; filter: brightness(.72) saturate(.9); }
-.usum-mon[data-fainted="true"] { visibility: hidden; }
+/* Anula las animaciones N2/B2 heredadas de .bt-mon-player/rival: USUM anima solo la pieza interior. */
+.usum-top[data-intro] .usum-mon { animation: none; transform-origin: var(--mon-anchor-x, 50%) var(--mon-anchor-y, 100%); }
+/* El motor conserva al activo debilitado hasta el relevo: deja terminar su caída antes de ocultarlo. */
+.usum-top[data-intro] .usum-mon[data-fainted="true"] { animation: usum-faint calc(500ms / var(--speed, 1)) ease-in both; }
+@keyframes usum-faint { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(36px); visibility: hidden; } }
 .usum-mon-shadow { position: absolute; bottom: -3px; left: 10%; width: 80%; height: 10px; background: #0006; border-radius: 50%; }
 .usum-top .bt-fx { width: 400px; height: 240px; }
 .usum-message { position: absolute; left: 0; bottom: 0; width: 400px; height: 46px; z-index: 6; cursor: pointer; }
 .usum-intro { position: absolute; inset: 0; z-index: 5; background: #000; }
 .usum-intro[data-phase="vs"] { background: repeating-linear-gradient(-14deg, transparent 0 9px, #ffffff80 9px 11px, transparent 11px 23px), linear-gradient(-14deg, #f06a10, #ffd04a 35%, #fff 52%, #f07a14); }
-/* La retirada y la entrada consumen la misma fase del motor; solo el Pokémon de ese bando cambia de opacidad. */
-.usum-top[data-switch="player"] .bt-mon-player,
-.usum-top[data-switch="rival"] .bt-mon-rival { opacity: 0; }
-.usum-top[data-switch="player-send"] .bt-mon-player,
-.usum-top[data-switch="rival-send"] .bt-mon-rival { animation: usum-send calc(400ms / var(--speed, 1)) ease-out both; }
+/* La etapa explícita evita esconder al nuevo durante todo un cambio voluntario. */
+.usum-top[data-switch="player"][data-switch-stage="recall"] .bt-mon-player,
+.usum-top[data-switch="rival"][data-switch-stage="recall"] .bt-mon-rival { animation: usum-recall calc(500ms / var(--speed, 1)) ease-in both; }
+@keyframes usum-recall { to { opacity: 0; transform: scale(.02); } }
 .usum-top[data-intro="loading"] .usum-mon,
 .usum-top[data-intro="vs"] .usum-mon,
 .usum-top[data-intro="iris"] .usum-mon,
 .usum-top[data-intro="enter"] .usum-mon,
 .usum-top[data-intro="challenge"] .usum-mon,
 .usum-top[data-intro="rivalSend"] .bt-mon-player { opacity: 0; }
-@keyframes usum-send { from { opacity: 0; } to { opacity: 1; } }
 .bt-root[data-reduced-motion="true"] .usum-mon { animation: none; }
 @media (prefers-reduced-motion: reduce) { .usum-mon { animation: none; } }
 .usum-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -32,7 +34,10 @@
 .usum-touch { flex: none; position: relative; width: 320px; height: 240px; margin-inline: auto; overflow: hidden; background: #0a3134; }
 .usum-party { position: absolute; z-index: 10; top: 244px; left: 40px; margin: 0; }
 .usum-control { position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: left; }
-.usum-control:focus-visible { outline: 2px solid #fff; outline-offset: -3px; z-index: 4; }
+.usum-control:focus:not(:focus-visible), .usum-touch .usum-control:focus:not(:focus-visible) { outline: none; }
+.usum-control:focus-visible, .usum-touch .usum-control:focus-visible { outline: 2px solid #fff; outline-offset: -3px; z-index: 4; }
+/* La máscara del atlas define también el contorno de teclado de LUCHAR. */
+.usum-touch .usum-fight:focus-visible { outline: none; filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff); }
 .usum-control:disabled { opacity: .45; cursor: default; }
 .usum-touch img { image-rendering: auto; pointer-events: none; }
 .usum-touch .bt-move { border: 0; padding: 0; margin: 0; background: transparent; border-radius: 0; transform: none; box-shadow: none; color: #fff; }
@@ -55,12 +60,12 @@
 .usum-vs-silhouette { position: absolute; inset: 0; filter: brightness(0) invert(1); animation: usum-silhouette calc(3100ms / var(--intro-speed, 1)) linear both; background: #000; }
 .usum-intro[data-phase="enter"] { background: transparent; }
 .usum-poke-iris { position: absolute; inset: 0; }
-.usum-poke-iris defs circle, .usum-poke-iris > g { transform-origin: 200px 120px; animation: usum-iris-close calc(1050ms / var(--intro-speed, 1)) ease-in both; }
-.usum-poke-iris[data-opening] defs circle, .usum-poke-iris[data-opening] > g { animation: usum-iris-open calc(900ms / var(--intro-speed, 1)) ease-out both; }
+.usum-poke-iris > .usum-iris-shape { transform-origin: 200px 120px; animation: usum-iris-close calc(1050ms / var(--intro-speed, 1)) ease-in both; }
+.usum-poke-iris[data-opening] > .usum-iris-shape { animation: usum-iris-open calc(var(--intro-reveal) / var(--intro-speed, 1)) ease-out both; }
 .usum-intro[data-phase="enter"] ~ .usum-message { z-index: 6; }
 @keyframes usum-rays { to { background-position: -400px 0, 0 0; } }
 @keyframes usum-silhouette { 0% { opacity: 0; transform: scale(1.08); } 8%, 20% { opacity: 1; } 23%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(0) rotate(20deg); } }
+@keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(.001) rotate(20deg); } }
 @keyframes usum-iris-open { from { transform: scale(.04) rotate(25deg); } to { transform: scale(5) rotate(0); } }
 .usum-intro[data-reduced-motion] *, .bt-root[data-reduced-motion="true"] .usum-intro * { animation: none; }
 @media (prefers-reduced-motion: reduce) { .usum-intro * { animation: none; } }
@@ -93,32 +98,44 @@
 .usum-side-bench .usum-side-hp { position: absolute; inset: auto 10% 3px; height: 3px; }
 /* El icono (celda de 40×30 del atlas) va centrado en su hueco, que crece con el panel: con left fijo quedaba pegado a la izquierda. */
 .usum-side-bench button > span[aria-hidden] { left: calc(50% - 20px) !important; top: 2px !important; }
-.usum-side .bt-side-info { border-radius: 8px; background: #0f1a14; clip-path: none; }
+/* Blanco sobre #0f1a14: contraste WCAG 17,82:1; la ficha compartida usa tinta oscura para el PWT. */
+.usum-side .bt-side-info { color: #fff; border-radius: 8px; background: #0f1a14; clip-path: none; }
+.usum-side .bt-side-info p { color: #fff; }
 
 .usum-top:is([data-intro="loading"], [data-intro="vs"], [data-intro="iris"], [data-intro="enter"], [data-intro="challenge"]) .usum-hud { visibility: hidden; }
 .usum-top[data-intro="rivalSend"] .usum-hud[data-testid="player-hp"] { visibility: hidden; }
-.usum-top:is([data-intro="enter"], [data-intro="challenge"]) .usum-trainer { left: 95px; top: 10px; width: 210px; height: 210px; }
-.usum-top[data-intro="rivalSend"] .bt-mon-rival { animation: usum-reveal-rival calc(1300ms / var(--speed, 1)) both; }
-.usum-top[data-intro="playerSend"] .bt-mon-player { animation: usum-reveal-player calc(1500ms / var(--speed, 1)) both; }
-.usum-send-ball { position: absolute; width: 24px; height: 24px; z-index: 4; }
-.usum-send-ball[data-side="rival"] { left: 285px; top: 150px; animation: usum-ball-rival calc(1300ms / var(--speed, 1)) linear both; }
-.usum-send-ball[data-side="player"] { left: 73px; top: 194px; animation: usum-ball-player calc(1500ms / var(--speed, 1)) linear both; }
-@keyframes usum-reveal-rival { 0%, 40% { opacity: 0; } 55%, 100% { opacity: 1; } }
-@keyframes usum-reveal-player { 0%, 71% { opacity: 0; } 85%, 100% { opacity: 1; } }
-@keyframes usum-ball-rival { 0%, 7% { opacity: 0; transform: translate(60px,-72px); } 8% { opacity: 1; } 39% { opacity: 1; transform: translate(0,0) rotate(180deg); } 40%, 100% { opacity: 0; } }
-@keyframes usum-ball-player { 0%, 43% { opacity: 0; transform: translate(-84px,-24px); } 44% { opacity: 1; } 71% { opacity: 1; transform: translate(0,0) rotate(180deg); } 72%, 100% { opacity: 0; } }
-.bt-root[data-reduced-motion="true"] .usum-send-ball { display: none; }
-@media (prefers-reduced-motion: reduce) { .usum-send-ball { display: none; } }
-/* Estas reglas van después de las fases para que «Animaciones: nunca» también suprima la aparición y los lanzamientos. */
-.bt-root[data-reduced-motion="true"] .usum-mon { animation: none; }
+/* El entrenador conserva su posición y escala de combate durante todas las fases. */
+.usum-trainer { transform: none; animation: none; }
+.usum-send-out, .usum-appearance { position: absolute; inset: 0; }
+.usum-appearance { transform-origin: var(--send-anchor-x, 50%) var(--send-anchor-y, 50%); }
+.usum-send-out[data-send] .usum-appearance { animation: usum-grow calc(var(--send-grow) / var(--speed, 1)) ease-out calc(var(--send-open) / var(--speed, 1)) both; }
+@keyframes usum-grow { 0% { opacity: 0; transform: scale(.01); } 65% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+/* Bola y destello comparten el centro visible del modelo: los pies propios quedan bajo el borde del campo. */
+.usum-send-ball, .usum-send-flash { position: absolute; left: var(--send-anchor-x, 50%); top: var(--send-anchor-y, 50%); pointer-events: none; z-index: 4; opacity: 0; }
+.usum-send-ball { width: 24px; height: 24px; max-width: none; margin: -12px; animation: usum-ball-flight calc(var(--send-flight) / var(--speed, 1)) ease-in-out calc(var(--send-throw) / var(--speed, 1)) forwards; }
+.usum-send-out[data-side="front"] { --throw-x: 70px; --throw-y: -72px; }
+.usum-send-out[data-side="back"] { --throw-x: -84px; --throw-y: -64px; }
+.usum-send-out[data-send="rivalSend"] { --throw-x: var(--rival-throw-x, 70px); --throw-y: var(--rival-throw-y, -40px); }
+@keyframes usum-ball-flight { 0% { opacity: 1; transform: translate(var(--throw-x), var(--throw-y)) rotate(-180deg); } 50% { transform: translate(calc(var(--throw-x) / 2), calc(var(--throw-y) - 25px)) rotate(-90deg); } 99% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 0) rotate(0); } }
+.usum-send-flash { width: 80px; height: 80px; margin: -40px; border-radius: 50%; background: radial-gradient(circle, #fff 0 16%, #fffbcbe6 25%, #b9f5ff80 45%, transparent 70%); animation: usum-ball-flash calc(var(--send-grow) / var(--speed, 1)) ease-out calc(var(--send-open) / var(--speed, 1)) forwards; }
+@keyframes usum-ball-flash { 0% { opacity: 0; transform: scale(.1); } 20% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.7); } }
+/* Orden posterior a todas las fases: ajustes y sistema suprimen también crecimiento y retirada. */
+.usum-top[data-reduced-motion] :is(.usum-mon, .usum-appearance, .usum-trainer),
+.bt-root[data-reduced-motion="true"] :is(.usum-mon, .usum-appearance, .usum-trainer) { animation: none !important; }
+.usum-top[data-reduced-motion] :is(.usum-send-ball, .usum-send-flash),
+.bt-root[data-reduced-motion="true"] :is(.usum-send-ball, .usum-send-flash) { display: none; }
+.usum-top[data-reduced-motion] .usum-mon[data-fainted="true"],
+.bt-root[data-reduced-motion="true"] .usum-mon[data-fainted="true"] { visibility: hidden; }
 .usum-intro[data-reduced-motion] .usum-poke-iris { display: none; }
-@media (prefers-reduced-motion: reduce) { .usum-mon { animation: none; } .usum-poke-iris { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .usum-top :is(.usum-mon, .usum-appearance, .usum-trainer) { animation: none !important; }
+  .usum-send-ball, .usum-send-flash, .usum-poke-iris { display: none; }
+  .usum-mon[data-fainted="true"] { visibility: hidden; }
+}
 .usum-vs-silhouette { filter: none; }
 .usum-vs-silhouette img { filter: brightness(0) invert(1); }
 .usum-top[data-intro="vs"] .usum-message { animation: usum-intro-message calc(3100ms / var(--speed, 1)) both; }
-.usum-transition-ball { position: absolute; left: 188px; top: 108px; z-index: 1; animation: usum-transition-ball calc(1050ms / var(--intro-speed, 1)) linear both; }
 @keyframes usum-intro-message { 0%, 23% { opacity: 0; } 24%, 100% { opacity: 1; } }
-@keyframes usum-transition-ball { 0%, 67% { opacity: 0; } 68%, 90% { opacity: 1; transform: rotate(-25deg); } 100% { opacity: 0; transform: rotate(25deg); } }
 .bt-root[data-reduced-motion="true"] .usum-top[data-intro="vs"] .usum-message { animation: none; }
 @media (prefers-reduced-motion: reduce) { .usum-top[data-intro="vs"] .usum-message { animation: none; } }
 .usum-side-hint { color: #a7c7ad; font-size: 12px; line-height: 1.6; }
@@ -128,11 +145,21 @@
 
 /* En vertical la táctil ocupa el mismo ancho disponible que el campo, sin deformar su proporción 4:3.
    Reservar 300 px en el lienzo evita que la transformación pise los contadores. */
-.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-touch { margin-inline: 0; transform: scale(1.25); transform-origin: 0 0; }
-.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-party { left: 0; }
+.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-touch { margin-inline: 0; transform: none; zoom: 1.25; }
+/* zoom también escala el top absoluto: 195,2 × 1,25 = 244, justo bajo el campo y su hueco. */
+.bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-party { left: 0; top: 195.2px; }
 /* La tinta de números excede los 11 px que quedaban bajo y=229; el HUD conserva margen dentro del campo. */
 .usum-hud[data-testid="player-hp"] > div { transform: translateY(-5px); }
 .usum-hud[data-testid="rival-hp"] > div { transform: translateY(5px); }
 
 /* La barra compacta a 1280 px conserva «Velocidad: x4» en una línea. */
 .bt-root[data-theme="usum"] .bt-layout[data-layout="panels"] .bt-chrome-btn { white-space: nowrap; }
+
+/* Zoom participa en el rasterizado final: transform escalaba otra vez la capa de texto.
+   Solo USUM; los sprites ROM siguen usando filtrado suave y su encuadre lógico. */
+.bt-root[data-theme="usum"] .bt-ds { transform: none; zoom: var(--k, 1); image-rendering: auto; }
+.console-stage[data-theme="usum"] > .console-canvas { transform: none; zoom: var(--k, 1); }
+
+/* El WebP de apertura se monta al abrirse: no consume sus fotogramas durante el vuelo. */
+.usum-send-ball[data-opening] { animation: usum-ball-opening calc(300ms / var(--speed, 1)) linear forwards; }
+@keyframes usum-ball-opening { 0%, 75% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(0, 0); } }

@@ -1,10 +1,11 @@
-import type { CSSProperties } from 'react'
 import type { GameData, ResolvedSet } from '../../core/types'
 import descriptions from '../../generated/arbol/descriptions-es.json'
 import boxes from '../../generated/arbol/sprite-boxes.json'
 import { speciesSprite } from '../common/spriteUrls'
 import { cardModel, STAT_KEYS } from '../today/cardModel'
-import { moveTileColor } from '../battle/moveTileColors'
+import { MoveList } from '../today/MoveList'
+import { DetailTrigger } from '../common/DetailInspection'
+import '../today/todayDetails.css'
 import { esArbol } from '../../i18n/esArbol'
 
 const base = import.meta.env.BASE_URL
@@ -29,15 +30,12 @@ export function ArbolTeamCard({ member, data, selected, onSelect }: { member: Re
   const card = cardModel(member, data)
   return <article className="arbol-card arbol-team-card">
     <div className="arbol-mon-head"><ArbolSprite member={member} data={data} /><div><h3>{card.nameEs}</h3><div>{card.types.map(type => <TypeIcon key={type.id} id={type.id} name={type.label} />)}</div></div></div>
-    <div className="arbol-facts">
-      <details><summary>{esArbol.item(card.itemName)}</summary><p>{texts.items[member.item] ?? esArbol.noDescription}</p></details>
-      <details><summary>{esArbol.ability(card.abilityName)}</summary><p>{texts.abilities[member.ability] ?? esArbol.noDescription}</p></details>
-    </div>
+    <dl className="mon-facts">
+      <div><dt>{esArbol.itemLabel}</dt><dd>{card.itemId ? <DetailTrigger detail={{ kind: 'item', id: card.itemId, name: card.itemName, description: texts.items[card.itemId] ?? esArbol.noDescription }}>{card.itemName}</DetailTrigger> : card.itemName}</dd></div>
+      <div><dt>{esArbol.abilityLabel}</dt><dd>{card.abilityId ? <DetailTrigger detail={{ kind: 'ability', id: card.abilityId, name: card.abilityName, description: texts.abilities[card.abilityId] ?? esArbol.noDescription }}>{card.abilityName}</DetailTrigger> : card.abilityName}</dd></div>
+    </dl>
     <dl className="arbol-stats">{STAT_KEYS.map((key, i) => <div key={key}><dt>{esArbol.statLabels[i]}</dt><dd>{card.stats[key]}</dd></div>)}</dl>
-    <div className="arbol-moves">{card.moves.map(move => <details key={move.id} style={{ '--move-edge': moveTileColor(move.typeName) } as CSSProperties}>
-      <summary><span>{move.name}</span>{move.typeName && <TypeIcon id={move.typeName} name={move.typeLabel ?? move.typeName} />}<small>{esArbol.moveStats(move.categoryLabel, move.power, move.accuracy)}</small></summary>
-      <p>{texts.moves[move.id] ?? esArbol.noDescription}</p>
-    </details>)}</div>
+    <div className="arbol-moves"><MoveList moves={card.moves} showPp renderType={move => <TypeIcon id={move.typeName ?? ''} name={move.typeLabel ?? ''} />} /></div>
     {onSelect && <button type="button" aria-pressed={selected} onClick={onSelect}>{selected ? esArbol.selectedLead : esArbol.selectLead}<span className="sr-only"> {card.nameEs}</span></button>}
   </article>
 }

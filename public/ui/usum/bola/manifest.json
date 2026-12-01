@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "animationSource": "procedural-not-ROM",
+  "assets": {
+    "spin": {
+      "file": "spin.webp",
+      "sha256": "ba4716a146f75c06869a2b3f5d6018e16d3cb90c8dbb57772aac9b2debbfca10",
+      "frames": 16,
+      "duration": 0.32,
+      "source": {
+        "garc": "a/1/7/4",
+        "entry": 96,
+        "model": "ob0204_00",
+        "sha256": "92ebaa49e4a5831e6efebe972e4f09f51005e8eaee010a8262f6cce63aaac7e9",
+        "motionSlots": 19,
+        "availableMotionSlots": []
+      },
+      "track": {
+        "kind": "rotation",
+        "axis": [
+          1,
+          0,
+          1
+        ],
+        "turns": 1,
+        "duration": 0.32,
+        "envelope": [
+          {
+            "kind": "rotation",
+            "axis": [
+              1,
+              0,
+              1
+            ],
+            "turns": 1,
+            "duration": 0.32
+          },
+          {
+            "kind": "opening",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "bone": "UpperParts",
+            "angle": -100,
+            "duration": 0.3
+          }
+        ]
+      },
+      "surface": "albedo-lit",
+      "quality": 90
+    },
+    "open": {
+      "file": "open.webp",
+      "sha256": "137e448a0a915ca7b09cfd3b7f8ae0ae790a74ab95647c1b594c7abdd8157c5b",
+      "frames": 15,
+      "duration": 0.3,
+      "source": {
+        "garc": "a/1/7/4",
+        "entry": 96,
+        "model": "ob0204_00",
+        "sha256": "92ebaa49e4a5831e6efebe972e4f09f51005e8eaee010a8262f6cce63aaac7e9",
+        "motionSlots": 19,
+        "availableMotionSlots": []
+      },
+      "track": {
+        "kind": "opening",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "bone": "UpperParts",
+        "angle": -100,
+        "duration": 0.3,
+        "envelope": [
+          {
+            "kind": "rotation",
+            "axis": [
+              1,
+              0,
+              1
+            ],
+            "turns": 1,
+            "duration": 0.32
+          },
+          {
+            "kind": "opening",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "bone": "UpperParts",
+            "angle": -100,
+            "duration": 0.3
+          }
+        ]
+      },
+      "surface": "albedo-lit",
+      "quality": 90
+    }
+  }
+}

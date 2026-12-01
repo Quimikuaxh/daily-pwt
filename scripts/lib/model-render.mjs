@@ -1,3 +1,4 @@
+import { ballTrack } from './ball-render.mjs'
 import { tevMaterialInputs } from './model-tev.mjs'
 
 /** Isolate GPU sampling from TEV/lighting without changing production materials. */
@@ -123,13 +124,14 @@ export function manifestJobs(manifest, { includeDoubtful = false } = {}) {
   return manifest.models.flatMap(row => {
     if (!/^[a-z0-9-]+$/.test(row.id) || seen.has(row.id)) throw new Error(`Id de modelo inválido o repetido: ${row.id}`)
     seen.add(row.id)
-    if (!['pokemon', 'trainer'].includes(row.kind) || !['ok', 'dudoso', 'fallo'].includes(row.status) ||
+    if (!['pokemon', 'trainer', 'object'].includes(row.kind) || !['ok', 'dudoso', 'fallo'].includes(row.status) ||
       !Array.isArray(row.sides) || !row.sides.length || new Set(row.sides).size !== row.sides.length ||
       row.sides.some(s => !['front', 'back'].includes(s))) throw new Error(`Modelo inválido: ${row.id}`)
     if (row.fallback !== undefined && row.fallback !== 'gif') throw new Error(`Fallback inválido: ${row.id}`)
     if (row.fallback === 'gif' || row.pending || row.status === 'fallo' || (row.status === 'dudoso' && !includeDoubtful)) return []
     if (row.file !== `${row.id}.gltf`) throw new Error(`Ruta de modelo inválida: ${row.id}`)
-    return [{ id: row.id, trainer: row.kind === 'trainer', sides: row.sides }]
+    if (row.track && row.kind !== 'object') throw new Error('Pistas de bola solo para objetos')
+    return [{ id: row.id, trainer: row.kind === 'trainer', sides: row.sides, ...(row.track ? { track: ballTrack(row.track) } : {}) }]
   })
 }
 

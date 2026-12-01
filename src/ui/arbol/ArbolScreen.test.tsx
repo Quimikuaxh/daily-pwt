@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ArbolScreen from './ArbolScreen'
 import { DEFAULT_SETTINGS } from '../../storage/settings'
@@ -10,6 +11,8 @@ import { mockClient, mkUpdate, type MockClient } from '../../test-utils/clientMo
 import { settle, settleIntro, setMadridTime } from '../../test-utils/ui'
 import { getArbolChallenge } from '../../core/arbol/challenge'
 import { loadArbolData } from '../../data/arbolData'
+import { Account } from '../../cloud/account'
+import type { MenuContext } from '../menu/AppMenu'
 import type { EngineEnd } from '../../battle/protocol'
 
 const DATE = '2026-11-30'
@@ -17,9 +20,9 @@ const WIN: EngineEnd = { result: 'win', reason: 'faint', turns: 10, playerAlive:
 let storage: MemoryStorage
 let clients: MockClient[]
 const store = () => new LocalStorageStore(storage, undefined, ARBOL_STORAGE_KEY)
-function mount() {
+function mount(menu?: MenuContext, onExit = vi.fn()) {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-  return { user, ...render(<ArbolScreen settings={DEFAULT_SETTINGS} dateOverride={DATE} store={store()} onSettingsChange={vi.fn()} onExit={vi.fn()}
+  return { user, ...render(<ArbolScreen menu={menu} settings={DEFAULT_SETTINGS} dateOverride={DATE} store={store()} onSettingsChange={vi.fn()} onExit={onExit}
     createClient={() => { const client = mockClient(); clients.push(client); return client }} />) }
 }
 const official = () => screen.getByRole('button', { name: /^Combate oficial/ })
@@ -29,9 +32,55 @@ async function start(user: ReturnType<typeof userEvent.setup>) {
 }
 
 beforeEach(() => { vi.useFakeTimers(); setMadridTime(DATE); storage = new MemoryStorage(); clients = [] })
-afterEach(() => vi.useRealTimers())
+afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('beta jugable del Árbol', () => {
+  it('reutiliza cabecera y paneles PWT con cuatro iconos, cuenta atrás, beta y vuelta al PWT', async () => {
+    const pwt = new LocalStorageStore(storage)
+    const exit = vi.fn()
+    const menu: MenuContext = { store: pwt, account: new Account(null, storage, pwt), accountState: { status: 'offline' },
+      settings: DEFAULT_SETTINGS, onSettingsChange: vi.fn(), onClearData: vi.fn(), trainerName: id => id, onWatchReplay: vi.fn() }
+    const { user, container } = mount(menu, exit)
+    const header = screen.getByRole('banner')
+    expect(header).toHaveAttribute('data-theme', 'arbol')
+    expect(within(header).getByRole('heading', { name: /Daily Battle Tree.*beta/ })).toBeInTheDocument()
+    expect(header.querySelector('.challenge-number')).toHaveTextContent(`#${getArbolChallenge(DATE, loadArbolData()).number}`)
+    expect(header.querySelector('time')?.textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/)
+    expect(within(header).getAllByRole('navigation')[0].querySelectorAll('button')).toHaveLength(4)
+    expect(within(header).getByRole('button', { name: /Historial/ })).not.toHaveClass('header-action-wide')
+    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Ajustes']) {
+      const button = within(header).getByRole('button', { name: label })
+      expect(button.querySelector('svg')).toHaveClass('header-icon')
+    }
+    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Ajustes']) {
+      await user.click(within(header).getByRole('button', { name: label }))
+      await act(() => vi.dynamicImportSettled())
+      await settle(0)
+      expect(screen.getByRole('dialog', { name: label })).toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: 'Cerrar' }))
+    }
+    await user.click(within(header).getByRole('button', { name: /Volver al PWT/ }))
+    expect(exit).toHaveBeenCalledOnce()
+    expect(container.querySelector('.today-header-inner')).toBeInTheDocument()
+    expect(storage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('el tema de cabecera conserva contraste AA en reposo, hover y pulsado, sin trama', () => {
+    const css = readFileSync('src/index.css', 'utf8')
+    const theme = css.match(/\.today-header\[data-theme="arbol"\] \{([^}]+)\}/)![1]
+    const token = (name: string) => theme.match(new RegExp(`--header-${name}: (#[a-f0-9]{6})`))![1]
+    const luminance = (hex: string) => {
+      const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
+      return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722
+    }
+    for (const state of ['surface', 'hover', 'active']) {
+      expect((luminance(token('ink')) + .05) / (luminance(token(state)) + .05)).toBeGreaterThanOrEqual(4.5)
+    }
+    expect(css).toContain('--plate-texture: none')
+    expect(css).toContain('.header-action:focus-visible')
+  })
+
   it('presenta el reto real, sus sprites Gen 7 y datos del rival desplegables', async () => {
     const { user, container } = mount()
     const challenge = getArbolChallenge(DATE, loadArbolData())
@@ -45,6 +94,64 @@ describe('beta jugable del Árbol', () => {
     expect(expand).toHaveAttribute('aria-expanded', 'true')
     expect(container.querySelectorAll('#arbol-rival-details article')).toHaveLength(6)
     expect([...container.querySelectorAll('.arbol-type')].every(img => !img.getAttribute('src')?.match(/water|fire|steel/))).toBe(true)
+  })
+
+  it('consulta objeto y habilidad con un toque, sin desplegables y con texto de Gen 7', async () => {
+    const { user, container } = mount()
+    const card = container.querySelector('.arbol-team-card')!
+    const facts = card.querySelector('.mon-facts')!
+    expect(facts.querySelector('details')).toBeNull()
+    const triggers = within(facts as HTMLElement).getAllByRole('button')
+    expect(triggers).toHaveLength(2)
+    // jsdom no calcula geometría: simula el ancla y el alto de la ficha para comprobar su visibilidad real.
+    const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
+    for (const trigger of triggers) {
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 100, 160, 44))
+      await user.click(trigger)
+      await act(() => vi.dynamicImportSettled())
+      await settle(0)
+      const tooltip = screen.getByRole('tooltip')
+      expect(tooltip).toHaveTextContent(trigger.textContent!)
+      const challenge = getArbolChallenge(DATE, loadArbolData())
+      const member = challenge.playerTeam[0]
+      const descriptions = (await import('../../generated/arbol/descriptions-es.json')).default
+      expect(tooltip).toHaveTextContent(trigger === triggers[0] ? descriptions.items[member.item as keyof typeof descriptions.items] : descriptions.abilities[member.ability as keyof typeof descriptions.abilities])
+      fireEvent.keyDown(document, { key: 'Escape' })
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    }
+    height.mockRestore()
+    expect(card.querySelector('.arbol-moves details')).toBeNull()
+    expect(card.querySelectorAll('.arbol-moves .move-row')).toHaveLength(4)
+  })
+
+  it('reutiliza las fichas PWT de movimientos con datos y descripciones Gen 7', async () => {
+    const { user, container } = mount()
+    expect(screen.queryByText(/Beta: progreso guardado/)).not.toBeInTheDocument()
+    const card = container.querySelector('.arbol-team-card')!
+    const moves = card.querySelectorAll<HTMLButtonElement>('.move-list .move-row')
+    expect(moves).toHaveLength(4)
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
+    const data = loadArbolData()
+    const member = getArbolChallenge(DATE, data).playerTeam[0]
+    const descriptions = (await import('../../generated/arbol/descriptions-es.json')).default
+    for (const [i, move] of [...moves].entries()) {
+      expect(move.querySelector('.category-icon')).toBeInTheDocument()
+      expect(move.querySelector('.move-type')).not.toBeEmptyDOMElement()
+      // Rótulo de tipo de USUM, no el chip de Gen 5 del PWT (Jose: «los tipos se ven mal»).
+      expect(move.querySelector('.move-type img.arbol-type')).toHaveAttribute('src', expect.stringContaining('/ui/usum/tipos/'))
+      expect(move.querySelector('.move-type .type-badge')).toBeNull()
+      expect(move).toHaveTextContent('PP')
+      vi.spyOn(move, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 100, 160, 44))
+      await user.click(move)
+      await act(() => vi.dynamicImportSettled())
+      await settle(0)
+      const tooltip = screen.getByRole('tooltip')
+      expect(tooltip).toHaveTextContent(descriptions.moves[member.moves[i] as keyof typeof descriptions.moves])
+      const facts = tooltip.querySelector('.bt-side-move-facts')!
+      expect(facts).toHaveTextContent('PP')
+      expect(facts).toHaveTextContent(String(Math.floor(data.dex.moves[member.moves[i]].pp * 8 / 5)))
+      fireEvent.keyDown(document, { key: 'Escape' })
+    }
   })
 
   it('Hoy → combate Gen 7 → Resultado; el oficial gasta un intento y la práctica no modifica el historial ni el PWT', async () => {

@@ -21,14 +21,23 @@ export function usumTextWidth(text: string, font: FontName = 'general') {
   return [...text].reduce((sum, c) => sum + ((glyphs[c] ?? glyphs['?'])?.advance ?? 0), 0)
 }
 
-/** Texto ROM con sharp bilinear: ampliación entera sin suavizado y reducción lineal al tamaño físico. */
-export function UsumText({ text, x, y, font = 'general', color = '#fff', outline = font === 'general' ? '#1a1a1a' : null, align = 'left', maxWidth }:
+/** Abrevia dentro de un hueco lógico sin cambiar el tamaño ni las proporciones de los glifos. */
+export function usumFitText(text: string, font: FontName, maxWidth?: number) {
+  if (maxWidth === undefined || usumTextWidth(text, font) <= maxWidth) return text
+  if (usumTextWidth('…', font) > maxWidth) return ''
+  let shortened = text
+  while (shortened && usumTextWidth(`${shortened}…`, font) > maxWidth) shortened = shortened.slice(0, -1)
+  return `${shortened}…`
+}
+
+/** Texto ROM a resolución física final; nunca estrecha la tinta para cumplir maxWidth. */
+export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff', outline = font === 'general' ? '#1a1a1a' : null, align = 'left', maxWidth }:
   { text: string; x: number; y: number; font?: FontName; color?: string; outline?: string | null; align?: 'left' | 'right' | 'center'; maxWidth?: number }) {
+  const text = useMemo(() => { return usumFitText(fullText, font, maxWidth) }, [fullText, font, maxWidth])
   const ref = useRef<HTMLCanvasElement>(null)
   const { meta, src } = FONTS[font]
   const width = usumTextWidth(text, font)
-  const squeeze = maxWidth && width > maxWidth ? maxWidth / width : 1
-  const left = align === 'right' ? x - width * squeeze : align === 'center' ? x - width * squeeze / 2 : x
+  const left = align === 'right' ? x - width : align === 'center' ? x - width / 2 : x
   const { cells, offset, bitmapWidth } = useMemo(() => {
     const glyphs = meta.glyphs as Record<string, Glyph>
     // Reserva celdas completas, incluso tinta fuera del avance y contorno de 1 px.
@@ -63,12 +72,26 @@ export function UsumText({ text, x, y, font = 'general', color = '#fff', outline
     if (!enlargedContext) return
     const present = () => {
       if (cancelled) return
+      // Restablece el anclaje lógico antes de medir: no acumules el ajuste del fotograma anterior.
+      canvas.style.left = `${left - offset}px`
+      canvas.style.top = `${y - 1}px`
+      canvas.style.width = `${bitmapWidth}px`
+      canvas.style.height = `${meta.cellHeight + 2}px`
       const rect = canvas.getBoundingClientRect()
       const dpr = window.devicePixelRatio || 1
       canvas.width = Math.max(1, Math.round(rect.width ? rect.width * dpr : bitmap.width))
       canvas.height = Math.max(1, Math.round(rect.height ? rect.height * dpr : bitmap.height))
+      if (rect.width && rect.height) {
+        const scaleX = rect.width / bitmapWidth
+        const scaleY = rect.height / (meta.cellHeight + 2)
+        // El búfer y su caja ocupan exactamente los mismos píxeles físicos.
+        canvas.style.left = `${left - offset + (Math.round(rect.left * dpr) / dpr - rect.left) / scaleX}px`
+        canvas.style.top = `${y - 1 + (Math.round(rect.top * dpr) / dpr - rect.top) / scaleY}px`
+        canvas.style.width = `${canvas.width / dpr / scaleX}px`
+        canvas.style.height = `${canvas.height / dpr / scaleY}px`
+      }
       // Una sola escala entera en ambos ejes: conserva cada píxel del atlas,
-      // también al comprimir nombres. El único paso fraccionario es lineal.
+      // sin alterar la proporción de las letras. El único paso fraccionario es lineal.
       const scale = Math.max(1, Math.ceil(Math.max(canvas.width / bitmap.width, canvas.height / bitmap.height)))
       enlarged.width = bitmap.width * scale
       enlarged.height = bitmap.height * scale
@@ -76,31 +99,38 @@ export function UsumText({ text, x, y, font = 'general', color = '#fff', outline
       enlargedContext.drawImage(bitmap, 0, 0, enlarged.width, enlarged.height)
       context.imageSmoothingEnabled = true
       context.imageSmoothingQuality = 'low' // bilineal, sin el halo de filtros de mayor orden
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      // Primero rasteriza la tinta al tamaño final; el borde se añade después,
+      // a un solo píxel físico, independientemente de zoom y DPR.
       context.drawImage(enlarged, 0, 0, canvas.width, canvas.height)
+      const finalInk = document.createElement('canvas')
+      finalInk.width = canvas.width; finalInk.height = canvas.height
+      const finalContext = finalInk.getContext('2d')
+      if (!finalContext) return
+      finalContext.drawImage(canvas, 0, 0)
+      const shadow = document.createElement('canvas')
+      shadow.width = canvas.width; shadow.height = canvas.height
+      const shadowContext = shadow.getContext('2d')
+      if (!shadowContext) return
+      shadowContext.drawImage(finalInk, 0, 0)
+      shadowContext.globalCompositeOperation = 'source-in'
+      shadowContext.fillStyle = outline ?? 'rgba(0, 0, 0, 0.45)'
+      shadowContext.fillRect(0, 0, shadow.width, shadow.height)
+      const counters = outline ? transparentCounters(context.getImageData(0, 0, canvas.width, canvas.height)) : []
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      if (outline) {
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) context.drawImage(shadow, dx, dy)
+        for (const [x, y] of counters) context.clearRect(x, y, 1, 1)
+      } else context.drawImage(shadow, 1, 1)
+      context.drawImage(finalInk, 0, 0)
     }
     const draw = (mask: HTMLImageElement) => {
       if (cancelled) return
       raster.clearRect(0, 0, bitmap.width, bitmap.height)
       raster.imageSmoothingEnabled = false
       const ink = tint(mask, `usum:${src}:${color}`, color)
-      const shadowColor = outline ?? 'rgba(0, 0, 0, 0.45)'
-      const shadow = tint(mask, `usum:${src}:${shadowColor}`, shadowColor)
-      const stamp = (sheet: HTMLCanvasElement | null, dx: number, dy: number) => {
-        if (!sheet) return
-        for (const { glyph, at } of cells) raster.drawImage(sheet, glyph.x, glyph.y, meta.cellWidth, meta.cellHeight,
-          at + offset + dx, 1 + dy, meta.cellWidth, meta.cellHeight)
-      }
-      // Todas las sombras salen de la máscara original: no se encadenan filtros
-      // que expanden el contorno y rasterizan el conjunto a la escala del padre.
-      if (outline) {
-        // El contorno es exterior: no cierra los huecos de o/e del atlas.
-        stamp(ink, 0, 0)
-        const counters = transparentCounters(raster.getImageData(0, 0, bitmap.width, bitmap.height))
-        raster.clearRect(0, 0, bitmap.width, bitmap.height)
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) stamp(shadow, dx, dy)
-        for (const [x, y] of counters) raster.clearRect(x, y, 1, 1)
-      } else stamp(shadow, 1, 1)
-      stamp(ink, 0, 0)
+      if (ink) for (const { glyph, at } of cells) raster.drawImage(ink, glyph.x, glyph.y, meta.cellWidth, meta.cellHeight,
+        at + offset, 1, meta.cellWidth, meta.cellHeight)
       present()
     }
     const ready = loadedImage(src)
@@ -114,16 +144,22 @@ export function UsumText({ text, x, y, font = 'general', color = '#fff', outline
     observer?.observe(canvas)
     const stage = canvas.closest('.bt-root, .console-stage')
     if (stage) observer?.observe(stage)
+    // ResizeObserver no avisa al cambiar solo zoom/transform del antepasado.
+    const mutations = typeof MutationObserver === 'undefined' ? null : new MutationObserver(schedule)
+    for (let parent = canvas.parentElement; parent; parent = parent.parentElement) {
+      mutations?.observe(parent, { attributes: true, attributeFilter: ['style', 'class', 'data-layout', 'data-scale'] })
+    }
     window.addEventListener('resize', schedule)
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
       observer?.disconnect()
+      mutations?.disconnect()
       window.removeEventListener('resize', schedule)
     }
-  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src])
+  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src, left, y])
 
-  return <canvas ref={ref} aria-hidden="true" data-usum-font={font} width={bitmapWidth} height={meta.cellHeight + 2}
-    style={{ position: 'absolute', display: 'block', left: left - offset * squeeze, top: y - 1,
-      width: bitmapWidth * squeeze, height: meta.cellHeight + 2, maxWidth: 'none', pointerEvents: 'none', imageRendering: 'auto' }} />
+  return <canvas ref={ref} aria-hidden="true" data-usum-font={font} data-usum-color={color} width={bitmapWidth} height={meta.cellHeight + 2}
+    style={{ position: 'absolute', display: 'block', left: left - offset, top: y - 1,
+      width: bitmapWidth, height: meta.cellHeight + 2, maxWidth: 'none', pointerEvents: 'none', imageRendering: 'auto' }} />
 }

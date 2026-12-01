@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from 'react'
+import { useState, type ComponentProps, type CSSProperties } from 'react'
 import type { GameData } from '../../../core/types'
 import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
@@ -20,13 +20,9 @@ function AtlasPiece({ sx, sy, w, h, x, y, shadow, style }: { sx: number; sy: num
 /** Menú táctil 320 × 240: los botones nativos conservan teclado, foco y decisiones del motor. */
 export function UsumTouchScreen(props: Props) {
   const { mode, canAct, members = [], rivals = [] } = props
-  const fight = useRef(null as HTMLButtonElement | null)
   const [detailSlot, setDetailSlot] = useState(null as number | null)
   const descriptions = useUsumDescriptions()
-  const detail = props.moves.find(move => move.slot === detailSlot)
-  useEffect(() => {
-    if (canAct && (document.activeElement === document.body || !document.activeElement)) fight.current?.focus()
-  }, [canAct, mode])
+  const detail = props.moves.find(move => { return move.slot === detailSlot })
   const main = mode !== 'moves' && mode !== 'field'
   return <section className="usum-touch" data-mode={mode} aria-label={es.battle.controlsLabel} onKeyDown={event => {
     if (event.key === 'Escape' && mode !== 'main' && detailSlot === null) { event.preventDefault(); props.onMode('main') }
@@ -46,7 +42,7 @@ export function UsumTouchScreen(props: Props) {
           <Piece name="menu-info" x={0} y={0} w={24} h={24} />
         </button>
       })}
-      <button ref={fight} type="button" className="usum-control" style={box(232, 16, 88, 208)} disabled={!canAct} aria-label={es.battle.fight} onClick={() => props.onMode('moves')}>
+      <button type="button" className="usum-control usum-fight" style={box(232, 16, 88, 208)} disabled={!canAct} aria-label={es.battle.fight} onClick={() => props.onMode('moves')}>
         <AtlasPiece sx={0} sy={0} w={88} h={208} x={3} y={3} shadow /><AtlasPiece sx={0} sy={0} w={88} h={208} x={0} y={0} />
       </button>
       <button type="button" className="usum-control" style={box(-5, 13, 92, 106)} disabled={!canAct} aria-label={es.battle.switchMon} onClick={() => props.onMode('switch')}>
@@ -75,10 +71,10 @@ export function UsumTouchScreen(props: Props) {
         return <div key={move.slot}>
           <button type="button" data-slot={move.slot} className="usum-control bt-move" aria-label={`${move.name}${move.pp ? ` PP ${move.pp.current}/${move.pp.max}` : ''}${move.disabledReason ? `. ${move.disabledReason}` : ''}`} disabled={!!move.disabledReason} onClick={() => props.onChooseMove(move.slot)} style={box(150, y, 180, 48)}>
             <MoveFrame color={TYPE_COLORS[move.typeName ?? 'Normal'] ?? TYPE_COLORS.Normal} />
-            <UsumText text={move.name} x={18} y={0} maxWidth={148} />
-            <TypePiece type={move.typeName} x={14} y={24} />
-            <UsumText text={move.pp ? `PP ${move.pp.current}/${move.pp.max}` : 'PP —'} x={76} y={21} maxWidth={64} />
-            {category && <span aria-hidden="true" style={{ ...box(146, 34, 24, 8), background: `url(${asset('interfaz/categorias')}) 0 -${({ Physical: 1, Special: 2, Status: 0 }[category]) * 8}px / 24px 24px` }} />}
+            <UsumText text={move.name} x={18} y={0} />
+            <TypePiece type={move.typeName} x={8} y={24} />
+            <UsumText text={move.pp ? `PP ${move.pp.current}/${move.pp.max}` : 'PP —'} x={62} y={21} />
+            {category && <span className="usum-move-category" aria-hidden="true" style={{ ...box(130, 28, 36, 12), imageRendering: 'pixelated', background: `url(${asset('interfaz/categorias')}) 0 -${({ Physical: 1, Special: 2, Status: 0 }[category]) * 12}px / 36px 36px` }} />}
           </button>
           <InfoButton x={146} y={y - 6} label={es.battle.side.showMove(move.name)} onClick={() => setDetailSlot(move.slot)} />
         </div>

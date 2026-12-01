@@ -85,6 +85,8 @@ export type AppMenuProps = {
   modes?: readonly { id: string; label: string; hint: string; progress?: string; onOpen: () => void; prefetch?: () => void }[]
   /** Directo (RF-111c): ver el oficial en curso de un amigo. */
   onWatchLive?: (nickname: string) => void
+  /** Árbol: cuatro accesos y el historial también visible en móvil; conserva los paneles PWT hasta K6. */
+  headerVariant?: 'arbol'
   /** Solo en Hoy: aviso para elegir nombre e iniciar sesión (RF-94b), como mucho una vez al día. */
   welcome?: boolean
 }
@@ -98,7 +100,7 @@ type Open = 'account' | 'history' | 'stats' | 'help' | 'modes' | 'settings' | 'w
  * Accesos de la cabecera de Hoy y de Resultado: Cuenta (con Supabase configurado; RF-93, decisión de Jose del 28/10/2026), Estadísticas,
  * Ayuda y Ajustes, con sus ventanas.
  */
-export function AppMenu({ store, today, settings, onSettingsChange, onClearData, account, accountState, trainerName, onWatchReplay, historyArt, onWatchFriendReplay, onWatchLive, welcome = false, modes = [] }: AppMenuProps) {
+export function AppMenu({ store, today, settings, onSettingsChange, onClearData, account, accountState, trainerName, onWatchReplay, historyArt, onWatchFriendReplay, onWatchLive, welcome = false, modes = [], headerVariant }: AppMenuProps) {
   // RF-115: al volver de conectar Discord (`?discord=`), Cuenta se abre con el resultado y el parámetro se quita de la dirección.
   const [discordResult] = useState(() => discordResultFrom(window.location.search))
   const [open, setOpen] = useState((discordResult ? 'account' : null) as Open)
@@ -140,11 +142,11 @@ export function AppMenu({ store, today, settings, onSettingsChange, onClearData,
           ),
         }]
       : []),
-    // RF-124: en el móvil no cabe; allí se abre desde Cuenta.
-    ...(withHistory ? [{ id: 'history' as const, label: es.history.open, icon: <HistoryIcon />, wideOnly: true }] : []),
+    // RF-124 en PWT: en móvil se abre desde Cuenta. El Árbol reserva su cuarto icono.
+    ...(withHistory ? [{ id: 'history' as const, label: es.history.open, icon: <HistoryIcon />, wideOnly: headerVariant !== 'arbol' }] : []),
     // Con solicitudes pendientes, un puntito rojo sin número (decisión de Jose, 29/10/2026): el número lo dice el nombre del botón.
     { id: 'stats' as const, label: pending ? es.stats.openPending(pending) : es.stats.open, icon: <StatsIcon /> },
-    { id: 'modes' as const, label: es.modes.open, icon: <ModesIcon /> },
+    ...(headerVariant === 'arbol' ? [] : [{ id: 'modes' as const, label: es.modes.open, icon: <ModesIcon /> }]),
     { id: 'settings' as const, label: es.settings.open, icon: <SettingsIcon /> },
   ]
 
@@ -152,7 +154,7 @@ export function AppMenu({ store, today, settings, onSettingsChange, onClearData,
     <>
       <nav className="header-actions" aria-label={es.app.headerActions}>
         {buttons.map((button) => (
-          <button key={button.id} type="button" className={`btn btn-small header-action${'wideOnly' in button ? ' header-action-wide' : ''}${button.id === 'account' && signedInAs ? ' header-account' : ''}`} onClick={() => setOpen(button.id)} aria-label={button.label} title={button.label}>
+          <button key={button.id} type="button" className={`btn btn-small header-action${'wideOnly' in button && button.wideOnly ? ' header-action-wide' : ''}${button.id === 'account' && signedInAs ? ' header-account' : ''}`} onClick={() => setOpen(button.id)} aria-label={button.label} title={button.label}>
             {button.icon}
             {button.id === 'stats' && pending > 0 && (
               <span className="header-badge" aria-hidden="true" />
