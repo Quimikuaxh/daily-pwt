@@ -86,21 +86,26 @@ describe('menús USUM con datos de combate', () => {
     expect(p.onMode).toHaveBeenCalledWith('main')
   })
 
-  it('reserva PP sin deformar y amplía la categoría sin invadir tipo ni PP', () => {
+  it('reparte la fila: nombre y categoría arriba; píldora de tipo y PP abajo, sin solaparse ni deformarse', () => {
     const { container } = render(<UsumTouchScreen {...props()} data={realData} mode="moves" />)
     const button = container.querySelector('.bt-move')!
     const category = button.querySelector('.usum-move-category') as HTMLElement
     expect(category).toHaveStyle({ width: '36px', height: '12px', imageRendering: 'pixelated', backgroundSize: '36px 36px' })
-    // El PP más largo conserva sus 62 px: x=62..124. La categoría empieza en x=130.
-    const pp = button.querySelectorAll('canvas[data-usum-font]')[1] as HTMLCanvasElement
+    const [name, pp] = [...button.querySelectorAll(':scope > span > canvas[data-usum-font], :scope > canvas[data-usum-font]')] as HTMLCanvasElement[]
     expect(parseFloat(pp.style.width)).toBe(pp.width)
     expect(pp.style.transform).toBe('')
-    expect(parseFloat(pp.style.left) + usumTextWidth('PP 32/32') + 2).toBeLessThan(parseFloat(category.style.left))
-    const type = button.querySelector('img[src*="tipos/"]') as HTMLImageElement
-    expect(parseFloat(type.style.left) + parseFloat(type.style.width) + 2).toBeLessThanOrEqual(parseFloat(pp.style.left))
-    expect(parseFloat(category.style.top)).toBeGreaterThanOrEqual(24)
-    expect(parseFloat(category.style.left)).toBeGreaterThanOrEqual(120)
-    expect(parseFloat(category.style.left) + parseFloat(category.style.width) + 150).toBeLessThanOrEqual(320)
+    // Arriba: el nombre (escala uniforme si es largo) acaba antes de la categoría, que no sale del marco visible (x < 170).
+    const nameBox = name.parentElement as HTMLElement
+    const nameScale = Number(/scale\(([\d.]+)\)/.exec(nameBox.style.transform)?.[1] ?? 1)
+    expect(18 + usumTextWidth(name.closest('.bt-move')!.getAttribute('aria-label')!.split(' PP')[0]) * nameScale).toBeLessThanOrEqual(parseFloat(category.style.left))
+    expect(parseFloat(category.style.top)).toBeLessThan(20)
+    expect(parseFloat(category.style.left) + parseFloat(category.style.width)).toBeLessThanOrEqual(170)
+    // Abajo: píldora de tipo redibujada (sin imagen de la ROM) y PP de 62 px dentro del marco.
+    const pill = button.querySelector('.usum-type-pill') as HTMLElement
+    expect(button.querySelector('img[src*="tipos/"]')).toBeNull()
+    expect(parseFloat(pill.style.left) + parseFloat(pill.style.width) + 4).toBeLessThanOrEqual(parseFloat(pp.style.left) + 1)
+    expect(parseFloat(pp.style.left) + usumTextWidth('PP 32/32') + 2).toBeLessThanOrEqual(170)
+    expect(parseFloat(pill.style.top)).toBeGreaterThanOrEqual(24)
   })
 
   it('las fichas laterales de objeto y habilidad muestran tinta blanca con contraste AA', async () => {

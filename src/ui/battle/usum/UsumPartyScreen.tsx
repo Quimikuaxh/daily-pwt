@@ -34,7 +34,7 @@ export function UsumPartyScreen({ members, forced, enabled, onChoose, onClose, o
     </div>
     <UsumText text={mon.name} x={46} y={3} maxWidth={98} />
     {mon.gender && <Piece name={mon.gender === 'M' ? 'sexo-m' : 'sexo-f'} x={146} y={7} w={12} h={12} />}
-    {mon.types.map((type, i) => <TypePiece key={type.id} type={type.id} x={45 + i * 47} y={24} />)}
+    {mon.types.map((type, i) => <TypePiece key={type.id} type={type.id} x={45 + i * 53} y={24} />)}
     {!detail ? <>
       <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} level={mon.level} x={216} y={3} />
       {mon.moves.map((move, i) => <div key={i}>

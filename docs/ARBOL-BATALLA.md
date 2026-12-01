@@ -661,3 +661,28 @@ pulsado y tinta. Desactiva su textura de placa con `--plate-texture: none`.
 La tinta `#e9c46a` sobre superficies `#1d3326`, `#27492f` y `#285533` mantiene
 contraste AA en reposo, hover y pulsado; conserva el foco visible. Los valores
 por defecto y la textura del PWT se mantienen en el componente compartido.
+
+
+### Ventanas compartidas del Árbol (01/12/2026)
+
+Propaga `OverlayTheme` con valor `arbol` desde Hoy, `AppMenu.headerVariant` y
+`BattleScreen` de generación 7. Publica `data-theme="arbol"` en cada superficie
+compartida (`Modal`, `Dialog`, `HistoryDialog` y `DetailPopover`), también cuando
+se monte en un portal: el contexto de React atraviesa el portal, la herencia CSS
+del contenedor de origen no. No cambies el tema de `body` ni dupliques ventanas;
+ambas alternativas acoplan el PWT al ciclo de vida de otra pantalla.
+
+Limita `overlayTheme.css` a superficies que declaren ese atributo. Usa fondos
+verdes lisos, bordes redondeados, títulos amarillos y tipografía de sistema.
+Suprime las texturas y recortes de las placas solo dentro de esas superficies.
+Conserva las clases, estilos y variables por defecto del PWT cuando el contexto
+no tenga valor. La velocidad de combate se cambia con su botón directo; no abre
+un panel. Cuenta, historial, estadísticas/rankings/amigos, ajustes, ayuda y borrar
+datos comparten el tema, igual que registro, sonido, rendirse y salir del combate.
+
+Usa `#285533` para selecciones con amarillo `#e9c46a`: el verde `#2f6b3a` no
+alcanza 4,5:1 con ese amarillo. Usa borde `#668f6c` sobre `#1d3326` en controles
+para superar 3:1. Conserva el foco amarillo visible y permite envolver opciones
+y controles de música en ventanas estrechas. Verifica los contrastes y la
+propagación en portales con `OverlayTheme.test.tsx`; verifica la selección de
+tema en `AppMenu`, `ArbolScreen` y `BattleScreen.usum`.

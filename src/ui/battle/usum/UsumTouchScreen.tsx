@@ -3,7 +3,7 @@ import type { GameData } from '../../../core/types'
 import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import type { TouchScreen } from '../TouchScreen'
-import { UsumText } from './UsumText'
+import { UsumText, usumTextWidth } from './UsumText'
 import { asset, BackButton, box, InfoButton, InfoPopup, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
 import { UsumFieldPanel } from './UsumFieldPanel'
 import type { PartyMember } from '../party/partyModel'
@@ -71,10 +71,15 @@ export function UsumTouchScreen(props: Props) {
         return <div key={move.slot}>
           <button type="button" data-slot={move.slot} className="usum-control bt-move" aria-label={`${move.name}${move.pp ? ` PP ${move.pp.current}/${move.pp.max}` : ''}${move.disabledReason ? `. ${move.disabledReason}` : ''}`} disabled={!!move.disabledReason} onClick={() => props.onChooseMove(move.slot)} style={box(150, y, 180, 48)}>
             <MoveFrame color={TYPE_COLORS[move.typeName ?? 'Normal'] ?? TYPE_COLORS.Normal} />
-            <UsumText text={move.name} x={18} y={0} />
-            <TypePiece type={move.typeName} x={8} y={24} />
-            <UsumText text={move.pp ? `PP ${move.pp.current}/${move.pp.max}` : 'PP —'} x={62} y={21} />
-            {category && <span className="usum-move-category" aria-hidden="true" style={{ ...box(130, 28, 36, 12), imageRendering: 'pixelated', background: `url(${asset('interfaz/categorias')}) 0 -${({ Physical: 1, Special: 2, Status: 0 }[category]) * 12}px / 36px 36px` }} />}
+            {/* Nombres largos (movimientos Z) se reducen de forma uniforme hasta el icono de categoría, sin estrecharse. */}
+            <span style={{ position: 'absolute', left: 18, top: 0, transform: `scale(${Math.min(1, 106 / Math.max(1, usumTextWidth(move.name)))})`, transformOrigin: '0 75%' }}>
+              <UsumText text={move.name} x={0} y={0} />
+            </span>
+            {/* El marco visible acaba en x≈168 (la pantalla corta el botón): arriba nombre y categoría a la derecha; abajo tipo (56) y PP
+                con el mismo hueco. Con los tres en la fila de abajo, los PP de dos cifras pisaban la categoría. */}
+            <TypePiece type={move.typeName} x={14} y={25} width={56} />
+            <UsumText text={move.pp ? `PP ${move.pp.current}/${move.pp.max}` : 'PP —'} x={78} y={22} />
+            {category && <span className="usum-move-category" aria-hidden="true" style={{ ...box(128, 6, 36, 12), imageRendering: 'pixelated', background: `url(${asset('interfaz/categorias')}) 0 -${({ Physical: 1, Special: 2, Status: 0 }[category]) * 12}px / 36px 36px` }} />}
           </button>
           <InfoButton x={146} y={y - 6} label={es.battle.side.showMove(move.name)} onClick={() => setDetailSlot(move.slot)} />
         </div>

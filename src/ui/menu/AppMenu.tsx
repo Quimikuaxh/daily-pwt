@@ -1,3 +1,4 @@
+import { OverlayTheme } from '../common/OverlayTheme'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { Account } from '../../cloud/account'
 import { welcomeNeeds, type AccountState } from '../../cloud/state'
@@ -85,7 +86,7 @@ export type AppMenuProps = {
   modes?: readonly { id: string; label: string; hint: string; progress?: string; onOpen: () => void; prefetch?: () => void }[]
   /** Directo (RF-111c): ver el oficial en curso de un amigo. */
   onWatchLive?: (nickname: string) => void
-  /** Árbol: cuatro accesos y el historial también visible en móvil; conserva los paneles PWT hasta K6. */
+  /** Árbol: cuatro accesos y el historial también visible en móvil; comparte los paneles con el tema del Árbol. */
   headerVariant?: 'arbol'
   /** Solo en Hoy: aviso para elegir nombre e iniciar sesión (RF-94b), como mucho una vez al día. */
   welcome?: boolean
@@ -151,7 +152,7 @@ export function AppMenu({ store, today, settings, onSettingsChange, onClearData,
   ]
 
   return (
-    <>
+    <OverlayTheme.Provider value={headerVariant}>
       <nav className="header-actions" aria-label={es.app.headerActions}>
         {buttons.map((button) => (
           <button key={button.id} type="button" className={`btn btn-small header-action${'wideOnly' in button && button.wideOnly ? ' header-action-wide' : ''}${button.id === 'account' && signedInAs ? ' header-account' : ''}`} onClick={() => setOpen(button.id)} aria-label={button.label} title={button.label}>
@@ -216,6 +217,6 @@ export function AppMenu({ store, today, settings, onSettingsChange, onClearData,
       {open === 'modes' && <ModesDialog modes={modes} onClose={close} />}
       {open === 'settings' && <SettingsDialog settings={settings} onChange={onSettingsChange} onClearData={onClearData} onClose={close} accountState={accountState} onOpenHelp={() => setOpen('help')} />}
       </Suspense>
-    </>
+    </OverlayTheme.Provider>
   )
 }

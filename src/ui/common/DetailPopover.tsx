@@ -1,3 +1,4 @@
+import { useOverlayTheme } from './OverlayTheme'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BattleDetailCard, type BattleDetail } from '../battle/side/BattleDetailCard'
@@ -15,6 +16,7 @@ function inspect(current: Inspection | null, intent: DetailIntent): Inspection |
 }
 
 export default function DetailPopover({ intent, surface }: { intent: DetailIntent; surface: DetailSurface }) {
+  const theme = useOverlayTheme()
   const id = useId()
   const [observed, setObserved] = useState(intent)
   const [inspection, setInspection] = useState(() => inspect(null, intent))
@@ -86,7 +88,7 @@ export default function DetailPopover({ intent, surface }: { intent: DetailInten
 
   if (!inspection) return null
   return createPortal(
-    <div ref={tooltip} className={surface === 'today' ? 'detail-popover today-detail' : 'detail-popover'} data-surface={surface} role="tooltip" id={id}
+    <div data-theme={theme} ref={tooltip} className={surface === 'today' ? 'detail-popover today-detail' : 'detail-popover'} data-surface={surface} role="tooltip" id={id}
       onPointerEnter={cancelLeave} onPointerLeave={() => leave(inspection.anchor)}>
       <BattleDetailCard detail={inspection.detail} announce={false} />
     </div>,

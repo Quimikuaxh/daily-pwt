@@ -5,6 +5,12 @@ import { es } from './es'
  * que se cargan en diferido, y así no pesan en la ruta crítica de Hoy (E2E-21, presupuesto de 230 KB gzip).
  */
 export const esArbol = {
+  /** Rótulos de tipo de las píldoras USUM, en mayúsculas como en el juego. */
+  typePills: {
+    Water: 'AGUA', Fairy: 'HADA', Ice: 'HIELO', Normal: 'NORMAL', Fire: 'FUEGO', Grass: 'PLANTA', Dark: 'SINIESTRO', Dragon: 'DRAGÓN',
+    Ground: 'TIERRA', Fighting: 'LUCHA', Flying: 'VOLADOR', Psychic: 'PSÍQUICO', Bug: 'BICHO', Rock: 'ROCA', Ghost: 'FANTASMA',
+    Steel: 'ACERO', Electric: 'ELÉCTRICO', Poison: 'VENENO',
+  } as Record<string, string>,
   title: 'Daily Battle Tree',
   beta: '(beta)',
   skipToContent: 'Saltar al contenido',

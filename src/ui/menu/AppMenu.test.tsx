@@ -16,6 +16,18 @@ const mount = (over: Parameters<typeof testMenu>[1] = {}) => {
 }
 
 describe('AppMenu', () => {
+  it.each([undefined, 'arbol'] as const)('Ajustes, confirmación y Ayuda reciben el tema de cabecera %s', async headerVariant => {
+    const { user } = mount({ headerVariant })
+    await user.click(screen.getByRole('button', { name: 'Ajustes' }))
+    const settings = await screen.findByRole('dialog', { name: 'Ajustes' })
+    expect(settings.parentElement?.getAttribute('data-theme')).toBe(headerVariant ?? null)
+    await user.click(within(settings).getByRole('button', { name: 'Borrar datos locales' }))
+    for (const dialog of screen.getAllByRole('dialog')) expect(dialog.parentElement?.getAttribute('data-theme')).toBe(headerVariant ?? null)
+    await user.keyboard('{Escape}')
+    await user.click(within(settings).getByRole('button', { name: 'Cómo se juega' }))
+    expect((await screen.findByRole('dialog', { name: 'Ayuda' })).parentElement?.getAttribute('data-theme')).toBe(headerVariant ?? null)
+  })
+
   it('tres accesos con nombre: Estadísticas, Modos de juego y Ajustes', () => {
     mount()
     const nav = screen.getByRole('navigation')

@@ -4,7 +4,7 @@ import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import { usumTheme } from '../../console/themes/usum'
 import { BattleDescriptions } from '../side/BattleDetailCard'
-import { UsumText, usumTextWidth } from './UsumText'
+import { UsumText, usumInkSpan, usumTextWidth } from './UsumText'
 import { loadedImage, loadImage } from '../../console/glyphSheets'
 
 export const asset = usumTheme.asset
@@ -14,14 +14,42 @@ export const TYPE_COLORS: Record<string, string> = {
   Dragon: '#5a5ae0', Ground: '#c8a050', Fighting: '#c84838', Flying: '#88a0f0', Psychic: '#f05898', Bug: '#98b828', Rock: '#b8a058',
   Ghost: '#6a58a8', Steel: '#98a8b8', Electric: '#f0c828', Poison: '#a050b0',
 }
-const TYPE_ASSETS: Record<string, string> = Object.fromEntries(Object.keys(TYPE_COLORS).map((type, i) => [type,
-  ['agua', 'hada', 'hielo', 'normal', 'fuego', 'planta', 'siniestro', 'dragon', 'tierra', 'lucha', 'volador', 'psiquico', 'bicho', 'roca', 'fantasma', 'acero', 'electrico', 'veneno'][i]]))
-
 export function Piece({ name, x, y, w, h, style }: { name: string; x: number; y: number; w: number; h: number; style?: CSSProperties }) {
   return <img alt="" src={asset(`interfaz/${name}`)} style={{ ...box(x, y, w, h), ...style }} />
 }
-export function TypePiece({ type, x, y }: { type: string | null; x: number; y: number }) {
-  return type && TYPE_ASSETS[type] ? <img alt="" src={asset(`tipos/${TYPE_ASSETS[type]}`)} style={box(x, y, 50, 20)} /> : null
+/** Colores de las píldoras de tipo, medidos en `tipos/*.png` de la ROM: borde claro, brillo, relleno. */
+const TYPE_PILLS: Record<string, [string, string, string]> = {
+  Water: ['#cceeff', '#77bbff', '#3399ff'], Fairy: ['#ffeeff', '#ffccff', '#ffaaff'], Ice: ['#ddffff', '#aaeeff', '#77ddff'],
+  Normal: ['#eeeeee', '#ddcccc', '#aaa597'], Fire: ['#ffccbb', '#ff8877', '#ff4422'], Grass: ['#ddffcc', '#aadd88', '#77cc55'],
+  Dark: ['#ddcccc', '#aa9988', '#775544'], Dragon: ['#ddddff', '#aa99ee', '#7766ee'], Ground: ['#ffeecc', '#eecc99', '#ddbb55'],
+  Fighting: ['#eecccc', '#dd9988', '#bb5544'], Flying: ['#ddeeff', '#99bbff', '#6699ff'], Psychic: ['#ffccdd', '#ff99bb', '#ff5599'],
+  Bug: ['#eeeebb', '#ccdd66', '#aabb22'], Rock: ['#eeeedd', '#ddcc99', '#bbaa66'], Ghost: ['#ddddee', '#9999cc', '#6666bb'],
+  Steel: ['#eeeeee', '#ccccdd', '#a0a0b4'], Electric: ['#ffeecc', '#ffdd77', '#ffcc33'], Poison: ['#eeccee', '#cc88bb', '#aa5599'],
+}
+
+/**
+ * Píldora de tipo redibujada (Jose, 01/12/2026: «lo de los tipos no se ve definido»): el original de la ROM mide 50 × 20 px y se
+ * pinta a 1,5–3 aumentos, así que cualquier remuestreo lo deja blando. Se dibuja con CSS (colores y borde de la ROM) y el rótulo con
+ * la fuente de combate de la ROM, afilada por `UsumText`, con escala uniforme para que quepa. *Descartado:* ampliar el PNG con
+ * vecino más cercano y reducir en bilineal (apenas mejora) y el píxel duro (bordes en escalera).
+ */
+export function TypePiece({ type, x, y, width: pillWidth = 50 }: { type: string | null; x: number; y: number; width?: number }) {
+  const colors = type ? TYPE_PILLS[type] : undefined
+  const label = type ? esArbol.typePills[type] : undefined
+  if (!colors || !label) return null
+  const [rim, light, fill] = colors
+  const ink = usumInkSpan(label, 'combate')
+  const scale = Math.min(0.95, (pillWidth - 10) / (ink.end - ink.start))
+  const inner = pillWidth - 3, inner17 = 17 // caja interior: 1,5 px de borde por lado
+  return <span className="usum-type-pill" data-type={type} style={{ ...box(x, y, pillWidth, 20), boxSizing: 'border-box', borderRadius: 10,
+    border: '1.5px solid #222', background: `linear-gradient(${rim} 0 8%, ${light} 14%, ${fill} 38% 72%, ${light} 88%, ${rim} 96%)`, overflow: 'hidden' }}>
+    {/* Centrado por la tinta real: el avance deja aire a la derecha y descentraba el rótulo (la última letra tocaba el borde y
+        perdía el contorno). Mayúsculas de la fuente de combate: filas 3–14 de la celda (centro 8,5). Los ajustes de −0,5 y +1 compensan
+        el contorno y el borde superior, medidos sobre la tinta pintada en el navegador. */}
+    <span style={{ position: 'absolute', left: inner / 2 - (ink.start + ink.end) / 2 * scale - 0.5, top: inner17 / 2 - 8.5 * scale + 1, transform: `scale(${scale})`, transformOrigin: '0 0' }}>
+      <UsumText text={label} x={0} y={0} font="combate" color="#fff" outline="#443333" keepCounters />
+    </span>
+  </span>
 }
 
 export function BackButton({ onBack }: { onBack: () => void }) {

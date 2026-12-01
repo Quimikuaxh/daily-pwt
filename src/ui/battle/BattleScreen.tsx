@@ -1,3 +1,4 @@
+import { OverlayTheme } from '../common/OverlayTheme'
 import { presentedActive } from '../../battle/presented'
 import { trainerSprite, trainerVsSprite } from '../common/spriteUrls'
 import { substituteAiForSeed } from '../../battle/seed'
@@ -327,6 +328,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   const stageStyle = { width: stageWidth * scale, height: stageHeight * scale } as CSSProperties
 
   return (
+    <OverlayTheme.Provider value={generation === 7 ? 'arbol' : undefined}>
     <div data-testid="battle-screen" data-reduced-motion={reducedMotion ? 'true' : undefined} className="bt-root" data-theme={generation === 7 ? 'usum' : undefined} data-campaign={campaign ? 'unova' : undefined} style={rootStyle}>
       <main className="bt" inert={dialog !== null} aria-hidden={dialog !== null ? true : undefined}>
         <h1 className="sr-only">{es.battle.heading}</h1>
@@ -525,5 +527,6 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
         />
       )}
     </div>
+    </OverlayTheme.Provider>
   )
 }

@@ -4,7 +4,7 @@ import { loadedImage, loadImage, tint } from '../../console/glyphSheets'
 import general from '../../../../public/ui/usum/fuentes/general.json'
 import combate from '../../../../public/ui/usum/fuentes/combate.json'
 import numeros from '../../../../public/ui/usum/fuentes/numeros.json'
-import { transparentCounters } from './usumTextRaster'
+import { sharpenCoverage, transparentCounters } from './usumTextRaster'
 import { usumTheme } from '../../console/themes/usum'
 
 type Glyph = { x: number; y: number; left: number; width: number; advance: number }
@@ -21,6 +21,22 @@ export function usumTextWidth(text: string, font: FontName = 'general') {
   return [...text].reduce((sum, c) => sum + ((glyphs[c] ?? glyphs['?'])?.advance ?? 0), 0)
 }
 
+/** Caja horizontal de la tinta (desde el origen del texto): empieza en el apoyo izquierdo del primer glifo y acaba en el último. */
+export function usumInkSpan(text: string, font: FontName = 'general') {
+  const glyphs = FONTS[font].meta.glyphs as Record<string, Glyph>
+  let pen = 0
+  let start = Infinity
+  let end = 0
+  for (const c of text) {
+    const glyph = glyphs[c] ?? glyphs['?']
+    if (!glyph) continue
+    start = Math.min(start, pen + glyph.left)
+    end = Math.max(end, pen + glyph.left + glyph.width)
+    pen += glyph.advance
+  }
+  return start === Infinity ? { start: 0, end: 0 } : { start, end }
+}
+
 /** Abrevia dentro de un hueco lógico sin cambiar el tamaño ni las proporciones de los glifos. */
 export function usumFitText(text: string, font: FontName, maxWidth?: number) {
   if (maxWidth === undefined || usumTextWidth(text, font) <= maxWidth) return text
@@ -31,8 +47,10 @@ export function usumFitText(text: string, font: FontName, maxWidth?: number) {
 }
 
 /** Texto ROM a resolución física final; nunca estrecha la tinta para cumplir maxWidth. */
-export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff', outline = font === 'general' ? '#1a1a1a' : null, align = 'left', maxWidth }:
-  { text: string; x: number; y: number; font?: FontName; color?: string; outline?: string | null; align?: 'left' | 'right' | 'center'; maxWidth?: number }) {
+export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff', outline = font === 'general' ? '#1a1a1a' : null, align = 'left', maxWidth, keepCounters = false }:
+  { text: string; x: number; y: number; font?: FontName; color?: string; outline?: string | null; align?: 'left' | 'right' | 'center'; maxWidth?: number
+    /** Contorna también el hueco interior de las letras cerradas (O, D…), como los rótulos de tipo de la ROM. */
+    keepCounters?: boolean }) {
   const text = useMemo(() => { return usumFitText(fullText, font, maxWidth) }, [fullText, font, maxWidth])
   const ref = useRef<HTMLCanvasElement>(null)
   const { meta, src } = FONTS[font]
@@ -67,9 +85,6 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
     bitmap.height = meta.cellHeight + 2
     const raster = bitmap.getContext('2d')
     if (!raster) return
-    const enlarged = document.createElement('canvas')
-    const enlargedContext = enlarged.getContext('2d')
-    if (!enlargedContext) return
     const present = () => {
       if (cancelled) return
       // Restablece el anclaje lógico antes de medir: no acumules el ajuste del fotograma anterior.
@@ -90,19 +105,15 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
         canvas.style.width = `${canvas.width / dpr / scaleX}px`
         canvas.style.height = `${canvas.height / dpr / scaleY}px`
       }
-      // Una sola escala entera en ambos ejes: conserva cada píxel del atlas,
-      // sin alterar la proporción de las letras. El único paso fraccionario es lineal.
-      const scale = Math.max(1, Math.ceil(Math.max(canvas.width / bitmap.width, canvas.height / bitmap.height)))
-      enlarged.width = bitmap.width * scale
-      enlarged.height = bitmap.height * scale
-      enlargedContext.imageSmoothingEnabled = false
-      enlargedContext.drawImage(bitmap, 0, 0, enlarged.width, enlarged.height)
+      // El atlas de la ROM es una máscara de 3DS con borde suavizado: ampliada 1,5–3 veces, cualquier remuestreo la emborrona.
+      // Se amplía la cobertura con interpolación suave y se vuelve a afilar el borde (umbral en 0,5 con una rampa de ~1 píxel
+      // físico), como un campo de distancia: las letras quedan definidas a cualquier escala sin perder su forma.
+      // *Descartado:* ampliar entero y reducir en bilineal (sigue blando) y una fuente vectorial parecida (cambia el dibujo).
       context.imageSmoothingEnabled = true
-      context.imageSmoothingQuality = 'low' // bilineal, sin el halo de filtros de mayor orden
+      context.imageSmoothingQuality = 'high'
       context.clearRect(0, 0, canvas.width, canvas.height)
-      // Primero rasteriza la tinta al tamaño final; el borde se añade después,
-      // a un solo píxel físico, independientemente de zoom y DPR.
-      context.drawImage(enlarged, 0, 0, canvas.width, canvas.height)
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      sharpenCoverage(context, canvas.width, canvas.height, canvas.height / bitmap.height)
       const finalInk = document.createElement('canvas')
       finalInk.width = canvas.width; finalInk.height = canvas.height
       const finalContext = finalInk.getContext('2d')
@@ -116,7 +127,7 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
       shadowContext.globalCompositeOperation = 'source-in'
       shadowContext.fillStyle = outline ?? 'rgba(0, 0, 0, 0.45)'
       shadowContext.fillRect(0, 0, shadow.width, shadow.height)
-      const counters = outline ? transparentCounters(context.getImageData(0, 0, canvas.width, canvas.height)) : []
+      const counters = outline && !keepCounters ? transparentCounters(context.getImageData(0, 0, canvas.width, canvas.height)) : []
       context.clearRect(0, 0, canvas.width, canvas.height)
       if (outline) {
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) context.drawImage(shadow, dx, dy)
@@ -157,7 +168,7 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
       mutations?.disconnect()
       window.removeEventListener('resize', schedule)
     }
-  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src, left, y])
+  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src, left, y, keepCounters])
 
   return <canvas ref={ref} aria-hidden="true" data-usum-font={font} data-usum-color={color} width={bitmapWidth} height={meta.cellHeight + 2}
     style={{ position: 'absolute', display: 'block', left: left - offset, top: y - 1,

@@ -1,3 +1,4 @@
+import { useOverlayTheme } from './OverlayTheme'
 import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { es } from '../../i18n/es'
 import { useScrollLock } from './scrollLock'
@@ -14,6 +15,7 @@ const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select
 
 /** Ventana modal con contenido libre (Estadísticas, Ayuda, Ajustes): foco dentro, Escape o «Cerrar» la cierran y el foco vuelve a donde estaba. */
 export function Modal({ title, onClose, children, className, footer }: ModalProps) {
+  const theme = useOverlayTheme()
   const titleId = useId()
   const panelRef = useRef(null as HTMLDivElement | null)
   const closeRef = useRef(null as HTMLButtonElement | null)
@@ -45,7 +47,7 @@ export function Modal({ title, onClose, children, className, footer }: ModalProp
   }
 
   return (
-    <div className="dialog-backdrop" onKeyDown={handleKeyDown} onClick={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="dialog-backdrop" data-theme={theme} onKeyDown={handleKeyDown} onClick={(event) => event.target === event.currentTarget && onClose()}>
       <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className={`dialog-panel modal-panel ${className ?? ''}`}>
         <div className="modal-head">
           <h2 id={titleId} className="dialog-title">{title}</h2>

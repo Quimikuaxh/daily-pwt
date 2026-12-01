@@ -1,3 +1,4 @@
+import { useOverlayTheme } from '../common/OverlayTheme'
 import { useEffect, useId, useRef } from 'react'
 import { es } from '../../i18n/es'
 
@@ -5,6 +6,7 @@ type HistoryDialogProps = { lines: string[]; onClose: () => void }
 
 /** Historial completo del combate, a demanda (no es como el juego, que solo enseña el último mensaje). */
 export function HistoryDialog({ lines, onClose }: HistoryDialogProps) {
+  const theme = useOverlayTheme()
   const titleId = useId()
   const closeRef = useRef(null as HTMLButtonElement | null)
   const logRef = useRef(null as HTMLDivElement | null)
@@ -22,7 +24,7 @@ export function HistoryDialog({ lines, onClose }: HistoryDialogProps) {
 
   return (
     <div
-      className="dialog-backdrop"
+      className="dialog-backdrop" data-theme={theme}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           event.stopPropagation()

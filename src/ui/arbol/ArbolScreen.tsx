@@ -1,3 +1,4 @@
+import { OverlayTheme } from '../common/OverlayTheme'
 import { useEffect, useMemo, useState } from 'react'
 import type { AiKind, EngineEnd } from '../../battle/protocol'
 import type { BattleClient } from '../../battle/client'
@@ -129,7 +130,7 @@ export default function ArbolScreen({ menu, createClient, playerName, settings, 
   }
 
   const practiceLocked = !record || record.status === 'inProgress'
-  return <BattleDescriptions.Provider value={descriptions}><DetailInspection><div className="arbol-page">
+  return <OverlayTheme.Provider value="arbol"><BattleDescriptions.Provider value={descriptions}><DetailInspection><div className="arbol-page">
     <a className="skip-link" href="#arbol-main">{esArbol.skipToContent}</a>
     <TodayHeader title={esArbol.title} beta={esArbol.beta} theme="arbol" challengeNumber={challenge.number} countdown={countdown} date={date} menu={menu} onHome={onExit} homeLabel={esArbol.backToPwt} />
     <main id="arbol-main">
@@ -156,5 +157,5 @@ export default function ArbolScreen({ menu, createClient, playerName, settings, 
         <details className="arbol-history"><summary>{esArbol.history}</summary>{store.listDays().length ? <ul>{store.listDays().map(day => <li key={day.date}>{day.date} · #{day.challengeNumber} · {source.trainers.find(trainer => trainer.id === day.trainerId)?.nameEs ?? day.trainerId} · {day.status === 'won' ? esArbol.victory : day.status === 'lost' || (day.status === 'inProgress' && day.date < date) ? esArbol.defeat : day.status === 'inProgress' ? esArbol.inProgress : esArbol.consumed}</li>)}</ul> : <p>{esArbol.emptyHistory}</p>}</details>
       </>}
     </main>
-  </div></DetailInspection></BattleDescriptions.Provider>
+  </div></DetailInspection></BattleDescriptions.Provider></OverlayTheme.Provider>
 }

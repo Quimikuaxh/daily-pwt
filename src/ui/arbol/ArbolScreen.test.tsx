@@ -57,6 +57,7 @@ describe('beta jugable del Árbol', () => {
       await act(() => vi.dynamicImportSettled())
       await settle(0)
       expect(screen.getByRole('dialog', { name: label })).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: label }).parentElement).toHaveAttribute('data-theme', 'arbol')
       await user.click(screen.getByRole('button', { name: 'Cerrar' }))
     }
     await user.click(within(header).getByRole('button', { name: /Volver al PWT/ }))

@@ -1,0 +1,110 @@
+/* Tema de superficies compartidas: ninguna regla alcanza al PWT sin opt-in.
+   Borde más claro que las tarjetas del Árbol para superar 3:1 en controles. */
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] { --overlay-bg: #13221a;
+  --overlay-surface: #1d3326;
+  --overlay-text: #f1ead8;
+  --overlay-muted: #a9b89f;
+  --overlay-accent: #e9c46a;
+  --overlay-border: #668f6c;
+  --overlay-active: #285533;
+  --overlay-hover: #27492f;
+  --overlay-danger: #61302c;
+  color: var(--overlay-text);
+  font: 14px/1.45 system-ui, sans-serif;
+  text-shadow: none; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .dialog-panel, :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-side-info { color: var(--overlay-text);
+  background: var(--overlay-surface);
+  border: 2px solid var(--overlay-border);
+  border-radius: 10px;
+  clip-path: none;
+  box-shadow: none; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.dialog-panel, .btn, .plate)::before { display: none; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.dialog-title, .help-title, .bt-side-info h3) { color: var(--overlay-accent);
+  background: none;
+  text-shadow: none;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .dialog-title { font-size: 22px; border: 0; padding: 0; margin: 0 0 8px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .help-title { border-left: 4px solid; padding: 0 0 0 8px; font-size: 16px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(button, input, select, textarea) { font-family: inherit; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.btn, .stats-tab, .segmented-option) { color: var(--overlay-text);
+  background: var(--overlay-bg);
+  border: 2px solid var(--overlay-border);
+  border-radius: 8px;
+  clip-path: none;
+  text-shadow: none;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 6px 12px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.btn-primary, [aria-pressed="true"], [aria-selected="true"]) { background: var(--overlay-active); border-color: var(--overlay-accent); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .btn-danger { background: var(--overlay-danger); border-color: #e9a58f; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.btn, .stats-tab, .segmented-option):hover:not(:disabled) { background: var(--overlay-hover); border-color: var(--overlay-accent); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :focus-visible { outline: 3px solid var(--overlay-accent); outline-offset: -3px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.dialog-body, .settings-hint, .settings-status, .stats-note, .help-legal, .loading, dt, th, .bt-side-move-facts dt) { color: var(--overlay-muted); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.stats-cell, .stats-streaks td, .ranking-table td, .text-input, .bt-history-log, .plate) { color: var(--overlay-text);
+  background: var(--overlay-bg);
+  border-color: var(--overlay-border);
+  border-radius: 6px;
+  clip-path: none;
+  text-shadow: none; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .stats-streaks tbody th, :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .ranking-me td { background: var(--overlay-active); color: var(--overlay-text); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.segmented, .stats-tabs) { border-color: var(--overlay-border); border-radius: 8px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.settings-options, .stats-tabs) { flex-wrap: wrap; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .settings-music { flex-wrap: wrap; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(a, .ranking-you) { color: var(--overlay-accent); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] input { accent-color: var(--overlay-accent); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-history-log { font-family: inherit; font-size: 14px; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-side-kind { color: var(--overlay-text);
+  background: var(--overlay-active);
+  border-radius: 4px;
+  padding: 3px 6px;
+  line-height: 1.3;
+  transform: none; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-side-info-head { flex-wrap: wrap; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-side-move-facts dd.bt-side-fact-one { margin-left: 0; }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .dialog-panel p { color: var(--overlay-muted); }
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .bt-side-info p { color: var(--overlay-text); }
+
+/* La compensación de la fuente píxel no aplica a la tipografía de sistema. */
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  line-height: 1;
+  vertical-align: middle;
+  color: var(--overlay-text);
+  background: var(--overlay-danger);
+  border-color: #e9a58f;
+  text-shadow: none;
+}
+
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .modal-head .dialog-title { margin: 0; }
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .dialog-body { margin: 0 0 16px; }

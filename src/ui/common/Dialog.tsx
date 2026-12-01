@@ -1,3 +1,4 @@
+import { useOverlayTheme } from './OverlayTheme'
 import { useEffect, useRef, useId, type KeyboardEvent } from 'react'
 import { useScrollLock } from './scrollLock'
 
@@ -12,6 +13,7 @@ type DialogProps = {
 
 /** Diálogo modal de confirmación: foco dentro, Escape cancela y el foco vuelve a donde estaba al cerrarse. */
 export function Dialog({ title, body, confirmLabel, cancelLabel, onConfirm, onCancel }: DialogProps) {
+  const theme = useOverlayTheme()
   const titleId = useId()
   const bodyId = useId()
   const cancelRef = useRef(null as HTMLButtonElement | null)
@@ -43,7 +45,7 @@ export function Dialog({ title, body, confirmLabel, cancelLabel, onConfirm, onCa
   }
 
   return (
-    <div className="dialog-backdrop" onKeyDown={handleKeyDown}>
+    <div className="dialog-backdrop" data-theme={theme} onKeyDown={handleKeyDown}>
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={bodyId} className="dialog-panel">
         <h2 id={titleId} className="dialog-title">{title}</h2>
         <p id={bodyId} className="dialog-body">{body}</p>

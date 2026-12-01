@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BattleScreen } from '../BattleScreen'
+import { DEFAULT_SETTINGS } from '../../../storage/settings'
 import { UsumTopScreen } from './UsumTopScreen'
 import { UsumTouchScreen } from './UsumTouchScreen'
 import { UsumPartyScreen } from './UsumPartyScreen'
@@ -21,7 +22,7 @@ async function mount(generation: BattleGeneration) {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   // Inyecta los pintores reales como ArbolScreen: los imports diferidos dependen del reloj real, no del de la intro.
   const result = render(<BattleScreen topScreen={UsumTopScreen} usumScreens={{ touch: UsumTouchScreen, party: UsumPartyScreen, side: UsumSidePanel }} generation={generation} client={client} data={data} challenge={getDailyChallenge('2026-10-17', data)}
-    playerLead={0} battleSeed="test" onExit={vi.fn()} onFinish={vi.fn()} />)
+    sound={DEFAULT_SETTINGS} onSoundChange={vi.fn()} playerLead={0} battleSeed="test" onExit={vi.fn()} onFinish={vi.fn()} />)
   const update = mkUpdate()
   if (update.type !== 'update' || !update.request?.active) throw new Error('La fixture debe ofrecer movimientos')
   Object.assign(update.request.active[0], { canMegaEvo: true, canZMove: [{ move: 'Tectonic Rage', target: 'normal' }, null, null, null] })
@@ -31,6 +32,21 @@ async function mount(generation: BattleGeneration) {
 }
 
 describe('aislamiento del tema USUM', () => {
+  it.each([5, 7] as const)('Gen %i aplica tema solo a registro, sonido, rendición y salida', async generation => {
+    const { user } = await mount(generation)
+    await user.click(screen.getByRole('button', { name: 'Registro' }))
+    expect(screen.getByRole('dialog').parentElement?.getAttribute('data-theme')).toBe(generation === 7 ? 'arbol' : null)
+    await user.keyboard('{Escape}')
+    await user.click(screen.getByRole('button', { name: 'Sonido' }))
+    expect(screen.getByRole('dialog').parentElement?.getAttribute('data-theme')).toBe(generation === 7 ? 'arbol' : null)
+    await user.keyboard('{Escape}')
+    await user.click(screen.getByRole('button', { name: 'Rendirse' }))
+    expect(screen.getByRole('dialog').parentElement?.getAttribute('data-theme')).toBe(generation === 7 ? 'arbol' : null)
+    await user.keyboard('{Escape}')
+    await user.click(screen.getByRole('button', { name: 'Salir' }))
+    expect(screen.getByRole('dialog').parentElement?.getAttribute('data-theme')).toBe(generation === 7 ? 'arbol' : null)
+  })
+
   it('espera al inventario completo USUM antes de la intro, también sin pasar por Hoy', async () => {
     const data = makeGameData(), client = mockClient()
     let release = () => {}
