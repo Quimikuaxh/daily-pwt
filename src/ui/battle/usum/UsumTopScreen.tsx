@@ -99,6 +99,10 @@ function FieldTrainer({ id, sprite }: { id: string; sprite: string }) {
 }
 
 
+// El glifo de género de la fuente de números tiene la tinta 2 px más baja que la del nombre (fuente de combate):
+// sin subirlo queda descentrado y la barra de PS le tapa el pie.
+const GENDER_LIFT = 2
+
 /** Fila de 120 px: reserva nivel y género antes de ajustar el nombre largo. */
 export function usumHudRow(name: string, gender: 'M' | 'F' | undefined, level: number) {
   // UsumText pinta la celda completa (14 px + contorno), no solo su avance.
@@ -128,7 +132,7 @@ function Hud({ mon, side, data, gender, level = 50, speed = 1, reducedMotion = f
     <div aria-hidden="true">
       <Piece name={own ? 'ps-jugador' : 'ps-rival'} x={own ? 0 : 272} y={own ? 214 : 9} w={own ? 120 : 128} h={own ? 26 : 20} />
       <UsumText text={row.nameText} x={x + row.nameX} y={own ? 203 : -4} font="combate" maxWidth={row.nameWidth} />
-      {gender && <UsumText text={gender} x={x + row.genderX} y={y} font="numeros" color={gender === 'M' ? '#4a9cff' : '#ff7ad0'} />}
+      {gender && <UsumText text={gender} x={x + row.genderX} y={y - GENDER_LIFT} font="numeros" color={gender === 'M' ? '#4a9cff' : '#ff7ad0'} />}
       <UsumText text="l" x={x + row.levelX} y={y} font="numeros" color="#e3c549" />
       <UsumText text={String(level)} x={x + row.numberX} y={y - 1} font="numeros" />
       <HpGauge percent={percent} x={own ? 2 : 284} y={own ? 219 : 10} />

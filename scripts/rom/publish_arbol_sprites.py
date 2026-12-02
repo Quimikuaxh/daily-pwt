@@ -58,7 +58,7 @@ def publish(source, output, plan, check):
     old = {s['name']: s for s in previous.get('sprites', [])}
     encoder = dict(pillow=Image.__version__, libwebp=features.version('webp'))
 
-    checkpoint = output.parents[2] / 'scripts/.cache/arbol/published-sprites3d'
+    checkpoint = output.parents[2] / ('scripts/.cache/arbol/published-sprites3d-fijos' if output.name == 'arbol3d-fijo' else 'scripts/.cache/arbol/published-sprites3d')
     trusted_stamps = set()
     if not check:
         checkpoint.mkdir(parents=True, exist_ok=True)
@@ -104,14 +104,16 @@ def convert(task):
             or not math.isfinite(metadata['spriteScale']) or metadata['spriteScale'] <= 0):
         raise ValueError(f'{name}: metadatos de render incoherentes')
     anchor = sprite_anchor(metadata)
-    if abs(raw['fps'] - 30) > .01:
+    static = job.get('static', False)
+    if not static and abs(raw['fps'] - 30) > .01:
         raise ValueError(f'{name}: se requiere el render original a 30 fps')
     fingerprint = hashlib.sha256(metadata_bytes + frames_metadata)
-    for filename in raw['frames']:
+    for filename in (raw['frames'][:1] if static else raw['frames']):
         fingerprint.update((folder / filename).read_bytes())
     digest = fingerprint.hexdigest()
     dest = output / f'{name}.webp'
-    reusable = (profile_matches
+    reusable = ((not static or (cached.get('frames') == 1 and cached.get('duration') == 0))
+                and profile_matches
                 and cached.get('origin', {}).get('sha256') == digest and dest.exists()
                 and cached.get('sha256') == sha(dest.read_bytes()))
     if reusable and not check:
@@ -120,25 +122,28 @@ def convert(task):
         if check:
             raise ValueError(f'{name}: publicación ausente o desactualizada')
         frames = []
-        for filename in raw['frames']:
+        for filename in (raw['frames'][:1] if static else raw['frames']):
             with Image.open(folder / filename) as im:
                 frames.append(despeckle(im.convert('RGBA')))
         temporary = output / f'{name}.tmp'
-        frames[0].save(temporary, format='WEBP', save_all=True, append_images=frames[1:],
-                       duration=frame_delays(raw['times'], raw['duration']), **settings)
+        if static:
+            frames[0].save(temporary, format='WEBP', **settings)
+        else:
+            frames[0].save(temporary, format='WEBP', save_all=True, append_images=frames[1:],
+                           duration=frame_delays(raw['times'], raw['duration']), **settings)
         temporary.replace(dest)
     content = dest.read_bytes()
     sprite = dict(name=name, id=job['id'], side=job['side'], kind=job['kind'],
                 width=metadata['width'], height=metadata['height'], spriteScale=metadata['spriteScale'],
-                anchor=anchor, bounds=visible_bounds(dest), duration=raw['duration'], frames=len(raw['frames']),
+                anchor=anchor, bounds=visible_bounds(dest), duration=0 if static else raw['duration'], frames=1 if static else len(raw['frames']),
                 bytes=len(content), sha256=sha(content),
-                origin=dict(path=f'scripts/.cache/arbol/sprites3d/{name}', sha256=digest,
+                origin=dict(path=f'scripts/.cache/arbol/frontales/todo/{name}' if static else f'scripts/.cache/arbol/sprites3d/{name}', sha256=digest,
                             metadataSha256=sha(metadata_bytes), model=job.get('source')))
     # v1 ya publicado no incluía framing: conserva su manifiesto al comprobarlo.
     if metadata.get('framing', {}).get('version', 1) >= 2:
         sprite['framing'] = metadata['framing']
     if not check:
-        checkpoint = output.parents[2] / 'scripts/.cache/arbol/published-sprites3d' / f'{name}.json'
+        checkpoint = output.parents[2] / ('scripts/.cache/arbol/published-sprites3d-fijos' if output.name == 'arbol3d-fijo' else 'scripts/.cache/arbol/published-sprites3d') / f'{name}.json'
         temporary = checkpoint.with_suffix('.tmp')
         temporary.write_text(json.dumps(dict(settings=settings, encoder=encoder, sprite=sprite)))
         temporary.replace(checkpoint)
@@ -147,4 +152,5 @@ def convert(task):
 
 
 if __name__ == '__main__':
-    publish(sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text()), '--comprobar' in sys.argv)
+    plan_text = ''.join(sys.argv[sys.argv.index('--plan-json') + 1:]) if '--plan-json' in sys.argv else Path(sys.argv[3]).read_text()
+    publish(sys.argv[1], sys.argv[2], json.loads(plan_text), '--comprobar' in sys.argv)

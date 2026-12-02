@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BattleScreen } from '../BattleScreen'
+import { es } from '../../../i18n/es'
 import { DEFAULT_SETTINGS } from '../../../storage/settings'
 import { UsumTopScreen } from './UsumTopScreen'
 import { UsumTouchScreen } from './UsumTouchScreen'
@@ -45,6 +46,31 @@ describe('aislamiento del tema USUM', () => {
     await user.keyboard('{Escape}')
     await user.click(screen.getByRole('button', { name: 'Salir' }))
     expect(screen.getByRole('dialog').parentElement?.getAttribute('data-theme')).toBe(generation === 7 ? 'arbol' : null)
+  })
+
+  it('abre Datos solo al pedirlo y restaura el mismo campo y mensaje al volver', async () => {
+    const { user, container } = await mount(7)
+    await act(() => vi.dynamicImportSettled())
+    await settleIntro()
+    const field = screen.getByTestId('field')
+    const message = field.querySelector('.usum-message')
+    const sprite = field.querySelector('.usum-mon img')
+    const text = message?.textContent
+    expect(container.querySelector('[data-usum-summary-top]')).toBeNull()
+    await user.click(screen.getByRole('button', { name: es.battle.switchMon }))
+    expect(container.querySelector('[data-usum-summary-top]')).toBeNull()
+    await user.click(screen.getByRole('button', { name: es.battle.party.options.summary }))
+    expect(container.querySelector('[data-usum-summary-top]')?.parentElement).toHaveClass('bt-ds')
+    expect(screen.getByTestId('field')).toBe(field)
+    expect(field.querySelector('.usum-mon img')).toBe(sprite)
+    await user.click(screen.getByRole('button', { name: es.battle.back }))
+    expect(container.querySelector('[data-usum-summary-top]')).toBeNull()
+    expect(screen.getByTestId('field')).toBe(field)
+    expect(field.querySelector('.usum-message')).toBe(message)
+    expect(message?.textContent).toBe(text)
+    await user.click(screen.getByRole('button', { name: es.battle.party.options.summary }))
+    await user.keyboard('{Escape}')
+    expect(container.querySelector('[data-usum-summary-top]')).toBeNull()
   })
 
   it('espera al inventario completo USUM antes de la intro, también sin pasar por Hoy', async () => {

@@ -5,7 +5,7 @@ export type Sprite3d = {
   anchor: number[] | { x: number; y: number }
   /** Encuadre offline; sus bounds proyectados no sustituyen la unión alfa. */
   framing?: { version?: number; fov?: number; spriteScale?: number; center?: number[]; bounds?: { minX: number; minY: number; maxX: number; maxY: number } }
-  /** Unión alfa de todo el bucle, no solo de la primera pose. */
+  /** Unión alfa de los fotogramas publicados; una sola pose en el lote fijo. */
   bounds: number[]
 }
 
@@ -24,6 +24,13 @@ const slots = {
   intro: { x: 200, y: 220, scale: .65, left: 80, right: 320, top: 32, bottom: 225 },
 } as const
 
+// Tamaño mínimo de la dimensión dominante. Rival: 72 px (Jose, 02/12/2026). Con 104 px Lucario (1,2 m)
+// salía tan alto como el entrenador (Cintia, 104 px); a 72 px guarda la proporción real frente a él y los
+// Pokémon diminutos siguen siendo legibles. Se descartó agrandar a los entrenadores: quedaban más altos que
+// Garchomp (1,9 m), que con la escala de combate.png ya está en proporción. El jugador conserva 104 px:
+// su lienzo es mayor y no comparte plano con el entrenador.
+const MIN_SIZE: Record<Slot, number> = { front: 72, back: 104, trainer: 0, intro: 0 }
+
 /** Encuadre de combate compartido con la maqueta; nunca usa la altura de la Pokédex. */
 export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot) {
   const scene = slots[slot]
@@ -35,9 +42,9 @@ export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot) {
   // Deshacer spriteScale sin tope agrandaría Wailord unas veinte veces.
   // La cámara común del render offline deja diminutos los modelos pequeños.
   // Conserva la referencia aprobada y acerca la cámara hasta que la dimensión
-  // dominante ocupe al menos 104 px en ambos bandos. No iguala alturas:
+  // dominante ocupe al menos MIN_SIZE px. No iguala alturas:
   // las siluetas anchas siguen siendo bajas. Entrenadores e intro no se acercan.
-  const minimum = slot === 'front' || slot === 'back' ? 104 : 0
+  const minimum = MIN_SIZE[slot]
   const battleFactor = Math.max(scene.scale / metadata.spriteScale, minimum / Math.max(width, height))
   const factor = slot === 'intro' ? scene.scale / metadata.spriteScale : Math.min(battleFactor,
     (scene.right - scene.left) / width, (scene.bottom - scene.top) / height,

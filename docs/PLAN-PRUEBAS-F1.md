@@ -612,3 +612,38 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
   tres velocidades y movimiento reducido en Chromium/WebKit, móvil/escritorio
   y DPR 1/2. Revisar con `web-design-guidelines` y `armonia-visual`; no atribuir
   fidelidad visual basándose solo en DOM o mocks de canvas.
+
+
+### Datos USUM en dos pantallas: placas y alineación (02/12/2026)
+
+- `UsumPartyScreen.test.tsx`: fondo ROM y placas separadas para sprite,
+  estadísticas y franja inferior; nombre/género con separación de 4 px, sin
+  punto, nivel con espacio y estado presente. Comprobar límites de las placas,
+  cinco estadísticas, PS de tres cifras y dos tipos.
+- Comprobar dos filas iguales con etiquetas Habilidad/Objeto, icono de objeto,
+  valores y descripciones alineados en x=90; ambas descripciones deben usar
+  la misma escala y ocupar una o dos líneas, sin elipsis y dentro de su fila.
+- En cada movimiento, comprobar categoría 36 × 12 centrada con la píldora,
+  después de PP y antes de (i), dentro del marco y con muestreo de píxel.
+  Conservar las pruebas de navegación, fichas, Escape, foco y respaldo GIF.
+- Coordinador: ejecutar pruebas focalizadas y cierre completo; capturar Datos
+  en móvil 375 px y escritorio 1280 × 800, DPR 1/2, con Goodra hembra,
+  Hidratación y Gafas Elección; repetir con dos tipos, nivel 100, estado,
+  nombres/descripciones largos, categorías física/especial/estado y PP de
+  tres cifras. Capturar sprite 3D y GIF, fichas abiertas y vuelta a Cambio.
+  Revisar tinta y separación entre líneas con `armonia-visual`, y los cambios
+  con `web-design-guidelines`. Las cajas de jsdom no validan la tinta pintada.
+
+### Frontales fijos de Datos del Árbol (DEC-117)
+
+- `scripts/arbol-sprites3d-fijos.test.ts`: cotejar índice, manifiesto, dimensiones,
+  encuadre, bytes y hashes; excluir defectos rechazados y frontales animados;
+  comprobar que los WebP no contienen animación.
+- `scripts/rom/test_publish_arbol_sprites.py`: publicar solo el primer PNG a q90,
+  conservar anclaje/escala/framing y verificar sin escrituras; rechazar origen
+  modificado o publicación corrupta. Mantener las regresiones v1/v2 del animado.
+- `UsumSummaryTop.sprite.test.tsx`: elegir animado, fijo y GIF; aplicar encuadre
+  3D suavizado al fijo; usar GIF ante error; aislar modos ajenos al Árbol.
+- Verificación visual del coordinador: Datos con frontal animado/fijo/GIF en
+  móvil y escritorio, incluida comparación con el campo y las seis variantes
+  marcadas `dudoso` en el manifiesto original.

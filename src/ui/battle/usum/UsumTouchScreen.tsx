@@ -4,10 +4,11 @@ import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import type { TouchScreen } from '../TouchScreen'
 import { UsumText, usumTextWidth } from './UsumText'
-import { asset, BackButton, box, InfoButton, InfoPopup, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
+import { asset, BackButton, box, categoryIconStyle, InfoButton, InfoPopup, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
 import { UsumFieldPanel } from './UsumFieldPanel'
 import type { PartyMember } from '../party/partyModel'
 import { UsumIcon } from './UsumIcon'
+import { moveModel } from '../../today/cardModel'
 
 type Props = ComponentProps<typeof TouchScreen> & { data?: GameData; members?: PartyMember[]; rivals?: PartyMember[]; usumGimmicks?: { mega: boolean; z: boolean; selected: 'mega' | 'zmove' | null; onToggle: (kind: 'mega' | 'zmove') => void } }
 
@@ -15,6 +16,13 @@ function AtlasPiece({ sx, sy, w, h, x, y, shadow, style }: { sx: number; sy: num
   const pos = `-${sx}px -${sy}px`
   return <span aria-hidden="true" style={{ ...box(x, y, w, h), background: shadow ? 'rgba(0,0,0,.408)' : `url(${asset('interfaz/menu-botones')}) ${pos} / 256px 256px`,
     maskImage: `url(${asset('interfaz/menu-botones-mascara')})`, maskPosition: pos, maskSize: '256px 256px', maskRepeat: 'no-repeat', ...style }} />
+}
+
+/** Categoría, potencia y precisión, como la ficha del movimiento en USUM y la de Hoy. */
+function moveFacts(id: string, data?: GameData) {
+  if (!data?.dex.moves[id]) return undefined
+  const move = moveModel(id, data)
+  return esArbol.moveStats(move.categoryLabel, String(move.power), String(move.accuracy))
 }
 
 /** Menú táctil 320 × 240: los botones nativos conservan teclado, foco y decisiones del motor. */
@@ -82,13 +90,13 @@ export function UsumTouchScreen(props: Props) {
                 con el mismo hueco. Con los tres en la fila de abajo, los PP de dos cifras pisaban la categoría. */}
             <TypePiece type={move.typeName} x={14} y={25} width={56} />
             <UsumText text={move.pp ? `PP ${move.pp.current}/${move.pp.max}` : 'PP —'} x={78} y={22} />
-            {category && <span className="usum-move-category" aria-hidden="true" style={{ ...box(128, 6, 36, 12), imageRendering: 'pixelated', background: `url(${asset('interfaz/categorias')}) 0 -${({ Physical: 1, Special: 2, Status: 0 }[category]) * 12}px / 36px 36px` }} />}
+            {category && <span className="usum-move-category" aria-hidden="true" style={categoryIconStyle(category, 132, 5.25, 30.75)} />}
           </button>
           <InfoButton x={146} y={y - 6} label={es.battle.side.showMove(move.name)} onClick={() => setDetailSlot(move.slot)} />
         </div>
       })}
       <BackButton onBack={() => props.onMode('main')} />
-      {detail && <InfoPopup title={detail.name} text={descriptions.moves[detail.id] ?? esArbol.noDescription} onClose={() => setDetailSlot(null)} />}
+      {detail && <InfoPopup title={detail.name} subtitle={moveFacts(detail.id, props.data)} text={descriptions.moves[detail.id] ?? esArbol.noDescription} onClose={() => setDetailSlot(null)} />}
     </div>}
     {mode === 'field' && canAct && props.view && props.names && <UsumFieldPanel view={props.view} names={props.names} members={members} rivals={rivals} onBack={() => props.onMode('main')} />}
   </section>

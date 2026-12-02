@@ -115,9 +115,34 @@ def status_pieces(folder):
             sheet.crop((x, y, x + 50, y + 20)).save(os.path.join(folder, f'{status}.png'), optimize=True)
 
 
+# Píxeles sueltos de la textura de la ROM que se ven en pantalla: (x, y, ancho, alto) en el atlas y el color
+# vecino con que se tapan. RIVAL: mancha oscura de 3 × 4 px pegada al borde diagonal, tras la palabra.
+RETOUCHES = {
+    'interfaz/menu-botones.png': [((219, 161, 3, 4), (255, 214, 4, 255))],
+}
+
+
+def retouch(src, dst, patches):
+    """Copia la pieza con los parches aplicados; la caché de la ROM no se toca."""
+    from PIL import Image
+    with Image.open(src) as image:
+        image = image.convert('RGBA')
+        for (x, y, w, h), color in patches:
+            for px in range(x, x + w):
+                for py in range(y, y + h):
+                    image.putpixel((px, py), color)
+        image.save(dst, optimize=False)
+    return dst
+
+
 def plan(status_folder):
     """[(destino relativo a public/ui/usum, origen absoluto, procedencia)]."""
-    rows = [(dst, os.path.join(UI, src), f'ROM USUM, {src}') for dst, src in PIECES.items()]
+    rows = []
+    for dst, src in PIECES.items():
+        path = os.path.join(UI, src)
+        if dst in RETOUCHES and os.path.exists(path):
+            path = retouch(path, os.path.join(status_folder, dst.replace('/', '_')), RETOUCHES[dst])
+        rows.append((dst, path, f'ROM USUM, {src}' + (' (retocada)' if dst in RETOUCHES else '')))
     rows += [(f'estados/{s}.png', os.path.join(status_folder, f'{s}.png'), f'ROM USUM, a/1/2/5 español, celda {xy}') for s, xy in STATUS_CELLS.items()]
     rows += [(f'tipos/{t}.png', os.path.join(UI, 'tipos', f'{t}.png'), 'ROM USUM, a/1/2/5') for t in TYPES]
     for name in FONTS:
