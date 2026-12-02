@@ -145,20 +145,18 @@ export function StatusPiece({ status, x, y, compact = false }: { status: string 
     src={asset(`estados/${status}`)} style={box(x, y, compact ? 25 : 50, compact ? 10 : 20)} />
 }
 
-/** Separa nivel y PS en dos líneas: incluso 100 y 999／999 conservan su ancho natural. */
-export function ListHp({ hp, max, percentOnly, x, y, level }: { hp: number; max: number; percentOnly?: boolean; x: number; y: number; level: number }) {
+/** PS con ancho natural, incluso 999／999; Datos coloca el nivel en su cabecera con showLevel=false. */
+export function ListHp({ hp, max, percentOnly, x, y, level, showLevel = true }: { hp: number; max: number; percentOnly?: boolean; x: number; y: number; level: number; showLevel?: boolean }) {
   const percent = Math.max(0, Math.min(100, max ? 100 * hp / max : 0))
-  return <div data-usum-party-hp style={box(x, y, 100, 42)} aria-label={percentOnly ? `${hp}%` : `${hp}/${max}`}>
-    <UsumText text="l" x={0} y={0} font="numeros" color={PARTY_INK} outline={null} />
-    <UsumText text={String(level)} x={10} y={0} font="numeros" color={PARTY_INK} outline={null} />
-    <UsumText text={percentOnly ? `${hp}%` : `${hp}／${max}`} x={100} y={16} font="numeros" color={PARTY_INK} outline={null} align="right" />
-    <div data-usum-party-gauge style={box(10, 32, 90, 10)}>
-      <Piece name="ps-fondo" x={2} y={2} w={86} h={6} />
-      <span style={{ ...box(2, 2, Math.round(86 * percent / 100), 6), background: percent > 50 ? 'linear-gradient(90deg, #b8ff37, #00ff1f)' : percent > 20 ? '#f0c828' : '#f0603a' }} />
-      <Piece name="lista-ps-marco" x={0} y={0} w={8} h={10} />
-      <Piece name="lista-ps-marco" x={82} y={0} w={8} h={10} style={{ transform: 'scaleX(-1)' }} />
-      <span style={{ ...box(8, 0, 74, 10), borderBlock: '1px solid #fff', boxSizing: 'border-box' }} />
-    </div>
+  return <div data-usum-party-hp style={box(x, y, 100, showLevel ? 42 : 26)} aria-label={percentOnly ? `${hp}%` : `${hp}/${max}`}>
+    {showLevel && <>
+      <UsumText text="l" x={0} y={0} font="numeros" color={PARTY_INK} outline={null} />
+      <UsumText text={String(level)} x={10} y={0} font="numeros" color={PARTY_INK} outline={null} />
+    </>}
+    <UsumText text={percentOnly ? `${hp}%` : `${hp}／${max}`} x={100} y={showLevel ? 16 : 0} font="numeros" color={PARTY_INK} outline={null} align="right" />
+    {/* La misma barra que el HUD del combate (marco oscuro y relleno en dos tonos): la de la lista, con degradado horizontal y
+        bordes blancos, se veía distinta y poco legible (Jose, 02/12/2026). */}
+    <div data-usum-party-gauge style={box(10, showLevel ? 32 : 16, 90, 10)}><HpGauge percent={percent} x={0} y={0} /></div>
   </div>
 }
 

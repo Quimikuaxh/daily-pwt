@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import general from '../../../../public/ui/usum/fuentes/general.json'
-import { UsumText, usumTextWidth, usumFitText } from './UsumText'
+import { UsumText, usumTextWidth, usumFitText, clearUsumTextCache } from './UsumText'
 import { sharpenAlpha, transparentCounters } from './usumTextRaster'
 
 vi.mock('../../console/glyphSheets', () => ({
@@ -10,7 +10,7 @@ vi.mock('../../console/glyphSheets', () => ({
   tint: (_mask: unknown, _key: string, color: string) => ({ color }),
 }))
 
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => { vi.restoreAllMocks(); clearUsumTextCache() })
 
 function mockCanvases() {
   const output = {
@@ -133,6 +133,20 @@ describe('huecos transparentes del atlas', () => {
   })
   it('no confunde espacios o aperturas al exterior con huecos interiores', () => {
     expect(transparentCounters(mask(['.....', '.###.', '.#...', '.###.', '.....']))).toEqual([])
+  })
+})
+
+describe('caché de texto pintado', () => {
+  it('reutiliza el mapa de bits al volver a montar el mismo texto con el mismo tamaño físico', () => {
+    const first = mockCanvases()
+    render(<UsumText text="Rayo" x={0} y={0} outline="#000" />).unmount()
+    // Pintado completo: ampliación, cuatro desplazamientos del contorno y tinta final.
+    expect(first.output.drawImage.mock.calls.length).toBeGreaterThanOrEqual(6)
+    vi.restoreAllMocks()
+    const second = mockCanvases()
+    render(<UsumText text="Rayo" x={0} y={0} outline="#000" />)
+    expect(second.output.drawImage).toHaveBeenCalledTimes(1)
+    expect(second.output.getImageData).not.toHaveBeenCalled()
   })
 })
 

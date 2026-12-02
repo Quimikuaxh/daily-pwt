@@ -183,7 +183,7 @@ export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, s
     if (switchAnim?.startsWith(side) && (switchAnim.endsWith('-send') || switchStage === 'send')) return 'switch'
     return undefined
   }
-  return <section ref={ref} className="usum-top" data-testid="field" data-intro={introPhase} data-switch={switchAnim ?? undefined} data-switch-stage={switchStage ?? undefined} data-reduced-motion={reducedMotion || undefined}
+  return <section ref={ref} className="usum-top" data-testid="field" data-intro={introPhase} data-message={message ? true : undefined} data-switch={switchAnim ?? undefined} data-switch-stage={switchStage ?? undefined} data-reduced-motion={reducedMotion || undefined}
     style={{ '--speed': speed ?? 1, '--trainer-send': `${USUM_INTRO_DURATIONS.rivalSend}ms` } as CSSProperties} aria-label={esArbol.battleField}>
     <img className="usum-field" src={asset(`escenario/${arbolField(challenge.trainer.id)}`)} alt="" />
     <FieldTrainer id={challenge.trainer.id} sprite={challenge.trainer.sprite} />

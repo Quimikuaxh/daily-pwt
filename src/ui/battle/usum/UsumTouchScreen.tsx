@@ -55,7 +55,10 @@ export function UsumTouchScreen(props: Props) {
         {[true, false].map(shadow => <AtlasPiece key={String(shadow)} sx={90} sy={0} w={56} h={170} x={57 + (shadow ? 3 : 0)} y={-57 + (shadow ? 3 : 0)} shadow={shadow} style={{ transform: 'rotate(-90deg)' }} />)}
       </button>
     </>}
-    {mode === 'moves' && <>
+    {/* Con el menú principal, los ataques se montan ocultos (sin foco ni lectura) para que su texto ya esté pintado al pulsar
+        LUCHAR: montarlos al abrir dejaba ~140 ms con los marcos vacíos (Jose, 02/12/2026). */}
+    {(mode === 'moves' || (main && canAct)) && <div className="usum-moves-layer" data-prewarm={mode !== 'moves' || undefined} inert={mode !== 'moves' || undefined}
+      aria-hidden={mode !== 'moves' || undefined} style={{ ...box(0, 0, 320, 240), visibility: mode === 'moves' ? undefined : 'hidden' }}>
       <div style={{ ...box(0, 0, 320, 240), background: 'radial-gradient(circle at 60% 55%, #1b6a66, #0a3134 70%)' }} />
       {canAct && props.usumGimmicks && <div className="usum-gimmicks">
         {props.usumGimmicks.mega && <button type="button" className="usum-control usum-mega" aria-label={esArbol.megaEvolution} aria-pressed={props.usumGimmicks.selected === 'mega'} onClick={() => props.usumGimmicks?.onToggle('mega')}>
@@ -86,7 +89,7 @@ export function UsumTouchScreen(props: Props) {
       })}
       <BackButton onBack={() => props.onMode('main')} />
       {detail && <InfoPopup title={detail.name} text={descriptions.moves[detail.id] ?? esArbol.noDescription} onClose={() => setDetailSlot(null)} />}
-    </>}
+    </div>}
     {mode === 'field' && canAct && props.view && props.names && <UsumFieldPanel view={props.view} names={props.names} members={members} rivals={rivals} onBack={() => props.onMode('main')} />}
   </section>
 }

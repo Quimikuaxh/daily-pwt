@@ -149,7 +149,10 @@
 /* zoom también escala el top absoluto: 195,2 × 1,25 = 244, justo bajo el campo y su hueco. */
 .bt-root[data-theme="usum"] .bt-layout[data-layout="stacked"] .usum-party { left: 0; top: 195.2px; }
 /* La tinta de números excede los 11 px que quedaban bajo y=229; el HUD conserva margen dentro del campo. */
-.usum-hud[data-testid="player-hp"] > div { transform: translateY(-5px); }
+.usum-hud[data-testid="player-hp"] > div { transform: translateY(-5px); transition: transform calc(150ms / var(--speed, 1)) ease-out; }
+/* Con mensaje, la ficha del jugador sube por encima de la caja de texto (Jose, 02/12/2026: la tapaba), como en USUM. */
+.usum-top[data-message] .usum-hud[data-testid="player-hp"] > div { transform: translateY(-53px); }
+@media (prefers-reduced-motion: reduce) { .usum-hud[data-testid="player-hp"] > div { transition: none; } }
 .usum-hud[data-testid="rival-hp"] > div { transform: translateY(5px); }
 
 /* La barra compacta a 1280 px conserva «Velocidad: x4» en una línea. */

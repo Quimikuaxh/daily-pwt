@@ -15,6 +15,11 @@ const FONTS = {
 }
 type FontName = keyof typeof FONTS
 
+const RENDER_CACHE = new Map<string, HTMLCanvasElement>()
+const RENDER_CACHE_MAX = 400
+/** Vacía la caché de texto pintado (pruebas). */
+export function clearUsumTextCache() { RENDER_CACHE.clear() }
+
 /** Ancho en píxeles de un texto con una fuente de la ROM. */
 export function usumTextWidth(text: string, font: FontName = 'general') {
   const glyphs = FONTS[font].meta.glyphs as Record<string, Glyph>
@@ -85,6 +90,7 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
     bitmap.height = meta.cellHeight + 2
     const raster = bitmap.getContext('2d')
     if (!raster) return
+    let inked = false // no guardes en caché un lienzo pintado antes de cargar el atlas
     const present = () => {
       if (cancelled) return
       // Restablece el anclaje lógico antes de medir: no acumules el ajuste del fotograma anterior.
@@ -104,6 +110,15 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
         canvas.style.top = `${y - 1 + (Math.round(rect.top * dpr) / dpr - rect.top) / scaleY}px`
         canvas.style.width = `${canvas.width / dpr / scaleX}px`
         canvas.style.height = `${canvas.height / dpr / scaleY}px`
+      }
+      // Caché del resultado final por texto, estilo y tamaño físico: abrir el menú de ataques repintaba 16 lienzos desde cero
+      // (~140 ms de espera visible). Con la caché, volver a mostrarlos es copiar un mapa de bits.
+      const key = `${text}|${font}|${color}|${outline}|${keepCounters}|${bitmapWidth}|${canvas.width}x${canvas.height}`
+      const cached = RENDER_CACHE.get(key)
+      if (cached) {
+        context.clearRect(0, 0, canvas.width, canvas.height)
+        context.drawImage(cached, 0, 0)
+        return
       }
       // El atlas de la ROM es una máscara de 3DS con borde suavizado: ampliada 1,5–3 veces, cualquier remuestreo la emborrona.
       // Se amplía la cobertura con interpolación suave y se vuelve a afilar el borde (umbral en 0,5 con una rampa de ~1 píxel
@@ -134,12 +149,19 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
         for (const [x, y] of counters) context.clearRect(x, y, 1, 1)
       } else context.drawImage(shadow, 1, 1)
       context.drawImage(finalInk, 0, 0)
+      if (!inked) return
+      const copy = document.createElement('canvas')
+      copy.width = canvas.width; copy.height = canvas.height
+      copy.getContext('2d')?.drawImage(canvas, 0, 0)
+      if (RENDER_CACHE.size >= RENDER_CACHE_MAX) RENDER_CACHE.delete(RENDER_CACHE.keys().next().value!)
+      RENDER_CACHE.set(key, copy)
     }
     const draw = (mask: HTMLImageElement) => {
       if (cancelled) return
       raster.clearRect(0, 0, bitmap.width, bitmap.height)
       raster.imageSmoothingEnabled = false
       const ink = tint(mask, `usum:${src}:${color}`, color)
+      inked = Boolean(ink)
       if (ink) for (const { glyph, at } of cells) raster.drawImage(ink, glyph.x, glyph.y, meta.cellWidth, meta.cellHeight,
         at + offset, 1, meta.cellWidth, meta.cellHeight)
       present()
@@ -168,7 +190,7 @@ export function UsumText({ text: fullText, x, y, font = 'general', color = '#fff
       mutations?.disconnect()
       window.removeEventListener('resize', schedule)
     }
-  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src, left, y, keepCounters])
+  }, [cells, offset, bitmapWidth, meta.cellWidth, meta.cellHeight, color, outline, src, left, y, keepCounters, text, font])
 
   return <canvas ref={ref} aria-hidden="true" data-usum-font={font} data-usum-color={color} width={bitmapWidth} height={meta.cellHeight + 2}
     style={{ position: 'absolute', display: 'block', left: left - offset, top: y - 1,

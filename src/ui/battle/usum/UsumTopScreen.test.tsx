@@ -35,6 +35,23 @@ function mount(over = {}) {
 }
 
 describe('pantalla superior del Árbol', () => {
+  it('con mensaje, la ficha del jugador sube por encima de la caja de texto', () => {
+    const style = document.createElement('style')
+    style.textContent = readFileSync('src/ui/battle/usum/usum.css', 'utf8')
+    document.head.append(style)
+    try {
+      const quiet = mount()
+      const field = quiet.container.querySelector('.usum-top')!
+      const hud = () => quiet.container.querySelector('[data-testid="player-hp"] > div') as HTMLElement
+      expect(field).not.toHaveAttribute('data-message')
+      expect(getComputedStyle(hud()).transform).toBe('translateY(-5px)')
+      quiet.rerender(<UsumTopScreen {...quiet} message="¡Adelante, Landorus!" />)
+      expect(field).toHaveAttribute('data-message')
+      // La caja de mensaje ocupa y = 194–240; la ficha (y ≈ 203) sube 48 px más para quedar encima.
+      expect(getComputedStyle(hud()).transform).toBe('translateY(-53px)')
+    } finally { style.remove() }
+  })
+
   it('aplica en el combate real los tres encuadres de la maqueta compartida', () => {
     const data = arbolPresentationData(loadArbolData())
     const challenge = arbolBattleChallenge(getArbolChallenge('2026-11-30', loadArbolData()))

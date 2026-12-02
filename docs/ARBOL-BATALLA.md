@@ -44,6 +44,18 @@ documento, se copia el comportamiento del daily PWT.
   días toca un reto y otros el otro. El Árbol **no se activa para el público** hasta la fecha que fije Jose (constante de fecha, como
   `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. Queda por decidir con Jose
   el patrón de alternancia (qué días toca cada uno). La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
+  **Patrón decidido (Jose, 02/12/2026):** semanas alternas en bloques de 7 días. Empieza el **miércoles 16/12/2026**, el día siguiente
+  al final del primer ciclo de la bolsa del PWT (53 entrenadores desde el 24/10: retos #1–#53, último el 15/12). Del 16 al 22/12 toca
+  Árbol, del 23 al 29/12 PWT, y así de miércoles a martes. Motivo: no cortar el ciclo del PWT a medias. El patrón puede cambiar más
+  adelante, así que vive en una sola función con la fecha de inicio y la duración del bloque como constantes.
+  - La bolsa de cada modo avanza solo con sus días: el PWT sigue donde lo dejó y no se salta entrenadores; el Árbol igual con los 14
+    suyos. *Descartado:* contar todos los días del calendario (cada ciclo perdería los entrenadores que caen en semanas del otro modo).
+  - Un solo número de reto para el daily (#N global por fecha: el 16/12 es el #54, sea del modo que sea).
+  - Estadísticas acumuladas juntas (racha, media, rankings globales): es un solo daily; el historial indica el modo de cada día. El
+    ranking de cada día ya es el del reto de ese día. *Descartado:* separar acumulados por modo (dos dailies en la práctica).
+  - Hasta el 16/12 nada de esto se aplica al daily: el Árbol sigue como modo aparte solo para betatesters (Jose, 02/12/2026). En esa beta,
+    los betatesters ven la rotación de entrenadores del Árbol desde el 30/11 para poder probar varios rivales; desde el 16/12, el Árbol
+    entra en el calendario del daily para todos y la entrada de beta deja de hacer falta.
 - **Beta por cuenta (Jose, 30/11/2026):** muestra «Daily Battle Tree (beta)» en Modos y acepta `?modo=arbol` solo para cuentas
   registradas con el modo `arbol` concedido en `pwt.pwt_beta_access`. Sin sesión, nube o concesión, y ante un error de consulta,
   oculta la entrada y presenta Hoy del PWT. Lee los modos con una consulta al abrir la cuenta, en el bloque diferido de nube,
@@ -522,14 +534,32 @@ y pasa sus rutas a `usum_assets.publish`, sin escribir en la caché original.
 
 ### Cambio, mensajes y placas de estado USUM (01/12/2026, DEC-119)
 
-Usa `ListHp` para Cambio y Datos: nivel y PS con tinta `#303828`, sombra común y
-líneas separadas (nivel en y=0, PS en y=16); coloca la barra en y=32 y alinea
-su borde derecho con los PS. Reserva 42 px de alto para admitir nivel 100 y
-999／999 sin juntar las cifras ni comprimirlas. En Datos, sitúa el estado
-junto al nivel y las estadísticas desde y=90 para dejar libre la barra.
-El contraste mínimo medido contra todos los píxeles de la fila en los fondos
-publicados es 8,83:1 en Cambio y 9,45:1 en Datos. Evita números blancos sobre verde
-claro y el indicador amarillo del nivel: dificultan leer el conjunto.
+Usa `ListHp` para Cambio y Datos con tinta `#303828`. En Cambio, reserva
+42 px: nivel en y=0, PS en y=16 y barra en y=32. En Datos, usa `showLevel={false}`
+para reservar 26 px (PS en y=0, barra en y=16); el nivel pertenece a la fila del
+nombre y el género. Conserva el ancho natural de PS, incluido 999／999.
+Evita números blancos sobre verde claro y el indicador amarillo del nivel:
+dificultan leer el conjunto.
+
+#### Composición de Datos (02/12/2026)
+
+Compón Datos dentro de 320 × 240: selector en x=2, resumen en x=34–146 y cuatro
+movimientos en x=154–312, con paso vertical de 46 px. Escala cada marco de la ROM
+uniformemente a 0,86 y amplía sus píldoras a 68 px antes de esa escala. No uses
+`lista-fondo-datos` desplazado: sus 512 px introducen franjas ajenas a las columnas.
+Usa el fondo de Cambio y un velo claro sobre el contenido para conservar el contraste.
+Alinea las estadísticas en dos columnas, con paso de 20 px, desde y=85. Coloca el
+estado bajo el selector, separado de los PS y de Volver.
+
+Reserva dos filas inferiores de 24 px, desde y=190, para habilidad y objeto:
+texto en x=78–280 e información en x=288–312. Conserva el nombre completo en la
+etiqueta accesible del botón aunque el texto largo necesite abreviarse. Mantén
+Volver dentro del lienzo; no dibujes una barra de experiencia sin datos reales.
+Comprueba con tests las cajas y separaciones declaradas, la selección y las tres
+clases de ficha. Antes de integrar, captura Datos en móvil y escritorio, con nombres
+largos, dos tipos, nivel 100, PS de tres cifras, estado y las fichas abiertas;
+verifica tinta, foco y alineación con `web-design-guidelines` y `armonia-visual`.
+Los tests de jsdom no acreditan la geometría pintada por el navegador.
 
 Compón los botones de lista en un solo canvas. Muestrea la última columna de la
 pieza izquierda para el centro y solapa un píxel bajo cada remate; no estires una
