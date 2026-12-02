@@ -1,5 +1,5 @@
 import type { ArbolChallenge, ArbolGameData } from '../../core/arbol/types'
-import type { GameData } from '../../core/types'
+import type { Challenge, GameData } from '../../core/types'
 import type { BattleChallenge } from '../battle/battleTypes'
 import { STORAGE_KEY } from '../../storage/localStorageStore'
 
@@ -14,4 +14,10 @@ export function arbolPresentationData(data: ArbolGameData): GameData {
 export function arbolBattleChallenge(challenge: ArbolChallenge): BattleChallenge {
   return { ...challenge, trainer: { ...challenge.trainer, sprite: `arbol/${challenge.trainer.sprite}`,
     category: challenge.trainer.category === 'legend' ? 'champion' : 'leader', region: null } }
+}
+
+/** Contrato completo para repeticiones y directo, además del adaptador visual. */
+export function arbolReplayChallenge(challenge: ArbolChallenge): Challenge {
+  const visual = arbolBattleChallenge(challenge)
+  return { ...challenge, trainer: visual.trainer, variant: { id: 'arbol', sourceTournament: 'Battle Tree', sourceUrl: '' } }
 }

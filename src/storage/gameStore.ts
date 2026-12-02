@@ -1,3 +1,4 @@
+import type { DailyMode } from '../core/dailyMode'
 import type { AiKind, EndReason, EngineEnd } from '../battle/protocol'
 
 /** Oficial = el del día (uno, queda registrado); práctica = ilimitada, no cuenta ni se guarda. */
@@ -34,6 +35,7 @@ export type SavedBattle = {
 
 /** Un día con combate oficial: la unidad del historial (estadísticas y rachas de F3 se calculan sobre estas entradas). */
 export type DayRecord = {
+  mode?: DailyMode
   /** Fecha del reto (YYYY-MM-DD): el «día» del oficial, no la hora a la que se termina. */
   date: string
   challengeNumber: number
@@ -56,6 +58,7 @@ export type DayRecord = {
 }
 
 export type NewOfficial = {
+  mode?: DailyMode
   date: string
   challengeNumber: number
   trainerId: string

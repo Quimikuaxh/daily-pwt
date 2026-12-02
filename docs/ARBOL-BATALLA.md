@@ -42,8 +42,7 @@ documento, se copia el comportamiento del daily PWT.
 - Los datos del Árbol se cargan en un trozo aparte, solo al entrar en el modo. El daily PWT no descarga nada del Árbol.
 - **Rotación con el PWT (Jose, 30/11/2026):** la idea final no es un modo aparte, sino que el daily **alterne** entre el PWT y el Árbol: unos
   días toca un reto y otros el otro. El Árbol **no se activa para el público** hasta la fecha que fije Jose (constante de fecha, como
-  `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. Queda por decidir con Jose
-  el patrón de alternancia (qué días toca cada uno). La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
+  `POOL_RULES_FROM`); hasta entonces los días siguen siendo todos del PWT y nada cambia para los jugadores. El patrón se concreta a continuación. La rotación no puede alterar retos ya publicados: el snapshot del PWT sigue en verde.
   **Patrón decidido (Jose, 02/12/2026):** semanas alternas en bloques de 7 días. Empieza el **miércoles 16/12/2026**, el día siguiente
   al final del primer ciclo de la bolsa del PWT (53 entrenadores desde el 24/10: retos #1–#53, último el 15/12). Del 16 al 22/12 toca
   Árbol, del 23 al 29/12 PWT, y así de miércoles a martes. Motivo: no cortar el ciclo del PWT a medias. El patrón puede cambiar más
@@ -122,12 +121,10 @@ documento, se copia el comportamiento del daily PWT.
 
 ### 2.5 Cuentas, rankings e historial
 
-- Una migración añade `mode text not null default 'pwt'` a las tablas de resultados y combates del día (`day_results`,
-  `battle_states`, `day_difficulty`, repeticiones y directo) y la incluye en sus claves y RPC (`p_mode` con valor por defecto
-  `'pwt'`). Así las RPC existentes siguen respondiendo igual para el PWT. *Descartado:* tablas propias del Árbol (duplicaría todas
-  las RPC y sus permisos; ver «Duplicar es una señal»).
-- Rankings, Estado, historial y repeticiones: un selector de modo. Los puntos de cada modo van por separado.
-- Almacenamiento local: claves con sufijo de modo para el Árbol; las del PWT no cambian.
+- La migración `20261202000000_pwt_daily_rotation.sql` añade `mode` por fecha a resultados, estados, dificultad, repeticiones y directo. Conserva las claves y RPC del único daily; los triggers asignan el modo del calendario, sin aceptar puntos de la beta.
+- Rankings, rachas, medias y estadísticas son comunes; el historial indica PWT o Árbol.
+- Usa las claves comunes para el daily público. Mantén `daily-pwt:v1:arbol` exclusivamente para la beta anterior al 16/12; no importes sus resultados.
+- Desde el 16/12, Hoy elige el modo del calendario para todos. Oculta la entrada beta; `?modo=arbol` deja de forzar el modo y muestra el daily de la fecha.
 - **Beta K5a (30/11/2026):** `src/ui/arbol/ArbolScreen.tsx` carga el reto y los índices Gen 7 en diferido al entrar, sin precargarlos desde Modos. Reutiliza `LocalStorageStore` con `daily-pwt:v1:arbol` para el oficial y su historial; conserva decisiones mega/Z, checkpoints, reanudación, invalidación y cierre a medianoche de Madrid. No recibe la cuenta ni envía resultados o repeticiones a las RPC del PWT. Motivo: K6 debe añadir primero `mode` a la nube. Hoy y Resultado siguen las maquetas aprobadas; el combate reutiliza `BattleScreen` con `generation: 7`, sprites Gen 7 y música del rival registrada desde el índice del Árbol. El menú USUM de K4 integra los selectores mega/Z. Los textos de detalle en combate usan el proveedor de descripciones del Árbol; fuera de él se conserva la tabla del PWT.
 
 ## 3. Datos

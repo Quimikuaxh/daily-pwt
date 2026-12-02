@@ -13,7 +13,7 @@ import type { ReplayStep } from './replayData'
  */
 export type LiveSnapshot = { steps: ReplayStep[]; ended: EngineEnd | null; failed: boolean }
 
-export type LiveStart = { challenge: Challenge; seed: string; ai: AiKind; leadIndex: number }
+export type LiveStart = { generation?: 5 | 7; challenge: Challenge; seed: string; ai: AiKind; leadIndex: number }
 
 export class LiveRecorder {
   private readonly steps: ReplayStep[] = []
@@ -37,7 +37,7 @@ export class LiveRecorder {
       this.onChange(this.snapshot())
     })
     const { challenge } = start
-    client.init({ battleSeed: start.seed, player: challenge.playerTeam, playerLead: start.leadIndex, rival: challenge.rivalTeam, ai: start.ai, maxTurns: MAX_TURNS, substituteAi: substituteAiForSeed(start.seed) })
+    client.init({ generation: start.generation, battleSeed: start.seed, player: challenge.playerTeam, playerLead: start.leadIndex, rival: challenge.rivalTeam, ai: start.ai, maxTurns: MAX_TURNS, substituteAi: substituteAiForSeed(start.seed) })
   }
 
   snapshot(): LiveSnapshot {

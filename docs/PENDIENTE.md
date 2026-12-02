@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Rotación daily (02/12/2026)
+
+- Validar la integración de DEC-121: migración nueva `20261202000000_pwt_daily_rotation.sql` pendiente de aplicar con confirmación de Jose, antes de publicar el cliente.
+- Coordinador: ejecutar build, suite completa y e2e; comparar capturas móvil/escritorio y revisar `web-design-guidelines` y `armonia-visual`. Simular 15/12 (PWT), 16 y 22/12 (Árbol), 23 y 29/12 (PWT), 30/12 (Árbol), con y sin sesión. Comprobar cierre a medianoche, reanudación, historial común, puntos y repeticiones Gen 7; comprobar beta del 30/11 y 02/12 sin subida de puntos.
+
 ## Auditoría
 
 - **Siguiente:** auditoría de código, front, back y base de datos. El plan está en `docs/privado/AUDITORIA.md`, que no se versiona (CLAUDE.md, «Seguridad»); antes de empezar, las decisiones de su último apartado.

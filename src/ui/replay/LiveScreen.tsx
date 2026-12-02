@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { dailyModeFor } from '../../core/dailyMode'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { BattleClient } from '../../battle/client'
 import { CloudError, type CloudApi, type LiveBattle } from '../../cloud/api'
 import { getDailyChallenge } from '../../core/challenge'
@@ -11,6 +12,7 @@ import { Loading } from '../common/Loading'
 import { ReplayViewer } from './ReplayViewer'
 import './replay.css'
 
+const ArbolReplayViewer = lazy(() => import('./ArbolReplayViewer'))
 const text = esReplay.viewer
 /** Cada cuánto se pide al servidor si hay turnos nuevos (el amigo los guarda al acabar cada turno). */
 export const LIVE_POLL_MS = 4000
@@ -41,26 +43,30 @@ export function LiveScreen({ nickname, api, data, settings, onSoundChange, creat
   useEffect(() => {
     let active = true
     let timer: ReturnType<typeof setTimeout> | undefined
-    const apply = (battle: LiveBattle) => {
+    const apply = async (battle: LiveBattle) => {
       // Anulado (también a mitad: el amigo salió y caducó): se avisa en vez de esperar un turno que no llegará.
       if (battle.state === 'void') {
         setStatus('void')
         return false
       }
       if (!recorderRef.current) {
-        const challenge = getDailyChallenge(battle.date, data)
+        const tree = dailyModeFor(battle.date) === 'arbol'
+        const challenge = tree ? await Promise.all([import('../../core/arbol/challenge'), import('../../data/arbolData'), import('../arbol/arbolModel')])
+          .then(([core, source, model]) => model.arbolReplayChallenge(core.getArbolChallenge(battle.date, source.loadArbolData())))
+          : getDailyChallenge(battle.date, data)
+        if (!active) return false
         const begin = { challenge, seed: battle.seed, ai: battle.ai, leadIndex: battle.leadIndex }
         setStart(begin)
-        recorderRef.current = new LiveRecorder(createClient(), begin, (next) => active && setSnapshot(next))
+        recorderRef.current = new LiveRecorder(createClient(), { ...begin, generation: tree ? 7 : 5 }, (next) => active && setSnapshot(next))
       }
       recorderRef.current.update(battle.decisions)
       return battle.state === 'live'
     }
     const poll = () => {
       api.liveBattle(nickname).then(
-        (battle) => {
+        async (battle) => {
           if (!active) return
-          if (apply(battle)) timer = setTimeout(poll, LIVE_POLL_MS)
+          if (await apply(battle)) timer = setTimeout(poll, LIVE_POLL_MS)
         },
         (error) => {
           if (!active) return
@@ -97,5 +103,7 @@ export function LiveScreen({ nickname, api, data, settings, onSoundChange, creat
       </main>
     )
   }
-  return <ReplayViewer replay={replay} data={data} settings={settings} onSoundChange={onSoundChange} onExit={onExit} own={false} live={{ nickname }} playerName={nickname} />
+  const tree = dailyModeFor(replay.challenge.date) === 'arbol'
+  const Viewer = tree ? ArbolReplayViewer : ReplayViewer
+  return <Suspense fallback={<Loading label={text.liveLoading} />}><Viewer replay={{ ...replay, mode: tree ? 'arbol' : 'pwt' }} data={data} settings={settings} onSoundChange={onSoundChange} onExit={onExit} own={false} live={{ nickname }} playerName={nickname} /></Suspense>
 }

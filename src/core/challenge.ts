@@ -1,7 +1,8 @@
 import { NEUTRAL_NATURE } from './constants'
 import { BST_WINDOW_2_FROM, GENDERS_FROM, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, TEAM_RULES_2_FROM } from './launch'
 import { rivalForDay, type TrainerTraits } from './bag'
-import { challengeNumber, dayIndex } from './date'
+import { pwtDayIndex } from './dailyMode'
+import { challengeNumber } from './date'
 import { DataError } from './errors'
 import { Prng, deriveSeed } from './prng'
 import { buildPlayerTeam, poolWithoutRival, TEAM_RULES_1, TEAM_RULES_2, TEAM_RULES_3, withGenders } from './team'
@@ -107,7 +108,7 @@ function trainerTraits(trainers: readonly Trainer[]): TrainerTraits {
 
 /** Reto del día: función pura de (fecha, datos). El entrenador sale de la bolsa (DEC-03) con el reparto de DEC-62. */
 export function getDailyChallenge(date: string, data: GameData): Challenge {
-  const dayNumber = Math.max(0, dayIndex(date, LAUNCH_DATE))
+  const dayNumber = pwtDayIndex(date)
   return challengeFor({ date, trainerId: rivalForDay(dayNumber, data.rosterSchedule, LAUNCH_OPENING, trainerTraits(data.trainers)) }, data)
 }
 

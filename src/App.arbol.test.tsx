@@ -9,7 +9,7 @@ import { mockClient } from './test-utils/clientMock'
 vi.mock('./ui/battle-tower/TowerScreen', () => ({ default: () => null }))
 vi.mock('./ui/campaign/CampaignScreen', () => ({ default: () => null }))
 vi.mock('./ui/campaign-unova/unovaKit', () => ({ unovaKit: {} }))
-vi.mock('./ui/arbol/ArbolScreen', () => ({ default: () => <h1>Árbol beta cargado</h1> }))
+vi.mock('./ui/arbol/ArbolScreen', () => ({ default: ({ publicDaily }: { publicDaily?: boolean }) => <h1>{publicDaily ? 'Árbol público cargado' : 'Árbol beta cargado'}</h1> }))
 beforeEach(() => { window.history.replaceState(null, '', '/'); localStorage.clear() })
 afterEach(() => { window.history.replaceState(null, '', '/'); vi.unstubAllEnvs() })
 
@@ -82,5 +82,23 @@ describe('acceso beta en producción', () => {
     expect(await screen.findByRole('button', { name: /Nuzlocke.*Hoenn/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Daily Battle Tree/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Árbol beta cargado' })).not.toBeInTheDocument()
+  })
+})
+
+
+describe('rotación pública en Hoy', () => {
+  it.each([
+    ['2026-12-15', false], ['2026-12-16', true], ['2026-12-22', true],
+    ['2026-12-23', false], ['2026-12-29', false], ['2026-12-30', true],
+  ])('%s selecciona el modo sin acceso beta, incluso con el enlace antiguo', async (date, tree) => {
+    vi.stubEnv('DEV', false)
+    vi.stubEnv('VITE_TEST_HOOKS', '1')
+    window.history.replaceState(null, '', `/?date=${date}&modo=arbol&betaAccess=denied`)
+    render(<App data={makeGameData()} createClient={mockClient} />)
+    if (tree) expect(await screen.findByRole('heading', { name: 'Árbol público cargado' })).toBeInTheDocument()
+    else {
+      expect(screen.queryByRole('heading', { name: /Árbol.*cargado/ })).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Modos de juego/i })).toBeInTheDocument()
+    }
   })
 })

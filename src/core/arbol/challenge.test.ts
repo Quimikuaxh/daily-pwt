@@ -1,3 +1,4 @@
+import { dailyModeFor } from '../dailyMode'
 import { describe, expect, it } from 'vitest'
 import { join } from 'node:path'
 import { Dex } from '@pkmn/dex'
@@ -13,13 +14,13 @@ const data = loadArbolData()
 const gen7 = new Generations(Dex).get(7)
 const base = (id: string) => data.dex.species[id]?.baseSpecies ?? id
 const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
-const challenges = days(42).map((date) => getArbolChallenge(date, data))
+const challenges = days(84).filter(date => dailyModeFor(date) === 'arbol').slice(0, 42).map((date) => getArbolChallenge(date, data))
 
 describe('reto del Daily Battle Tree', () => {
   it('es determinista y depende de la fecha', () => {
     expect(getArbolChallenge(ARBOL_LAUNCH_DATE, data)).toEqual(getArbolChallenge(ARBOL_LAUNCH_DATE, data))
-    expect(challenges[0].number).toBe(1)
-    expect(challenges[41].number).toBe(42)
+    expect(challenges[0].number).toBe(54)
+    expect(challenges[41].number).toBe(130)
   })
 
   it('la bolsa saca a los 14 rivales en cada ciclo de 14 días y no junta a las dos Leyendas', () => {

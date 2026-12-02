@@ -274,8 +274,8 @@ describe('cuenta en la interfaz (UT-100)', () => {
     expect(screen.getByTestId('stats-month-points')).toHaveTextContent('4,5')
     // De otro: sin botón de compartir; su historial solo con «Ver repetición».
     expect(screen.queryByRole('button', { name: /Compartir/ })).toBeNull()
-    expect(screen.getByText('#3 · 26/10/2026 · Misty')).toBeInTheDocument()
-    expect(screen.getByText('#4 · 27/10/2026 · Misty')).toBeInTheDocument()
+    expect(screen.getByText('#3 · 26/10/2026 · PWT · Misty')).toBeInTheDocument()
+    expect(screen.getByText('#4 · 27/10/2026 · PWT · Misty')).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: 'Ver repetición' })).toHaveLength(1)
     await user.click(screen.getByRole('button', { name: 'Ver repetición' }))
     expect(onWatchFriendReplay).toHaveBeenCalledWith('Eva', '2026-10-26')

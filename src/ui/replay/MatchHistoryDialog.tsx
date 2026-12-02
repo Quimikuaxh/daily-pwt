@@ -1,3 +1,4 @@
+import { dailyModeFor } from '../../core/dailyMode'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import type { CloudApi, HistoryItem } from '../../cloud/api'
 import { esReplay } from '../../i18n/esReplay'
@@ -180,7 +181,7 @@ function HistoryItemHeader({ item, name, art, children }: { item: HistoryItem; n
       )}
       <div className="history-item-text">
         <p className="history-item-title">
-          {text.item(item.challengeNumber, shortDate(item.date))} · {name}
+          {text.item(item.challengeNumber, shortDate(item.date))} · {(item.mode ?? dailyModeFor(item.date)) === 'arbol' ? 'Árbol' : 'PWT'} · {name}
         </p>
         <p className="history-item-result">
           <ResultCup won={item.status === 'won'} />

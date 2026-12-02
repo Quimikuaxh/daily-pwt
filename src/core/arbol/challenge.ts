@@ -5,9 +5,10 @@
  */
 import arbolRules from './arbol-rules.json'
 import { rivalForDay, type TrainerTraits } from '../bag'
-import { challengeNumber, dayIndex } from '../date'
+import { challengeNumber } from '../date'
 import { DataError } from '../errors'
-import { ARBOL_LAUNCH_DATE, NO_SYNERGY_TAG } from '../launch'
+import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, LAUNCH_DATE, NO_SYNERGY_TAG } from '../launch'
+import { arbolBetaDayIndex, arbolDayIndex } from '../dailyMode'
 import { Prng, deriveSeed } from '../prng'
 import { buildPlayerTeam, TEAM_RULES_3, withGenders, type ItemLimits } from '../team'
 import type { DexData, ResolvedSet } from '../types'
@@ -81,7 +82,7 @@ function trainerTraits(trainers: readonly ArbolTrainer[]): TrainerTraits {
 
 /** Reto del día del Daily Battle Tree: rival de la bolsa propia del modo (DEC-03, con su semilla) y equipos del día. */
 export function getArbolChallenge(date: string, data: ArbolGameData): ArbolChallenge {
-  const day = Math.max(0, dayIndex(date, ARBOL_LAUNCH_DATE))
+  const day = date < ARBOL_LAUNCH_DATE ? arbolBetaDayIndex(date) : arbolDayIndex(date)
   const trainerId = rivalForDay(day, data.rosterSchedule, [], trainerTraits(data.trainers), BAG_SEED_PREFIX)
   return arbolChallengeFor(date, trainerId, data)
 }
@@ -109,7 +110,7 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
   const genderRng = new Prng(deriveSeed(seed, 'gender'))
 
   return {
-    number: challengeNumber(date, ARBOL_LAUNCH_DATE),
+    number: challengeNumber(date, date < ARBOL_LAUNCH_DATE ? ARBOL_BETA_DATE : LAUNCH_DATE),
     date,
     dataVersion: data.dataVersion,
     trainer: { id: trainer.id, nameEs: trainer.nameEs, gender: trainer.gender, category: trainer.category, classEs: trainer.classEs, sprite: trainer.sprite, music: trainer.music },

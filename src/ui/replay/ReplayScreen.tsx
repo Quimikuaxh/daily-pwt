@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { useEffect, useState } from 'react'
 import { CloudError, type CloudApi } from '../../cloud/api'
 import type { GameData } from '../../core/types'
@@ -9,6 +10,8 @@ import { Dialog } from '../common/Dialog'
 import { ReplayViewer } from './ReplayViewer'
 import './replay.css'
 import { Loading } from '../common/Loading'
+
+const ArbolReplayViewer = lazy(() => import('./ArbolReplayViewer'))
 
 const text = esReplay.viewer
 
@@ -75,10 +78,11 @@ export function ReplayScreen({ source, api, ready, ownName, data, settings, onSo
     )
   }
 
+  const Viewer = loaded.replay.mode === 'arbol' ? ArbolReplayViewer : ReplayViewer
   const canDelete = source.kind === 'shared' && loaded.mine && api !== null
   return (
     <>
-      <ReplayViewer replay={loaded.replay} data={data} settings={settings} onSoundChange={onSoundChange} onExit={onExit} onDelete={canDelete ? () => setConfirmDelete(true) : undefined} own={source.kind === 'shared' ? loaded.mine : source.kind !== 'friend'} ownName={ownName} playerName={source.kind === 'friend' ? source.nickname : source.kind === 'shared' && !loaded.mine ? (loaded.nickname ?? text.someone) : undefined} />
+      <Suspense fallback={<Loading label={text.loading} />}><Viewer replay={loaded.replay} data={data} settings={settings} onSoundChange={onSoundChange} onExit={onExit} onDelete={canDelete ? () => setConfirmDelete(true) : undefined} own={source.kind === 'shared' ? loaded.mine : source.kind !== 'friend'} ownName={ownName} playerName={source.kind === 'friend' ? source.nickname : source.kind === 'shared' && !loaded.mine ? (loaded.nickname ?? text.someone) : undefined} /></Suspense>
       {confirmDelete && source.kind === 'shared' && api && (
         <Dialog
           title={text.deleteTitle}

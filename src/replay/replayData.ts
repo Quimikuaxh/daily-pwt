@@ -12,6 +12,7 @@ export type ReplayStep = Omit<UpdateMessage, 'request' | 'type'>
  * avatar) y los pasos. No vuelve a simular: se ve igual aunque cambien los datos o `@pkmn/sim`.
  */
 export type ReplayData = {
+  mode?: 'pwt' | 'arbol'
   version: 1
   challenge: Challenge
   playerLead: number

@@ -22,11 +22,11 @@ describe('ventana Historial (UT-108)', () => {
     const onWatch = vi.fn()
     render(<MatchHistoryDialog api={api} trainerName={trainerName} onWatch={onWatch} onClose={vi.fn()} />)
     const items = await screen.findAllByRole('listitem')
-    expect(items[0]).toHaveTextContent('#10 · 02/11/2026 · Misty')
+    expect(items[0]).toHaveTextContent('#10 · 02/11/2026 · PWT · Misty')
     // El resultado es una copa (dorada o tachada) que se lee «Victoria» o «Derrota» (decisión de Jose, 29/10/2026).
     expect(within(items[0]).getByRole('img', { name: 'Victoria' })).toHaveAttribute('data-won', 'true')
     expect(items[0]).toHaveTextContent('21 turnos · 4/6 en pie')
-    expect(items[1]).toHaveTextContent('#9 · 01/11/2026 · Brock')
+    expect(items[1]).toHaveTextContent('#9 · 01/11/2026 · PWT · Brock')
     expect(within(items[1]).getByRole('img', { name: 'Derrota' })).toHaveAttribute('data-won', 'false')
     expect(items[1].querySelector('.history-cup-cross')).not.toBeNull()
     expect(items[0].querySelector('.history-cup-cross')).toBeNull()

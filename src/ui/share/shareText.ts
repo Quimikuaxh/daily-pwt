@@ -14,7 +14,7 @@ export function shareText(record: DayRecord, winStreak: number): string | null {
   if (record.status !== 'won' && record.status !== 'lost') return null
   const result = record.status === 'won' ? text.victory(record.turns ?? 0) : text.defeat(record.rivalFainted ?? 0, TEAM_SIZE)
   const grid = record.playerFainted?.map((fainted) => (fainted ? text.fainted : text.alive)).join('')
-  return [text.title(record.challengeNumber), result, ...(grid ? [grid] : []), text.streak(winStreak), SITE_URL].join('\n')
+  return [text.title(record.challengeNumber) + (record.mode === 'arbol' ? ' · Árbol' : ''), result, ...(grid ? [grid] : []), text.streak(winStreak), SITE_URL].join('\n')
 }
 
 /** Texto del oficial de `date` con la racha de victorias que había al terminarlo (los días posteriores no cuentan). */

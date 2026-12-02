@@ -533,3 +533,10 @@ reposo solo pide las vistas de los doce Pokémon del reto y el rival.
 La publicación se puede reanudar: los puntos de control quedan en la caché ignorada
 del worktree. `--procesos 1..8` ajusta la concurrencia (4 por defecto); ejecuta un
 solo generador a la vez.
+
+
+### Rotación del daily
+
+Desde el 16/12/2026, Hoy alterna siete días de Árbol y siete de PWT (16–22/12 Árbol, 23–29/12 PWT). El número, historial, rachas y rankings son comunes. Cada bolsa avanza solo sus días. Antes de esa fecha el Árbol sigue siendo beta local con acceso por cuenta; después `?modo=arbol` muestra el daily del calendario y no fuerza el Árbol. No se trasladan los resultados de beta al daily público.
+
+Aplica `supabase/migrations/20261202000000_pwt_daily_rotation.sql` después de las migraciones anteriores y antes de publicar el cliente con rotación. Requiere confirmación de Jose para producción. La migración es idempotente y no modifica permisos.

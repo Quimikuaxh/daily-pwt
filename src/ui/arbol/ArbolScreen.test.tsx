@@ -35,7 +35,7 @@ beforeEach(() => { vi.useFakeTimers(); setMadridTime(DATE); storage = new Memory
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('beta jugable del Árbol', () => {
-  it('reutiliza cabecera y paneles PWT con cuatro iconos, cuenta atrás, beta y vuelta al PWT', async () => {
+  it('reutiliza cabecera y paneles PWT con los mismos iconos que el PWT, cuenta atrás, beta y vuelta al PWT', async () => {
     const pwt = new LocalStorageStore(storage)
     const exit = vi.fn()
     const menu: MenuContext = { store: pwt, account: new Account(null, storage, pwt), accountState: { status: 'offline' },
@@ -46,9 +46,10 @@ describe('beta jugable del Árbol', () => {
     expect(within(header).getByRole('heading', { name: /Daily Battle Tree.*beta/ })).toBeInTheDocument()
     expect(header.querySelector('.challenge-number')).toHaveTextContent(`#${getArbolChallenge(DATE, loadArbolData()).number}`)
     expect(header.querySelector('time')?.textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/)
-    expect(within(header).getAllByRole('navigation')[0].querySelectorAll('button')).toHaveLength(4)
-    expect(within(header).getByRole('button', { name: /Historial/ })).not.toHaveClass('header-action-wide')
-    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Ajustes']) {
+    // Los mismos cinco que el PWT (Jose, 02/12/2026): Historial, como en el PWT, solo en pantallas anchas.
+    expect(within(header).getAllByRole('navigation')[0].querySelectorAll('button')).toHaveLength(5)
+    expect(within(header).getByRole('button', { name: /Historial/ })).toHaveClass('header-action-wide')
+    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Modos de juego', 'Ajustes']) {
       const button = within(header).getByRole('button', { name: label })
       expect(button.querySelector('svg')).toHaveClass('header-icon')
     }
@@ -219,5 +220,24 @@ describe('beta jugable del Árbol', () => {
     expect(store().getDay(previous)).toMatchObject({ status: 'lost', endReason: 'expired' })
     expect(store().getDay(DATE)).toBeNull()
     expect(new LocalStorageStore(storage).listDays()).toEqual([])
+  })
+})
+
+describe('Árbol en el daily público', () => {
+  it('guarda el #54 en el almacén común y encola el inicio en la cuenta', async () => {
+    const date = '2026-12-16'
+    setMadridTime(date)
+    const common = new LocalStorageStore(storage)
+    const officialStarted = vi.fn()
+    const account = { officialStarted } as unknown as Account
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    render(<ArbolScreen publicDaily account={account} settings={DEFAULT_SETTINGS} dateOverride={date} store={common}
+      onSettingsChange={vi.fn()} onExit={vi.fn()} createClient={() => mockClient()} />)
+    expect(screen.queryByText('BETA')).not.toBeInTheDocument()
+    await user.click(screen.getAllByRole('button', { name: /Sacar primero/ })[0])
+    await user.click(official())
+    expect(common.getDay(date)).toMatchObject({ mode: 'arbol', challengeNumber: 54, status: 'inProgress' })
+    expect(officialStarted).toHaveBeenCalledWith(expect.objectContaining({ mode: 'arbol', date, challengeNumber: 54 }), { player: 6, rival: 6 })
+    expect(new LocalStorageStore(storage, undefined, ARBOL_STORAGE_KEY).listDays()).toEqual([])
   })
 })

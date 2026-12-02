@@ -1,3 +1,4 @@
+import { dailyModeFor } from '../core/dailyMode'
 import type { EngineEnd } from '../battle/protocol'
 import type { Checkpoint, DayRecord, DayStatus, Decision, GameStore, NewOfficial, VoidReason } from './gameStore'
 
@@ -40,6 +41,7 @@ function isSavedBattle(value: unknown): boolean {
 function isDayRecord(value: unknown, date: string): value is DayRecord {
   if (!isObject(value) || value.date !== date) return false
   if (!isCount(value.challengeNumber) || !isText(value.trainerId) || !isText(value.variantId) || !isText(value.dataVersion) || !isText(value.startedAt)) return false
+  if (value.mode !== undefined && value.mode !== 'pwt' && value.mode !== 'arbol') return false
   if (!STATUSES.includes(value.status as DayStatus)) return false
   if (!(value.finishedAt === null || isText(value.finishedAt)) || !isNullableCount(value.turns) || !isNullableCount(value.survivors) || !isNullableCount(value.rivalFainted)) return false
   if (!(value.endReason === null || isText(value.endReason)) || !(value.voidReason === null || isText(value.voidReason))) return false
@@ -49,7 +51,7 @@ function isDayRecord(value: unknown, date: string): value is DayRecord {
 }
 
 /** Los días guardados antes de F3 no traen `playerFainted`: se leen como `null` (sin casillas al compartir). */
-const withDefaults = (record: DayRecord): DayRecord => ({ ...record, playerFainted: record.playerFainted ?? null })
+const withDefaults = (record: DayRecord): DayRecord => ({ ...record, mode: record.mode ?? dailyModeFor(record.date), playerFainted: record.playerFainted ?? null })
 
 /** Un día cuyo registro no se puede leer: el intento queda gastado (no se regala otro) pero sin resultado inventado. */
 function corruptDay(date: string, nowIso: string): DayRecord {
@@ -114,7 +116,7 @@ export class LocalStorageStore implements GameStore {
     const nowIso = this.now().toISOString()
     for (const [date, entry] of Object.entries(parsed.days)) {
       if (!DATE_PATTERN.test(date)) continue
-      this.file.days[date] = isDayRecord(entry, date) ? withDefaults(entry) : corruptDay(date, nowIso)
+      this.file.days[date] = isDayRecord(entry, date) ? withDefaults({ ...entry, mode: entry.mode ?? (this.key.endsWith(':arbol') ? 'arbol' : dailyModeFor(date)) }) : corruptDay(date, nowIso)
     }
   }
 
@@ -161,6 +163,7 @@ export class LocalStorageStore implements GameStore {
     if (existing) return { record: existing, created: false }
     const record: DayRecord = {
       date: entry.date,
+      mode: entry.mode ?? dailyModeFor(entry.date),
       challengeNumber: entry.challengeNumber,
       trainerId: entry.trainerId,
       variantId: entry.variantId,

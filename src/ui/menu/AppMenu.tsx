@@ -143,11 +143,12 @@ export function AppMenu({ store, today, settings, onSettingsChange, onClearData,
           ),
         }]
       : []),
-    // RF-124 en PWT: en móvil se abre desde Cuenta. El Árbol reserva su cuarto icono.
-    ...(withHistory ? [{ id: 'history' as const, label: es.history.open, icon: <HistoryIcon />, wideOnly: headerVariant !== 'arbol' }] : []),
+    // RF-124: en móvil se abre desde Cuenta (igual en el Árbol).
+    ...(withHistory ? [{ id: 'history' as const, label: es.history.open, icon: <HistoryIcon />, wideOnly: true }] : []),
     // Con solicitudes pendientes, un puntito rojo sin número (decisión de Jose, 29/10/2026): el número lo dice el nombre del botón.
     { id: 'stats' as const, label: pending ? es.stats.openPending(pending) : es.stats.open, icon: <StatsIcon /> },
-    ...(headerVariant === 'arbol' ? [] : [{ id: 'modes' as const, label: es.modes.open, icon: <ModesIcon /> }]),
+    // El Árbol muestra los mismos botones que el PWT (Jose, 02/12/2026), Modos incluido.
+    { id: 'modes' as const, label: es.modes.open, icon: <ModesIcon /> },
     { id: 'settings' as const, label: es.settings.open, icon: <SettingsIcon /> },
   ]
 

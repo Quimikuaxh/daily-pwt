@@ -1,3 +1,5 @@
+import { dailyModeFor } from './core/dailyMode'
+import { ARBOL_LAUNCH_DATE } from './core/launch'
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore, type ComponentProps } from 'react'
 import { newBattleSeed } from './battle/seed'
 import type { Account, Cloud } from './cloud/account'
@@ -209,7 +211,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     trainerName: (trainerId) => data?.trainers.find((trainer) => trainer.id === trainerId)?.nameEs ?? trainerId,
     onWatchReplay: (date) => setScreen({ name: 'replay', source: { kind: 'mine', date } }),
     modes: [
-      ...(arbolAllowed ? [{ id: 'arbol', label: 'Daily Battle Tree (beta)', hint: 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.', onOpen: () => setScreen({ name: 'arbol' }) }] : []),
+      ...(arbolAllowed && today < ARBOL_LAUNCH_DATE ? [{ id: 'arbol', label: 'Daily Battle Tree (beta)', hint: 'Un combate al día contra un rival del Árbol de Combate de Ultrasol y Ultraluna.', onOpen: () => setScreen({ name: 'arbol' }) }] : []),
       { id: 'nuzlocke-hoenn', label: esCampaign.entry, hint: esCampaign.entryHint, progress: campaignProgress(false), onOpen: () => setScreen({ name: 'campaign', region: 'hoenn' }), prefetch: () => { void loadCampaignScreen() } },
       { id: 'nuzlocke-teselia', label: esCampaign.unovaEntry.entry, hint: esCampaign.unovaEntry.entryHint, progress: campaignProgress(true), onOpen: () => setScreen({ name: 'campaign', region: 'unova' }), prefetch: () => { void loadUnovaCampaignScreen() } },
       { id: 'tower', label: esTower.name, hint: esTower.hint, onOpen: () => setScreen({ name: 'tower' }), prefetch: () => { void loadTowerScreen() } },
@@ -291,9 +293,9 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     })
   }
 
-  if (screen.name === 'arbol' && arbolAllowed) {
+  if (((screen.name === 'today' || (screen.name === 'arbol' && today >= ARBOL_LAUNCH_DATE)) && dailyModeFor(today) === 'arbol') || (screen.name === 'arbol' && arbolAllowed && today < ARBOL_LAUNCH_DATE)) {
     return <Suspense fallback={<p role="status">Cargando el Árbol de Combate…</p>}>
-      <ArbolScreen menu={menu} playerName={nickname} createClient={createClient} dateOverride={hooks.date}
+      <ArbolScreen account={account} publicDaily={today >= ARBOL_LAUNCH_DATE} store={today >= ARBOL_LAUNCH_DATE ? store : undefined} onReplayRecorded={today >= ARBOL_LAUNCH_DATE ? (date, replay) => account?.replayRecorded(date, replay) : undefined} menu={menu} playerName={nickname} createClient={createClient} dateOverride={hooks.date}
         ai={hooks.ai === 'trivial' ? 'trivial' : 'heuristic'} settings={settings} onSettingsChange={changeSettings}
         onExit={() => setScreen({ name: 'today' })} />
     </Suspense>

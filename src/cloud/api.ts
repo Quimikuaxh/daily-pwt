@@ -34,6 +34,7 @@ export type RankingPage<Row> = { page: number; pages: number; total: number; myP
 
 /** Un oficial del historial (F5, RF-124): su resultado y, si se compartió, el id del enlace. */
 export type HistoryItem = {
+  mode?: 'pwt' | 'arbol'
   date: string
   challengeNumber: number
   trainerId: string

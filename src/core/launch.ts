@@ -51,8 +51,8 @@ export const HIDDEN_POWER_FIXED_POWER = 60
 /** Etiqueta de esos sets (la pone `gen:player-sets`). */
 export const NO_SYNERGY_TAG = 'quality:no-synergy'
 
-/**
- * Lanzamiento del Daily Battle Tree (día #1 de su numeración; docs/ARBOL-BATALLA.md §1). **Provisional:** se fija al desplegar, el día
- * siguiente al despliegue. Cambiarla después cambia los retos ya publicados del modo.
- */
-export const ARBOL_LAUNCH_DATE = '2026-12-15'
+/** Inicio público de la alternancia; conserva intacto el primer ciclo del PWT. */
+export const ARBOL_LAUNCH_DATE = '2026-12-16'
+export const DAILY_MODE_BLOCK_DAYS = 7
+/** La beta tiene una bolsa local independiente del calendario público. */
+export const ARBOL_BETA_DATE = '2026-11-30'

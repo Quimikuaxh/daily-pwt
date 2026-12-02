@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getAudio } from '../../audio/audio'
 import type { GameData } from '../../core/types'
@@ -14,6 +15,7 @@ const text = esReplay.viewer
 const AUTOPLAY_PAUSE_MS = 700
 
 type ReplayViewerProps = {
+  battlePresentation?: Pick<ComponentProps<typeof BattleScreen>, 'musicOverride' | 'spriteBoxes'>
   replay: ReplayData
   data: GameData
   settings: Settings
@@ -66,7 +68,7 @@ const turnShownAt = (replay: ReplayData, index: number) => (index === 0 ? 0 : re
  * Avanzar emite los pasos del turno siguiente, con sus mensajes y animaciones. Ir atrás o saltar vuelve a montar la pantalla en ese paso
  * con el avance rápido de la reanudación (sin animación ni intro). «Reproducir» avanza solo al terminar cada turno.
  */
-export function ReplayViewer({ replay, data, settings, onSoundChange, onExit, onDelete, own = true, live, playerName, ownName }: ReplayViewerProps) {
+export function ReplayViewer({ replay, data, settings, onSoundChange, onExit, onDelete, own = true, live, playerName, ownName, battlePresentation }: ReplayViewerProps) {
   const last = replay.steps.length - 1
   // `start`: paso en el que se monta la pantalla; `mount` la vuelve a montar aunque el paso sea el mismo.
   const [position, setPosition] = useState({ start: 0, mount: 0 })
@@ -183,6 +185,8 @@ export function ReplayViewer({ replay, data, settings, onSoundChange, onExit, on
       playerLead={replay.playerLead}
       battleSeed={replay.battleSeed}
       ai={replay.ai}
+      {...battlePresentation}
+      generation={replay.mode === 'arbol' ? 7 : undefined}
       mode="replay"
       playerLabel={playerName}
       trainerName={ownName}

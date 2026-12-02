@@ -1,7 +1,10 @@
+import { rivalForDay } from './bag'
+import { dayIndex } from './date'
+import { LAUNCH_DATE, LAUNCH_OPENING } from './launch'
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { getDailyChallenge } from './challenge'
+import { challengeFor, getDailyChallenge } from './challenge'
 import { loadGameData } from '../data/gameData'
 import { REFERENCE_DATES } from '../test-utils/dates'
 
@@ -17,7 +20,13 @@ import { REFERENCE_DATES } from '../test-utils/dates'
  */
 const SNAP = join(import.meta.dirname, '__snapshots__', 'challenge.reference.json')
 const data = loadGameData()
-const result = () => Object.fromEntries(REFERENCE_DATES.map((d) => [d, getDailyChallenge(d, data)]))
+// Las fechas futuras de esta referencia describen el calendario PWT continuo de DEC-03.
+// Conserva el fichero: la rotación pública tiene sus propias pruebas en dailyMode.test.ts.
+const legacyChallenge = (date: string, source: typeof data) => challengeFor({ date, trainerId: rivalForDay(
+  Math.max(0, dayIndex(date, LAUNCH_DATE)), source.rosterSchedule, LAUNCH_OPENING,
+  Object.fromEntries(source.trainers.map(t => [t.id, { champion: t.category === 'champion', region: t.region }])),
+) }, source)
+const result = () => Object.fromEntries(REFERENCE_DATES.map((d) => [d, legacyChallenge(d, data)]))
 
 describe('snapshot de getDailyChallenge', () => {
   it('existe el snapshot de referencia revisado', () => {
@@ -35,11 +44,15 @@ describe('snapshot de getDailyChallenge', () => {
     }
   })
 
+  it('los retos anteriores a la rotación siguen usando la referencia original', () => {
+    for (const date of REFERENCE_DATES.filter(date => date < '2026-12-16')) expect(getDailyChallenge(date, data)).toEqual(legacyChallenge(date, data))
+  })
+
   it('cambiar un dato (un movimiento de todos los rivales) cambia el reto', () => {
     const changed = structuredClone(data)
     for (const t of changed.trainers) for (const v of t.variants) for (const s of v.team) s.moves[0] = 'splash'
     const a = Object.values(result())
-    const b = REFERENCE_DATES.map((d) => getDailyChallenge(d, changed))
+    const b = REFERENCE_DATES.map((d) => legacyChallenge(d, changed))
     expect(JSON.stringify(b)).not.toBe(JSON.stringify(a))
   })
 })
