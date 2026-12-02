@@ -166,3 +166,17 @@
 /* El WebP de apertura se monta al abrirse: no consume sus fotogramas durante el vuelo. */
 .usum-send-ball[data-opening] { animation: usum-ball-opening calc(300ms / var(--speed, 1)) linear forwards; }
 @keyframes usum-ball-opening { 0%, 75% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(0, 0); } }
+
+/* Datos es hermano del campo y queda fuera del zoom propio de la táctil apilada.
+   visibility conserva el campo montado, sus animaciones y el mensaje pendiente. */
+.usum-summary-top { z-index: 10; overflow: hidden; background: #c8edcf; }
+/* Placas sobre el fondo ROM: cada zona conserva un soporte, también sin contenido. */
+.usum-summary-plate, .usum-summary-heading {
+  box-sizing: border-box;
+  border: 1px solid #679e85;
+  box-shadow: inset 0 0 0 1px #fff9;
+  background: #efffdfed;
+}
+.usum-summary-heading { background: #b7e8ba; box-shadow: inset 4px 0 #279878, inset 0 0 0 1px #fff9; }
+.usum-summary-fact + .usum-summary-fact { border-top: 1px solid #9ebfa4; }
+.bt-root[data-theme="usum"] .bt-ds:has(> .usum-summary-top) > .bt-underlay .usum-top { visibility: hidden; }

@@ -479,13 +479,62 @@ En Hoy móvil, mantener ilustración y datos en la misma fila, reducir la ventan
 
 ### Sprites 3D en K4 (DEC-117)
 
-Usa el render WebP q90 publicable por especie/forma y lado solo en el campo Gen 7.
+Usa el render WebP q90 publicable por especie/forma y lado en el campo Gen 7.
 Lee escala y anclaje del índice generado; conserva el GIF X4a y su recorte cuando
 no exista el render o falle su descarga, así como el sustituto. La precarga en
 reposo se limita a las vistas de los doce Pokémon y el rival del reto. Hoy y
 Resultado conservan sus GIF; la pancarta VS y el entrenador propio conservan los
 recursos de la maqueta. Publicación, exclusiones y mediciones en
 [ARBOL-MODELOS](ARBOL-MODELOS.md#publicación-web-q90-dec-117-jose-30112026).
+
+#### Tamaño mínimo en el campo (02/12/2026)
+
+El rival se acerca hasta que su dimensión dominante ocupe al menos **72 px**; el Pokémon propio, 104 px;
+entrenadores e intro no se acercan (`MIN_SIZE` en `arbolSpritePlacement.ts`). Motivo: con 104 px en el rival,
+Lucario (1,2 m) salía tan alto como el entrenador. Se descartó agrandar a los entrenadores ×1,35: quedaban más
+altos que Garchomp (1,9 m), que con la escala de `combate.png` ya guarda la proporción. Aplica solo al campo
+de combate; Datos y la intro no usan este mínimo.
+
+#### Frontales fijos de Datos (02/12/2026, DEC-117)
+
+En Datos, elige el frontal 3D animado publicado; si no existe, el frontal 3D
+fijo; si falta o falla la descarga, conserva el GIF. Aplica al fijo el mismo
+`arbolSpritePlacement` y suavizado que al animado. El campo y su precarga siguen
+usando exclusivamente `arbolBattleSpriteUrls`; Datos no tiene precarga propia.
+
+Publica solo el primer PNG indicado por `frames.json`, como WebP estático q90
+sin animación, en `public/sprites/arbol3d-fijo/`. Conserva las dimensiones,
+`anchor`, `spriteScale` y `framing` del render; calcula `bounds` sobre la pose
+publicada. Genera juntos `manifest.json` (bytes y SHA-256 de origen/publicación)
+y `src/generated/arbol/sprites3dFijos.json`. Reutiliza el publicador del lote
+animado: no recodifiques el WebP animado ni alteres la caché original.
+El formato fijo evita sumar los megabytes de cientos de bucles al límite de
+1 GB de GitHub Pages (DEC-117).
+
+Regenera offline desde los renders de 256 px, 2 fps y brillo 1,18:
+
+```bash
+npm run gen:arbol-sprites3d-fijos
+npm run gen:arbol-sprites3d-fijos -- --comprobar
+# Origen y manifiesto alternativos, sin modificar la caché:
+npm run gen:arbol-sprites3d-fijos -- --origen <renders> --modelos <manifest-frontales.json>
+```
+
+El origen predeterminado es `scripts/.cache/arbol/frontales/todo/` y el
+manifiesto `scripts/.cache/arbol/models/manifest-frontales.json`. Acepta sus
+modelos `ok` y `dudoso`, correspondientes al render con `--include-doubtful`;
+excluye siempre Vivillon, Pheromosa y Torkoal y cualquier frontal ya animado.
+Las variantes aún marcadas `dudoso` conservan esa condición en el manifiesto
+original: Castform Lluvia/Nieve/Sol, Gourgeist Super, Minior y Minior Meteorito;
+requieren contraste visual del coordinador. Las exclusiones sin modelo propio
+se heredan del manifiesto animado: Gourgeist Pequeño/Grande y Wormadam Arena/Basura
+conservan GIF. El lote contiene **389 WebP, 3.491.072 bytes**; el manifiesto y
+el índice se contabilizan aparte: **4.171.126 bytes** en la carpeta pública
+(WebP + manifiesto), más **313.033 bytes** del índice fuente. `--comprobar`
+verifica huellas, perfil, índice,
+metadatos y archivos sobrantes sin escribir; requiere los renders locales.
+La validación de datos/CI no ejecuta el publicador animado ni requiere la ROM;
+los tests comprueban los assets fijos versionados sin esa caché.
 
 ### Nitidez de texto ROM USUM (01/12/2026)
 
@@ -540,23 +589,57 @@ dificultan leer el conjunto.
 
 #### Composición de Datos (02/12/2026)
 
-Compón Datos dentro de 320 × 240: selector en x=2, resumen en x=34–146 y cuatro
-movimientos en x=154–312, con paso vertical de 46 px. Escala cada marco de la ROM
-uniformemente a 0,86 y amplía sus píldoras a 68 px antes de esa escala. No uses
-`lista-fondo-datos` desplazado: sus 512 px introducen franjas ajenas a las columnas.
-Usa el fondo de Cambio y un velo claro sobre el contenido para conservar el contraste.
-Alinea las estadísticas en dos columnas, con paso de 20 px, desde y=85. Coloca el
-estado bajo el selector, separado de los PS y de Volver.
+Reparte Datos entre las dos pantallas. En la superior (400 × 240), presenta
+identidad con nombre y género separado 4 px, sin punto intermedio; alinea
+«Nv. 50» a la derecha y coloca el estado junto al nivel. Usa el fondo ROM
+`lista-fondo-datos` publicado en el manifiesto y placas de su paleta con borde
+claro: banda de cabecera, placa de sprite, placa de tipos/PS/estadísticas y
+franja de habilidad/objeto. No dejes texto flotando sobre un degradado liso. Usa sprite frontal 3D solo si existe esa vista en el índice;
+no sustituyas un frontal ausente por un render de espalda. Si falta o falla,
+centra el GIF frontal sobre una sombra, con escala entera calculada desde sus
+dimensiones naturales e `image-rendering: pixelated`: estirarlo al tamaño de la
+columna difumina sus píxeles. Conserva el encuadre `arbolSpritePlacement` del 3D.
 
-Reserva dos filas inferiores de 24 px, desde y=190, para habilidad y objeto:
-texto en x=78–280 e información en x=288–312. Conserva el nombre completo en la
-etiqueta accesible del botón aunque el texto largo necesite abreviarse. Mantén
-Volver dentro del lienzo; no dibujes una barra de experiencia sin datos reales.
+Alinea la columna derecha en x=188..388: fila de tipos, PS con número alineado a
+la derecha, barra `HpGauge` a todo el ancho y cinco estadísticas en las mismas
+columnas. Conserva 12 px de margen exterior a ambos lados del panel. Reserva
+la placa de estadísticas en y=34..166 y sus cinco filas en y=78 con paso de
+17 px. Reserva y=166..202 y y=202..238 para habilidad y objeto exclusivamente
+arriba. Usa dos filas iguales con etiqueta («Habilidad»/«Objeto»), valor en
+x=90 relativo a la fila e icono de objeto en x=72. Alinea ambas descripciones
+bajo los valores en x=90, con 278 px de ancho y hasta dos líneas completas,
+sin «…». Calcula una sola escala para las dos descripciones a partir de la más
+larga (máximo 0,6); no ajustes cada descripción por separado, porque produce
+dos tamaños de letra distintos. Usa `zoom` para conservar el rasterizado final
+del texto. Los nombres completos son botones con nombre accesible que abren
+la ficha y recuperan el foco al cerrarla.
+
+En la táctil (320 × 240), conserva selector lateral y Volver. Reserva cuatro
+filas de 56 px con paso de 59 px para movimientos, tipo, categoría, PP y (i).
+Amplía solo el marco: conserva las proporciones de letras, píldoras y categoría.
+Coloca la categoría a 36 × 12 px en x=188/y=34 del botón de movimiento (x=8
+dentro del marco), centrada verticalmente con la píldora de y=30/alto=20 y
+antes de (i), que empieza en x=236 del marco. Reserva 100 px para PP desde
+x=76 y usa `image-rendering: pixelated` en el atlas de categoría. No coloques
+la categoría en la fila del nombre ni junto al borde superior.
+No repitas habilidad ni objeto en el pie. Potencia y precisión permanecen en la
+ficha completa. Conserva los nombres accesibles originales, Escape y la
+recuperación del foco al cerrar fichas.
+
+Monta el panel superior como hermano del campo y de la táctil dentro de `bt-ds`,
+fuera del zoom de la táctil apilada. Oculta el campo con `visibility` mientras
+exista ese panel; no lo desmontes, porque reiniciaría sus animaciones y perdería
+el estado visual al volver. Al cerrar Datos o desmontar el equipo, retira solo
+el panel y muestra el mismo campo. No compactes toda la información en la táctil:
+reduce innecesariamente el espacio de los movimientos.
+
 Comprueba con tests las cajas y separaciones declaradas, la selección y las tres
-clases de ficha. Antes de integrar, captura Datos en móvil y escritorio, con nombres
-largos, dos tipos, nivel 100, PS de tres cifras, estado y las fichas abiertas;
-verifica tinta, foco y alineación con `web-design-guidelines` y `armonia-visual`.
-Los tests de jsdom no acreditan la geometría pintada por el navegador.
+clases de ficha. Antes de integrar, captura Datos en móvil apilado y escritorio,
+con nombres largos, dos tipos, nivel 100, PS de tres cifras, estado, sprite 3D y
+GIF de respaldo, equipo propio/rival y fichas abiertas; comprueba también la
+vuelta al campo sin reiniciar sprite ni mensaje. Verifica tinta, foco y alineación
+con `web-design-guidelines` y `armonia-visual`. Los tests de jsdom no acreditan
+la geometría pintada por el navegador.
 
 Compón los botones de lista en un solo canvas. Muestrea la última columna de la
 pieza izquierda para el centro y solapa un píxel bajo cada remate; no estires una

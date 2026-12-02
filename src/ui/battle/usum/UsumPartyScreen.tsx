@@ -2,24 +2,29 @@ import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import type { PartyScreen } from '../party/PartyScreen'
 import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
-import { memberHpText } from '../party/partyModel'
+import { memberHpText, type PartyMove } from '../party/partyModel'
 import { UsumText } from './UsumText'
-import { BackButton, box, InfoButton, InfoPopup, ListButton, ListHp, PARTY_INK, StatusPiece, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
+import { BackButton, box, categoryIconStyle, InfoButton, InfoPopup, ListButton, ListHp, StatusPiece, MoveFrame, Piece, TYPE_COLORS, TypePiece, useUsumDescriptions } from './UsumPieces'
 import { UsumIcon } from './UsumIcon'
+import { UsumSummaryTop } from './UsumSummaryTop'
 
 type Props = ComponentProps<typeof PartyScreen>
-/** Cambio y Datos ocupan solo la pantalla inferior de 3DS; el campo permanece visible sobre ella. */
-export function UsumPartyScreen({ members, forced, enabled, onChoose, onClose, onRival, readOnly, switchBlocked }: Props) {
+/** Cambio conserva el campo; Datos reparte información y movimientos entre ambas pantallas. */
+export function UsumPartyScreen({ members, data, forced, enabled, onChoose, onClose, onRival, readOnly, switchBlocked }: Props) {
   const [slot, setSlot] = useState(members.find(m => !m.fainted && !m.active)?.slot ?? members[0]?.slot)
   const [detail, setDetail] = useState(false)
-  const [popup, setPopup] = useState(null as { title: string; text: string } | null)
+  const [popup, setPopup] = useState(null as { title: string; subtitle?: string; text: string } | null)
   const root = useRef(null as HTMLElement | null)
   const descriptions = useUsumDescriptions()
   const mon = members.find(m => m.slot === slot) ?? members[0]
-  useEffect(() => { (root.current?.querySelector('[data-member]') as HTMLButtonElement | null)?.focus() }, [])
+  useEffect(() => { (root.current?.querySelector('[data-member][aria-pressed="true"]') as HTMLButtonElement | null)?.focus() }, [detail])
   if (!mon) return null
+  const showMove = (move: PartyMove) => setPopup({ title: move.name,
+    subtitle: esArbol.moveStats(move.categoryLabel, String(move.power), String(move.accuracy)), text: descriptions.moves[move.id] ?? esArbol.noDescription })
   const blocked = !enabled || !!switchBlocked || !mon.canSendOut || !!readOnly
-  return <section ref={root} className="usum-party usum-touch" aria-label={readOnly?.label ?? es.battle.party.label} onKeyDown={event => {
+  return <>
+    {detail && <UsumSummaryTop mon={mon} data={data} onBack={() => setDetail(false)} onShowFact={setPopup} />}
+    <section ref={root} className="usum-party usum-touch" aria-label={readOnly?.label ?? es.battle.party.label} onKeyDown={event => {
     if (event.key !== 'Escape' || popup) return
     event.preventDefault()
     if (detail) setDetail(false)
@@ -55,39 +60,24 @@ export function UsumPartyScreen({ members, forced, enabled, onChoose, onClose, o
       {forced && onRival && <ListButton x={185} y={199} w={124} label={es.battle.rivalTeam} onClick={onRival} />}
       <span className="sr-only" role="status">{readOnly?.prompt ?? (forced ? es.battle.party.forcedPrompt : es.battle.party.choosePrompt)} {switchBlocked}</span>
     </> : <>
-      {/* Tres columnas con huecos fijos: selector, resumen y movimientos. El pie reserva el ancho completo para los textos largos. */}
-      <div data-usum-summary-header style={box(34, 6, 112, 20)}>
-        <UsumText text={mon.name} x={0} y={0} color={PARTY_INK} outline={null} maxWidth={62} />
-        {mon.gender && <Piece name={mon.gender === 'M' ? 'sexo-m' : 'sexo-f'} x={64} y={4} w={10} h={10} />}
-        <span style={{ ...box(78, 3, 42, 16), transform: 'scale(.8)', transformOrigin: '0 0' }}>
-          <UsumText text={`l${mon.level}`} x={0} y={0} font="numeros" color={PARTY_INK} outline={null} />
-        </span>
-      </div>
-      {mon.types.map((type, i) => <TypePiece key={type.id} type={type.id} x={34 + i * 53} y={30} />)}
-      <ListHp hp={mon.hp} max={mon.maxHp} percentOnly={mon.hpPercentOnly} level={mon.level} x={36} y={57} showLevel={false} />
-      <StatusPiece status={mon.status} x={4} y={187} compact />
-      {(['atk', 'def', 'spa', 'spd', 'spe'] as const).map((stat, i) => <div data-usum-summary-stat key={stat} style={box(34, 85 + i * 20, 110, 20)}>
-        <UsumText text={es.battle.fieldStatus.statsLong[stat]} x={0} y={0} color={PARTY_INK} outline={null} maxWidth={78} />
-        <UsumText text={String(mon.stats[stat])} x={110} y={0} color={PARTY_INK} outline={null} align="right" />
-      </div>)}
-      {mon.moves.map((move, i) => <button key={i} data-usum-summary-move type="button" className="usum-control" style={box(154, 6 + 46 * i, 158, 42)} aria-label={es.battle.side.showMove(move.name)} onClick={() => setPopup({ title: move.name, text: descriptions.moves[move.id] ?? esArbol.noDescription })}>
-        <span style={{ ...box(0, 0, 180, 48), transform: 'scale(.86)', transformOrigin: '0 0' }}>
+      {mon.moves.map((move, i) => <div key={i} data-usum-summary-move style={box(48, 3 + 59 * i, 264, 56)}>
+        <span className="sr-only">{move.name}, {move.typeLabel}, {move.categoryLabel}, PP {move.pp ?? '—'}/{move.maxPp ?? '—'}</span>
+        <span aria-hidden="true" style={{ ...box(0, 0, 182, 48), transform: 'scale(1.43, 1.16)', transformOrigin: '0 0' }}>
           <MoveFrame color={TYPE_COLORS[move.typeName ?? 'Normal'] ?? TYPE_COLORS.Normal} />
-          <UsumText text={move.name} x={15} y={3} maxWidth={154} />
-          <TypePiece type={move.typeName} x={13} y={24} width={68} />
         </span>
-      </button>)}
-      {([
-        { kind: 'ability', name: mon.abilityName, label: es.battle.side.showAbility(mon.abilityName), description: descriptions.abilities[mon.abilityId] },
-        { kind: 'item', name: mon.itemName, label: es.battle.side.showItem(mon.itemName), description: descriptions.items[mon.itemId] },
-      ] as const).map((fact, i) => <div data-usum-summary-fact={fact.kind} key={fact.kind} style={box(54, 190 + i * 24, 258, 24)}>
-        {fact.kind === 'item' && <Piece name="objeto" x={0} y={2} w={20} h={20} />}
-        <UsumText text={fact.name} x={24} y={2} color={PARTY_INK} outline={null} maxWidth={202} />
-        <InfoButton x={234} y={0} label={fact.label} onClick={() => setPopup({ title: fact.name, text: fact.description ?? esArbol.noDescription })} />
+        <button type="button" className="usum-control" style={box(8, 0, 224, 56)} aria-label={es.battle.side.showMove(move.name)} onClick={() => showMove(move)}>
+          {/* Contenido metido 16 px en el marco (Jose, 02/12/2026: el nombre rozaba la punta izquierda) y categoría a 48 × 16. */}
+          <UsumText text={move.name} x={22} y={2} maxWidth={170} />
+          <TypePiece type={move.typeName} x={22} y={30} width={58} />
+          <UsumText text={`PP ${move.pp ?? '—'}/${move.maxPp ?? '—'}`} x={90} y={30} maxWidth={80} />
+          {move.category && <span className="usum-move-category" aria-label={move.categoryLabel ?? move.category} style={categoryIconStyle(move.category, 178, 31, 41)} />}
+        </button>
+        <InfoButton x={236} y={28} label={`${es.battle.side.showMove(move.name)} (i)`} onClick={() => showMove(move)} />
       </div>)}
     </>}
-    {(detail || !forced) && <div style={detail ? box(4, -3) : undefined}><BackButton onBack={() => detail ? setDetail(false) : onClose()} /></div>}
+    {(detail || !forced) && <div style={detail ? box(4, 0) : undefined}><BackButton onBack={() => detail ? setDetail(false) : onClose()} /></div>}
     {popup && <InfoPopup {...popup} onClose={() => setPopup(null)} />}
     <span className="sr-only">{mon.name} {memberHpText(mon)}</span>
   </section>
+  </>
 }

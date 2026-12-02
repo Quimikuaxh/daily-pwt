@@ -24,8 +24,8 @@
   "sha256": "815f67c5d4dad8cb444356205eefef36d43d9d1fcb71655358d04dbf60d11c84"
  },
  "interfaz/menu-botones.png": {
-  "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_diario.png",
-  "sha256": "5564797b06442e13e757861aa4fcf00ec8292314dc718198f2b1b826bf2acfc3"
+  "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_diario.png (retocada)",
+  "sha256": "4870e02b2e5e646a5e9891bda604cadd20fdad06dceec76a7ece99c9835a83a9"
  },
  "interfaz/menu-botones-mascara.png": {
   "source": "ROM USUM, a-0-6-7-4/Battle_MainButton_All_mmj_alpha.png",
@@ -187,13 +187,13 @@
   "source": "ROM USUM, a/1/2/5 español, celda (163, 72)",
   "sha256": "976047933d6ccf93f3876b9c2ee3aea7aea633c27dc745aed8c66fbde768c111"
  },
- "estados/tox.png": {
-  "source": "ROM USUM, a/1/2/5 español, celda (55, 94)",
-  "sha256": "04859c3c0568770c8221a25cf95290f11eeadfd28b6b80060c3cce5bee67c8bc"
- },
  "estados/psn.png": {
   "source": "ROM USUM, a/1/2/5 español, celda (1, 94)",
   "sha256": "ce65c4e275e0e908bb7834f335a09691200c5572175ee025d160855b1f9df950"
+ },
+ "estados/tox.png": {
+  "source": "ROM USUM, a/1/2/5 español, celda (55, 94)",
+  "sha256": "04859c3c0568770c8221a25cf95290f11eeadfd28b6b80060c3cce5bee67c8bc"
  },
  "tipos/normal.png": {
   "source": "ROM USUM, a/1/2/5",

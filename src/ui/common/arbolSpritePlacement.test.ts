@@ -47,7 +47,10 @@ describe('colocación 3D compartida entre maqueta y combate', () => {
     const actual = ink(reframed, 'front')
     for (const key of ['left', 'top', 'right', 'bottom', 'height'] as const) expect(actual[key]).toBeCloseTo(expected[key])
     expect(ink(original, 'front').height).toBeGreaterThan(ink(sprites['cintia-front'], 'trainer').height)
-    expect(ink(sprites['lurantis-front'], 'front').height).toBeGreaterThan(ink(sprites['lulu-front'], 'trainer').height)
+    // Lurantis (0,9 m) ya no se agranda por encima del entrenador.
+    expect(ink(sprites['lulu-front'], 'trainer').height).toBeGreaterThan(ink(sprites['lurantis-front'], 'front').height)
+    // Lucario (1,2 m) queda claramente por debajo del entrenador, como en la proporción real.
+    expect(ink(sprites['lucario-front'], 'front').height).toBeLessThan(ink(sprites['cintia-front'], 'trainer').height * .8)
   })
 
   it.each(['rotom-back', 'ribombee-back', 'lurantis-back', 'manectric-back', 'wailord-back'])('da un tamaño de combate legible a %s', id => {
@@ -75,7 +78,7 @@ describe('colocación 3D compartida entre maqueta y combate', () => {
       const small: Sprite3d = { width: 384, height: 384, spriteScale: 1, anchor: [192, 307], bounds: [192 - size, 307 - size, 192 + size, 307] }
       for (const slot of ['front', 'back'] as const) {
         const box = ink(small, slot)
-        expect(box.right - box.left).toBeCloseTo(104)
+        expect(box.right - box.left).toBeCloseTo(slot === 'front' ? 72 : 104)
         expect((box.right - box.left) / box.height).toBeCloseTo(2)
       }
     }

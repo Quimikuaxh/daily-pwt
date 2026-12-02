@@ -54,7 +54,7 @@ export function TypePiece({ type, x, y, width: pillWidth = 50 }: { type: string 
 
 export function BackButton({ onBack }: { onBack: () => void }) {
   const shape = `url(${asset('interfaz/atras-mascara')})`
-  return <button type="button" className="usum-control usum-back" aria-label={es.battle.back} onClick={onBack} style={box(-4, 206, 46, 34)}>
+  return <button type="button" className="usum-control usum-back" aria-label={es.battle.back} onClick={onBack} style={box(-4, 208, 46, 32)}>
     <span style={{ ...box(3, 3, 46, 32), background: '#0006', maskImage: shape, maskSize: '100% 100%' }} />
     <span style={{ ...box(0, 0, 46, 32), background: `url(${asset('interfaz/atras')}) 0 0 / 100% 100%`, maskImage: shape, maskSize: '100% 100%' }} />
     <Piece name="boton-b" x={29} y={1} w={16} h={16} />
@@ -160,12 +160,36 @@ export function ListHp({ hp, max, percentOnly, x, y, level, showLevel = true }: 
   </div>
 }
 
+/** Icono de categoría del atlas `categorias.png` (64 × 64): tres placas de 41 × 18 en x = 5, y = 1/21/41 (Estado, Físico, Especial). */
+export function categoryIconStyle(category: 'Physical' | 'Special' | 'Status', x: number, y: number, width: number): CSSProperties {
+  const scale = width / 41
+  const row = { Status: 0, Physical: 1, Special: 2 }[category]
+  return { ...box(x, y, width, Math.round(18 * scale * 10) / 10), imageRendering: 'pixelated',
+    background: `url(${asset('interfaz/categorias')}) ${-5 * scale}px ${-(1 + 20 * row) * scale}px / ${64 * scale}px ${64 * scale}px no-repeat` }
+}
+
 export function InfoButton({ x, y, label, onClick }: { x: number; y: number; label: string; onClick: () => void }) {
   return <button type="button" className="usum-control" aria-label={label} style={box(x, y, 24, 24)} onClick={onClick}><Piece name="info" x={0} y={0} w={24} h={24} /></button>
 }
 
 export function useUsumDescriptions() { return useContext(BattleDescriptions) }
-export function InfoPopup({ title, text, onClose }: { title: string; text: string; onClose: () => void }) {
+// Perfil del borde: la última columna/fila de `ventana-esquina.png` (contorno negro, filo dorado y bisel),
+// prolongado por los cuatro lados para que el marco sea continuo y no solo las esquinas.
+const WINDOW_EDGE = ['transparent 0 1px', '#000 1px 3px', '#a38b6a 3px 4px', '#4a4229ee 4px 5px', '#3e361dee 5px 6px',
+  '#312920ee 6px 7px', '#271f16ee 7px 8px', '#241c14ee 8px 14px'].join(', ')
+
+/** Ventana marrón de USUM de cualquier tamaño: esquinas del atlas, lados con el mismo perfil y relleno. */
+export function WindowFrame({ width, height }: { width: number; height: number }) {
+  const inner = { w: Math.max(width - 28, 0), h: Math.max(height - 28, 0) }
+  return <>
+    {(['bottom', 'top', 'right', 'left'] as const).map((to, i) => <span key={to} aria-hidden="true" data-usum-window-edge={to}
+      style={{ ...(i < 2 ? box(14, i === 0 ? 0 : height - 14, inner.w, 14) : box(i === 2 ? 0 : width - 14, 14, 14, inner.h)), background: `linear-gradient(to ${to}, ${WINDOW_EDGE})` }} />)}
+    <span aria-hidden="true" style={{ ...box(14, 14, inner.w, inner.h), background: `url(${asset('interfaz/ventana-relleno')})` }} />
+    {['none', 'scaleX(-1)', 'scaleY(-1)', 'scale(-1,-1)'].map((flip, i) => <Piece key={flip} name="ventana-esquina" x={i % 2 ? width - 14 : 0} y={i > 1 ? height - 14 : 0} w={14} h={14} style={{ transform: flip }} />)}
+  </>
+}
+
+export function InfoPopup({ title, subtitle, text, onClose }: { title: string; subtitle?: string; text: string; onClose: () => void }) {
   const lines: string[] = []
   let line = ''
   for (const word of text.split(/\s+/)) {
@@ -179,14 +203,22 @@ export function InfoPopup({ title, text, onClose }: { title: string; text: strin
     closeRef.current?.focus()
     return () => previous?.focus()
   }, [])
-  const h = Math.min(230, 14 + 18 * (lines.length + 1))
-  return <div className="usum-popup-layer" onKeyDown={event => { if (event.key === 'Tab') event.preventDefault(); if (event.key === 'Escape') { event.stopPropagation(); onClose() } }}>
-    <button ref={closeRef} type="button" className="usum-control usum-popup" aria-label={`${title}. ${text}. ${esArbol.closeDescription}`} onClick={onClose} style={{ ...box(6, 4, 308, h), overflowY: 'auto' }}>
-      <span style={{ ...box(14, 0, 280, Math.max(h, 14 + 18 * (lines.length + 1))), background: `url(${asset('interfaz/ventana-relleno')})` }} />
-      {['none', 'scaleX(-1)', 'scaleY(-1)', 'scale(-1,-1)'].map((flip, i) => <Piece key={flip} name="ventana-esquina" x={i % 2 ? 294 : 0} y={i > 1 ? h - 14 : 0} w={14} h={14} style={{ transform: flip }} />)}
-      <span style={{ ...box(0, 14, 308, Math.max(h - 28, 1)), background: `url(${asset('interfaz/ventana-relleno')})` }} />
+  // Como en USUM: tocar en cualquier sitio fuera del cuadro también lo cierra (la capa evita que el toque llegue debajo).
+  useEffect(() => {
+    const outside = (event: MouseEvent) => {
+      if (!closeRef.current?.contains(event.target as Node)) onClose()
+    }
+    document.addEventListener('click', outside, true)
+    return () => document.removeEventListener('click', outside, true)
+  }, [onClose])
+  const head = subtitle ? 2 : 1
+  const h = Math.min(230, 14 + 18 * (lines.length + head))
+  return <div className="usum-popup-layer" data-usum-popup-layer onKeyDown={event => { if (event.key === 'Tab') event.preventDefault(); if (event.key === 'Escape') { event.stopPropagation(); onClose() } }}>
+    <button ref={closeRef} type="button" className="usum-control usum-popup" aria-label={`${title}. ${subtitle ? `${subtitle}. ` : ''}${text}. ${esArbol.closeDescription}`} onClick={onClose} style={{ ...box(6, 4, 308, h), overflowY: 'auto' }}>
+      <WindowFrame width={308} height={h} />
       <UsumText text={title} x={10} y={5} color="#f0d870" maxWidth={288} />
-      {lines.map((value, i) => <UsumText key={i} text={value} x={10} y={23 + i * 18} maxWidth={288} />)}
+      {subtitle && <UsumText text={subtitle} x={10} y={23} color="#a8e0ff" maxWidth={288} />}
+      {lines.map((value, i) => <UsumText key={i} text={value} x={10} y={23 + (head - 1) * 18 + i * 18} maxWidth={288} />)}
     </button>
   </div>
 }

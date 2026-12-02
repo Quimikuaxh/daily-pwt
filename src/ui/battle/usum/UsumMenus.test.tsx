@@ -90,7 +90,7 @@ describe('menús USUM con datos de combate', () => {
     const { container } = render(<UsumTouchScreen {...props()} data={realData} mode="moves" />)
     const button = container.querySelector('.bt-move')!
     const category = button.querySelector('.usum-move-category') as HTMLElement
-    expect(category).toHaveStyle({ width: '36px', height: '12px', imageRendering: 'pixelated', backgroundSize: '36px 36px' })
+    expect(category).toHaveStyle({ width: '30.75px', height: '13.5px', imageRendering: 'pixelated', backgroundSize: '48px 48px' })
     const [name, pp] = [...button.querySelectorAll(':scope > span > canvas[data-usum-font], :scope > canvas[data-usum-font]')] as HTMLCanvasElement[]
     expect(parseFloat(pp.style.width)).toBe(pp.width)
     expect(pp.style.transform).toBe('')
