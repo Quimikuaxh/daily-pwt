@@ -59,10 +59,16 @@ function toBattleSet(pokemon: Pokemon): BattleSet {
   return resolved
 }
 
+// Solo funcionan en la primera acción tras salir al campo; después fallan siempre. El request los sigue ofreciendo,
+// así que la IA los daba por buenos (Golisopod usaba Escaramuza cada turno). Sorpresa ya se descarta como «poco fiable».
+const FIRST_ACTION_ONLY = new Set(['firstimpression', 'fakeout', 'matblock'])
+
 function toAiMon(pokemon: Pokemon, requestMoves?: RequestMove[]): AiMon {
+  const spent = pokemon.isActive && pokemon.activeMoveActions > 0
+  const fails = (id: string) => spent && FIRST_ACTION_ONLY.has(id)
   const moves: AiMove[] = requestMoves
-    ? requestMoves.map((move) => ({ id: resolveMoveId(move.id, pokemon), pp: move.pp ?? 1, disabled: !!move.disabled }))
-    : pokemon.moveSlots.map((slot) => ({ id: resolveMoveId(slot.id, pokemon), pp: slot.pp, disabled: !!slot.disabled }))
+    ? requestMoves.map((move) => { const id = resolveMoveId(move.id, pokemon); return { id, pp: move.pp ?? 1, disabled: !!move.disabled || fails(id) } })
+    : pokemon.moveSlots.map((slot) => { const id = resolveMoveId(slot.id, pokemon); return { id, pp: slot.pp, disabled: !!slot.disabled || fails(id) } })
   return {
     set: toBattleSet(pokemon),
     hp: pokemon.hp,

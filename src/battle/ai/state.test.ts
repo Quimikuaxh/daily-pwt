@@ -70,4 +70,17 @@ describe('buildAiState', () => {
     const s = buildAiState(b)
     expect([s.self.mustSwitch, s.self.pokemon[0].fainted]).toEqual([true, true])
   })
+
+  it('Sorpresa y Escaramuza quedan deshabilitadas tras la primera acción en el campo, y vuelven al reentrar', () => {
+    const fakeOut = () => [mon('hitmontop', ['fakeout', 'closecombat', 'suckerpunch', 'rapidspin']), mon('snorlax', ['bodyslam', 'earthquake', 'crunch', 'rest'])]
+    const b = newBattle(player(), fakeOut())
+    const slot = (s: ReturnType<typeof buildAiState>) => s.self.pokemon[0].moves.find((m) => m.id === 'fakeout')!
+    expect(slot(buildAiState(b)).disabled).toBe(false)
+    b.makeChoices('move 3', 'move 1') // Danza Lluvia: no hace daño ni atrapa
+    expect(slot(buildAiState(b)).disabled).toBe(true)
+    expect(buildAiState(b).self.pokemon[0].moves.find((m) => m.id === 'closecombat')!.disabled).toBe(false)
+    b.makeChoices('move 3', 'switch 2')
+    b.makeChoices('move 3', 'switch 2')
+    expect(slot(buildAiState(b)).disabled).toBe(false)
+  })
 })
