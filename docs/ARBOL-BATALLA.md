@@ -97,11 +97,57 @@ documento, se copia el comportamiento del daily PWT.
 - **Recursos de la interfaz y del fondo (Jose, 29/11/2026):** la interfaz de combate de USUM (cajas de PS, botones de movimiento,
   botones de megaevolución y Z, cambio de Pokémon, caja de texto) sale de la ROM de Ultraluna con `npm run gen:usum-ui` (DEC-112): no
   está publicada en The Spriters Resource ni en Bulbagarden Archives. Las piezas que use la interfaz se eligen con las maquetas. El fondo es un **render del modelo 3D** del escenario de combate del Árbol, sacado también de la ROM (The Models Resource no lo
-  tiene) y renderizado con three.js desde la cámara del combate (DEC-113): `t1` para los combates normales y `t2`, la arena de los
+  tiene) y renderizado con three.js con el encuadre de combate de referencia (DEC-113; cámara nativa no localizada): `t1` para los combates normales y `t2`, la arena de los
   Campeones Legendarios, para Rojo y Azul. *Descartados:* redibujar
   la interfaz con CSS (menos fiel) y un fotograma de vídeo como fondo (menos fiel que el render).
 - **Antes de programar cada pantalla hace falta su maqueta aprobada** (CLAUDE.md, «Maquetas aprobadas»), en `docs/maquetas/arbol/`:
   combate (menú de lucha, con mega y Z), cambio de Pokémon, datos, Hoy del Árbol, Resultado y miniatura de Modos.
+
+### Cámara de t2 (03/12/2026, DEC-113)
+
+Usa en `data/arbol/field-render.json` la cámara de `t1` trasladada entre los centros del suelo de combate:
+`C2 = C1 + A2 − A1`, `T2 = T1 + A2 − A1`, `FOV2 = FOV1`. Conserva también el desplazamiento del objetivo
+respecto al suelo: apuntar directamente al centro cambiaría el encuadre que usa `arbolSpritePlacement.ts`.
+
+**Fuente y límite de la búsqueda.** En la ROM local de Ultraluna, `a/0/8/1` contiene las arenas G de `t1/t2`
+en las entradas 66/67, las piezas próximas N en 127/128 y las lejanas F en 149/150. `usum_field.py` extrae esas
+capas sin transformarlas; `field_proposal.py` solo compone una hoja comparativa, no calcula cámaras.
+Los BG 66/67 tienen 30 partes: la 0 es GFModelPack (modelo, texturas y shaders); las 1–4 y 14–16 son GFMotion v6
+con secciones 0/3/5/6 y nombres de materiales de fuego, lluvia y nieve o sus mallas; las restantes están vacías.
+No se ha localizado posición/objetivo/FOV por escenario en esas piezas. Las entradas 166/167 contienen `GFBENV`
+y movimientos de entorno/luces. Esto no demuestra una cámara común en el ejecutable: la selección de cámara
+del motor y otros archivos de la ROM quedan sin decodificar. Trata estos valores como **cálculo relativo**, no como cámara extraída.
+
+**Medidas en unidades del modelo, sin N/F ni vegetación.** En el material `btl_G_b_<variante>_grd03`, selecciona
+los vértices del plano `y = −0,5` (tolerancia 0,001) y su anillo interior de radio ≈521,126 (tolerancia 0,01).
+En ambas variantes hay 21 posiciones X/Z distintas en esa circunferencia. Ajustar un círculo por mínimos cuadrados
+da los mismos resultados; redondea su centro a `[0, -0.5, 0]` al trasladar la cámara, sin incorporar ruido del exportador.
+
+| Medida | t1 | t2 |
+|---|---:|---:|
+| Centro X/Z ajustado | (−0,001361; 0,000362) | (−0,001361; 0,000362) |
+| Cota del suelo de apoyo | −0,5 ±0,001 | −0,5 |
+| Radio interior ajustado | 521,126125 | 521,126125 |
+| Radio de otra circunferencia del mismo suelo | 834,999888 | 834,999888 |
+| Plano exterior distinto del apoyo | 29,5 | −90,5 |
+
+Como `A1 = A2`, la traslación daría `t2.camera = [0,330,1450]`, pero el render mostró que **en `t2` hay un pebetero
+justo en ese eje**, en primer plano y tapando el centro (en `t1` no lo hay). Validado por el coordinador (03/12/2026):
+**`t2.camera = [0,330,1000]`**, mismo `target = [0,150,−600]` y **`fov = 42,69°`**, calculado para que el suelo a la distancia
+del objetivo salga al mismo tamaño que en `t1`: `tan(fov2/2)·d2 = tan(fov1/2)·d1`, con `d1 ≈ 2057,9` y `d2 ≈ 1610,1`. Así el
+círculo de runas queda donde lo espera `arbolSpritePlacement.ts`. Se probaron giros de 30°, 45° y 60° alrededor de la arena: tapaban
+con estandartes o con otros pebeteros.
+**Descartados:** conservar `[0,450,2600]` / `[0,200,−400]` / 38° (aleja el encuadre y cambia la perspectiva
+de apoyo respecto a `t1`); usar el mínimo Y o la caja completa del escenario (incluye troncos, cielo y planos exteriores,
+no el círculo donde pisan los Pokémon); dirigir el objetivo al propio centro del círculo (pierde el encuadre de referencia).
+
+**Regresión y validación.** `scripts/rom-n3ds.test.ts` fija los desplazamientos relativos y el FOV sin necesitar ROM;
+con la ROM local, el test de extracción comprueba el centro/cota del anillo en ambos glTF mediante tres puntos separados.
+El coordinador debe ejecutar las suites y regenerar las capas con `npm run gen:usum-field -- RUTA_ROM` si faltan N/F
+(esta copia de la caché solo tiene las G). Después, ejecutar `npm run gen:arbol-field -- t1 t2`, comparar `t2` con la
+referencia `t1` y comprobar Rojo/Azul con sprites en móvil y escritorio, incluida la intro. Revisar con
+`web-design-guidelines` y `armonia-visual`. Publicar solo tras esa comprobación el PNG de `t2` y su huella mediante
+el flujo de assets; la configuración por sí sola no cambia `public/ui/usum/escenario/t2.png`.
 
 ### K4: presentación USUM (30/11–01/12/2026; pendiente de validación)
 
@@ -149,7 +195,10 @@ depende de nada externo en ejecución. Se cruzan al menos dos fuentes por campo 
 
 Pools contados en Bulbapedia el 28/11/2026 (especies distintas): Aza 9, Azul 9, Kukui 8, Dexio 7, Guzmán 7, Lulú 7, Sina 7,
 Acromo 7 (Porygon2 y Porygon-Z cuentan como dos), Destra 6, Rojo 5, Cintia 5, Kiawe 5, Francine 5, Blasco 4. Si un entrenador tiene sets distintos en SM y en USUM, vale el
-de USUM. Las Leyendas tienen pool de individuales normal (combate 20) y superior (combate 50): se usan los dos.
+de USUM. Las Leyendas tienen pool de individuales normal (combate 20) y superior (combate 50). Los datos conservan los dos, fieles al juego,
+pero el sorteo **solo usa el superior** y las completaciones (`pickRivalSets` descarta `poolTier: "normal"`; Jose, 03/12/2026): los sets
+del combate 20 son de tanteo (p. ej. Pidgeot con Aerostal Z, Espejo, Ataque Arena y Doble Equipo) y desentonan en un reto diario. Se
+descartó mezclar ambos pools. Como el Árbol público aún no se había publicado, se regeneró `arbol.reference.json`.
 
 ### 3.2 Especies añadidas a los rivales que no llegan a seis
 

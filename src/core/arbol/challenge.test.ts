@@ -17,6 +17,21 @@ const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
 const challenges = days(84).filter(date => dailyModeFor(date) === 'arbol').slice(0, 42).map((date) => getArbolChallenge(date, data))
 
 describe('reto del Daily Battle Tree', () => {
+  it('Rojo y Azul solo sacan sus sets del combate 50 (super) o completaciones, nunca los del 20', () => {
+    const key = (set: { species: string; item?: string; moves: readonly string[] }) => `${set.species}|${set.item}|${[...set.moves].sort().join(',')}`
+    for (const id of ['rojo', 'azul']) {
+      const pool = data.trainers.find((t) => t.id === id)!.pool
+      const allowed = new Set(pool.filter((set) => set.poolTier !== 'normal').map(key))
+      const onlyNormal = new Set(pool.filter((set) => set.poolTier === 'normal').map(key).filter((k) => !allowed.has(k)))
+      expect(onlyNormal.size).toBeGreaterThan(0)
+      for (const date of days(60)) {
+        const team = arbolChallengeFor(date, id, data).rivalTeam
+        expect(team).toHaveLength(6)
+        for (const set of team) expect(allowed.has(key(set)), `${id} ${date} ${key(set)}`).toBe(true)
+      }
+    }
+  })
+
   it('es determinista y depende de la fecha', () => {
     expect(getArbolChallenge(ARBOL_LAUNCH_DATE, data)).toEqual(getArbolChallenge(ARBOL_LAUNCH_DATE, data))
     expect(challenges[0].number).toBe(54)

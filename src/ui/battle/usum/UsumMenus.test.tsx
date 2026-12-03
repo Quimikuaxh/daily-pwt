@@ -262,6 +262,9 @@ describe('iris USUM de una sola pieza', () => {
       expect(iris.querySelector('defs, mask, clipPath')).toBeNull()
       expect(iris.querySelectorAll('g')).toHaveLength(1)
       expect(iris.querySelector('g > path')).toHaveAttribute('fill-rule', 'evenodd')
+      // Sin suavizado y con coordenadas moderadas: en móvil se veía la costura diagonal del rectángulo exterior (Jose, 03/12/2026).
+      expect(iris.querySelector('g > path')).toHaveAttribute('shape-rendering', 'crispEdges')
+      expect(Math.max(...(iris.querySelector('g > path')!.getAttribute('d')!.match(/-?\d+(\.\d+)?/g) ?? []).map(n => Math.abs(Number(n))))).toBeLessThanOrEqual(120000)
       expect(iris.querySelector('image, img')).toBeNull() // sin bola en el centro (Jose, 01/12/2026)
       const animated = [...iris.querySelectorAll('*')].filter(el => {
         const animation = getComputedStyle(el).animation

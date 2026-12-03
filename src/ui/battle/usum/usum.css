@@ -65,7 +65,7 @@
 .usum-intro[data-phase="enter"] ~ .usum-message { z-index: 6; }
 @keyframes usum-rays { to { background-position: -400px 0, 0 0; } }
 @keyframes usum-silhouette { 0% { opacity: 0; transform: scale(1.08); } 8%, 20% { opacity: 1; } 23%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(.001) rotate(20deg); } }
+@keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(.002) rotate(20deg); } }
 @keyframes usum-iris-open { from { transform: scale(.04) rotate(25deg); } to { transform: scale(5) rotate(0); } }
 .usum-intro[data-reduced-motion] *, .bt-root[data-reduced-motion="true"] .usum-intro * { animation: none; }
 @media (prefers-reduced-motion: reduce) { .usum-intro * { animation: none; } }

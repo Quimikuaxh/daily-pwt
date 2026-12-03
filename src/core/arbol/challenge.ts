@@ -59,7 +59,9 @@ function resolveRivalSet(set: ArbolSet, trainer: ArbolTrainer, abilityRng: Prng,
  */
 export function pickRivalSets(trainer: ArbolTrainer, dex: DexData, seed: string): ArbolSet[] {
   const bySpecies = new Map<string, ArbolSet[]>()
-  for (const set of trainer.pool) {
+  // Rojo y Azul solo con sus sets del combate 50 (`super`): los del 20 son de tanteo y desentonan en un reto diario
+  // (Jose, 03/12/2026). Se conservan en los datos, fieles al juego; las completaciones no llevan tier y siguen entrando.
+  for (const set of trainer.pool.filter((candidate) => candidate.poolTier !== 'normal')) {
     const key = baseSpeciesOf(dex, set.species)
     bySpecies.set(key, [...(bySpecies.get(key) ?? []), set])
   }

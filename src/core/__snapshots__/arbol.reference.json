@@ -1218,25 +1218,25 @@
       "music": "arbol-battle-tree-boss"
     },
     "rivalSetIds": [
-      "azul-gyarados-3",
-      "azul-pidgeot-2",
+      "azul-gyarados-4",
+      "azul-pidgeot-3",
       "azul-arcanine-4",
-      "azul-alakazam-1",
-      "azul-rhyperior-3",
-      "azul-tyranitar-1"
+      "azul-alakazam-3",
+      "azul-rhyperior-4",
+      "azul-tyranitar-3"
     ],
     "rivalTeam": [
       {
         "species": "gyarados",
         "nameEs": "Gyarados",
         "level": 50,
-        "item": "wacanberry",
+        "item": "gyaradosite",
         "ability": "intimidate",
         "moves": [
           "dragondance",
           "waterfall",
-          "icefang",
-          "earthquake"
+          "stoneedge",
+          "crunch"
         ],
         "nature": "jolly",
         "ivs": {
@@ -1261,15 +1261,15 @@
         "species": "pidgeot",
         "nameEs": "Pidgeot",
         "level": 50,
-        "item": "flyiniumz",
+        "item": "pidgeotite",
         "ability": "keeneye",
         "moves": [
-          "mirrormove",
-          "twister",
-          "sandattack",
-          "doubleteam"
+          "hurricane",
+          "hyperbeam",
+          "tailwind",
+          "quickattack"
         ],
-        "nature": "quiet",
+        "nature": "timid",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -1279,12 +1279,12 @@
           "spe": 30
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 252,
           "spd": 0,
-          "spe": 0
+          "spe": 252
         },
         "gender": "F"
       },
@@ -1323,13 +1323,13 @@
         "species": "alakazam",
         "nameEs": "Alakazam",
         "level": 50,
-        "item": "twistedspoon",
+        "item": "alakazite",
         "ability": "synchronize",
         "moves": [
-          "energyball",
           "psychic",
-          "telekinesis",
-          "guardsplit"
+          "focusblast",
+          "shadowball",
+          "grassknot"
         ],
         "nature": "timid",
         "ivs": {
@@ -1354,15 +1354,15 @@
         "species": "rhyperior",
         "nameEs": "Rhyperior",
         "level": 50,
-        "item": "focussash",
+        "item": "rockiumz",
         "ability": "solidrock",
         "moves": [
-          "horndrill",
-          "reversal",
-          "payback",
-          "metalburst"
+          "rockslide",
+          "hammerarm",
+          "earthquake",
+          "protect"
         ],
-        "nature": "impish",
+        "nature": "brave",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -1373,8 +1373,8 @@
         },
         "evs": {
           "hp": 252,
-          "atk": 0,
-          "def": 252,
+          "atk": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -1385,15 +1385,15 @@
         "species": "tyranitar",
         "nameEs": "Tyranitar",
         "level": 50,
-        "item": "ironball",
+        "item": "chopleberry",
         "ability": "unnerve",
         "moves": [
           "rockslide",
-          "stealthrock",
-          "thunderwave",
-          "fling"
+          "crunch",
+          "earthquake",
+          "dragondance"
         ],
-        "nature": "impish",
+        "nature": "jolly",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -1403,12 +1403,12 @@
           "spe": 30
         },
         "evs": {
-          "hp": 252,
-          "atk": 0,
+          "hp": 0,
+          "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 252,
-          "spe": 0
+          "spd": 0,
+          "spe": 252
         },
         "gender": "F"
       }

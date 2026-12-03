@@ -1,5 +1,5 @@
 {
-  "_nota": "Escenario de d\u00eda aprobado por Jose el 01/12/2026 (DEC-113). Tinte ligeramente m\u00e1s oscuro que la opci\u00f3n A. near/far cargan las piezas N/F de la ROM, sin desplazarlas. skyTop/skyHorizon son un degradado propuesto, no un cielo extra\u00eddo. Fuego con mezcla alfa normal para conservar el naranja sobre superficies claras; los rayos y runas siguen aditivos. Mantener el filtrado lineal forzado. C\u00e1mara provisional sin cambios.",
+  "_nota": "Escenario de d\u00eda aprobado por Jose el 01/12/2026 (DEC-113). Tinte ligeramente m\u00e1s oscuro que la opci\u00f3n A. near/far cargan las piezas N/F de la ROM, sin desplazarlas. skyTop/skyHorizon son un degradado propuesto, no un cielo extra\u00eddo. Fuego con mezcla alfa normal para conservar el naranja sobre superficies claras; los rayos y runas siguen aditivos. Mantener el filtrado lineal forzado. C\u00e1mara t2: objetivo y altura de t1, acercada a z = 1000 para pasar el pebetero que t1 no tiene y FOV abierto para conservar la escala del suelo (03/12/2026); detalle en docs/ARBOL-BATALLA.md, C\u00e1mara de t2.",
   "size": {
     "width": 800,
     "height": 480
@@ -29,15 +29,15 @@
     "t2": {
       "camera": [
         0,
-        450,
-        2600
+        330,
+        1000
       ],
       "target": [
         0,
-        200,
-        -400
+        150,
+        -600
       ],
-      "fov": 38,
+      "fov": 42.69,
       "tint": "#81917e",
       "rune": "#525d25",
       "fire": "#ff791f",

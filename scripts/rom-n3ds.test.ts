@@ -9,6 +9,39 @@ import { fromRoot, importScript } from '../src/test-utils/paths'
 const ROM_DIR = fromRoot('scripts', '.cache', 'arbol', 'rom')
 const rom = existsSync(ROM_DIR) ? readdirSync(ROM_DIR).find((name) => name.endsWith('.3ds')) : undefined
 
+type FieldGeometry = {
+  buffers: { uri: string }[]
+  bufferViews: { buffer: number; byteOffset?: number; byteStride?: number }[]
+  accessors: { bufferView: number; byteOffset?: number; componentType: number; type: string; count: number }[]
+  materials: { name: string }[]
+  meshes: { primitives: { material: number; attributes: { POSITION: number } }[] }[]
+}
+
+// Medir el anillo interior del suelo con runas, no la caja de árboles/braseros.
+// Tres puntos separados de su circunferencia permiten recuperar el centro X/Z.
+function arenaCenter(gltf: FieldGeometry, variant: string) {
+  const primitive = gltf.meshes.flatMap((mesh) => mesh.primitives)
+    .find((part) => gltf.materials[part.material].name === `btl_G_b_${variant}_grd03`)!
+  const accessor = gltf.accessors[primitive.attributes.POSITION]
+  expect([accessor.componentType, accessor.type]).toEqual([5126, 'VEC3'])
+  const view = gltf.bufferViews[accessor.bufferView]
+  const bytes = Buffer.from(gltf.buffers[view.buffer].uri.split(',')[1], 'base64')
+  const start = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0)
+  const points = Array.from({ length: accessor.count }, (_, i) => {
+    const offset = start + i * (view.byteStride ?? 12)
+    return [bytes.readFloatLE(offset), bytes.readFloatLE(offset + 4), bytes.readFloatLE(offset + 8)]
+  }).filter(([x, y, z]) => Math.abs(y + .5) < .001 && Math.abs(Math.hypot(x, z) - 521.126) < .01)
+  expect(points.length).toBeGreaterThanOrEqual(21)
+  const a = points.reduce((best, point) => point[0] < best[0] ? point : best)
+  const b = points.reduce((best, point) => point[0] > best[0] ? point : best)
+  const c = points.reduce((best, point) => point[2] > best[2] ? point : best)
+  const bx = b[0] - a[0], bz = b[2] - a[2], cx = c[0] - a[0], cz = c[2] - a[2]
+  const determinant = 2 * (bx * cz - bz * cx)
+  expect(Math.abs(determinant)).toBeGreaterThan(1)
+  const bb = bx * bx + bz * bz, cc = cx * cx + cz * cz
+  return [a[0] + (bb * cz - cc * bz) / determinant, a[1], a[2] + (bx * cc - cx * bb) / determinant]
+}
+
 describe('lector de ROM de 3DS', () => {
   it('pasa sus pruebas con datos sintéticos (LZ11, SARC/ALYT, texturas por teselas)', () => {
     const output = execFileSync('python3', ['-m', 'unittest', '-q', 'test_n3ds'], { cwd: fromRoot('scripts', 'rom'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
@@ -43,6 +76,14 @@ describe('lector de ROM de 3DS', () => {
     const runes = gltf.materials.find((m: { name: string }) => m.name === 'btl_G_b_t1_grd03').extras.secondTexture
     // Desde 40c6113 el glTF lleva también el filtrado de la ROM (las runas, NEAREST = 9728).
     expect(gltf.samplers[gltf.textures[runes].sampler]).toEqual({ magFilter: 9728, minFilter: 9728, wrapS: 33648, wrapT: 33648 })
+    // DEC-113: el suelo de apoyo coincide en t1/t2, aunque otras piezas de t2 bajen a -90,5.
+    for (const variant of ['t1', 't2']) {
+      const field = JSON.parse(readFileSync(join(out, `${variant}.gltf`), 'utf8')) as FieldGeometry
+      const center = arenaCenter(field, variant)
+      expect(center[0]).toBeCloseTo(0, 2)
+      expect(center[1]).toBeCloseTo(-.5, 3)
+      expect(center[2]).toBeCloseTo(0, 2)
+    }
     // DEC-113: N/F son capas geométricas separadas; no variantes nocturnas.
     for (const [variant, nearEntry, farEntry] of [['t1', 127, 149], ['t2', 128, 150], ['tw', 123, 137]]) {
       const near = JSON.parse(readFileSync(join(out, `${variant}-near.gltf`), 'utf8'))
@@ -59,6 +100,23 @@ describe('lector de ROM de 3DS', () => {
 })
 
 describe('render del fondo del Árbol', () => {
+  it('t2 conserva el objetivo y la escala del suelo de t1, con la cámara delante del pebetero (DEC-113)', () => {
+    const { variants } = JSON.parse(readFileSync(fromRoot('data', 'arbol', 'field-render.json'), 'utf8'))
+    // Centros medidos en los glTF de las entradas 66/67; contraste ROM en el test anterior.
+    const centers = { t1: [0, -.5, 0], t2: [0, -.5, 0] }
+    const relative = (point: number[], origin: number[]) => point.map((value, axis) => value - origin[axis])
+    expect(relative(variants.t1.camera, centers.t1)).toEqual([0, 330.5, 1450])
+    expect(relative(variants.t1.target, centers.t1)).toEqual([0, 150.5, -600])
+    // t2 tiene un pebetero en el eje de la cámara de t1: se acerca la cámara hasta pasarlo (z = 1000) con el mismo
+    // objetivo y altura, y se abre el FOV para que el suelo del objetivo salga al mismo tamaño (Jose, 03/12/2026).
+    expect(relative(variants.t2.target, centers.t2)).toEqual(relative(variants.t1.target, centers.t1))
+    expect(variants.t2.camera).toEqual([0, 330, 1000])
+    const distance = (v: { camera: number[]; target: number[] }) => Math.hypot(...v.camera.map((c, axis) => c - v.target[axis]))
+    const halfTan = (fov: number) => Math.tan(fov * Math.PI / 360)
+    expect(variants.t1.fov).toBe(34)
+    expect(halfTan(variants.t2.fov) * distance(variants.t2)).toBeCloseTo(halfTan(variants.t1.fov) * distance(variants.t1), 0)
+  })
+
   it('pasa a la página la cámara y el tono de cada variante', async () => {
     const { renderQuery } = await importScript('scripts/render-arbol-field.mjs')
     const settings = JSON.parse(readFileSync(fromRoot('data', 'arbol', 'field-render.json'), 'utf8'))
