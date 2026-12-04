@@ -78,8 +78,8 @@ test.describe('Sin conexión: actualizaciones', () => {
     await page.reload()
     await today.challengeNumber.waitFor()
     const expected = await page.evaluate(async (target) => {
-      const manifest = await (await fetch('offline-packs.json')).json() as { hashes: Record<string, string> }
-      return manifest.hashes[new URL(target).pathname.replace(/^\//, '')]
+      const manifest = await (await fetch('offline-packs.json')).json() as { files: Record<string, [string, number]> }
+      return manifest.files[new URL(target).pathname.replace(/^\//, '')][0]
     }, url)
     expect(expected).toMatch(/^[0-9a-f]{10}$/)
     await expect.poll(() => page.evaluate(async (target) => (await (await caches.open('daily-pwt-recursos')).match(target))?.headers.get('x-daily-pwt-hash'), url), { timeout: 60_000 }).toBe(expected)
@@ -120,5 +120,29 @@ test.describe('Sin conexión: borrar un modo', () => {
     const after = await cached()
     expect(after.some((url) => url.endsWith('/sprites/pokemon/front/pikachu.gif') || url.includes('/audio/music/gym-sinnoh'))).toBe(false)
     expect(todaySprites.filter((url) => !after.includes(url))).toEqual([])
+  })
+})
+
+test.describe('Sin conexión: tamaño de una actualización', () => {
+  test('E2E-98 con un modo preparado y un fichero anticuado, el ⬇ enseña solo lo que falta (KB), no el paquete entero', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Mismo motivo que E2E-94')
+    test.setTimeout(180_000)
+    const today = new TodayPage(page)
+    await page.goto(QUERY)
+    await today.challengeNumber.waitFor()
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 60_000 }).toBe(true)
+    const modes = page.getByRole('button', { name: /Modos de juego/ }).first()
+    await modes.click()
+    await page.getByRole('button', { name: /^Preparar Nuzlocke de Hoenn para jugar sin conexión \(\d+\sMB\)$/ }).click()
+    await expect(page.getByRole('button', { name: 'Nuzlocke de Hoenn: listo para jugar sin conexión. Borrar la descarga' })).toBeVisible({ timeout: 150_000 })
+    await page.getByRole('button', { name: 'Cerrar' }).click()
+    // Simula una versión nueva de un grito de Hoenn: la copia guardada lleva otra huella.
+    await page.evaluate(async () => {
+      const cache = await caches.open('daily-pwt-recursos')
+      const cry = (await cache.keys()).find((request) => /\/audio\/cries-emerald\//.test(request.url))!.url
+      await cache.put(cry, new Response('viejo', { headers: { 'x-daily-pwt-hash': '0000000000' } }))
+    })
+    await modes.click()
+    await expect(page.getByRole('button', { name: /^Preparar Nuzlocke de Hoenn para jugar sin conexión \(\d+\sKB\)$/ })).toBeVisible({ timeout: 30_000 })
   })
 })

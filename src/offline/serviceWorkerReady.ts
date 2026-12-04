@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 /**
  * Hay caché y service worker (y no es `vite dev`). Vive aquí y no en `offlineCache.ts` para que la carga inicial no arrastre ese módulo
  * (con el manifiesto y la huella): se importa dinámicamente cuando el service worker está listo (presupuesto de E2E-21).
@@ -16,13 +16,34 @@ export function serviceWorkerReady(): Promise<void> {
   return navigator.serviceWorker.ready.then(() => undefined)
 }
 
-/** `true` en cuanto hay un service worker activo. */
-export function useServiceWorkerReady(): boolean {
+let unavailable = false
+const unavailableListeners = new Set<() => void>()
+
+/** El registro del service worker falló (navegación privada, almacenamiento bloqueado, bloqueado en los e2e): no habrá modo sin conexión. */
+export function markServiceWorkerUnavailable(): void {
+  unavailable = true
+  unavailableListeners.forEach((listener) => listener())
+}
+
+/**
+ * `pending` mientras el service worker se instala (la primera visita tarda unos segundos: guarda el paquete base), `ready` cuando está
+ * activo y `unavailable` si no lo habrá (sin soporte, `vite dev` o registro fallido).
+ */
+export type ServiceWorkerState = 'pending' | 'ready' | 'unavailable'
+
+const subscribeUnavailable = (listener: () => void) => {
+  unavailableListeners.add(listener)
+  return () => { unavailableListeners.delete(listener) }
+}
+const isUnavailable = () => unavailable || !offlineSupported()
+
+export function useServiceWorkerState(): ServiceWorkerState {
   const [ready, setReady] = useState(false)
+  const missing = useSyncExternalStore(subscribeUnavailable, isUnavailable, isUnavailable)
   useEffect(() => {
     let alive = true
     void serviceWorkerReady().then(() => { if (alive) setReady(true) })
     return () => { alive = false }
   }, [])
-  return ready
+  return ready ? 'ready' : missing ? 'unavailable' : 'pending'
 }

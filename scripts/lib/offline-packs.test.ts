@@ -16,7 +16,7 @@ function fixture(files: Record<string, string>): string {
 
 // UT-266 · DEC-123: manifiesto de «Preparar sin conexión» con la huella de cada fichero.
 describe('UT-266 manifiesto sin conexión', () => {
-  it('huella de cada sprite y audio (sin efectos), grupos por carpeta y filtro, y bytes por grupo', () => {
+  it('huella y bytes de cada sprite y audio (sin efectos), y grupos por carpeta y filtro', () => {
     const root = fixture({
       'sprites/pokemon/front/pikachu.gif': 'aaa',
       'sprites/trainers/brock.gif': 'bb',
@@ -25,12 +25,11 @@ describe('UT-266 manifiesto sin conexión', () => {
       'audio/music/emerald-gym.m4a': 'eeeee',
       'audio/sfx/faint.m4a': 'ff',
     })
-    const { hashes, groups, packs } = buildOfflinePacks(root)
-    expect(Object.keys(hashes).sort()).toEqual(['audio/music/emerald-gym.m4a', 'audio/music/gym-kanto.m4a', 'sprites/pokemon/front/pikachu.gif', 'sprites/trainers/arbol/rojo.png', 'sprites/trainers/brock.gif'])
-    expect(hashes['sprites/trainers/brock.gif']).toMatch(/^[0-9a-f]{10}$/)
-    expect(groups['pwt-trainers'].bytes).toBe(2)
-    expect(groups['pwt-music'].bytes).toBe(4)
-    expect(groups['emerald-music'].bytes).toBe(5)
+    const { files, groups, packs } = buildOfflinePacks(root)
+    expect(Object.keys(files).sort()).toEqual(['audio/music/emerald-gym.m4a', 'audio/music/gym-kanto.m4a', 'sprites/pokemon/front/pikachu.gif', 'sprites/trainers/arbol/rojo.png', 'sprites/trainers/brock.gif'])
+    expect(files['sprites/trainers/brock.gif']).toEqual([expect.stringMatching(/^[0-9a-f]{10}$/), 2])
+    expect(files['audio/music/emerald-gym.m4a'][1]).toBe(5)
+    expect(groups['pwt-trainers']).toEqual({ dir: 'sprites/trainers', pattern: '^(?!arbol/)' })
     expect(packs.tower).toContain('pwt-music')
   })
 

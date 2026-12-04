@@ -14,16 +14,16 @@ const Plane = () => <span className="offline-cell-plane" aria-hidden="true">✈<
  * Casilla «Sin conexión» de un modo en Modos de juego (DEC-123, maqueta `docs/maquetas/sin-conexion/`): ✓ si está listo; ⬇ y el tamaño
  * para prepararlo; barra, porcentaje y cancelar mientras descarga. `auto`: el reto diario y el Árbol, que guardan solos el reto de hoy y no
  * llevan botón. En móvil solo iconos y cifras: los textos quedan para el lector de pantalla. Un modo con paquete ya listo se pulsa para
- * borrar la descarga, con confirmación (maqueta `borrar-*.png`).
+ * borrar la descarga, con confirmación (maqueta `borrar-*.png`). `waiting`: el service worker aún se instala; los botones salen en gris.
  */
-export function OfflineCell({ mode, label, auto = false }: { mode: string; label: string; auto?: boolean }) {
+export function OfflineCell({ mode, label, auto = false, waiting = false }: { mode: string; label: string; auto?: boolean; waiting?: boolean }) {
   const status = useOfflineStatus(mode)
   const online = useOnline()
   const [confirming, setConfirming] = useState(false)
   if (status.kind === 'ready' && !auto) {
     return (
       <>
-        <button type="button" className="btn offline-cell" data-state="ready" aria-label={t.removeLabel(label)} onClick={() => setConfirming(true)}>
+        <button type="button" className="btn offline-cell" data-state="ready" disabled={waiting} aria-label={t.removeLabel(label)} onClick={() => setConfirming(true)}>
           <Plane />
           <span className="offline-cell-icon" aria-hidden="true">✓</span>
           <span className="offline-cell-text" aria-hidden="true">{t.ready}</span>
@@ -74,7 +74,7 @@ export function OfflineCell({ mode, label, auto = false }: { mode: string; label
   const size = t.size(status.bytes)
   const failed = status.kind === 'failed'
   return (
-    <button type="button" className="btn offline-cell" data-state={status.kind} disabled={!online}
+    <button type="button" className="btn offline-cell" data-state={status.kind} disabled={!online || waiting}
       aria-label={failed ? t.failedLabel(label) : t.prepareLabel(label, size)} onClick={() => void downloadPack(mode)}>
       <Plane />
       <span className="offline-cell-icon" aria-hidden="true">⬇</span>

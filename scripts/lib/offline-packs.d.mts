@@ -1,8 +1,9 @@
 import type { Plugin } from 'vite'
 
 export type OfflinePacks = {
-  hashes: Record<string, string>
-  groups: Record<string, { dir: string; pattern: string; bytes: number }>
+  /** Ruta dentro del sitio → [huella, bytes]. */
+  files: Record<string, [hash: string, bytes: number]>
+  groups: Record<string, { dir: string; pattern: string }>
   packs: Record<string, string[]>
 }
 export const PACKS: Record<string, string[]>

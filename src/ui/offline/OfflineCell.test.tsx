@@ -79,6 +79,14 @@ describe('UT-264 aviso «Sin conexión» y columna de Modos', () => {
     await vi.waitFor(() => expect(packs.checkPack).toHaveBeenCalledWith('tower'))
   })
 
+  it('mientras el service worker se instala, las casillas salen en gris y no se pulsan', () => {
+    act(() => setOfflineStatus('tower', { kind: 'missing', bytes: 6 * 1024 ** 2 }))
+    act(() => setOfflineStatus('nuzlocke-hoenn', { kind: 'ready', bytes: 1 }))
+    render(<><OfflineCell mode="tower" label="Torre Batalla" waiting /><OfflineCell mode="nuzlocke-hoenn" label="Nuzlocke de Hoenn" waiting /></>)
+    expect(screen.getByRole('button', { name: /^Preparar Torre Batalla/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: es.offline.removeLabel('Nuzlocke de Hoenn') })).toBeDisabled()
+  })
+
   it('sin service worker (desarrollo) no hay columna', () => {
     render(<ModesDialog modes={[{ id: 'tower', label: 'Torre Batalla', hint: 'Siete rivales', onOpen: () => {} }]} onClose={() => {}} />)
     expect(screen.queryByRole('button', { name: /Preparar/ })).toBeNull()

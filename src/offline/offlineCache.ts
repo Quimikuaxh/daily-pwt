@@ -1,6 +1,6 @@
 import { RESOURCE_CACHE } from './cacheName'
 import { contentHash } from './hash'
-import { loadManifest, sitePath } from './manifest'
+import { expectedHash, loadManifest, sitePath } from './manifest'
 import { offlineSupported } from './serviceWorkerReady'
 
 /** Progreso de una descarga: recursos y bytes hechos sobre el total. */
@@ -56,7 +56,7 @@ export async function cacheUrls(urls: readonly string[], { onProgress, signal, c
     while (next < list.length) {
       signal?.throwIfAborted()
       const url = list[next++]
-      const expected = manifest?.hashes[sitePath(url)]
+      const expected = expectedHash(manifest, url)
       if (!(await upToDate(cache, url, expected))) {
         try {
           // Se quita la copia vieja antes de pedirla: el service worker sirve primero lo que haya en la caché.
@@ -90,7 +90,7 @@ export async function missingUrls(urls: readonly string[]): Promise<string[]> {
   if (!offlineSupported()) return []
   const [cache, manifest] = await Promise.all([caches.open(RESOURCE_CACHE), loadManifest()])
   const list = [...new Set(urls.map(absolute))]
-  const fresh = await Promise.all(list.map((url) => upToDate(cache, url, manifest?.hashes[sitePath(url)])))
+  const fresh = await Promise.all(list.map((url) => upToDate(cache, url, expectedHash(manifest, url))))
   return list.filter((_, index) => !fresh[index])
 }
 
@@ -106,11 +106,11 @@ export async function refreshCachedResources(): Promise<void> {
   const stale: string[] = []
   for (const request of await cache.keys()) {
     const path = sitePath(request.url)
-    if (!(path in manifest.hashes)) {
+    if (!(path in manifest.files)) {
       if (/^(sprites|audio\/(music|cries))/.test(path)) await cache.delete(request)
       continue
     }
-    if (!(await upToDate(cache, request.url, manifest.hashes[path]))) stale.push(request.url)
+    if (!(await upToDate(cache, request.url, manifest.files[path][0]))) stale.push(request.url)
   }
   if (stale.length) await cacheUrls(stale, { concurrency: 3 }).catch(() => undefined)
 }

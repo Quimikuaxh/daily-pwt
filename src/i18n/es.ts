@@ -450,7 +450,10 @@ export const es = {
     failedLabel: (mode: string) => `La descarga de ${mode} no terminó. Reintentar`,
     size: (bytes: number) => (bytes >= 1024 ** 3
       ? `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(bytes / 1024 ** 3)}\u00a0GB`
-      : `${Math.max(1, Math.round(bytes / 1024 ** 2))}\u00a0MB`),
+      : bytes >= 1024 ** 2
+        ? `${Math.round(bytes / 1024 ** 2)}\u00a0MB`
+        // Una actualización de un modo preparado puede ser de pocos KB (solo los ficheros que cambiaron).
+        : `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB`),
   },
 
   settings: {

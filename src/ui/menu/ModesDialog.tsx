@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from 'react'
 import { es } from '../../i18n/es'
 import { Modal } from '../common/Modal'
 import { OfflineCell } from '../offline/OfflineCell'
-import { useServiceWorkerReady } from '../../offline/serviceWorkerReady'
+import { useServiceWorkerState } from '../../offline/serviceWorkerReady'
 import { checkPack, packModes } from '../../offline/packs'
 
 /** `prefetch`: descarga el código del modo al abrir la ventana (entrar en él no espera a la descarga). */
@@ -85,12 +85,14 @@ const TOWER_ART = [
 const AUTO_OFFLINE = new Set(['daily', 'arbol'])
 
 /**
- * `offline`: columna «✈ Sin conexión» a la derecha de cada modo (DEC-123). Por defecto, en cuanto hay un service worker activo (build de
- * producción; no en desarrollo ni en los e2e, que lo bloquean); los tests de componentes la activan a mano.
+ * `offline`: columna «✈ Sin conexión» a la derecha de cada modo (DEC-123). Por defecto sale siempre que pueda haber service worker (build de
+ * producción; no en desarrollo ni si el registro falla, como en los e2e que lo bloquean), en gris y sin poder pulsarse mientras se instala
+ * (Jose, 04/12/2026: mejor que la ventana se ensanche de golpe al acabar); los tests de componentes la activan a mano.
  */
 export function ModesDialog({ modes, onClose, offline: forced }: { modes: readonly Mode[]; onClose: () => void; offline?: boolean }) {
-  const swReady = useServiceWorkerReady()
-  const offline = forced ?? swReady
+  const sw = useServiceWorkerState()
+  const offline = forced ?? sw !== 'unavailable'
+  const waiting = forced === undefined && sw === 'pending'
   // Al abrir Modos ya se descarga la campaña: al elegirla salía medio segundo en blanco esperando su código (Jose, 12/11/2026).
   useEffect(() => { modes.forEach((mode) => mode.prefetch?.()) }, [modes])
   // Al abrir, se mira qué modos están ya guardados enteros.
@@ -109,7 +111,7 @@ export function ModesDialog({ modes, onClose, offline: forced }: { modes: readon
             <span id={`mode-${id}-hint`} className="settings-hint modes-hint">{hint}</span>
           </span>
         </button>
-        {offline && <OfflineCell mode={id} label={label} auto={AUTO_OFFLINE.has(id)} />}
+        {offline && <OfflineCell mode={id} label={label} auto={AUTO_OFFLINE.has(id)} waiting={waiting} />}
       </li>
     )
   }

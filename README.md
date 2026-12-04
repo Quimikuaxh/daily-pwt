@@ -165,10 +165,10 @@ guardan al verlos (caché `daily-pwt-recursos`, `src/offline/cacheName.ts`), y a
 - **Con cuenta:** sin red se sigue jugando con lo guardado en el dispositivo y se sube al volver la red (`src/cloud/campaign.ts`).
 - **Versión nueva:** se descarga sola y entra al volver a abrir la web; la pestaña abierta no se recarga. Lo guardado (sprites, música,
   gritos) se compara con la huella de cada fichero en `offline-packs.json` al abrir la web con red, y lo que haya cambiado se vuelve a
-  descargar solo; un modo preparado con ficheros nuevos vuelve a enseñar ⬇ y baja solo esos.
+  descargar solo; un modo preparado con ficheros nuevos vuelve a enseñar ⬇ con lo que pesan solo esos y baja solo esos.
 
-Todo esto solo con un service worker activo (`src/offline/serviceWorkerReady.ts`): sin él no se descarga nada de más ni sale la columna
-«Sin conexión». En `npm run dev` no hay service worker: se prueba con `npm run build && npm run preview`. Los e2e lo bloquean
+Todo esto solo con un service worker activo (`src/offline/serviceWorkerReady.ts`): sin él no se descarga nada de más. Mientras se
+instala, la columna «Sin conexión» sale en gris; si no puede haberlo (registro fallido o bloqueado), no sale. En `npm run dev` no hay service worker: se prueba con `npm run build && npm run preview`. Los e2e lo bloquean
 (`serviceWorkers: 'block'` en `playwright.config.ts`) salvo `e2e/offline.spec.ts`.
 
 ### GitHub Pages

@@ -2,7 +2,7 @@ import { cacheUrls, missingUrls, offlineSupported } from './offlineCache'
 import { RESOURCE_CACHE } from './cacheName'
 import { protectedUrls } from './dailyOffline'
 import { getOfflineStatus, setOfflineStatus } from './offlineStatus'
-import { loadManifest, packFiles } from './manifest'
+import { loadManifest, packFiles, urlsBytes } from './manifest'
 
 /** Modos con paquete (los que llevan botón). */
 export async function packModes(): Promise<string[]> {
@@ -18,7 +18,8 @@ export async function checkPack(mode: string): Promise<void> {
   const { urls, bytes } = packFiles(packs, mode)
   const missing = await missingUrls(urls)
   if (getOfflineStatus(mode).kind === 'downloading') return
-  setOfflineStatus(mode, missing.length === 0 ? { kind: 'ready', bytes } : { kind: 'missing', bytes })
+  // Con algo ya guardado (una actualización, o una descarga a medias), el ⬇ enseña solo lo que falta.
+  setOfflineStatus(mode, missing.length === 0 ? { kind: 'ready', bytes } : { kind: 'missing', bytes: urlsBytes(packs, missing) })
 }
 
 const downloads = new Map<string, AbortController>()

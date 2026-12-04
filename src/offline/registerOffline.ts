@@ -1,4 +1,4 @@
-import { serviceWorkerReady } from './serviceWorkerReady'
+import { markServiceWorkerUnavailable, serviceWorkerReady } from './serviceWorkerReady'
 
 /**
  * Jugar sin conexión (PRD §0, 04/12/2026; DEC-123): registra el service worker que genera `vite-plugin-pwa` (`sw.js`, junto a index.html).
@@ -8,8 +8,13 @@ import { serviceWorkerReady } from './serviceWorkerReady'
 export function registerOffline(): void {
   if (import.meta.env.DEV || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
   const register = () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
-      // Sin service worker (navegación privada, almacenamiento bloqueado…) la web funciona igual, solo que sin modo sin conexión.
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).then((registration) => {
+      // Un navegador siempre devuelve el registro; el bloqueo de service workers de Playwright (e2e) resuelve con `undefined`.
+      if (!registration) markServiceWorkerUnavailable()
+    }, () => {
+      // Sin service worker (navegación privada, almacenamiento bloqueado…) la web funciona igual, solo que sin modo sin conexión: Modos
+      // quita la columna, que hasta ahora salía en gris.
+      markServiceWorkerUnavailable()
     })
   }
   // Con el service worker activo y en reposo, lo guardado que haya cambiado en esta versión se vuelve a pedir (huellas del manifiesto).

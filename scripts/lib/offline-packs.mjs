@@ -1,11 +1,12 @@
 // Manifiesto de recursos para jugar sin conexión (DEC-123), `offline-packs.json` junto a `index.html`. Se calcula al construir (y al
 // servir en desarrollo) recorriendo `public/`, así nunca se queda atrás de los sprites o la música:
-// - `hashes`: huella (SHA-1, 10 hex) de cada fichero de `sprites/` y `audio/` salvo los efectos (van en el paquete base, que el
-//   service worker ya versiona). Con ella la web sabe si una copia guardada está anticuada y la vuelve a pedir (`src/offline/`).
-// - `groups`: carpeta, filtro (expresión regular sobre la ruta dentro de la carpeta) y bytes de cada grupo de ficheros.
+// - `files`: `[huella, bytes]` de cada fichero de `sprites/` y `audio/` salvo los efectos (van en el paquete base, que el service worker
+//   ya versiona). Con la huella (SHA-1, 10 hex) la web sabe si una copia guardada está anticuada y la vuelve a pedir (`src/offline/`);
+//   con los bytes, cuánto falta por descargar de un modo (el ⬇ de una actualización enseña solo lo que cambió, no el paquete entero).
+// - `groups`: carpeta y filtro (expresión regular sobre la ruta dentro de la carpeta) de cada grupo de ficheros.
 // - `packs`: grupos de cada modo con «Preparar sin conexión» (ids de `ModesDialog`). Teselia y la Torre comparten grupos.
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
 /** Música que suena en cualquier combate (último Pokémon y vida baja). */
@@ -46,21 +47,21 @@ export const fileHash = (bytes) => createHash('sha1').update(bytes).digest('hex'
 
 /** Calcula el manifiesto desde la carpeta `public/`. Rutas relativas a la raíz del sitio, con `/`. */
 export function buildOfflinePacks(publicDir) {
-  const hashes = {}
+  const files = {}
   for (const dir of HASHED_DIRS) {
     for (const file of walk(join(publicDir, dir))) {
       const path = relative(publicDir, file).split(sep).join('/')
-      if (!path.split('/').some((part) => part.startsWith('.'))) hashes[path] = fileHash(readFileSync(file))
+      if (path.split('/').some((part) => part.startsWith('.'))) continue
+      const bytes = readFileSync(file)
+      files[path] = [fileHash(bytes), bytes.length]
     }
   }
   const groups = {}
   for (const name of new Set(Object.values(PACKS).flat())) {
     const { dir, pattern = '' } = GROUPS[name]
-    const filter = new RegExp(pattern)
-    const files = Object.keys(hashes).filter((path) => path.startsWith(`${dir}/`) && filter.test(path.slice(dir.length + 1)))
-    groups[name] = { dir, pattern, bytes: files.reduce((sum, path) => sum + statSync(join(publicDir, path)).size, 0) }
+    groups[name] = { dir, pattern }
   }
-  return { hashes, groups, packs: PACKS }
+  return { files, groups, packs: PACKS }
 }
 
 /** Plugin de Vite: sirve `offline-packs.json` en desarrollo (calculado una vez por arranque) y lo emite en el build. */
