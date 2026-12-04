@@ -3,9 +3,8 @@ import { audioUrls, battleMusicFor, CRITICAL_HEALTH_MUSIC, LAST_POKEMON_MUSIC, V
 import type { GameData } from '../core/types'
 import type { BattleChallenge } from '../ui/battle/battleTypes'
 import { challengeItemIconUrls, challengeSpriteUrls } from '../ui/battle/preloadAssets'
-import { cacheUrls, offlineSupported } from './offlineCache'
 import { setOfflineStatus } from './offlineStatus'
-import { serviceWorkerReady } from './serviceWorkerReady'
+import { offlineSupported, serviceWorkerReady } from './serviceWorkerReady'
 
 /**
  * Lo que un reto del día necesita fuera del paquete base (DEC-123): sprites e iconos de objeto de los 12 Pokémon y del rival, su música
@@ -22,6 +21,10 @@ export function challengeOfflineUrls(challenge: BattleChallenge, data: GameData,
   ]
 }
 
+/** URLs de los retos de hoy guardados (daily y Árbol): borrar la descarga de un modo no las quita. */
+const todayUrls = new Map<string, readonly string[]>()
+export const protectedUrls = (): string[] => [...todayUrls.values()].flat().map((url) => new URL(url, document.baseURI).href)
+
 /**
  * Al abrir el reto del día con red, lo guarda en la caché en segundo plano: después se juega sin conexión. Solo el de hoy, nunca días
  * siguientes (PRD §0, «Jugar sin conexión»). `mode` es el id de Modos (`daily` o `arbol`) cuyo estado se actualiza; al acabar el del
@@ -33,7 +36,10 @@ export function useCacheChallengeForOffline(mode: 'daily' | 'arbol', urls: () =>
     const controller = new AbortController()
     const start = () => {
       setOfflineStatus(mode, { kind: 'downloading', progress: 0, bytes: 0 })
-      cacheUrls(urls(), { signal: controller.signal, concurrency: 3, onProgress: ({ done, total }) => setOfflineStatus(mode, { kind: 'downloading', progress: done / total, bytes: 0 }) })
+      const list = urls()
+      todayUrls.set(mode, list)
+      // Importación dinámica: `offlineCache` (manifiesto y huella) no entra en la carga inicial (presupuesto de E2E-21).
+      import('./offlineCache').then(({ cacheUrls }) => cacheUrls(list, { signal: controller.signal, concurrency: 3, onProgress: ({ done, total }) => setOfflineStatus(mode, { kind: 'downloading', progress: done / total, bytes: 0 }) }))
         .then(() => {
           setOfflineStatus(mode, { kind: 'ready' })
           if (mode === 'daily') document.documentElement.dataset.offlineReady = '1'

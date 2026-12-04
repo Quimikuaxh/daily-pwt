@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { offlineSupported } from './offlineCache'
+/**
+ * Hay caché y service worker (y no es `vite dev`). Vive aquí y no en `offlineCache.ts` para que la carga inicial no arrastre ese módulo
+ * (con el manifiesto y la huella): se importa dinámicamente cuando el service worker está listo (presupuesto de E2E-21).
+ */
+export const offlineSupported = (): boolean =>
+  !import.meta.env.DEV && typeof window !== 'undefined' && 'caches' in window && 'serviceWorker' in navigator
+
 
 /**
  * Resuelve cuando hay un service worker activo (DEC-123). Sin él (desarrollo, navegador sin soporte, o bloqueado como en los e2e) no

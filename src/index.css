@@ -824,7 +824,8 @@ img.sprite,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 10px;
+  /* El texto de esta fuente se pinta bajo en su línea: 1 px arriba y 3 abajo lo dejan centrado (o 1 px más abajo, nunca más arriba). */
+  padding: 1px 10px 3px;
   border: 2px solid #f8c830;
   background: #181818;
   color: #f8c830;
@@ -834,6 +835,9 @@ img.sprite,
 }
 
 .offline-badge-dot {
+  /* A la altura del centro de las mayúsculas, no de la caja de la línea (medido: 1,5 px más arriba sin esto). */
+  position: relative;
+  top: 1.5px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1574,6 +1578,12 @@ img.sprite,
 .offline-cell-icon { font-size: 22px; line-height: 1; }
 .offline-cell-sub { color: #b0b0b0; font-variant-numeric: tabular-nums; }
 .offline-cell[data-state="ready"] .offline-cell-sub { color: #9ac89a; }
+/* Modo listo con paquete: la casilla es un botón para borrar la descarga (maqueta borrar-*.png); conserva el verde de «listo». */
+/* Borde verde como la casilla «listo» del reto diario; el padding lateral iguala el hueco que allí deja el borde para que el texto parta igual. */
+.btn.offline-cell[data-state="ready"] { --edge: #3a6a3a; color: #78d878; padding: 6px 4px; }
+.btn.offline-cell[data-state="ready"]:hover { --edge: #f8c830; }
+.offline-cell-remove { color: #9ac89a; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 599px) { .offline-cell-remove { text-decoration: none; } }
 .offline-cell-bar { position: relative; display: block; width: 72px; height: 8px; border: 2px solid #f0f0f0; background: #181818; }
 .offline-cell-bar > span { position: absolute; inset: 0 auto 0 0; background: #78d878; }
 .offline-cell-cancel { font-size: 12px; padding: 2px 6px; }

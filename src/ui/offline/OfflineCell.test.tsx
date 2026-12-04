@@ -5,8 +5,9 @@ import { OfflineCell } from './OfflineCell'
 import { OfflineBadge } from './OfflineBadge'
 import { setOfflineStatus } from '../../offline/offlineStatus'
 import { ModesDialog } from '../menu/ModesDialog'
+import { es } from '../../i18n/es'
 
-vi.mock('../../offline/packs', () => ({ downloadPack: vi.fn(), cancelPack: vi.fn(), checkPack: vi.fn(), packModes: vi.fn(async () => []) }))
+vi.mock('../../offline/packs', () => ({ downloadPack: vi.fn(), cancelPack: vi.fn(), deletePack: vi.fn(async () => {}), checkPack: vi.fn(), packModes: vi.fn(async () => []) }))
 const packs = await import('../../offline/packs')
 
 const setOnline = (online: boolean) => {
@@ -81,5 +82,35 @@ describe('UT-264 aviso «Sin conexión» y columna de Modos', () => {
   it('sin service worker (desarrollo) no hay columna', () => {
     render(<ModesDialog modes={[{ id: 'tower', label: 'Torre Batalla', hint: 'Siete rivales', onOpen: () => {} }]} onClose={() => {}} />)
     expect(screen.queryByRole('button', { name: /Preparar/ })).toBeNull()
+  })
+})
+
+// UT-267 · DEC-123 · maqueta docs/maquetas/sin-conexion/borrar-*.png.
+describe('UT-267 borrar la descarga de un modo', () => {
+  it('un modo listo se pulsa, pide confirmación con el tamaño y borra al confirmar', async () => {
+    const user = userEvent.setup()
+    act(() => setOfflineStatus('tower', { kind: 'ready', bytes: 98 * 1024 ** 2 }))
+    render(<OfflineCell mode="tower" label="Torre Batalla" />)
+    await user.click(screen.getByRole('button', { name: es.offline.removeLabel('Torre Batalla') }))
+    const dialog = screen.getByRole('dialog', { name: es.offline.removeTitle })
+    expect(dialog).toHaveTextContent('98')
+    expect(packs.deletePack).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: es.offline.removeConfirm }))
+    expect(packs.deletePack).toHaveBeenCalledWith('tower')
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('cancelar o Escape cierran sin borrar', async () => {
+    const user = userEvent.setup()
+    act(() => setOfflineStatus('tower', { kind: 'ready', bytes: 1 }))
+    render(<OfflineCell mode="tower" label="Torre Batalla" />)
+    const cell = screen.getByRole('button', { name: es.offline.removeLabel('Torre Batalla') })
+    await user.click(cell)
+    await user.click(screen.getByRole('button', { name: es.offline.removeCancel }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await user.click(cell)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(packs.deletePack).not.toHaveBeenCalled()
   })
 })

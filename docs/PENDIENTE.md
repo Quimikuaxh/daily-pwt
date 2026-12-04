@@ -6,7 +6,7 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 ## Jugar sin conexión (`feature/sin-conexion`, 04/12/2026)
 
-- **Hecho en la rama (DEC-123):** service worker, reto del día guardado solo (daily y Árbol), «Preparar sin conexión» de campañas y Torre, etiqueta «Sin conexión» y cuenta sin red sin bloqueo. Falta que Jose lo pruebe en el móvil en modo avión (con y sin cuenta) antes de unirlo a `main`.
+- **En `main` (DEC-123):** service worker, reto del día guardado solo (daily y Árbol), «Preparar sin conexión» de campañas y Torre, etiqueta «Sin conexión» y cuenta sin red sin bloqueo; después, huella por fichero para actualizar lo guardado y «Borrar la descarga» de un modo. Falta que Jose lo pruebe en el móvil en modo avión (con y sin cuenta).
 - **Después del despliegue:** la primera visita de cada jugador descarga el paquete base (~18 MB) en segundo plano.
 
 ## Rotación daily (02/12/2026)

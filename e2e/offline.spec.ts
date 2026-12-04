@@ -50,11 +50,75 @@ test.describe('Sin conexión: preparar un modo', () => {
     const prepare = page.getByRole('button', { name: /^Preparar Torre Batalla para jugar sin conexión/ })
     await expect(prepare).toBeVisible()
     await prepare.click()
-    await expect(page.getByRole('img', { name: 'Torre Batalla: listo para jugar sin conexión' })).toBeVisible({ timeout: 150_000 })
+    await expect(page.getByRole('button', { name: 'Torre Batalla: listo para jugar sin conexión. Borrar la descarga' })).toBeVisible({ timeout: 150_000 })
 
     await context.setOffline(true)
     // Un sprite y una pista que el reto de hoy no usa, servidos desde la caché.
     const statuses = await page.evaluate(() => Promise.all(['sprites/pokemon/front/pikachu.gif', 'audio/music/gym-sinnoh.m4a'].map((path) => fetch(path).then((response) => response.status, () => 0))))
     expect(statuses).toEqual([200, 200])
+  })
+})
+
+test.describe('Sin conexión: actualizaciones', () => {
+  test('E2E-96 una copia guardada anticuada (huella distinta de la del manifiesto) se vuelve a descargar al abrir la web con red', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Mismo motivo que E2E-94')
+    test.setTimeout(120_000)
+    const today = new TodayPage(page)
+    await page.goto(QUERY)
+    await today.challengeNumber.waitFor()
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.offlineReady), { timeout: 60_000 }).toBe('1')
+    // Simula una versión anterior de un sprite del reto: otro contenido y otra huella.
+    const url = await page.evaluate(async () => {
+      const cache = await caches.open('daily-pwt-recursos')
+      const keys = await cache.keys()
+      const sprite = keys.find((request) => /\/sprites\/pokemon\/front\//.test(request.url))!.url
+      await cache.put(sprite, new Response('viejo', { headers: { 'x-daily-pwt-hash': '0000000000' } }))
+      return sprite
+    })
+    await page.reload()
+    await today.challengeNumber.waitFor()
+    const expected = await page.evaluate(async (target) => {
+      const manifest = await (await fetch('offline-packs.json')).json() as { hashes: Record<string, string> }
+      return manifest.hashes[new URL(target).pathname.replace(/^\//, '')]
+    }, url)
+    expect(expected).toMatch(/^[0-9a-f]{10}$/)
+    await expect.poll(() => page.evaluate(async (target) => (await (await caches.open('daily-pwt-recursos')).match(target))?.headers.get('x-daily-pwt-hash'), url), { timeout: 60_000 }).toBe(expected)
+    const size = await page.evaluate(async (target) => (await (await (await caches.open('daily-pwt-recursos')).match(target))!.arrayBuffer()).byteLength, url)
+    expect(size).toBeGreaterThan(100)
+  })
+})
+
+test.describe('Sin conexión: borrar un modo', () => {
+  test('E2E-97 borrar la descarga de la Torre quita sus ficheros de la caché pero conserva los del reto de hoy', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Mismo motivo que E2E-94')
+    test.setTimeout(180_000)
+    const today = new TodayPage(page)
+    await page.goto(QUERY)
+    await today.challengeNumber.waitFor()
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.offlineReady), { timeout: 60_000 }).toBe('1')
+    const cached = () => page.evaluate(async () => (await (await caches.open('daily-pwt-recursos')).keys()).map((request) => request.url))
+    const todaySprites = (await cached()).filter((url) => /\/sprites\/pokemon\/front\//.test(url))
+    expect(todaySprites.length).toBeGreaterThan(0)
+
+    await page.getByRole('button', { name: /Modos de juego/ }).first().click()
+    await page.getByRole('button', { name: /^Preparar Torre Batalla para jugar sin conexión/ }).click()
+    const remove = page.getByRole('button', { name: 'Torre Batalla: listo para jugar sin conexión. Borrar la descarga' })
+    await expect(remove).toBeVisible({ timeout: 150_000 })
+    expect((await cached()).some((url) => url.endsWith('/sprites/pokemon/front/pikachu.gif'))).toBe(true)
+
+    // Cancelar no borra nada; Escape cierra solo la confirmación, no Modos.
+    await remove.click()
+    await page.getByRole('dialog', { name: 'Borrar la descarga' }).getByRole('button', { name: 'Cancelar' }).click()
+    await remove.click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog', { name: 'Borrar la descarga' })).toHaveCount(0)
+    await expect(remove).toBeVisible()
+
+    await remove.click()
+    await page.getByRole('dialog', { name: 'Borrar la descarga' }).getByRole('button', { name: 'Borrar', exact: true }).click()
+    await expect(page.getByRole('button', { name: /^Preparar Torre Batalla para jugar sin conexión \(\d+\sMB\)$/ })).toBeVisible({ timeout: 30_000 })
+    const after = await cached()
+    expect(after.some((url) => url.endsWith('/sprites/pokemon/front/pikachu.gif') || url.includes('/audio/music/gym-sinnoh'))).toBe(false)
+    expect(todaySprites.filter((url) => !after.includes(url))).toEqual([])
   })
 })

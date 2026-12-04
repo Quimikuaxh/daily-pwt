@@ -8,7 +8,7 @@ export type OfflineStatus =
   | { kind: 'unknown' }
   | { kind: 'missing'; bytes: number }
   | { kind: 'downloading'; progress: number; bytes: number }
-  | { kind: 'ready' }
+  | { kind: 'ready'; bytes?: number }
   | { kind: 'failed'; bytes: number }
 
 const UNKNOWN: OfflineStatus = { kind: 'unknown' }

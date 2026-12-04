@@ -160,9 +160,12 @@ guardan al verlos (caché `daily-pwt-recursos`, `src/offline/cacheName.ts`), y a
 - **Reto diario y Árbol:** al abrir el reto de hoy con red se guarda solo (`src/offline/dailyOffline.ts`). Nunca los días siguientes.
 - **Campañas y Torre:** «Preparar sin conexión» en Modos de juego descarga su paquete. Qué ficheros lleva cada uno lo decide
   `scripts/lib/offline-packs.mjs` (grupos de carpetas de `public/`); el manifiesto se calcula en cada build, así que un sprite o una pista
-  nueva entra sola. Un modo nuevo con recursos propios se añade a `PACKS` de ese fichero.
+  nueva entra sola. Un modo nuevo con recursos propios se añade a `PACKS` de ese fichero. Pulsar la casilla de un modo ya preparado
+  ofrece borrar su descarga (`deletePack`): quita sus ficheros salvo los que usan otro modo preparado o el reto de hoy; las partidas no se tocan.
 - **Con cuenta:** sin red se sigue jugando con lo guardado en el dispositivo y se sube al volver la red (`src/cloud/campaign.ts`).
-- **Versión nueva:** se descarga sola y entra al volver a abrir la web; la pestaña abierta no se recarga.
+- **Versión nueva:** se descarga sola y entra al volver a abrir la web; la pestaña abierta no se recarga. Lo guardado (sprites, música,
+  gritos) se compara con la huella de cada fichero en `offline-packs.json` al abrir la web con red, y lo que haya cambiado se vuelve a
+  descargar solo; un modo preparado con ficheros nuevos vuelve a enseñar ⬇ y baja solo esos.
 
 Todo esto solo con un service worker activo (`src/offline/serviceWorkerReady.ts`): sin él no se descarga nada de más ni sale la columna
 «Sin conexión». En `npm run dev` no hay service worker: se prueba con `npm run build && npm run preview`. Los e2e lo bloquean

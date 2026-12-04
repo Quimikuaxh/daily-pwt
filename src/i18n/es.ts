@@ -439,6 +439,13 @@ export const es = {
     cancel: 'Cancelar',
     cancelLabel: (mode: string) => `Cancelar la descarga de ${mode}`,
     readyLabel: (mode: string) => `${mode}: listo para jugar sin conexión`,
+    /** Casilla lista de un modo con paquete: al pulsarla se ofrece borrar la descarga (maqueta `borrar-*.png`). */
+    remove: 'Borrar',
+    removeLabel: (mode: string) => `${mode}: listo para jugar sin conexión. Borrar la descarga`,
+    removeTitle: 'Borrar la descarga',
+    removeBody: (mode: string, size: string) => `Se borran de este dispositivo los sprites, la música y los gritos de ${mode} (${size}). Tus partidas no se tocan. Para jugarla sin conexión habrá que volver a prepararla.`,
+    removeConfirm: 'Borrar',
+    removeCancel: 'Cancelar',
     failed: 'Reintentar',
     failedLabel: (mode: string) => `La descarga de ${mode} no terminó. Reintentar`,
     size: (bytes: number) => (bytes >= 1024 ** 3

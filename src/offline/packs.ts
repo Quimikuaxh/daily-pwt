@@ -1,26 +1,8 @@
 import { cacheUrls, missingUrls, offlineSupported } from './offlineCache'
+import { RESOURCE_CACHE } from './cacheName'
+import { protectedUrls } from './dailyOffline'
 import { getOfflineStatus, setOfflineStatus } from './offlineStatus'
-
-/** `offline-packs.json` (`scripts/lib/offline-packs.mjs`): ficheros de cada modo con botón «Preparar sin conexión». */
-type OfflinePacks = { groups: Record<string, { files: string[]; bytes: number }>; packs: Record<string, string[]> }
-
-let manifest: Promise<OfflinePacks | null> | null = null
-
-function loadManifest(): Promise<OfflinePacks | null> {
-  manifest ??= fetch(`${import.meta.env.BASE_URL}offline-packs.json`)
-    .then((response) => (response.ok ? (response.json() as Promise<OfflinePacks>) : null))
-    .catch(() => null)
-  // Un fallo (sin red y sin caché) se reintenta la próxima vez.
-  void manifest.then((value) => {
-    if (value === null) manifest = null
-  })
-  return manifest
-}
-
-const packFiles = (packs: OfflinePacks, mode: string): { urls: string[]; bytes: number } => {
-  const groups = (packs.packs[mode] ?? []).map((name) => packs.groups[name]).filter((group) => group !== undefined)
-  return { urls: groups.flatMap((group) => group.files.map((file) => import.meta.env.BASE_URL + file)), bytes: groups.reduce((sum, group) => sum + group.bytes, 0) }
-}
+import { loadManifest, packFiles } from './manifest'
 
 /** Modos con paquete (los que llevan botón). */
 export async function packModes(): Promise<string[]> {
@@ -36,7 +18,7 @@ export async function checkPack(mode: string): Promise<void> {
   const { urls, bytes } = packFiles(packs, mode)
   const missing = await missingUrls(urls)
   if (getOfflineStatus(mode).kind === 'downloading') return
-  setOfflineStatus(mode, missing.length === 0 ? { kind: 'ready' } : { kind: 'missing', bytes })
+  setOfflineStatus(mode, missing.length === 0 ? { kind: 'ready', bytes } : { kind: 'missing', bytes })
 }
 
 const downloads = new Map<string, AbortController>()
@@ -52,7 +34,7 @@ export async function downloadPack(mode: string): Promise<void> {
   setOfflineStatus(mode, { kind: 'downloading', progress: 0, bytes })
   try {
     await cacheUrls(urls, { signal: controller.signal, onProgress: ({ done, total }) => setOfflineStatus(mode, { kind: 'downloading', progress: done / total, bytes }) })
-    setOfflineStatus(mode, { kind: 'ready' })
+    setOfflineStatus(mode, { kind: 'ready', bytes })
   } catch {
     setOfflineStatus(mode, controller.signal.aborted ? { kind: 'missing', bytes } : { kind: 'failed', bytes })
   } finally {
@@ -62,4 +44,21 @@ export async function downloadPack(mode: string): Promise<void> {
 
 export function cancelPack(mode: string): void {
   downloads.get(mode)?.abort()
+}
+
+/**
+ * Borra la descarga de un modo (maqueta `docs/maquetas/sin-conexion/borrar-*.png`). Conserva lo que use otro modo que esté listo
+ * (Teselia y la Torre comparten sprites y gritos) y lo del reto de hoy, que se guarda solo. Las partidas no se tocan.
+ */
+export async function deletePack(mode: string): Promise<void> {
+  const packs = await loadManifest()
+  if (!packs || !packs.packs[mode] || downloads.has(mode)) return
+  const { urls, bytes } = packFiles(packs, mode)
+  const keep = new Set(protectedUrls())
+  for (const other of Object.keys(packs.packs)) {
+    if (other !== mode && getOfflineStatus(other).kind === 'ready') packFiles(packs, other).urls.forEach((url) => keep.add(url))
+  }
+  const cache = await caches.open(RESOURCE_CACHE)
+  await Promise.all(urls.filter((url) => !keep.has(url)).map((url) => cache.delete(url)))
+  setOfflineStatus(mode, { kind: 'missing', bytes })
 }
