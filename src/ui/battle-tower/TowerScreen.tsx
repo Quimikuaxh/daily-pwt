@@ -5,6 +5,7 @@ import type { BattleClient } from '../../battle/client'
 import type { GameData } from '../../core/types'
 import { continueTowerRun, finishTowerRound, newTowerRun, setTowerOrder, startTowerRound, towerBattleSeed, towerBeaten, towerRemaining, towerTrainerTotal, type TowerRun } from '../../core/battle-tower/tower'
 import { es } from '../../i18n/es'
+import { OfflineBadge } from '../offline/OfflineBadge'
 import { esTower as t } from '../../i18n/esTower'
 import { browserStorage } from '../../storage/browserStorage'
 import type { Decision } from '../../storage/gameStore'
@@ -112,7 +113,9 @@ export default function TowerScreen({ data, playerName, createClient, ai, settin
   }
 
   const localError = cloud ? null : localState.error
-  const cloudError = cloudStatus === 'offline' || cloudStatus === 'conflict' || cloudStatus === 'error'
+  // Sin conexión con copia en el dispositivo se sigue jugando (DEC-123): no es un error.
+  const offlineLocal = cloudStatus === 'offline' && remote?.localCopy === true
+  const cloudError = (cloudStatus === 'offline' && !offlineLocal) || cloudStatus === 'conflict' || cloudStatus === 'error'
   if (run?.phase === 'battle' && record?.battle && entered === key && !cloudError && !localError && !replayFailed) {
     return (
       <RoundBattle key={key} run={run} decisions={record.battle.decisions} createClient={createClient}
@@ -182,12 +185,16 @@ export default function TowerScreen({ data, playerName, createClient, ai, settin
       <a className="skip-link" href="#tower-main">{es.app.skipToContent}</a>
       <header className="today-header">
         <div className="today-header-inner">
-          <div className="logo" translate="no"><span className="logo-ball" aria-hidden="true" /><span className="logo-text">{es.app.name}</span></div>
+          <div className="logo-area">
+            <div className="logo" translate="no"><span className="logo-ball" aria-hidden="true" /><span className="logo-text">{es.app.name}</span></div>
+            <OfflineBadge />
+          </div>
           <div className="header-actions"><button type="button" className="btn" onClick={onExit}>{t.back}</button></div>
         </div>
       </header>
       <main className="tower-main" id="tower-main">
         {run?.phase !== 'prepare' && run?.phase !== 'won' && <h1>{t.name}</h1>}
+        {offlineLocal && <p className="tower-offline" role="status">{t.cloud.offlineLocal}</p>}
         {content}
       </main>
     </div>

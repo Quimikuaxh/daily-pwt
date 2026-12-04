@@ -69,3 +69,6 @@
 /* Con tres botones en móvil, bajan de fila en vez de partir su texto («Seguir con este equipo» en dos líneas). */
 .tower-victory-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; justify-self: center; }
 .tower-victory-actions .btn { white-space: nowrap; }
+
+/* Sin conexión con copia en el dispositivo (DEC-123): aviso amarillo, como los del juego. */
+.tower-main .tower-offline { color: #f8d030; }

@@ -52,6 +52,8 @@ export default defineConfig({
     locale: 'es-ES',
     timezoneId: 'Europe/Madrid',
     trace: 'retain-on-failure',
+    // Sin service worker (DEC-123): instalarlo descarga ~18 MB en cada contexto. Solo lo activa el spec de jugar sin conexión.
+    serviceWorkers: 'block',
   },
   projects,
   webServer: [

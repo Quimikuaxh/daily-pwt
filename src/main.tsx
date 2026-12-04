@@ -6,6 +6,7 @@ import { createWarmClientFactory } from './battle/warmClient'
 import { cloudConfig } from './cloud/config'
 import { loadGameData } from './data/gameData'
 import { loadBattleScreen } from './ui/battle/battleScreenLoader'
+import { registerOffline } from './offline/registerOffline'
 import type { GameData } from './core/types'
 
 function loadDataOrNull(): GameData | null {
@@ -33,6 +34,8 @@ idle(() => {
   void import('./ui/menu/HelpDialog')
   void import('./ui/menu/SettingsDialog')
 })
+
+registerOffline()
 
 // Sin StrictMode a propósito: doble montaje de BattleScreen terminaría el worker del combate en el primer montaje.
 createRoot(document.getElementById('root') as HTMLElement).render(<App data={loadDataOrNull()} createClient={clients.take} cloud={loadCloudIfConfigured()} />)

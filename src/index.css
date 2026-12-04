@@ -810,8 +810,45 @@ img.sprite,
   box-shadow: 0 0 0 2px #f8f8f8;
 }
 
-.today-header-inner .logo {
+.today-header-inner .logo-area {
   grid-area: logo;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Aviso «Sin conexión» junto al logo (DEC-123): solo sin red. */
+.offline-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 2px solid #f8c830;
+  background: #181818;
+  color: #f8c830;
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.offline-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* En móvil no cabe junto al logo: va debajo, a la izquierda (maqueta aprobada), en una franja que la cabecera añade solo sin red para
+   no tapar lo que hay debajo. */
+@media (max-width: 640px) {
+  .today-header:has(.offline-badge) { padding-bottom: 28px; }
+  .offline-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 12px;
+  }
 }
 
 .today-header-inner .header-actions {
@@ -1509,6 +1546,49 @@ img.sprite,
 /* «En curso · Medallas n/8»: la campaña con la partida guardada (Jose, 14/11/2026), en el amarillo de los avisos del juego. */
 .modes-progress { margin: 0; color: #f8d030; }
 .modes-option[aria-current="page"] .modes-hint { color: #f0d8e0; }
+
+/* Columna «✈ Sin conexión» (DEC-123, maqueta docs/maquetas/sin-conexion/): una casilla a la derecha de cada modo. */
+.modes-dialog { --offline-cell: 96px; }
+.modes-row { display: flex; align-items: stretch; gap: 6px; }
+.modes-row > .modes-option { flex: 1; min-width: 0; }
+.modes-offline-head { display: flex; justify-content: flex-end; margin: 0 0 4px; font-size: 13px; color: #a8c8f8; }
+.modes-offline-head > span { width: var(--offline-cell); text-align: center; line-height: 1.1; }
+.offline-cell {
+  flex: none;
+  width: var(--offline-cell);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+}
+.offline-cell:not(.btn) { border: 2px solid #585858; color: #d0d0d0; }
+.offline-cell[data-state="ready"] { border-color: #3a6a3a; color: #78d878; }
+.offline-cell[data-state="idle"] { color: #808080; }
+.offline-cell-plane { font-size: 14px; color: #a8c8f8; }
+.offline-cell-icon { font-size: 22px; line-height: 1; }
+.offline-cell-sub { color: #b0b0b0; font-variant-numeric: tabular-nums; }
+.offline-cell[data-state="ready"] .offline-cell-sub { color: #9ac89a; }
+.offline-cell-bar { position: relative; display: block; width: 72px; height: 8px; border: 2px solid #f0f0f0; background: #181818; }
+.offline-cell-bar > span { position: absolute; inset: 0 auto 0 0; background: #78d878; }
+.offline-cell-cancel { font-size: 12px; padding: 2px 6px; }
+.offline-cell-short { display: none; }
+@media (max-width: 599px) {
+  .modes-dialog { --offline-cell: 56px; }
+  .offline-cell { font-size: 12px; }
+  .offline-cell-bar { width: 40px; }
+  /* En móvil, solo iconos y cifras; los textos siguen para el lector de pantalla. */
+  .offline-cell-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .offline-cell-short { display: inline; }
+  .offline-cell:not([data-state="ready"]) .offline-cell-sub:empty { display: none; }
+  .modes-row .modes-art { width: 72px; height: 54px; }
+  .modes-row .modes-option { gap: 10px; }
+}
 
 /* Miniatura de cada modo: capas en pixel art sobre un fondo recortado. */
 .modes-art {

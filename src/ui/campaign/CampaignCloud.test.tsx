@@ -5,7 +5,7 @@ import { createCampaign } from '../../core/nuzlocke/campaign'
 import { loadGameData } from '../../data/gameData'
 import { AccountCampaign } from '../../cloud/campaign'
 import { CloudError } from '../../cloud/api'
-import { fakeApi, networkError } from '../../test-utils/cloud'
+import { fakeApi, networkError, serverError } from '../../test-utils/cloud'
 import { MemoryStorage } from '../../test-utils/memoryStorage'
 import { mockCampaignCanvas } from '../../test-utils/campaignUi'
 import type { CampaignRecord } from '../../storage/campaignStore'
@@ -56,18 +56,30 @@ describe('campaña en la cuenta', () => {
     expect(await screen.findByRole('button', { name: 'Continuar: reclutar (1 de 4) · preparar el gimnasio 1' })).toBeEnabled()
   })
 
-  it('sin conexión avisa y «Reintentar» reenvía la misma operación', async () => {
+  // Cambio de requisito (DEC-123, jugar sin conexión, Jose 04/12/2026): con la campaña ya en el dispositivo, sin conexión se sigue jugando
+  // y se sube al volver la red; sin copia en el dispositivo sigue el aviso con «Reintentar».
+  it('sin conexión con copia en el dispositivo sigue jugando, lo dice y sube lo pendiente al reintentar', async () => {
     const api = fakeApi({ getCampaign: vi.fn(async () => null) })
     api.saveCampaign.mockRejectedValueOnce(networkError())
     const { user } = mount(api)
     await user.click(await screen.findByRole('button', { name: 'Empezar campaña' }))
     // Cambio de requisito (Jose, 13/11/2026): antes de empezar se elige la dificultad (Normal de entrada).
     await user.click(await screen.findByRole('button', { name: 'Empezar' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Sin conexión: los cambios se guardan en este dispositivo')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(document.querySelector('.campaign-cloud')!.hasAttribute('inert')).toBe(false)
+    expect(await screen.findByRole('button', { name: 'Continuar: reclutar (1 de 4) · preparar el gimnasio 1' })).toBeEnabled()
+  })
+
+  it('sin conexión y sin copia en el dispositivo avisa y «Reintentar» abre la campaña', async () => {
+    const api = fakeApi({ getCampaign: vi.fn(async () => null) })
+    api.getCampaign.mockRejectedValueOnce(networkError())
+    const { user } = mount(api)
     expect(await screen.findByRole('alert')).toHaveTextContent('No se ha podido guardar la campaña en tu cuenta')
+    expect(document.querySelector('.campaign-cloud')!.hasAttribute('inert')).toBe(true)
     await user.click(screen.getByRole('button', { name: 'Reintentar' }))
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
-    expect(api.saveCampaign).toHaveBeenCalledTimes(2)
-    expect(api.saveCampaign.mock.calls[1][0].operationId).toBe(api.saveCampaign.mock.calls[0][0].operationId)
+    expect(await screen.findByRole('button', { name: 'Empezar campaña' })).toBeEnabled()
   })
   // Producción, 13/11/2026: con una intención de guardado pendiente en caché que lleva un combate, al abrir se reenvía (estado `saving`
   // con ese registro), la pantalla se montaba y `createSession` lanzaba («Espera a que termine el guardado»): página en blanco.
@@ -99,8 +111,9 @@ describe('campaña en la cuenta', () => {
     await waitFor(() => expect(createBattleClient).toHaveBeenCalledTimes(1))
   })
 
-  // UT-223 (Jose, 14/11/2026): guardando en segundo plano la pantalla no se bloquea; con un fallo, sí.
-  it('mientras guarda no bloquea la pantalla; sin conexión, sí', async () => {
+  // UT-223 (Jose, 14/11/2026): guardando en segundo plano la pantalla no se bloquea; con un fallo, sí. Cambio de requisito (DEC-123): sin
+  // conexión con la campaña en el dispositivo tampoco se bloquea; un error definitivo, sí.
+  it('mientras guarda no bloquea la pantalla, ni sin conexión con copia en el dispositivo; con un error definitivo, sí', async () => {
     let fail = (_: Error) => {}
     const api = fakeApi({ getCampaign: vi.fn(async () => null), saveCampaign: vi.fn(() => new Promise<never>((_, reject) => { fail = reject })) })
     const { cloud, user } = mount(api)
@@ -112,6 +125,10 @@ describe('campaña en la cuenta', () => {
     expect(screenArea.getAttribute('aria-busy')).toBe('false')
     act(() => { fail(networkError()) })
     await waitFor(() => expect(cloud.getState().status).toBe('offline'))
+    expect(document.querySelector('.campaign-cloud')!.hasAttribute('inert')).toBe(false)
+    api.saveCampaign.mockRejectedValueOnce(serverError('invalid_campaign'))
+    await act(() => cloud.retry())
+    await waitFor(() => expect(cloud.getState().status).toBe('error'))
     expect(document.querySelector('.campaign-cloud')!.hasAttribute('inert')).toBe(true)
   })
 

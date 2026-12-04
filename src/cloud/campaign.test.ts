@@ -12,6 +12,7 @@ import { createCampaignWorkerClient, type CampaignWorkerLike } from '../battle/c
 import { createWorkerHandler } from '../battle/messages'
 import type { CampaignClientMessage } from '../battle/client'
 import { esCampaign } from '../i18n/esCampaign'
+import { CloudError } from './api'
 
 const record = (revision = 1): CampaignRecord => ({ version: 1, revision, state: createCampaign('cloud'), battle: null })
 function deferred<T>() {
@@ -59,7 +60,8 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
     const api = fakeApi()
     api.saveCampaign.mockRejectedValueOnce(networkError())
     const { campaign, storage } = await setup(api)
-    await expect(campaign.write(record().state, null, 0)).rejects.toThrow(esCampaign.offline)
+    // Sin conexión con copia en el dispositivo se sigue jugando (DEC-123): el cambio queda en el diario.
+    await expect(campaign.write(record().state, null, 0)).resolves.toMatchObject({ revision: 1 })
     const pending = structuredClone(api.saveCampaign.mock.calls[0][0])
     expect(campaign.getState()).toMatchObject({ status: 'offline', record: pending.record })
     expect(JSON.parse(storage.getItem(campaignAccountKey('g1'))!).pending).toEqual(pending)
@@ -71,14 +73,56 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
     expect(reloaded.getState()).toMatchObject({ status: 'ready', record: pending.record })
   })
 
-  it('un fallo de red bloquea nuevas intenciones hasta reintentar la pendiente', async () => {
+  // Antes un fallo de red bloqueaba las escrituras hasta reintentar; desde DEC-123 (jugar sin conexión, Jose 04/12/2026) se sigue en el
+  // dispositivo y se sube al volver.
+  it('un fallo de red deja seguir en el dispositivo y Reintentar sube la pendiente y después el último cambio', async () => {
     const { api, campaign } = await setup()
     api.saveCampaign.mockRejectedValueOnce(networkError())
-    await expect(campaign.write(record().state, null, 0)).rejects.toThrow()
-    await expect(campaign.write(createCampaign('new'), null, 1)).rejects.toThrow(esCampaign.offline)
+    await expect(campaign.write(record().state, null, 0)).resolves.toMatchObject({ revision: 1 })
+    expect(campaign.getState()).toMatchObject({ status: 'offline', localCopy: true })
+    await expect(campaign.write(createCampaign('new'), null, 1)).resolves.toMatchObject({ revision: 2, state: { seed: 'new' } })
+    await expect(campaign.write(createCampaign('newer'), null, 2)).resolves.toMatchObject({ revision: 2, state: { seed: 'newer' } })
+    expect(api.saveCampaign).toHaveBeenCalledTimes(1)
     await campaign.retry()
     expect(api.saveCampaign.mock.calls[1][0]).toEqual(api.saveCampaign.mock.calls[0][0])
-    expect(campaign.getState().status).toBe('ready')
+    expect(api.saveCampaign.mock.calls[2][0]).toMatchObject({ expectedRevision: 1, record: { revision: 2, state: { seed: 'newer' } } })
+    expect(campaign.getState()).toMatchObject({ status: 'ready', record: { revision: 2, state: { seed: 'newer' } } })
+  })
+
+  it('sin red al abrir, con el diario del dispositivo se juega y se sube al volver la red (evento online)', async () => {
+    const { api, storage } = await setup()
+    // Entorno node: una ventana mínima para el evento `online`.
+    vi.stubGlobal('window', new EventTarget())
+    const reopened = new AccountCampaign(storage)
+    reopened.setAccount(api, 'g1')
+    api.getCampaign.mockRejectedValueOnce(networkError())
+    await reopened.load()
+    expect(reopened.getState()).toMatchObject({ status: 'offline', localCopy: true, record: null })
+    await expect(reopened.write(record().state, null, 0)).resolves.toMatchObject({ revision: 1 })
+    expect(api.saveCampaign).not.toHaveBeenCalled()
+    window.dispatchEvent(new Event('online'))
+    await vi.waitFor(() => expect(reopened.getState().status).toBe('ready'))
+    expect(api.saveCampaign.mock.calls[0][0]).toMatchObject({ expectedRevision: 0, record: { revision: 1 } })
+    vi.unstubAllGlobals()
+  })
+
+  it('sin red y sin copia en el dispositivo sigue bloqueado hasta reintentar', async () => {
+    const api = fakeApi()
+    api.getCampaign.mockRejectedValueOnce(networkError())
+    const { campaign } = await setup(api)
+    expect(campaign.getState()).toMatchObject({ status: 'offline', localCopy: false })
+    await expect(campaign.write(record().state, null, 0)).rejects.toThrow(esCampaign.offline)
+    await campaign.retry()
+    expect(campaign.getState()).toMatchObject({ status: 'ready', localCopy: true })
+  })
+
+  it('al volver la red, un cambio en otro dispositivo da el aviso de conflicto de siempre', async () => {
+    const { api, campaign } = await setup()
+    api.saveCampaign.mockRejectedValueOnce(networkError())
+    await campaign.write(record().state, null, 0)
+    api.saveCampaign.mockRejectedValueOnce(new CloudError('campaign_revision_conflict', true))
+    await campaign.retry()
+    expect(campaign.getState()).toMatchObject({ status: 'conflict', message: esCampaign.conflict, record: { revision: 1 } })
   })
 
   it('un conflicto detiene escrituras y reintentos y conserva los cambios hasta confirmar reload', async () => {
@@ -127,7 +171,7 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
   it('un recibo de una revisión antigua no sustituye automáticamente el estado local', async () => {
     const { api, campaign, storage } = await setup()
     api.saveCampaign.mockRejectedValueOnce(networkError())
-    await expect(campaign.write(record().state, null, 0)).rejects.toThrow()
+    await expect(campaign.write(record().state, null, 0)).resolves.toMatchObject({ revision: 1 })
     api.getCampaign.mockResolvedValue(record(8))
     const next = new AccountCampaign(storage)
     next.setAccount(api, 'g1')
@@ -209,15 +253,15 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
     expect(campaign.getState()).toMatchObject({ status: 'ready', record: { revision: 2 } })
   })
 
-  it('si el guardado en vuelo falla, la cola se conserva y Reintentar manda los dos', async () => {
+  it('si el guardado en vuelo falla, la cola se conserva en el dispositivo y Reintentar manda los dos', async () => {
     const { api, campaign } = await setup()
     const first = deferred<CampaignReceipt>()
     api.saveCampaign.mockImplementationOnce(() => first.promise)
     const writing = campaign.write({ ...record().state, seed: 'uno' }, null, 0)
     const queued = campaign.write({ ...record().state, seed: 'dos' }, null, 1)
     first.reject(networkError())
-    await expect(writing).rejects.toThrow()
-    await expect(queued).rejects.toThrow()
+    await expect(writing).resolves.toMatchObject({ revision: 2 })
+    await expect(queued).resolves.toMatchObject({ revision: 2, state: { seed: 'dos' } })
     expect(campaign.getState().status).toBe('offline')
     expect(campaign.read()).toMatchObject({ revision: 2, state: { seed: 'dos' } })
     await campaign.retry()
@@ -387,7 +431,7 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
   it('no reenvía una intención pendiente de A al abrir B; la recupera solo al volver a A', async () => {
     const { api, campaign, storage } = await setup()
     api.saveCampaign.mockRejectedValueOnce(networkError())
-    await expect(campaign.write(createCampaign('private-A'), null, 0)).rejects.toThrow()
+    await expect(campaign.write(createCampaign('private-A'), null, 0)).resolves.toMatchObject({ revision: 1 })
     const pending = api.saveCampaign.mock.calls[0][0]
     campaign.setAccount(api, 'g2')
     await campaign.load()
@@ -405,7 +449,7 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
     const { campaign, api } = await setup(fakeApi(), storage)
     vi.spyOn(storage, 'setItem').mockImplementation(() => { throw new Error('quota') })
     api.saveCampaign.mockRejectedValueOnce(networkError())
-    await expect(campaign.write(record().state, null, 0)).rejects.toThrow()
+    await expect(campaign.write(record().state, null, 0)).resolves.toMatchObject({ revision: 1 })
     expect(campaign.getState().persistent).toBe(false)
     // Reabrir el modo no debe sustituir la intención en memoria por la caché anterior a agotar la cuota.
     api.getCampaign.mockResolvedValue(record())

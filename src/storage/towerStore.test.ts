@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { continueTowerRun, finishTowerRound, newTowerRun, startTowerRound } from '../core/battle-tower/tower'
 import { loadGameData } from '../data/gameData'
-import { fakeApi } from '../test-utils/cloud'
+import { fakeApi, networkError } from '../test-utils/cloud'
 import { MemoryStorage } from '../test-utils/memoryStorage'
 import { AccountTower } from '../cloud/campaign'
 import { LocalTowerStore, TOWER_STORAGE_KEY, validTowerRecord, type TowerRecord } from './towerStore'
@@ -67,4 +67,20 @@ it('acepta las series siguientes y la final de líderes, y rechaza vencidos repe
   expect(validTowerRecord(record({ ...next, beaten: [...next.beaten!, next.rivals[0].trainer.id] }))).toBe(false)
   expect(validTowerRecord(record({ ...run, series: 0, beaten: ['brock'] }))).toBe(false)
   expect(validTowerRecord(record({ ...next, phase: 'prepare' }))).toBe(false)
+})
+
+// UT-265 · DEC-123 (jugar sin conexión, Jose 04/12/2026): la Torre con cuenta sigue sin red y sube lo jugado al volver.
+it('UT-265 con cuenta, sin red se sigue la serie en el dispositivo y se sube al reintentar', async () => {
+  const api = fakeApi({ getTower: async () => null })
+  const account = new AccountTower(new MemoryStorage())
+  account.setAccount(api, 'cuenta-a')
+  await account.load()
+  api.saveTower.mockRejectedValueOnce(networkError())
+  await expect(account.write(run, null, 0)).resolves.toMatchObject({ revision: 1 })
+  const battle = startTowerRound(run)
+  await expect(account.write(battle, { decisions: [] }, 1)).resolves.toMatchObject({ revision: 2 })
+  expect(account.getState()).toMatchObject({ status: 'offline', localCopy: true, record: { revision: 2 } })
+  await account.retry()
+  expect(api.saveTower.mock.calls.map(([op]) => op.expectedRevision)).toEqual([0, 0, 1])
+  expect(account.getState()).toMatchObject({ status: 'ready', record: { revision: 2 } })
 })

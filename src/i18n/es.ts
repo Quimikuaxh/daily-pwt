@@ -425,6 +425,27 @@ export const es = {
     dailyHint: 'Un combate al día contra un entrenador del PWT.',
   },
 
+  /** Jugar sin conexión (DEC-123; maqueta en docs/maquetas/sin-conexion/). */
+  offline: {
+    badge: 'Sin conexión',
+    badgeHint: 'Sin conexión: sigues jugando con lo guardado en este dispositivo.',
+    column: 'Sin conexión',
+    ready: 'Listo sin conexión',
+    readyToday: 'hoy',
+    prepare: 'Preparar sin conexión',
+    prepareLabel: (mode: string, size: string) => `Preparar ${mode} para jugar sin conexión (${size})`,
+    downloading: 'Descargando',
+    percent: (value: number) => `${value}\u00a0%`,
+    cancel: 'Cancelar',
+    cancelLabel: (mode: string) => `Cancelar la descarga de ${mode}`,
+    readyLabel: (mode: string) => `${mode}: listo para jugar sin conexión`,
+    failed: 'Reintentar',
+    failedLabel: (mode: string) => `La descarga de ${mode} no terminó. Reintentar`,
+    size: (bytes: number) => (bytes >= 1024 ** 3
+      ? `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(bytes / 1024 ** 3)}\u00a0GB`
+      : `${Math.max(1, Math.round(bytes / 1024 ** 2))}\u00a0MB`),
+  },
+
   settings: {
     title: 'Ajustes',
     open: 'Ajustes',

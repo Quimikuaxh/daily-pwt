@@ -1,6 +1,9 @@
 import { useEffect, type CSSProperties } from 'react'
 import { es } from '../../i18n/es'
 import { Modal } from '../common/Modal'
+import { OfflineCell } from '../offline/OfflineCell'
+import { useServiceWorkerReady } from '../../offline/serviceWorkerReady'
+import { checkPack, packModes } from '../../offline/packs'
 
 /** `prefetch`: descarga el código del modo al abrir la ventana (entrar en él no espera a la descarga). */
 type Mode = { id: string; label: string; hint: string; progress?: string; onOpen: () => void; prefetch?: () => void }
@@ -78,13 +81,26 @@ const TOWER_ART = [
  * (12/11/2026: en vez de
  * «Estás aquí»), y lo dice `aria-current`.
  */
-export function ModesDialog({ modes, onClose }: { modes: readonly Mode[]; onClose: () => void }) {
+/** Modos que guardan solos su reto del día, sin botón (DEC-123). */
+const AUTO_OFFLINE = new Set(['daily', 'arbol'])
+
+/**
+ * `offline`: columna «✈ Sin conexión» a la derecha de cada modo (DEC-123). Por defecto, en cuanto hay un service worker activo (build de
+ * producción; no en desarrollo ni en los e2e, que lo bloquean); los tests de componentes la activan a mano.
+ */
+export function ModesDialog({ modes, onClose, offline: forced }: { modes: readonly Mode[]; onClose: () => void; offline?: boolean }) {
+  const swReady = useServiceWorkerReady()
+  const offline = forced ?? swReady
   // Al abrir Modos ya se descarga la campaña: al elegirla salía medio segundo en blanco esperando su código (Jose, 12/11/2026).
   useEffect(() => { modes.forEach((mode) => mode.prefetch?.()) }, [modes])
+  // Al abrir, se mira qué modos están ya guardados enteros.
+  useEffect(() => {
+    if (offline) void packModes().then((ids) => ids.forEach((id) => void checkPack(id)))
+  }, [offline])
   const text = es.modes
   const option = (id: string, label: string, hint: string, current: boolean, onClick: () => void, progress?: string) => {
     return (
-      <li key={id}>
+      <li key={id} className={offline ? 'modes-row' : undefined}>
         <button type="button" className="btn modes-option" aria-current={current ? 'page' : undefined} aria-describedby={`mode-${id}-hint`} onClick={onClick}>
           <ModeArt id={id} />
           <span className="modes-text">
@@ -93,11 +109,13 @@ export function ModesDialog({ modes, onClose }: { modes: readonly Mode[]; onClos
             <span id={`mode-${id}-hint`} className="settings-hint modes-hint">{hint}</span>
           </span>
         </button>
+        {offline && <OfflineCell mode={id} label={label} auto={AUTO_OFFLINE.has(id)} />}
       </li>
     )
   }
   return (
     <Modal title={text.title} onClose={onClose} className="modes-dialog">
+      {offline && <p className="modes-offline-head" aria-hidden="true"><span>✈ {es.offline.column}</span></p>}
       <ul className="modes-list">
         {option('daily', text.daily, text.dailyHint, true, onClose)}
         {modes.map((mode) => option(mode.id, mode.label, mode.hint, false, () => { onClose(); mode.onOpen() }, mode.progress))}

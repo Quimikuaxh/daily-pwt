@@ -7,6 +7,7 @@ import type { BattleMode, DayRecord, GameStore } from '../../storage/gameStore'
 import { es } from '../../i18n/es'
 import { PlayerCard } from './PlayerCard'
 import { usePreloadChallengeSprites } from '../battle/preloadAssets'
+import { challengeOfflineUrls, useCacheChallengeForOffline } from '../../offline/dailyOffline'
 import { RivalSection, type DayWins } from './RivalSection'
 import { DetailInspection } from '../common/DetailInspection'
 import './todayDetails.css'
@@ -71,6 +72,7 @@ function officialStatusText(record: DayRecord | null): string {
 
 function TodayContent({ challenge, data, onStart, onResume, store, dayWins }: TodayContentProps) {
   usePreloadChallengeSprites(challenge, data)
+  useCacheChallengeForOffline('daily', challengeOfflineUrls.bind(null, challenge, data), challenge)
   const playerHeadingId = useId()
   const hintId = useId()
   const practiceHintId = useId()

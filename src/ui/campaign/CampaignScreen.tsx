@@ -12,9 +12,10 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import { type CampaignDifficulty, chooseRecruit, createCampaign, draftPicks, evolveForLeague, evolveRecruit, lockLeagueRoster, openDraft, specialEvolutionOptions, type CampaignState } from '../../core/nuzlocke/campaign'
 import type { GameData } from '../../core/types'
 import { LocalCampaignStore } from '../../storage/campaignStore'
-import type { AccountCampaign } from '../../cloud/campaign'
+import { playable, type AccountCampaign } from '../../cloud/campaign'
 import { browserStorage } from '../../storage/browserStorage'
 import { es } from '../../i18n/es'
+import { OfflineBadge } from '../offline/OfflineBadge'
 import { esCampaign } from '../../i18n/esCampaign'
 import { emeraldTheme } from '../console/themes/emerald'
 import { candidateOf, emeraldDex } from './draftModel'
@@ -111,8 +112,10 @@ function CloudCampaign({ cloud, ...props }: Omit<CampaignScreenProps, 'store'> &
     return <p className="campaign-cloud-status" role="status">{status === 'closed' ? esCampaign.closed : esCampaign.loading}</p>
   }
   // Guardando en segundo plano no se bloquea (Jose, 14/11/2026): los cambios se ponen en cola (`AccountCampaign.write`) y el combate
-  // espera a que esté todo guardado (`canStartBattle`). Sí se bloquea al cargar y con un fallo (sin conexión, conflicto o error).
-  const blocked = status !== 'ready' && status !== 'saving'
+  // espera a que esté todo guardado (`canStartBattle`). Sin conexión con copia en el dispositivo tampoco (DEC-123): se sigue jugando y se
+  // sube al volver la red. Sí se bloquea al cargar y con un fallo (sin conexión sin copia, conflicto o error).
+  const blocked = !playable(cloudState)
+  const offlineLocal = status === 'offline' && cloudState.localCopy
   return (
     <>
       {status === 'conflict' && (
@@ -121,7 +124,8 @@ function CloudCampaign({ cloud, ...props }: Omit<CampaignScreenProps, 'store'> &
           <button type="button" className="campaign-action" onClick={() => { void cloud.reload().then(remount, () => undefined) }}>{esCampaign.reload}</button>
         </div>
       )}
-      {status === 'offline' && (
+      {offlineLocal && <p className="campaign-cloud-alert" role="status">{esCampaign.offlineLocal}</p>}
+      {status === 'offline' && !offlineLocal && (
         <div className="campaign-cloud-alert" role="alert">
           <p>{message ?? esCampaign.offline}</p>
           <button type="button" className="campaign-action" onClick={() => { void cloud.retry().then(remount, () => undefined) }}>{esCampaign.retry}</button>
@@ -130,7 +134,7 @@ function CloudCampaign({ cloud, ...props }: Omit<CampaignScreenProps, 'store'> &
       {status === 'error' && <p className="campaign-cloud-alert" role="alert">{message ?? esCampaign.invalid}</p>}
       <div className="campaign-cloud" inert={blocked} aria-busy={status === 'loading'}>
         <CampaignView key={generation} {...props} store={cloud} newSession={(client) => { return cloud.createSession(client) }}
-          canStartBattle={() => { return cloud.getState().status === 'ready' }} subscribeStore={cloud.subscribe} />
+          canStartBattle={() => { const now = cloud.getState(); return now.status === 'ready' || (now.status === 'offline' && now.localCopy) }} subscribeStore={cloud.subscribe} />
       </div>
     </>
   )
@@ -729,10 +733,13 @@ function CampaignView({ data, onExit, store, newSession, canStartBattle = () => 
       <a href="#main" className="skip-link">{es.app.skipToContent}</a>
       <header className="today-header">
         <div className="today-header-inner">
-          <h1 className="logo" translate="no">
-            <span className="logo-ball" aria-hidden="true" />
-            <span className="logo-text">{es.app.name}</span>
-          </h1>
+          <div className="logo-area">
+            <h1 className="logo" translate="no">
+              <span className="logo-ball" aria-hidden="true" />
+              <span className="logo-text">{es.app.name}</span>
+            </h1>
+            <OfflineBadge />
+          </div>
           <p className="campaign-mode">{kit.modeLabel}</p>
           {/* Un solo hueco de la rejilla de la cabecera para los dos botones. */}
           <div className="campaign-header-actions">

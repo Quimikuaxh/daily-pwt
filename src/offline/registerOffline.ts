@@ -1,0 +1,15 @@
+/**
+ * Jugar sin conexión (PRD §0, 04/12/2026; DEC-123): registra el service worker que genera `vite-plugin-pwa` (`sw.js`, junto a index.html).
+ * Solo en el build (en desarrollo no hay `sw.js`) y en reposo, para no competir con la carga inicial. La primera visita con red guarda el
+ * paquete base; la actualización es automática (la versión nueva entra al volver a abrir la web, sin recargar la página abierta).
+ */
+export function registerOffline(): void {
+  if (import.meta.env.DEV || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  const register = () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
+      // Sin service worker (navegación privada, almacenamiento bloqueado…) la web funciona igual, solo que sin modo sin conexión.
+    })
+  }
+  if (document.readyState === 'complete') register()
+  else window.addEventListener('load', register, { once: true })
+}

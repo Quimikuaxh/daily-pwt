@@ -45,6 +45,8 @@ export const FORBIDDEN_IN_LOG = /\||\b(used|fainted|sent out|super effective|not
 export function collectProblems(page: Page): string[] {
   const problems: string[] = []
   page.on('console', (message) => {
+    // Aviso del propio Playwright al bloquear el service worker (`serviceWorkers: 'block'`, DEC-123): no lo escribe la web.
+    if (message.text() === 'Service Worker registration blocked by Playwright') return
     if (message.type() === 'error' || message.type() === 'warning') problems.push(`console.${message.type()}: ${message.text()}`)
   })
   page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`))

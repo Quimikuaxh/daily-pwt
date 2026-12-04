@@ -37,6 +37,8 @@ export const esTower = {
   cloud: {
     conflict: 'La serie ha cambiado en otra pestaña o dispositivo. Recarga la partida para continuar.',
     offline: 'No se ha podido guardar la serie en tu cuenta. Se conserva la operación para reintentar.',
+    /** Sin conexión con copia en el dispositivo (DEC-123): se sigue jugando. */
+    offlineLocal: 'Sin conexión: los cambios se guardan en este dispositivo y se subirán a tu cuenta al volver la red.',
     invalid: 'El guardado de la Torre tiene un formato incompatible o está dañado. Se ha conservado.',
     busy: 'Espera a que termine el guardado de la serie.',
     closed: 'La sesión de la Torre se ha cerrado.',

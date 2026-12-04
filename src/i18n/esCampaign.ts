@@ -7,6 +7,8 @@ export const esCampaign = {
   closed: 'Inicia sesión para continuar la campaña.',
   busy: 'Espera a que termine el guardado de la campaña.',
   retry: 'Reintentar',
+  /** Sin conexión con copia en el dispositivo (DEC-123): se sigue jugando. */
+  offlineLocal: 'Sin conexión: los cambios se guardan en este dispositivo y se subirán a tu cuenta al volver la red.',
   loading: 'Cargando la campaña de tu cuenta…',
   notReady: 'La campaña no está lista para otra decisión.',
   noBattle: 'No hay un combate de campaña activo.',

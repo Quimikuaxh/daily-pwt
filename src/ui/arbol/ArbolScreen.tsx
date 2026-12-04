@@ -25,6 +25,8 @@ import { UsumTouchScreen } from '../battle/usum/UsumTouchScreen'
 import { UsumPartyScreen } from '../battle/usum/UsumPartyScreen'
 import { UsumSidePanel } from '../battle/usum/UsumSidePanel'
 import { usePreloadChallengeSprites } from '../battle/preloadAssets'
+import { arbolBattleSpriteUrls, arbolSummarySprites } from '../battle/usum/arbolSprites3d'
+import { challengeOfflineUrls, useCacheChallengeForOffline } from '../../offline/dailyOffline'
 import { UsumTopScreen } from '../battle/usum/UsumTopScreen'
 import { arbolBattleChallenge, arbolReplayChallenge, arbolPresentationData, ARBOL_STORAGE_KEY } from './arbolModel'
 import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
@@ -63,6 +65,12 @@ export default function ArbolScreen({ menu, createClient, playerName, settings, 
   const challenge = useMemo(() => getArbolChallenge(date, source), [date, source])
   const presentationChallenge = useMemo(() => arbolBattleChallenge(challenge), [challenge])
   usePreloadChallengeSprites(presentationChallenge, data)
+  // Sin conexión (DEC-123): el reto de hoy, con los sprites 3D del combate y de Datos.
+  useCacheChallengeForOffline('arbol', () => [
+    ...challengeOfflineUrls(presentationChallenge, data, challenge.trainer.music ?? undefined),
+    ...arbolBattleSpriteUrls(presentationChallenge, data.dex),
+    ...[...challenge.playerTeam, ...challenge.rivalTeam].flatMap((member) => arbolSummarySprites(data.dex, member.species).map((sprite) => sprite.url)).filter((url): url is string => url !== null),
+  ], presentationChallenge)
   const [betaStore] = useState(() => injectedStore ?? new LocalStorageStore(browserStorage(), undefined, ARBOL_STORAGE_KEY))
   const store = injectedStore ?? betaStore
   const [lead, setLead] = useState(null as number | null)

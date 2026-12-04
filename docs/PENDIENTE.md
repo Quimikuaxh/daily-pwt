@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Jugar sin conexión (`feature/sin-conexion`, 04/12/2026)
+
+- **Hecho en la rama (DEC-123):** service worker, reto del día guardado solo (daily y Árbol), «Preparar sin conexión» de campañas y Torre, etiqueta «Sin conexión» y cuenta sin red sin bloqueo. Falta que Jose lo pruebe en el móvil en modo avión (con y sin cuenta) antes de unirlo a `main`.
+- **Después del despliegue:** la primera visita de cada jugador descarga el paquete base (~18 MB) en segundo plano.
+
 ## Rotación daily (02/12/2026)
 
 - Validar la integración de DEC-121: migración nueva `20261202000000_pwt_daily_rotation.sql` pendiente de aplicar con confirmación de Jose, antes de publicar el cliente.

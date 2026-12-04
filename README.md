@@ -151,6 +151,23 @@ Genera `dist/`: HTML, JS, CSS, fuentes y sprites, con rutas relativas (`base: '.
 
 El build de producción no incluye los ganchos de prueba (ver [Ganchos de prueba](#ganchos-de-prueba)).
 
+### Jugar sin conexión (service worker)
+
+El build genera `sw.js` (`vite-plugin-pwa`, configurado en `vite.config.ts`; DEC-123) y `offline-packs.json`. En la primera visita con red el
+service worker guarda el paquete base (código de todos los modos, `public/ui/`, efectos y fuentes; unos 18 MB). Sprites, música y gritos se
+guardan al verlos (caché `daily-pwt-recursos`, `src/offline/cacheName.ts`), y además:
+
+- **Reto diario y Árbol:** al abrir el reto de hoy con red se guarda solo (`src/offline/dailyOffline.ts`). Nunca los días siguientes.
+- **Campañas y Torre:** «Preparar sin conexión» en Modos de juego descarga su paquete. Qué ficheros lleva cada uno lo decide
+  `scripts/lib/offline-packs.mjs` (grupos de carpetas de `public/`); el manifiesto se calcula en cada build, así que un sprite o una pista
+  nueva entra sola. Un modo nuevo con recursos propios se añade a `PACKS` de ese fichero.
+- **Con cuenta:** sin red se sigue jugando con lo guardado en el dispositivo y se sube al volver la red (`src/cloud/campaign.ts`).
+- **Versión nueva:** se descarga sola y entra al volver a abrir la web; la pestaña abierta no se recarga.
+
+Todo esto solo con un service worker activo (`src/offline/serviceWorkerReady.ts`): sin él no se descarga nada de más ni sale la columna
+«Sin conexión». En `npm run dev` no hay service worker: se prueba con `npm run build && npm run preview`. Los e2e lo bloquean
+(`serviceWorkers: 'block'` en `playwright.config.ts`) salvo `e2e/offline.spec.ts`.
+
 ### GitHub Pages
 
 `.github/workflows/deploy.yml` valida (job `validate`, el de `ci.yml`), construye y publica `dist/` en GitHub Pages en cada push a `main` (también se puede lanzar a mano desde la pestaña Actions). Como las rutas son relativas, funciona bajo `https://<usuario>.github.io/daily-pwt/` sin configurar `base`.
@@ -458,6 +475,7 @@ npm run test:e2e
 - Duración: unos 7 minutos con 4 workers (más el tramo `@timing` en serie) (medición de octubre de 2026). En CI (`CI=1`) se usan 2 workers.
 - Informes: `test-results/` (trazas de los fallos) y `playwright-report/`. Ver el informe con `npx playwright show-report`.
 - **Humo en CI** (DEC-50): `npm run test:e2e:smoke` lanza en Chromium los casos marcados `@smoke` (Hoy, una partida, el oficial con estadísticas y compartir, Ayuda y el build sin ganchos; ~30 s más la instalación del navegador). El job `e2e-smoke` de `ci.yml` lo corre en cada push que no sea a `main`, en los PR y antes de cada despliegue; si falla, sube el informe como artefacto. La batería completa sigue siendo local.
+- **Service worker:** bloqueado en todos los specs (instalarlo descarga el paquete base en cada contexto) salvo `e2e/offline.spec.ts`, que lo activa con `test.use({ serviceWorkers: 'allow' })`. Ese spec se omite en webkit: Playwright no simula sin conexión con service worker allí.
 - **Escenarios**: `e2e/scenarios.json` (rival por `?trainer=` y fecha literal) es la única lista de escenarios; la usan los E2E (`e2e/support.ts`) y las capturas visuales.
 
 Los directorios `dist-e2e/`, `dist-e2e-prod/`, `test-results/` y `playwright-report/` están en `.gitignore`.

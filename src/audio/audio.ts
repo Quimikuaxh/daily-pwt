@@ -50,3 +50,10 @@ export function getAudio(): AudioEngine {
   })
   return engine
 }
+
+/** URLs de unas pistas y gritos (para guardarlos en la caché sin conexión, DEC-123). Lo que no está en el índice se omite. */
+export function audioUrls(music: readonly string[], cries: readonly string[] = [], sfx: readonly string[] = []): string[] {
+  const index = audioIndex as AudioIndex
+  const entries = [...music.map((id) => index.music[id]), ...sfx.map((id) => index.sfx[id]), ...cries.map((id) => (criesIndex as AudioIndex['cries'])?.[id])]
+  return entries.filter((entry) => entry !== undefined).map((entry) => import.meta.env.BASE_URL + entry.path)
+}

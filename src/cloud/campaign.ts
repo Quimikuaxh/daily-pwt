@@ -15,12 +15,22 @@ export const campaignAccountKey = (userId: string) => `daily-pwt:campaign-accoun
  * `pending`; otro cambio antes lo sustituye (solo vale el último). Va en el diario para no perderlo al recargar.
  */
 type Journal<Record> = { version: 1; record: Record | null; pending: ProgressOperation<Record> | null; next?: Record | null; conflict: boolean }
+/**
+ * `offline`: sin red (o el servidor no responde). Con `localCopy` (el diario de este dispositivo está al día con la cuenta o se leyó al
+ * abrir) se sigue jugando: los cambios se guardan en el diario y se suben solos al volver la red (DEC-123). Sin copia, la pantalla se
+ * bloquea con «Reintentar», como antes.
+ */
 export type CampaignCloudState<Record = CampaignRecord> = {
   status: 'closed' | 'loading' | 'ready' | 'saving' | 'offline' | 'conflict' | 'error'
   record: Record | null
   message: string | null
   persistent: boolean
+  localCopy: boolean
 }
+
+/** Si se puede jugar con este estado: listo, guardando en segundo plano o sin conexión con copia en el dispositivo (DEC-123). */
+export const playable = (state: Pick<CampaignCloudState<unknown>, 'status' | 'localCopy'>): boolean =>
+  state.status === 'ready' || state.status === 'saving' || (state.status === 'offline' && state.localCopy)
 
 function validJournal<Record extends { revision: number }>(value: unknown, valid: (value: unknown) => value is Record): value is Journal<Record> {
   if (!value || typeof value !== 'object') return false
@@ -42,7 +52,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
   private storageUsable = true
   private cacheRead = false
   private journal: Journal<ProgressRecord<State, Battle>> = { version: 1, record: null, pending: null, conflict: false }
-  private state: CampaignCloudState<ProgressRecord<State, Battle>> = { status: 'closed', record: null, message: null, persistent: false }
+  private state: CampaignCloudState<ProgressRecord<State, Battle>> = { status: 'closed', record: null, message: null, persistent: false, localCopy: false }
   private readonly listeners = new Set<() => void>()
   /** Quien espera a que se guarde un cambio puesto en cola (`next`): se resuelve al confirmarse esa revisión. */
   private waiters: { revision: number; resolve: (record: ProgressRecord<State, Battle>) => void; reject: (error: Error) => void }[] = []
@@ -54,16 +64,24 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
     private readonly readRemote: (api: CloudApi) => Promise<unknown>,
     private readonly writeRemote: (api: CloudApi, operation: ProgressOperation<ProgressRecord<State, Battle>>) => Promise<CampaignReceipt>,
     private readonly messages: Record<'busy' | 'closed' | 'offline' | 'invalid' | 'conflict', string> = esCampaign,
-  ) {}
+  ) {
+    // Al volver la red, se sube lo guardado sin conexión (DEC-123).
+    if (typeof window !== 'undefined') window.addEventListener('online', () => { void this.retry().catch(() => undefined) })
+  }
   getState = (): CampaignCloudState<ProgressRecord<State, Battle>> => this.state
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
   get persistent() { return this.state.persistent }
   read(): ProgressRecord<State, Battle> | null { return structuredClone(this.state.record) }
 
   protected stopSessions() {}
+  /** Lo último guardado en el dispositivo, confirmado o no. */
+  private latest(): ProgressRecord<State, Battle> | null { return this.journal.next ?? this.journal.pending?.record ?? this.journal.record }
   private set(status: CampaignCloudState['status'], message: string | null = null) {
-    this.state = { ...this.state, status, message, record: structuredClone(this.journal.next ?? this.journal.pending?.record ?? this.journal.record) }
-    if (status === 'conflict' || status === 'error' || status === 'offline') {
+    this.state = { ...this.state, status, message, record: structuredClone(this.latest()) }
+    if (status === 'offline' && this.state.localCopy) {
+      // Sin conexión con copia (DEC-123): el combate sigue; lo que esperaba a guardarse queda guardado en el dispositivo.
+      this.settleWaiters(this.latest())
+    } else if (status === 'conflict' || status === 'error' || status === 'offline') {
       this.stopSessions()
       this.settleWaiters(null, new Error(message ?? this.messages.offline))
     }
@@ -85,7 +103,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
     this.userId = userId
     this.cacheRead = false
     this.journal = { version: 1, record: null, pending: null, conflict: false }
-    this.state = { status: 'closed', record: null, message: null, persistent: false }
+    this.state = { status: 'closed', record: null, message: null, persistent: false, localCopy: false }
     this.settleWaiters(null, new Error(this.messages.closed))
     this.listeners.forEach(fn => fn())
   }
@@ -132,7 +150,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
         try { value = JSON.parse(raw) } catch { throw new CloudError('invalid_campaign', true) }
         if (!validJournal(value, this.valid)) throw new CloudError('invalid_campaign', true)
         this.journal = value
-        this.state = { ...this.state, persistent: true }
+        this.state = { ...this.state, persistent: true, localCopy: true }
       }
       if (this.journal.conflict) { this.set('conflict', this.messages.conflict); return }
       if (this.journal.pending) {
@@ -154,6 +172,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
       }
       this.journal.record = remote
       this.persist()
+      this.state = { ...this.state, localCopy: true }
       this.set('ready')
     } catch (error) { check(); this.failure(error) }
   }
@@ -172,6 +191,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
       this.set('saving')
       return new Promise((resolve, reject) => { this.waiters.push({ revision: record.revision, resolve, reject }) })
     }
+    if (this.state.status === 'offline' && this.state.localCopy) return this.writeOffline(state, battle, expectedRevision)
     if (this.state.status !== 'ready') throw new Error(this.state.message ?? this.messages.busy)
     if ((this.journal.record?.revision ?? 0) !== expectedRevision) throw new Error(this.messages.conflict)
     const record: ProgressRecord<State, Battle> = structuredClone({ version: 1, revision: expectedRevision + 1, state, battle })
@@ -179,7 +199,27 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
     this.journal.pending = { operationId: crypto.randomUUID(), expectedRevision, record }
     this.persist()
     await this.sendPending()
-    if (this.state.status !== 'ready') throw new Error(this.state.message ?? this.messages.offline)
+    // Sin conexión con copia, el cambio ya está en el diario y se sube al volver la red.
+    // `sendPending` cambia el estado: TypeScript lo da aún por `ready`.
+    const after = this.state as CampaignCloudState<unknown>
+    if (after.status === 'offline' && after.localCopy) return structuredClone(this.latest()!)
+    if (after.status !== 'ready') throw new Error(this.state.message ?? this.messages.offline)
+    return structuredClone(record)
+  }
+
+  /**
+   * Sin conexión (DEC-123): el cambio se guarda en el diario sin esperar a la red. Si ya hay uno sin subir (`pending`), este va en `next`
+   * y sustituye al anterior (solo vale el último); al volver la red se suben los dos en orden.
+   */
+  private writeOffline(state: State, battle: Battle | null, expectedRevision: number): ProgressRecord<State, Battle> {
+    if ((this.latest()?.revision ?? 0) !== expectedRevision) throw new Error(this.messages.conflict)
+    const pending = this.journal.pending
+    const record: ProgressRecord<State, Battle> = structuredClone({ version: 1, revision: (pending?.record.revision ?? expectedRevision) + 1, state, battle })
+    if (!this.valid(record)) throw new Error(this.messages.invalid)
+    if (pending) this.journal.next = record
+    else this.journal.pending = { operationId: crypto.randomUUID(), expectedRevision, record }
+    this.persist()
+    this.set('offline', this.messages.offline)
     return structuredClone(record)
   }
 
@@ -249,8 +289,8 @@ export class AccountCampaign extends AccountProgress<CampaignRecord['state'], No
   }
 
   createSession(client: CampaignBattleClient): LocalCampaignSession {
-    const { status, message } = this.getState()
-    if (status !== 'ready') throw new Error(message ?? esCampaign.busy)
+    const state = this.getState()
+    if (state.status !== 'ready' && !(state.status === 'offline' && state.localCopy)) throw new Error(state.message ?? esCampaign.busy)
     this.stopSessions()
     const session = new LocalCampaignSession(client, this)
     this.sessions.add(session)
