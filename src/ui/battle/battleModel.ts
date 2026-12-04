@@ -1,3 +1,4 @@
+import { canonicalMoveId, nameMoveId } from '../../core/hiddenPower'
 import type { BattleTeamSet } from './battleTypes'
 import type { BattleRequest, BattleView, RequestPokemon } from '../../battle/protocol'
 import type { GameData, NamesEs } from '../../core/types'
@@ -56,7 +57,7 @@ export type MoveOption = {
 /** El simulador pide «Hidden Power Fighting 30» con id `hiddenpower`: se enseña con su tipo real (`hiddenpowerfighting`). */
 function shownMoveId(move: { id: string; move: string }): string {
   const hiddenPowerType = move.id === 'hiddenpower' ? /^Hidden Power (\w+)/.exec(move.move)?.[1] : undefined
-  return hiddenPowerType ? `hiddenpower${hiddenPowerType.toLowerCase()}` : move.id
+  return hiddenPowerType ? `hiddenpower${hiddenPowerType.toLowerCase()}` : canonicalMoveId(move.id)
 }
 
 export function moveOptions(request: BattleRequest | null, data: GameData): MoveOption[] {
@@ -66,7 +67,7 @@ export function moveOptions(request: BattleRequest | null, data: GameData): Move
     const info = data.dex.moves[shownId]
     const outOfPp = move.pp !== undefined && move.pp <= 0
     // Poder Oculto: el tipo real va en el icono y el color; el nombre, sin el tipo (decisión de Jose, 28/10/2026).
-    const name = move.id === STRUGGLE_ID ? es.battle.struggle : data.names.moves[move.id] ?? data.names.moves[shownId] ?? data.names.moves[toId(move.move)] ?? es.battle.unknownMove
+    const name = move.id === STRUGGLE_ID ? es.battle.struggle : data.names.moves[nameMoveId(move.id)] ?? data.names.moves[shownId] ?? data.names.moves[toId(move.move)] ?? es.battle.unknownMove
     return {
       slot: index + 1,
       id: move.id,

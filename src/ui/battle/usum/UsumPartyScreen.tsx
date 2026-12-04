@@ -75,7 +75,8 @@ export function UsumPartyScreen({ members, data, forced, enabled, onChoose, onCl
         <InfoButton x={236} y={28} label={`${es.battle.side.showMove(move.name)} (i)`} onClick={() => showMove(move)} />
       </div>)}
     </>}
-    {(detail || !forced) && <div style={detail ? box(4, 0) : undefined}><BackButton onBack={() => detail ? setDetail(false) : onClose()} /></div>}
+    {/* En el mismo sitio en la lista y en Datos (Jose, 03/12/2026: en Datos se movía 4 px). */}
+    {(detail || !forced) && <BackButton onBack={() => detail ? setDetail(false) : onClose()} />}
     {popup && <InfoPopup {...popup} onClose={() => setPopup(null)} />}
     <span className="sr-only">{mon.name} {memberHpText(mon)}</span>
   </section>

@@ -24,6 +24,18 @@ export function hiddenPowerPowerOf(set: { ivs: StatsTable; hiddenPowerPower?: nu
   return set.hiddenPowerPower ?? hiddenPower(set.ivs).power
 }
 
+/**
+ * Id cuyo nombre se enseña: cualquier Poder Oculto se llama «Poder Oculto», sin el tipo (DEC-54, Jose 28/10/2026; el 03/12/2026 también
+ * los sets que ya traen el tipo en el id, como `hiddenpowerfire` en el Árbol). El tipo va en el icono y el color.
+ */
+/**
+ * En 7.ª generación el simulador escribe Poder Oculto con su potencia al final (`hiddenpowerfire60`), un id que no está en el dex ni en los
+ * nombres: la lista del equipo en combate del Árbol enseñaba «Movimiento» sin tipo (Jose, 03/12/2026). Se quita la potencia.
+ */
+export const canonicalMoveId = (moveId: string): string => moveId.replace(/^(hiddenpower[a-z]+)\d+$/, '$1')
+
+export const nameMoveId = (moveId: string): string => (moveId.startsWith('hiddenpower') ? 'hiddenpower' : moveId)
+
 /** `hiddenpower` -> `hiddenpowerfighting` (el id con tipo, que tiene nombre en español y tipo en el dex); el resto, igual. */
 export function resolveHiddenPowerId(moveId: string, ivs: StatsTable | undefined): string {
   return moveId === 'hiddenpower' && ivs ? `hiddenpower${hiddenPower(ivs).type.toLowerCase()}` : moveId

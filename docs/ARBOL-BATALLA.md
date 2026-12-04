@@ -547,8 +547,14 @@ de combate; Datos y la intro no usan este mínimo.
 #### Frontales fijos de Datos (02/12/2026, DEC-117)
 
 En Datos, elige el frontal 3D animado publicado; si no existe, el frontal 3D
-fijo; si falta o falla la descarga, conserva el GIF. Aplica al fijo el mismo
-`arbolSpritePlacement` y suavizado que al animado. El campo y su precarga siguen
+fijo; si falta o falla la descarga, conserva el GIF. Colocación (Jose, 03/12/2026,
+DEC-122; antes, la de combate con `arbolSpritePlacement`, que lo dejaba pequeño y
+flotando): `summaryFit` escala la silueta (`bounds`) hasta llenar 156 × 112 px por
+una de sus medidas, con su base en el centro de la sombra (85, 122 del hueco de
+170 × 132) y centrada en ella; el GIF de respaldo, con su base en el mismo sitio.
+La sombra es discreta: la mitad del ancho de la silueta (36 a 72 px), 6 px de alto
+y difuminada, porque los renders traen la cámara de combate (de lado y desde arriba)
+y una elipse ancha y nítida marcaba una base recta que no casaba con ellos. El campo y su precarga siguen
 usando exclusivamente `arbolBattleSpriteUrls`; Datos no tiene precarga propia.
 
 Publica solo el primer PNG indicado por `frames.json`, como WebP estático q90

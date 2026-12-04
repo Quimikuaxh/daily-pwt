@@ -17,6 +17,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 - **Esquema `public` del proyecto compartido (26/11/2026):** cerrado a `anon` y `authenticated` (DEC-63, UT-253). Migración `20261126010000_pwt_public_cerrado.sql` **aplicada en producción**: 0 permisos de la clave pública en tablas, secuencias y funciones de `public`; `service_role` los conserva; heardle responde. Pendiente: comprobar claude-test en su web (entra como propietario, no debería notarlo).
 
+## Árbol: render de Minior (03/12/2026)
+
+- **Por revisar** (visto por Jose en Datos): el frontal de `minior` (núcleo) sale rosa claro en vez de rojo y con los ojos en blanco, sin pupila; el de `miniormeteor` sale rosado en vez de marrón. Es del render 3D (`docs/ARBOL-MODELOS.md`), no de la pantalla. Además, con Escudo Limitado empieza en forma Meteoro y Datos enseña el núcleo.
+
 ## Ranking «Vivos hoy» (27/11/2026)
 
 - **Hecho** (RF-107c, DEC-109): tercera opción de Rankings. Migración `20261127000000_pwt_vivos_hoy.sql` (solo funciones) **aplicada en producción** el 27/11/2026: `survivors_ranking_page` responde con la clave pública; `survivors_ranked` no es ejecutable por `anon` ni `authenticated`.

@@ -4,27 +4,54 @@ import type { GameData } from '../../../core/types'
 import { es } from '../../../i18n/es'
 import { esArbol } from '../../../i18n/esArbol'
 import type { PartyMember } from '../party/partyModel'
-import { arbolSpritePlacement } from '../../common/arbolSpritePlacement'
+import type { Sprite3d } from '../../common/arbolSpritePlacement'
 import { arbolSummarySprites } from './arbolSprites3d'
 import { box, HpGauge, PARTY_INK, Piece, StatusPiece, TypePiece, useUsumDescriptions } from './UsumPieces'
 import { UsumText, usumTextWidth } from './UsumText'
+
+/**
+ * Sombra (centro) en el hueco del sprite de Datos, de 170 × 132. Discreta (Jose, 03/12/2026): los renders traen la cámara de combate
+ * (algo de lado y desde arriba), así que una elipse ancha y nítida marcaba una base recta que no casa con ellos. Solo bajo los pies:
+ * la mitad del ancho de la silueta (entre 36 y 72 px), 6 px de alto y difuminada.
+ */
+const SHADOW = { x: 85, y: 122, h: 6, minW: 36, maxW: 72 }
+const shadowWidth = (inkWidth: number) => Math.max(SHADOW.minW, Math.min(SHADOW.maxW, inkWidth / 2))
+/** Lo más que puede medir la silueta: casi todo el hueco por encima de la sombra. */
+const SPRITE_BOX = { w: 156, h: 112 }
+
+/** Posición del render 3D en Datos: la silueta escalada a SPRITE_BOX, con su base en el centro de la sombra y centrada en ella. */
+export function summaryFit(metadata: Sprite3d) {
+  const [left, top, right, bottom] = metadata.bounds
+  const factor = Math.min(SPRITE_BOX.w / Math.max(1, right - left), SPRITE_BOX.h / Math.max(1, bottom - top))
+  return {
+    shadowWidth: shadowWidth((right - left) * factor),
+    left: SHADOW.x - ((left + right) / 2) * factor,
+    top: SHADOW.y - bottom * factor,
+    width: metadata.width * factor,
+    height: metadata.height * factor,
+  }
+}
 
 export function SummarySprite({ mon, data }: { mon: PartyMember; data: GameData }) {
   const candidates = arbolSummarySprites(data.dex, mon.speciesId)
   const [failed, setFailed] = useState([] as string[])
   const [size, setSize] = useState(null as { width: number; height: number } | null)
   const { url: src, metadata } = candidates.find(candidate => candidate.url && !failed.includes(candidate.url)) ?? { url: null }
-  const placement = metadata ? arbolSpritePlacement(metadata, 'front') : null
-  const scale = Math.min(170 / 215, 126 / 158)
+  // Render 3D: su silueta (unión alfa de `bounds`) llena el hueco hasta SPRITE_BOX y apoya la base en el centro de la sombra, centrada
+  // en ella (Jose, 03/12/2026: salía pequeño y flotando por encima).
+  const fit = metadata ? summaryFit(metadata) : null
   // El GIF conserva píxeles enteros; no se estira hasta llenar la columna como un render 3D.
   const gifScale = size ? Math.max(1, Math.floor(Math.min(170 / size.width, 120 / size.height))) : 1
   return <div data-usum-summary-sprite style={{ ...box(8, 34, 170, 132), overflow: 'hidden' }}>
-    <span aria-hidden="true" style={{ ...box(35, 116, 100, 12), borderRadius: '50%', background: '#31554b30' }} />
+    {(() => {
+      const width = fit?.shadowWidth ?? shadowWidth(size ? size.width * gifScale : 0)
+      return <span aria-hidden="true" data-usum-summary-shadow style={{ ...box(SHADOW.x - width / 2, SHADOW.y - SHADOW.h / 2, width, SHADOW.h), borderRadius: '50%', background: 'radial-gradient(closest-side, #31554b38, #31554b00)' }} />
+    })()}
     {src && <img src={src} alt={mon.name} onError={() => { setFailed(previous => src ? [...previous, src] : previous); setSize(null) }}
       onLoad={event => setSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
-      style={placement
-        ? { position: 'absolute', left: (placement.left - 180) * scale + (170 - 215 * scale) / 2, top: (placement.top - 32) * scale, width: placement.width * scale, height: placement.height * scale, maxWidth: 'none', imageRendering: 'auto' }
-        : { position: 'absolute', left: size ? Math.round((170 - size.width * gifScale) / 2) : 0, bottom: 10,
+      style={fit
+        ? { position: 'absolute', left: fit.left, top: fit.top, width: fit.width, height: fit.height, maxWidth: 'none', imageRendering: 'auto' }
+        : { position: 'absolute', left: size ? Math.round((170 - size.width * gifScale) / 2) : 0, bottom: 132 - SHADOW.y,
           width: size ? size.width * gifScale : undefined, height: size ? size.height * gifScale : undefined,
           maxWidth: 'none', imageRendering: 'pixelated' }} />}
   </div>
@@ -63,7 +90,8 @@ export function UsumSummaryTop({ mon, data, onBack, onShowFact }: { mon: PartyMe
     const lines = descriptionLines(fact.description, descriptionScale)
     return lines.length > 2 || lines.some(line => usumTextWidth(line) * descriptionScale > 278)
   })) descriptionScale *= .95
-  const hpText = mon.hpPercentOnly ? `${mon.hp}%` : `${mon.hp}／${mon.maxHp}`
+  // Barra normal: la fuente de texto no tiene la ancha (／) de la de números.
+  const hpText = mon.hpPercentOnly ? `${mon.hp}%` : `${mon.hp}/${mon.maxHp}`
   const percent = Math.max(0, Math.min(100, mon.maxHp ? 100 * mon.hp / mon.maxHp : 0))
   return <section onKeyDown={event => {
     if (event.key === 'Escape') { event.preventDefault(); onBack() }
@@ -87,7 +115,8 @@ export function UsumSummaryTop({ mon, data, onBack, onShowFact }: { mon: PartyMe
       {mon.types.map((type, i) => <TypePiece key={type.id} type={type.id} x={i * 54} y={0} />)}
       <div data-usum-party-hp aria-label={mon.hpPercentOnly ? `${mon.hp}%` : `${mon.hp}/${mon.maxHp}`} style={box(0, 18, 200, 28)}>
         <UsumText text="PS" x={0} y={0} color={PARTY_INK} outline={null} />
-        <UsumText text={hpText} x={200} y={0} font="numeros" color={PARTY_INK} outline={null} align="right" />
+        {/* Misma fuente y altura que los valores de las demás características (Jose, 03/12/2026: con la de números salían más bajos). */}
+        <UsumText text={hpText} x={200} y={0} color={PARTY_INK} outline={null} align="right" />
         <div data-usum-summary-gauge style={{ ...box(0, 18, 90, 8), transform: 'scale(2.2222222222, .8)', transformOrigin: '0 0' }}><HpGauge percent={percent} x={0} y={0} /></div>
       </div>
     </div>

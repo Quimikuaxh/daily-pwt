@@ -381,6 +381,9 @@ function translateKnownLine(f: Fields, ctx: TranslateContext): string | null | u
     case 'detailschange':
       // La megaevolución llega como `detailschange` a «Charizard-Mega-X» seguido de `-mega`: el mensaje lo da `-mega`.
       if (f.type === 'detailschange' && /-Mega\b/.test(f.args[1] ?? '')) return null
+      // `[silent]`: al debilitarse, el megaevolucionado vuelve a su forma base sin anuncio («Sceptile ha cambiado de forma» sobraba;
+      // Jose, 03/12/2026).
+      if (f.tags.has('silent')) return null
       return log.formChanged(monText(ctx, first))
     case '-mega': {
       // `-mega|POKÉMON|Especie base|Megapiedra`: la letra de las megas dobles (Charizard, Mewtwo) sale de la piedra («Charizardite X»).

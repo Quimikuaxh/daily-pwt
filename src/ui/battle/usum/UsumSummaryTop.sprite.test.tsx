@@ -1,10 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { SummarySprite } from './UsumSummaryTop'
+import { SummarySprite, summaryFit } from './UsumSummaryTop'
 import { partyMembers } from '../party/partyModel'
 import { realData, realRequest, realTeam, realView } from '../party/partyFixtures'
 import { speciesSprite } from '../../common/spriteUrls'
-import { arbolSpritePlacement } from '../../common/arbolSpritePlacement'
 import fixed from '../../../generated/arbol/sprites3dFijos.json'
 
 const data = { ...realData, dex: { ...realData.dex, spriteMode: 'arbol' as const } }
@@ -21,13 +20,20 @@ describe('frontal de Datos USUM', () => {
     expect(image).toHaveStyle({ imageRendering: 'auto' })
   })
 
-  it('usa la pose fija con la misma colocación y escala 3D', () => {
+  // UT-261 · Cambio de requisito (Jose, 03/12/2026): más grande y con la base de la silueta en el centro de la sombra, centrada en ella.
+  it('usa la pose fija, grande y apoyada en la sombra, centrada en ella', () => {
     const image = show('accelgor')
     expect(image).toHaveAttribute('src', '/sprites/arbol3d-fijo/accelgor-front.webp')
-    const placement = arbolSpritePlacement(fixed['accelgor-front'], 'front')
-    const scale = Math.min(170 / 215, 126 / 158)
-    expect(parseFloat(image.style.width)).toBeCloseTo(placement.width * scale, 3)
-    expect(parseFloat(image.style.height)).toBeCloseTo(placement.height * scale, 3)
+    const metadata = fixed['accelgor-front']
+    const fit = summaryFit(metadata)
+    expect(parseFloat(image.style.width)).toBeCloseTo(fit.width, 3)
+    expect(parseFloat(image.style.left)).toBeCloseTo(fit.left, 3)
+    const [left, top, right, bottom] = metadata.bounds
+    const factor = fit.width / metadata.width
+    // Base de la silueta en el centro de la sombra (85, 122) y centrada; llena el hueco (156 × 112) por una de sus dos medidas.
+    expect(fit.top + bottom * factor).toBeCloseTo(122, 3)
+    expect(fit.left + ((left + right) / 2) * factor).toBeCloseTo(85, 3)
+    expect(Math.max((right - left) * factor / 156, (bottom - top) * factor / 112)).toBeCloseTo(1, 3)
     expect(image).toHaveStyle({ imageRendering: 'auto' })
     fireEvent.error(image)
     expect(image).toHaveAttribute('src', speciesSprite(data.dex, 'accelgor', 'front'))

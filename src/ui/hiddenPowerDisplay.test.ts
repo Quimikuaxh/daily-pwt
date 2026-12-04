@@ -31,6 +31,15 @@ describe('Poder Oculto con su tipo real', () => {
     expect(rivalMembers(null, data, [set])[0].moves[0]).toMatchObject({ typeName: 'Fighting', basePower: 60 })
   })
 
+  // UT-262 (Jose, 03/12/2026): en el Árbol los sets traen el tipo en el id (`hiddenpowerfire`) y la petición de 7.ª gen. la potencia
+  // (`hiddenpowerfire60`): el nombre es siempre «Poder Oculto», con su tipo en el icono, nunca «Poder Oculto Fuego» ni «Movimiento».
+  it('UT-262: con el tipo o la potencia en el id, «Poder Oculto» de ese tipo', () => {
+    expect(moveModel('hiddenpowerfire', data)).toMatchObject({ name: 'Poder Oculto', typeName: 'Fire' })
+    expect(moveModel('hiddenpowerfire60', data)).toMatchObject({ name: 'Poder Oculto', typeName: 'Fire' })
+    const request = { active: [{ moves: [{ id: 'hiddenpowerice60', move: 'Hidden Power Ice', pp: 24, maxpp: 24 }] }], side: { name: 'Jugador', id: 'p1', pokemon: [] } } as unknown as BattleRequest
+    expect(moveOptions(request, data)[0]).toMatchObject({ name: 'Poder Oculto', typeName: 'Ice' })
+  })
+
   it('menú de movimientos del combate: el tipo que da el simulador («Hidden Power Dark 30»)', () => {
     const request = { active: [{ moves: [{ id: 'hiddenpower', move: 'Hidden Power Dark 30', pp: 24, maxpp: 24 }] }], side: { name: 'Jugador', id: 'p1', pokemon: [] } } as unknown as BattleRequest
     expect(moveOptions(request, data)[0]).toMatchObject({ id: 'hiddenpower', name: 'Poder Oculto', typeName: 'Dark' })
