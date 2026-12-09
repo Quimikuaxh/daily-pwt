@@ -18,6 +18,9 @@ export type Cloud = { api: CloudApi; auth: CloudAuth }
  */
 export const ACCOUNT_SESSION_KEY = 'daily-pwt:account-session'
 
+/** Último nickname de la cuenta de Google de este navegador: con la sesión abierta sin conexión se enseña el que había. */
+export const ACCOUNT_NICKNAME_KEY = 'daily-pwt:account-nickname'
+
 /** Código para pasar a la cuenta lo jugado sin cuenta: se pide antes de abrir la sesión de Google y se canjea al abrirla. */
 export const GUEST_CLAIM_KEY = 'daily-pwt:guest-claim'
 
@@ -41,6 +44,9 @@ export class Account {
   sessionLost = false
   private sync: CloudSync | null = null
   private accountStore: LocalStorageStore | null = null
+  /** Sesión de Google abierta sin conexión (`openOffline`): al volver la red se abre de verdad (`reconnect`). */
+  private offlineSession = false
+  private reconnecting: Promise<void> | null = null
 
   constructor(
     private readonly cloudLoader: Promise<Cloud | null> | null,
@@ -50,6 +56,7 @@ export class Account {
     this.state = cloudLoader ? { status: 'connecting' } : { status: 'disabled' }
     this.campaign = new AccountCampaign(storage)
     this.tower = new AccountTower(storage)
+    if (typeof window !== 'undefined') window.addEventListener('online', () => { void this.reconnect() })
   }
 
   getState = (): AccountState => this.state
@@ -91,20 +98,57 @@ export class Account {
     try {
       this.cloud = await this.cloudLoader
       if (!this.cloud) return this.set({ status: 'disabled' })
-      // Un fallo de red al renovar la sesión no la sustituye por una anónima (perdería la de Google): se sigue en local (`offline`) y se
-      // reintenta en la próxima carga. Si el servidor la rechaza, ya no vale: se avisa y se juega sin cuenta.
-      let session: Session | null
-      try {
-        session = await this.cloud.auth.getSession()
-      } catch (error) {
-        if (!isPermanent(error)) throw error
-        session = null
-      }
-      if (!session) this.noteLostSession()
-      await this.open(session ?? (await this.cloud.auth.signInAnonymously()))
+      await this.connect()
     } catch {
-      this.set({ status: 'offline' })
+      this.openOffline()
     }
+  }
+
+  /**
+   * Un fallo de red al renovar la sesión no la sustituye por una anónima (perdería la de Google): lanza y `start` sigue sin conexión. Si el
+   * servidor la rechaza, ya no vale: se avisa y se juega sin cuenta.
+   */
+  private async connect(): Promise<void> {
+    const cloud = this.cloud as Cloud
+    let session: Session | null
+    try {
+      session = await cloud.auth.getSession()
+    } catch (error) {
+      if (!isPermanent(error)) throw error
+      session = null
+    }
+    if (!session) this.noteLostSession()
+    await this.open(session ?? (await cloud.auth.signInAnonymously()))
+  }
+
+  /**
+   * Sin conexión al abrir la web (DEC-124): si este navegador tenía abierta una sesión de Google (`ACCOUNT_SESSION_KEY`), se sigue con ella
+   * sobre lo guardado en el dispositivo (historial de la cuenta, campañas y Torre), sin pedir nada al servidor; al volver la red se abre de
+   * verdad (`reconnect`). Sin esa marca, `offline` como siempre: se juega en local.
+   */
+  private openOffline(): void {
+    let userId: string | null = null
+    let nickname: string | null = null
+    try {
+      userId = this.storage?.getItem(ACCOUNT_SESSION_KEY) ?? null
+      nickname = this.storage?.getItem(ACCOUNT_NICKNAME_KEY) ?? null
+    } catch {
+      // Sin almacenamiento no hay nada guardado de la cuenta.
+    }
+    if (!userId || !this.cloud) return this.set({ status: 'offline' })
+    this.offlineSession = true
+    this.sync = null
+    this.accountStore = new LocalStorageStore(this.storage, undefined, accountStorageKey(userId))
+    this.set({ status: 'signedIn', userId, nickname, summary: null })
+  }
+
+  /** Al volver la red: si se abrió sin conexión, abre la sesión de verdad (sube lo jugado y baja lo de la cuenta). */
+  private reconnect(): Promise<void> {
+    if (!this.cloud || (!this.offlineSession && this.state.status !== 'offline')) return Promise.resolve()
+    this.reconnecting ??= this.connect()
+      .catch(() => undefined)
+      .finally(() => { this.reconnecting = null })
+    return this.reconnecting
   }
 
   private noteLostSession(): void {
@@ -119,6 +163,7 @@ export class Account {
 
   private async open(session: Session): Promise<void> {
     const cloud = this.cloud as Cloud
+    this.offlineSession = false
     this.sync = new CloudSync(cloud.api, this.storage, outboxKey(session.userId), (result, entry) => this.started(result, entry))
     if (session.anonymous) {
       this.accountStore = null
@@ -137,19 +182,45 @@ export class Account {
     const claimed = await this.claimGuest(cloud)
     try {
       this.storage?.setItem(ACCOUNT_SESSION_KEY, session.userId)
+      if (profile.nickname) this.storage?.setItem(ACCOUNT_NICKNAME_KEY, profile.nickname)
     } catch {
       // Sin almacenamiento no se podrá avisar si la sesión se pierde; nada más.
     }
-    this.accountStore = new LocalStorageStore(this.storage, undefined, accountStorageKey(session.userId))
+    const accountStore = new LocalStorageStore(this.storage, undefined, accountStorageKey(session.userId))
     // Primero lo pendiente de enviar; luego se sube el historial del navegador (RF-97) y se baja el de la cuenta.
     await this.sync.flush()
     const finished = this.localStore.listDays().filter((day) => day.status !== 'inProgress')
     if (finished.length > 0) await cloud.api.importDays(finished)
-    this.accountStore.replaceDays(await cloud.api.myDays())
+    let remoteDays = await cloud.api.myDays()
+    // Lo terminado con la sesión abierta sin conexión (DEC-124) solo está en la caché de la cuenta: se sube como el historial del navegador
+    // (RF-97, sin contar para los rankings) antes de sustituir la caché por lo de la cuenta.
+    const known = new Set(remoteDays.map((day) => day.date))
+    const playedOffline = accountStore.listDays().filter((day) => day.status !== 'inProgress' && !known.has(day.date))
+    if (playedOffline.length > 0) {
+      await cloud.api.importDays(playedOffline)
+      remoteDays = await cloud.api.myDays()
+    }
+    this.accountStore = accountStore
+    this.accountStore.replaceDays(remoteDays)
     this.set({ status: 'signedIn', userId: session.userId, nickname: claimed?.nickname ?? profile.nickname, summary: null })
     // Una consulta aparte: no retrasa la sesión, el resumen ni la ruta crítica del daily.
     void this.loadBetaModes(session.userId)
+    this.prefetchProgress()
     await this.refreshSummary()
+  }
+
+  /**
+   * Con red y sesión de Google, baja en segundo plano las campañas y la Torre de la cuenta (DEC-124): así el dispositivo tiene siempre la
+   * última partida para jugar sin conexión, aunque se jugara en otro, sin acordarse de abrirlas antes. En reposo, fuera de la carga inicial.
+   */
+  private prefetchProgress(): void {
+    if (typeof window === 'undefined') return
+    const run = () => {
+      if (this.state.status !== 'signedIn' || this.offlineSession) return
+      for (const store of [this.campaign, this.tower]) if (store.getState().status === 'closed') void store.load().catch(() => undefined)
+    }
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 5000 })
+    else window.setTimeout(run, 2000)
   }
 
   private async loadBetaModes(userId: string): Promise<void> {
@@ -270,6 +341,7 @@ export class Account {
     this.setProgressAccount(null)
     try {
       this.storage?.removeItem(ACCOUNT_SESSION_KEY)
+      this.storage?.removeItem(ACCOUNT_NICKNAME_KEY)
     } catch {
       // Sin almacenamiento no hay marca que quitar.
     }

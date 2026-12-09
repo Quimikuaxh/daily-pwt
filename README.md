@@ -162,7 +162,9 @@ guardan al verlos (caché `daily-pwt-recursos`, `src/offline/cacheName.ts`), y a
   `scripts/lib/offline-packs.mjs` (grupos de carpetas de `public/`); el manifiesto se calcula en cada build, así que un sprite o una pista
   nueva entra sola. Un modo nuevo con recursos propios se añade a `PACKS` de ese fichero. Pulsar la casilla de un modo ya preparado
   ofrece borrar su descarga (`deletePack`): quita sus ficheros salvo los que usan otro modo preparado o el reto de hoy; las partidas no se tocan.
-- **Con cuenta:** sin red se sigue jugando con lo guardado en el dispositivo y se sube al volver la red (`src/cloud/campaign.ts`).
+- **Con cuenta:** sin red se sigue jugando con lo guardado en el dispositivo y se sube al volver la red (`src/cloud/campaign.ts`). Si la
+  web se abre ya sin red, la sesión de Google de ese navegador sigue abierta sobre lo guardado (`Account.openOffline`) y se abre de verdad
+  al volver la red. Con red, al abrir la web se bajan en segundo plano la campaña y la Torre de la cuenta, para tenerlas al día (DEC-124).
 - **Versión nueva:** se descarga sola y entra al volver a abrir la web; la pestaña abierta no se recarga. Lo guardado (sprites, música,
   gritos) se compara con la huella de cada fichero en `offline-packs.json` al abrir la web con red, y lo que haya cambiado se vuelve a
   descargar solo; un modo preparado con ficheros nuevos vuelve a enseñar ⬇ con lo que pesan solo esos y baja solo esos.

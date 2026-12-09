@@ -116,6 +116,16 @@ describe('guardado de campaña por cuenta, D4(b)', () => {
     expect(campaign.getState()).toMatchObject({ status: 'ready', localCopy: true })
   })
 
+  // UT-270 · DEC-124: sin nada pendiente aquí, una revisión remota posterior es que se jugó en otro dispositivo.
+  it('UT-270 con la copia del dispositivo anticuada y nada pendiente, se toma la de la cuenta sin conflicto', async () => {
+    const { api, storage } = await setup(fakeApi({ getCampaign: async () => record(2) }))
+    const reopened = new AccountCampaign(storage)
+    reopened.setAccount(fakeApi({ getCampaign: async () => record(5) }), 'g1')
+    await reopened.load()
+    expect(reopened.getState()).toMatchObject({ status: 'ready', record: { revision: 5 } })
+    expect(api.saveCampaign).not.toHaveBeenCalled()
+  })
+
   it('al volver la red, un cambio en otro dispositivo da el aviso de conflicto de siempre', async () => {
     const { api, campaign } = await setup()
     api.saveCampaign.mockRejectedValueOnce(networkError())

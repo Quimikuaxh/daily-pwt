@@ -153,6 +153,7 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
         this.state = { ...this.state, persistent: true, localCopy: true }
       }
       if (this.journal.conflict) { this.set('conflict', this.messages.conflict); return }
+      const hadPending = this.journal.pending !== null
       if (this.journal.pending) {
         await this.sendPending()
         check()
@@ -163,8 +164,9 @@ class AccountProgress<State, Battle> implements ProgressStore<State, Battle> {
       if (this.journal.record && (!remote || remote.revision < this.journal.record.revision)) {
         throw new CloudError('invalid_campaign', true)
       }
-      // Un recibo antiguo no prueba que siga siendo la revisión vigente.
-      if (this.journal.record && remote && remote.revision > this.journal.record.revision) {
+      // Un recibo antiguo no prueba que siga siendo la revisión vigente. Sin nada pendiente en este dispositivo, una revisión remota posterior
+      // es solo que se jugó en otro: se toma sin conflicto (no hay cambios locales que conservar; DEC-124).
+      if (hadPending && this.journal.record && remote && remote.revision > this.journal.record.revision) {
         this.journal.conflict = true
         this.persist()
         this.set('conflict', this.messages.conflict)

@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { EngineEnd } from '../battle/protocol'
 import type { NewOfficial } from '../storage/gameStore'
 import { accountStorageKey, LocalStorageStore } from '../storage/localStorageStore'
 import { cloudDay, fakeApi, fakeAuth, fakeCloud, networkError, serverError } from '../test-utils/cloud'
 import { MemoryStorage } from '../test-utils/memoryStorage'
-import { Account, ACCOUNT_SESSION_KEY, GUEST_CLAIM_KEY } from './account'
+import { Account, ACCOUNT_NICKNAME_KEY, ACCOUNT_SESSION_KEY, GUEST_CLAIM_KEY } from './account'
+import { campaignAccountKey } from './campaign'
 import { cloudConfig } from './config'
 
 // UT-98 · F4 (RF-93 a RF-99, RF-104b; DEC-63): sesión, almacén de cada modo y réplica del oficial.
@@ -203,5 +204,83 @@ describe('Account (UT-98)', () => {
     await signedIn.start()
     await signedIn.signOut()
     expect(storage.getItem(ACCOUNT_SESSION_KEY)).toBeNull()
+  })
+})
+
+// UT-269 · DEC-124: sin conexión al abrir, la sesión de Google de este navegador sigue sobre lo guardado; al volver la red se abre de verdad.
+describe('UT-269 sesión de Google sin conexión', () => {
+  afterEach(() => { vi.unstubAllGlobals() })
+
+  /** Un navegador donde ya se abrió la cuenta con red: marca, nickname, historial de la cuenta y un diario de la campaña. */
+  function signedBefore() {
+    const storage = new MemoryStorage()
+    storage.setItem(ACCOUNT_SESSION_KEY, 'g1')
+    storage.setItem(ACCOUNT_NICKNAME_KEY, 'Jose')
+    const cache = new LocalStorageStore(storage, undefined, accountStorageKey('g1'))
+    cache.replaceDays([cloudDay({ date: '2026-10-20' })])
+    storage.setItem(campaignAccountKey('g1'), JSON.stringify({ version: 1, record: null, pending: null, conflict: false }))
+    return { storage, local: new LocalStorageStore(storage) }
+  }
+
+  it('sin red al renovar la sesión: con cuenta, su nickname, su historial guardado y la campaña del dispositivo', async () => {
+    const { storage, local } = signedBefore()
+    const cloud = fakeCloud(GOOGLE, fakeApi({ getCampaign: async () => Promise.reject(networkError()) }), fakeAuth(GOOGLE, { getSession: async () => Promise.reject(networkError()) }))
+    const account = new Account(Promise.resolve(cloud), storage, local)
+    await account.start()
+    expect(account.getState()).toEqual({ status: 'signedIn', userId: 'g1', nickname: 'Jose', summary: null })
+    expect(account.store).not.toBe(local)
+    expect(account.store.listDays().map((day) => day.date)).toEqual(['2026-10-20'])
+    expect(cloud.auth.signInAnonymously).not.toHaveBeenCalled()
+    await account.campaign.load()
+    expect(account.campaign.getState()).toMatchObject({ status: 'offline', localCopy: true })
+  })
+
+  it('con la sesión aún válida pero sin red para el perfil, lo mismo', async () => {
+    const { storage, local } = signedBefore()
+    const cloud = fakeCloud(GOOGLE, fakeApi({ ensureProfile: async () => Promise.reject(networkError()) }))
+    const account = new Account(Promise.resolve(cloud), storage, local)
+    await account.start()
+    expect(account.getState()).toMatchObject({ status: 'signedIn', userId: 'g1', nickname: 'Jose' })
+  })
+
+  it('al volver la red se abre la sesión: lo terminado sin conexión se sube y la caché pasa a la de la cuenta', async () => {
+    vi.stubGlobal('window', new EventTarget())
+    const { storage, local } = signedBefore()
+    let online = false
+    const api = fakeApi({
+      ensureProfile: async () => (online ? { nickname: 'Jose', created: false, registered: true } : Promise.reject(networkError())),
+      myDays: async () => [cloudDay({ date: '2026-10-20' }), ...(api.importDays.mock.calls.length > 0 ? [cloudDay({ date: TODAY })] : [])],
+    })
+    const account = new Account(Promise.resolve(fakeCloud(GOOGLE, api)), storage, local)
+    await account.start()
+    account.store.startOfficial(entry)
+    account.store.finishOfficial(TODAY, WIN, 'y')
+    online = true
+    window.dispatchEvent(new Event('online'))
+    await vi.waitFor(() => expect(api.importDays).toHaveBeenCalled())
+    expect(api.importDays.mock.calls.at(-1)![0].map((day: { date: string }) => day.date)).toEqual([TODAY])
+    await vi.waitFor(() => expect(account.store.listDays().map((day) => day.date).sort()).toEqual(['2026-10-20', TODAY]))
+    expect(account.getState()).toMatchObject({ status: 'signedIn', userId: 'g1' })
+  })
+
+  it('sin marca de cuenta en este navegador, sin conexión se juega en local como siempre', async () => {
+    const cloud = fakeCloud(GOOGLE, fakeApi(), fakeAuth(GOOGLE, { getSession: async () => Promise.reject(networkError()) }))
+    const { account, local } = setup(cloud)
+    await account.start()
+    expect(account.getState()).toEqual({ status: 'offline' })
+    expect(account.store).toBe(local)
+  })
+
+  it('con red, baja en segundo plano la campaña y la Torre de la cuenta; cerrar sesión borra el nickname guardado', async () => {
+    const idle = new EventTarget() as EventTarget & { setTimeout: typeof setTimeout }
+    idle.setTimeout = ((fn: () => void) => { fn(); return 0 }) as unknown as typeof setTimeout
+    vi.stubGlobal('window', idle)
+    const api = fakeApi()
+    const { account, storage } = setup(fakeCloud(GOOGLE, api))
+    await account.start()
+    await vi.waitFor(() => expect(api.getCampaign).toHaveBeenCalled())
+    expect(api.getTower).toHaveBeenCalled()
+    await account.signOut()
+    expect(storage.getItem(ACCOUNT_NICKNAME_KEY)).toBeNull()
   })
 })
