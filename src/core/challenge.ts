@@ -1,5 +1,5 @@
 import { NEUTRAL_NATURE } from './constants'
-import { BST_WINDOW_2_FROM, GENDERS_FROM, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, TEAM_RULES_2_FROM } from './launch'
+import { ATTACKLESS_FROM, BST_WINDOW_2_FROM, GENDERS_FROM, hasAttack, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, TEAM_RULES_2_FROM } from './launch'
 import { rivalForDay, type TrainerTraits } from './bag'
 import { pwtDayIndex } from './dailyMode'
 import { challengeNumber } from './date'
@@ -123,7 +123,9 @@ export function challengeFor({ date, trainerId, variantId }: ChallengeSelection,
 
   // Desde `POOL_RULES_FROM`, sin los sets del PWT sin sinergia (Jose, 04/11/2026).
   const fullPool = poolWithoutRival(data.playerSets, trainer.id)
-  const pool = date >= POOL_RULES_FROM ? fullPool.filter((set) => !set.tags?.includes(NO_SYNERGY_TAG)) : fullPool
+  const synergic = date >= POOL_RULES_FROM ? fullPool.filter((set) => !set.tags?.includes(NO_SYNERGY_TAG)) : fullPool
+  // Desde `ATTACKLESS_FROM`, sin los sets sin ningún ataque (Jose, 09/12/2026; DEC-125).
+  const pool = date >= ATTACKLESS_FROM ? synergic.filter((set) => hasAttack(set, data.dex.moves)) : synergic
   const player = buildPlayerTeam(pool, rivalTeam, new Prng(deriveSeed(daySeed, 'player')), data.dex, teamRulesFor(date))
   const namedPlayerTeam = player.team.map((member) => ({ ...member, nameEs: spanishName(data, member.species) }))
   // Géneros (Jose, 03/11/2026): con su propio flujo del PRNG, para no mover nada más del reto; desde `GENDERS_FROM`.

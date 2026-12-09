@@ -1,7 +1,7 @@
 import type { AiKind } from '../../battle/protocol'
 import { resolvePwtRival, spanishName, withFixedHiddenPower } from '../challenge'
 import { DataError } from '../errors'
-import { NO_SYNERGY_TAG } from '../launch'
+import { hasAttack, NO_SYNERGY_TAG } from '../launch'
 import { deriveSeed, Prng } from '../prng'
 import { buildPlayerTeam, poolWithoutRival, withGenders } from '../team'
 import type { Challenge, GameData, ResolvedSet } from '../types'
@@ -60,7 +60,8 @@ function drawSeries(seed: string, data: GameData, series: number, beaten: readon
 export function newTowerRun(seed: string, data: GameData, ai: TowerRun['ai'] = 'heuristic'): TowerRun {
   const rivals = drawSeries(seed, data, 0, [])
   const first = rivals[0]
-  const pool = poolWithoutRival(data.playerSets, first.trainer.id).filter((set) => !set.tags?.includes(NO_SYNERGY_TAG))
+  // Sin sets sin sinergia ni sin ningún ataque (DEC-79, DEC-125). La racha fija su equipo al crearse: no cambia rachas en curso.
+  const pool = poolWithoutRival(data.playerSets, first.trainer.id).filter((set) => !set.tags?.includes(NO_SYNERGY_TAG) && hasAttack(set, data.dex.moves))
   const rolled = buildPlayerTeam(pool, first.rivalTeam, new Prng(deriveSeed(seed, 'player')), data.dex)
   const named = rolled.team.map((set) => ({ ...set, nameEs: spanishName(data, set.species) }))
   const team = withFixedHiddenPower(withGenders(named, data.dex, new Prng(deriveSeed(seed, 'player-gender'))))

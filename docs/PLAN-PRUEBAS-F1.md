@@ -427,7 +427,7 @@ Las fechas "D0", "3 fechas" y "5 fechas" de abajo son, desde DEC-35, escenarios 
 - E2E-18 Táctil en espera durante animación y turno rival; cinco clics = una decisión; «Turno N» no sale en pantalla. (RF-77, RF-78)
 - E2E-19 Solo peticiones del mismo origen; fuente local.
 - E2E-20 Resultado mínimo (RF-60/61).
-- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 235 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
+- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 236 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
 - E2E-22 E2E-01, 05, 07, 10 y 12 pasan en chromium y webkit; Firefox si el entorno lo permite.
 - E2E-23 Mochila atenuada: `aria-disabled`, motivo accesible y aviso en la caja de texto. (RF-73)
 - E2E-24 El sprite del jugador asoma sobre la caja de mensajes. (RF-44)
@@ -512,6 +512,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - UT-268 `src/offline/manifest.test.ts` (DEC-123): lo que pesa el paquete de un modo y lo que falta por descargar salen de los bytes de cada fichero del manifiesto; por debajo de 1 MB se enseña en KB.
 - UT-269 `src/cloud/account.test.ts` (DEC-124): sin red al abrir, con la marca de cuenta del navegador, sesión de Google con el nickname y el historial guardados y la campaña del dispositivo; igual si solo falla el perfil; al volver la red se abre la sesión y se sube lo terminado sin conexión; sin marca, local como siempre; con red baja en segundo plano campaña y Torre; cerrar sesión borra el nickname guardado.
 - UT-270 `src/cloud/campaign.test.ts` (DEC-124): con la copia del dispositivo anticuada y nada pendiente, se toma la de la cuenta sin conflicto.
+- UT-271 `src/core/attackless.test.ts` (DEC-125): `hasAttack`; las bolsas tienen sets sin ataque; desde `ATTACKLESS_FROM`, ningún set sin ataque en el equipo del daily del PWT ni del Árbol (60 días) ni de la Torre (40 rachas).
 - E2E-94 `e2e/offline.spec.ts` (DEC-123, chromium): tras abrir Hoy con red y guardarse el reto, sin conexión la web recarga, enseña «Sin conexión» y el oficial se juega con sus sprites.
 - E2E-95 `e2e/offline.spec.ts` (DEC-123, chromium): «Preparar sin conexión» de la Torre se cancela, se vuelve a lanzar, acaba en ✓ (botón «Borrar la descarga») y después, sin red, un sprite y una pista del paquete se sirven desde la caché.
 - E2E-96 `e2e/offline.spec.ts` (DEC-123, chromium): una copia guardada de un sprite del reto con otra huella se vuelve a descargar al recargar con red y queda con la huella del manifiesto.

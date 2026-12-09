@@ -7,7 +7,7 @@ import arbolRules from './arbol-rules.json'
 import { rivalForDay, type TrainerTraits } from '../bag'
 import { challengeNumber } from '../date'
 import { DataError } from '../errors'
-import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, LAUNCH_DATE, NO_SYNERGY_TAG } from '../launch'
+import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG } from '../launch'
 import { arbolBetaDayIndex, arbolDayIndex } from '../dailyMode'
 import { Prng, deriveSeed } from '../prng'
 import { buildPlayerTeam, TEAM_RULES_3, withGenders, type ItemLimits } from '../team'
@@ -101,7 +101,9 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
 
   // Sin los sets del propio rival (RF-11) ni los marcados sin sinergia (DEC-79), como el PWT desde `POOL_RULES_FROM`.
   const rivalTag = `source:tree-${trainer.id}`
-  const pool = data.playerSets.filter((set) => !set.tags?.includes(rivalTag) && !set.tags?.includes(NO_SYNERGY_TAG))
+  // Desde `ATTACKLESS_FROM`, tampoco los sets sin ningún ataque (Jose, 09/12/2026; DEC-125).
+  const pool = data.playerSets.filter((set) => !set.tags?.includes(rivalTag) && !set.tags?.includes(NO_SYNERGY_TAG)
+    && (date < ATTACKLESS_FROM || hasAttack(set, data.dex.moves)))
   const player = buildPlayerTeam(pool, rivalTeam, new Prng(deriveSeed(seed, 'player')), data.dex, {
     ...TEAM_RULES_3,
     isForbidden: isForbiddenInArbol(data.dex),

@@ -4,8 +4,9 @@ import { TodayPage } from './pages/TodayPage'
 import { DEFAULT_SCENARIO, LAUNCH_DATE, addDays, scenarioQuery } from './support'
 
 // Era 200 KB con 6 entrenadores; 230 KB con el roster de 53 (ARQUITECTURA DEC-40); 235 KB con la entrada del Daily Battle Tree en Modos
-// (30/11/2026: la base ya rozaba los 230 y los textos del Árbol ya van aparte, en `esArbol.ts`). El requisito real es el tiempo (< 3 s en 4G).
-const CRITICAL_PATH_BUDGET_KB = 235
+// (30/11/2026: la base ya rozaba los 230 y los textos del Árbol ya van aparte, en `esArbol.ts`); 236 KB con el filtro de sets sin ataque
+// (09/12/2026, DEC-125: Hoy genera el reto y la base ya rozaba los 235). El requisito real es el tiempo (< 3 s en 4G).
+const CRITICAL_PATH_BUDGET_KB = 236
 const PORT_PROD = Number(process.env.E2E_PORT_PROD ?? 4392)
 const PROD = `http://127.0.0.1:${PORT_PROD}`
 
@@ -62,7 +63,7 @@ test.describe('Rendimiento con red y CPU limitadas', () => {
     await context.close()
   })
 
-  test('E2E-21 4G + CPU x4: Hoy < 3 s, ruta crítica < 230 KB gzip, sim y calc fuera @timing', async ({ page, context, browserName }) => {
+  test('E2E-21 4G + CPU x4: Hoy < 3 s, ruta crítica < 236 KB gzip, sim y calc fuera @timing', async ({ page, context, browserName }) => {
     test.skip(browserName !== 'chromium', 'El throttling CDP solo existe en Chromium')
     const cdp = await context.newCDPSession(page)
     await cdp.send('Network.enable')

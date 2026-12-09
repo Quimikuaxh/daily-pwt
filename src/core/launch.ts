@@ -51,6 +51,18 @@ export const HIDDEN_POWER_FIXED_POWER = 60
 /** Etiqueta de esos sets (la pone `gen:player-sets`). */
 export const NO_SYNERGY_TAG = 'quality:no-synergy'
 
+/**
+ * Desde este día el equipo del jugador no recibe sets sin ningún ataque (los cuatro movimientos de estado), en el PWT y en el Árbol (Jose,
+ * 09/12/2026; DEC-125): son sets de Smogon pensados para 6 contra 6 (Pyukumuku con Tóxico, Empapar, Recuperación y Bloqueo) que no sirven
+ * en un combate corto contra la IA. Se mira al generar (`hasAttack`), sin etiqueta: los de Smogon no pasan por la regla de sinergia. Como las
+ * otras: al desplegar, el día siguiente al despliegue. La Torre lo aplica siempre (cada racha fija su equipo al crearse).
+ */
+export const ATTACKLESS_FROM = '2026-12-10'
+
+/** El set tiene al menos un movimiento que no es de estado. */
+export const hasAttack = (set: { moves: readonly string[] }, moves: Record<string, { category: string }>): boolean =>
+  set.moves.some((id) => moves[id] !== undefined && moves[id].category !== 'Status')
+
 /** Inicio público de la alternancia; conserva intacto el primer ciclo del PWT. */
 export const ARBOL_LAUNCH_DATE = '2026-12-16'
 export const DAILY_MODE_BLOCK_DAYS = 7

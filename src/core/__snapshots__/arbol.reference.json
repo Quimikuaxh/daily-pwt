@@ -210,47 +210,16 @@
     ],
     "playerTeam": [
       {
-        "species": "houndoom",
-        "nameEs": "Houndoom",
+        "species": "raichu",
+        "nameEs": "Raichu",
         "level": 50,
-        "item": "darkiniumz",
-        "ability": "flashfire",
+        "item": "fightiniumz",
+        "ability": "lightningrod",
         "moves": [
           "nastyplot",
-          "darkpulse",
-          "fireblast",
-          "taunt"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "accelgor",
-        "nameEs": "Accelgor",
-        "level": 50,
-        "item": "choicespecs",
-        "ability": "stickyhold",
-        "moves": [
-          "bugbuzz",
+          "thunderbolt",
           "focusblast",
-          "energyball",
-          "spikes"
+          "hiddenpowerice"
         ],
         "nature": "timid",
         "ivs": {
@@ -272,49 +241,18 @@
         "gender": "F"
       },
       {
-        "species": "granbull",
-        "nameEs": "Granbull",
+        "species": "corsola",
+        "nameEs": "Corsola",
         "level": 50,
-        "item": "choiceband",
-        "ability": "intimidate",
+        "item": "leftovers",
+        "ability": "regenerator",
         "moves": [
-          "playrough",
-          "earthquake",
-          "firepunch",
-          "closecombat"
+          "stealthrock",
+          "recover",
+          "scald",
+          "toxic"
         ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 4,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "heracross",
-        "nameEs": "Heracross",
-        "level": 50,
-        "item": "salacberry",
-        "ability": "guts",
-        "moves": [
-          "megahorn",
-          "flail",
-          "endure",
-          "reversal"
-        ],
-        "nature": "naughty",
+        "nature": "bold",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -326,26 +264,57 @@
         "evs": {
           "hp": 252,
           "atk": 0,
-          "def": 0,
+          "def": 252,
           "spa": 0,
+          "spd": 4,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "houndoom",
+        "nameEs": "Houndoom",
+        "level": 50,
+        "item": "airballoon",
+        "ability": "flashfire",
+        "moves": [
+          "flamethrower",
+          "shadowball",
+          "sludgebomb",
+          "willowisp"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
           "spd": 0,
           "spe": 252
         },
         "gender": "F"
       },
       {
-        "species": "mimikyu",
-        "nameEs": "Mimikyu",
+        "species": "lanturn",
+        "nameEs": "Lanturn",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "disguise",
+        "item": "petayaberry",
+        "ability": "illuminate",
         "moves": [
-          "swordsdance",
-          "shadowsneak",
-          "playrough",
-          "shadowclaw"
+          "surf",
+          "discharge",
+          "thunderwave",
+          "icebeam"
         ],
-        "nature": "adamant",
+        "nature": "modest",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -356,27 +325,58 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
+          "def": 170,
+          "spa": 170,
+          "spd": 170,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "garchomp",
+        "nameEs": "Garchomp",
+        "level": 50,
+        "item": "garchompite",
+        "ability": "roughskin",
+        "moves": [
+          "dracometeor",
+          "earthquake",
+          "fireblast",
+          "stealthrock"
+        ],
+        "nature": "hasty",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 4,
           "def": 0,
-          "spa": 0,
-          "spd": 4,
+          "spa": 252,
+          "spd": 0,
           "spe": 252
         },
         "gender": "M"
       },
       {
-        "species": "lucario",
-        "nameEs": "Lucario",
+        "species": "yanmega",
+        "nameEs": "Yanmega",
         "level": 50,
-        "item": "lucarionite",
-        "ability": "justified",
+        "item": "choicespecs",
+        "ability": "tintedlens",
         "moves": [
-          "closecombat",
-          "rockslide",
-          "blazekick",
-          "bulletpunch"
+          "bugbuzz",
+          "airslash",
+          "uturn",
+          "gigadrain"
         ],
-        "nature": "jolly",
+        "nature": "timid",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -387,17 +387,17 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
-          "spa": 0,
-          "spd": 0,
+          "spa": 252,
+          "spd": 4,
           "spe": 252
         },
         "gender": "M"
       }
     ],
     "meta": {
-      "teamAttempts": 1,
+      "teamAttempts": 2,
       "relaxedRules": []
     }
   },
@@ -612,109 +612,16 @@
     ],
     "playerTeam": [
       {
-        "species": "beedrill",
-        "nameEs": "Beedrill",
+        "species": "absol",
+        "nameEs": "Absol",
         "level": 50,
-        "item": "beedrillite",
-        "ability": "swarm",
+        "item": "absolite",
+        "ability": "superluck",
         "moves": [
-          "poisonjab",
-          "pinmissile",
-          "brickbreak",
-          "protect"
-        ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "infernape",
-        "nameEs": "Infernape",
-        "level": 50,
-        "item": "fightiniumz",
-        "ability": "blaze",
-        "moves": [
-          "nastyplot",
-          "fireblast",
-          "focusblast",
-          "vacuumwave"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 4,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "politoed",
-        "nameEs": "Politoed",
-        "level": 50,
-        "item": "chestoberry",
-        "ability": "damp",
-        "moves": [
-          "waterfall",
-          "earthquake",
-          "bellydrum",
-          "rest"
-        ],
-        "nature": "careful",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 252,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "slaking",
-        "nameEs": "Slaking",
-        "level": 50,
-        "item": "lifeorb",
-        "ability": "truant",
-        "moves": [
-          "return",
-          "nightslash",
-          "rockslide",
-          "aerialace"
+          "suckerpunch",
+          "megahorn",
+          "playrough",
+          "stoneedge"
         ],
         "nature": "jolly",
         "ivs": {
@@ -736,18 +643,79 @@
         "gender": "F"
       },
       {
-        "species": "azelf",
-        "nameEs": "Azelf",
+        "species": "regigigas",
+        "nameEs": "Regigigas",
         "level": 50,
-        "item": "adrenalineorb",
-        "ability": "levitate",
+        "item": "leftovers",
+        "ability": "slowstart",
         "moves": [
-          "nastyplot",
-          "psyshock",
-          "flamethrower",
-          "dazzlinggleam"
+          "thunderwave",
+          "knockoff",
+          "return",
+          "drainpunch"
         ],
-        "nature": "timid",
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 4,
+          "spe": 0
+        }
+      },
+      {
+        "species": "lurantis",
+        "nameEs": "Lurantis",
+        "level": 50,
+        "item": "quickclaw",
+        "ability": "leafguard",
+        "moves": [
+          "sunnyday",
+          "solarblade",
+          "xscissor",
+          "brickbreak"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "M"
+      },
+      {
+        "species": "pheromosa",
+        "nameEs": "Pheromosa",
+        "level": 50,
+        "item": "lifeorb",
+        "ability": "beastboost",
+        "moves": [
+          "uturn",
+          "lowkick",
+          "icebeam",
+          "throatchop"
+        ],
+        "nature": "naive",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -758,24 +726,24 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "atk": 252,
+          "def": 0,
+          "spa": 4,
           "spd": 0,
           "spe": 252
         }
       },
       {
-        "species": "emboar",
-        "nameEs": "Emboar",
+        "species": "snorlax",
+        "nameEs": "Snorlax",
         "level": 50,
-        "item": "quickclaw",
-        "ability": "blaze",
+        "item": "sitrusberry",
+        "ability": "immunity",
         "moves": [
-          "flareblitz",
-          "brickbreak",
-          "flamecharge",
-          "earthquake"
+          "return",
+          "wildcharge",
+          "counter",
+          "recycle"
         ],
         "nature": "adamant",
         "ivs": {
@@ -788,13 +756,43 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 170,
-          "def": 170,
+          "atk": 252,
+          "def": 252,
           "spa": 0,
-          "spd": 170,
+          "spd": 0,
           "spe": 0
         },
-        "gender": "F"
+        "gender": "M"
+      },
+      {
+        "species": "rotomwash",
+        "nameEs": "Rotom",
+        "level": 50,
+        "item": "wikiberry",
+        "ability": "levitate",
+        "moves": [
+          "voltswitch",
+          "hydropump",
+          "willowisp",
+          "defog"
+        ],
+        "nature": "bold",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 252,
+          "spa": 0,
+          "spd": 4,
+          "spe": 0
+        }
       }
     ],
     "meta": {
@@ -1013,16 +1011,47 @@
     ],
     "playerTeam": [
       {
-        "species": "mimikyu",
-        "nameEs": "Mimikyu",
+        "species": "aromatisse",
+        "nameEs": "Aromatisse",
+        "level": 50,
+        "item": "fairiumz",
+        "ability": "aromaveil",
+        "moves": [
+          "trickroom",
+          "nastyplot",
+          "moonblast",
+          "psychic"
+        ],
+        "nature": "quiet",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 248,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 8,
+          "spe": 0
+        },
+        "gender": "M"
+      },
+      {
+        "species": "scizor",
+        "nameEs": "Scizor",
         "level": 50,
         "item": "lifeorb",
-        "ability": "disguise",
+        "ability": "technician",
         "moves": [
-          "swordsdance",
-          "shadowclaw",
-          "playrough",
-          "shadowsneak"
+          "bulletpunch",
+          "superpower",
+          "bugbite",
+          "swordsdance"
         ],
         "nature": "adamant",
         "ivs": {
@@ -1036,26 +1065,119 @@
         "evs": {
           "hp": 0,
           "atk": 252,
-          "def": 4,
+          "def": 0,
+          "spa": 0,
+          "spd": 4,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "tsareena",
+        "nameEs": "Tsareena",
+        "level": 50,
+        "item": "occaberry",
+        "ability": "leafguard",
+        "moves": [
+          "tropkick",
+          "playrough",
+          "lowsweep",
+          "feint"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 252
         },
+        "gender": "F"
+      },
+      {
+        "species": "decidueye",
+        "nameEs": "Decidueye",
+        "level": 50,
+        "item": "colburberry",
+        "ability": "longreach",
+        "moves": [
+          "defog",
+          "grassknot",
+          "roost",
+          "uturn"
+        ],
+        "nature": "calm",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 248,
+          "atk": 0,
+          "def": 100,
+          "spa": 0,
+          "spd": 144,
+          "spe": 16
+        },
         "gender": "M"
       },
       {
-        "species": "weezing",
-        "nameEs": "Weezing",
+        "species": "blastoise",
+        "nameEs": "Blastoise",
         "level": 50,
-        "item": "rockyhelmet",
-        "ability": "levitate",
+        "item": "zoomlens",
+        "ability": "torrent",
         "moves": [
-          "sludgebomb",
-          "willowisp",
-          "painsplit",
-          "toxicspikes"
+          "aquaring",
+          "rockslide",
+          "aquatail",
+          "irondefense"
         ],
-        "nature": "bold",
+        "nature": "quiet",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 170,
+          "atk": 0,
+          "def": 170,
+          "spa": 0,
+          "spd": 170,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "snorlax",
+        "nameEs": "Snorlax",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "thickfat",
+        "moves": [
+          "curse",
+          "return",
+          "rest",
+          "sleeptalk"
+        ],
+        "nature": "careful",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1069,134 +1191,10 @@
           "atk": 0,
           "def": 152,
           "spa": 0,
-          "spd": 88,
-          "spe": 16
-        },
-        "gender": "F"
-      },
-      {
-        "species": "sceptile",
-        "nameEs": "Sceptile",
-        "level": 50,
-        "item": "sceptilite",
-        "ability": "overgrow",
-        "moves": [
-          "leafblade",
-          "dualchop",
-          "earthquake",
-          "rockslide"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
+          "spd": 104,
+          "spe": 0
         },
         "gender": "M"
-      },
-      {
-        "species": "sawk",
-        "nameEs": "Sawk",
-        "level": 50,
-        "item": "expertbelt",
-        "ability": "innerfocus",
-        "moves": [
-          "closecombat",
-          "payback",
-          "lowsweep",
-          "earthquake"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "vanilluxe",
-        "nameEs": "Vanilluxe",
-        "level": 50,
-        "item": "icicleplate",
-        "ability": "snowwarning",
-        "moves": [
-          "blizzard",
-          "freezedry",
-          "iceshard",
-          "taunt"
-        ],
-        "nature": "hasty",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 4,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "pinsir",
-        "nameEs": "Pinsir",
-        "level": 50,
-        "item": "rockiumz",
-        "ability": "moldbreaker",
-        "moves": [
-          "feint",
-          "xscissor",
-          "stoneedge",
-          "bugbite"
-        ],
-        "nature": "lonely",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
       }
     ],
     "meta": {
@@ -1415,79 +1413,18 @@
     ],
     "playerTeam": [
       {
-        "species": "empoleon",
-        "nameEs": "Empoleon",
+        "species": "serperior",
+        "nameEs": "Serperior",
         "level": 50,
-        "item": "iciumz",
-        "ability": "torrent",
+        "item": "choicescarf",
+        "ability": "contrary",
         "moves": [
-          "surf",
-          "icebeam",
-          "mist",
-          "icywind"
+          "leafstorm",
+          "glare",
+          "defog",
+          "knockoff"
         ],
-        "nature": "quiet",
-        "ivs": {
-          "hp": 30,
-          "atk": 30,
-          "def": 30,
-          "spa": 30,
-          "spd": 30,
-          "spe": 30
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "F"
-      },
-      {
-        "species": "silvallyfighting",
-        "nameEs": "Silvally",
-        "level": 50,
-        "item": "fightingmemory",
-        "ability": "rkssystem",
-        "moves": [
-          "partingshot",
-          "multiattack",
-          "toxic",
-          "defog"
-        ],
-        "nature": "impish",
-        "ivs": {
-          "hp": 30,
-          "atk": 30,
-          "def": 30,
-          "spa": 30,
-          "spd": 30,
-          "spe": 30
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 32,
-          "def": 120,
-          "spa": 0,
-          "spd": 0,
-          "spe": 104
-        }
-      },
-      {
-        "species": "entei",
-        "nameEs": "Entei",
-        "level": 50,
-        "item": "focussash",
-        "ability": "pressure",
-        "moves": [
-          "overheat",
-          "flamecharge",
-          "firefang",
-          "stoneedge"
-        ],
-        "nature": "lonely",
+        "nature": "timid",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -1498,24 +1435,25 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
-          "spa": 0,
-          "spd": 0,
+          "spa": 252,
+          "spd": 4,
           "spe": 252
-        }
+        },
+        "gender": "F"
       },
       {
-        "species": "kangaskhan",
-        "nameEs": "Kangaskhan",
+        "species": "salamence",
+        "nameEs": "Salamence",
         "level": 50,
-        "item": "kangaskhanite",
-        "ability": "earlybird",
+        "item": "salamencite",
+        "ability": "intimidate",
         "moves": [
-          "fakeout",
+          "defog",
           "doubleedge",
-          "earthquake",
-          "suckerpunch"
+          "roost",
+          "facade"
         ],
         "nature": "jolly",
         "ivs": {
@@ -1529,26 +1467,26 @@
         "evs": {
           "hp": 0,
           "atk": 252,
-          "def": 0,
+          "def": 4,
           "spa": 0,
           "spd": 0,
           "spe": 252
         },
-        "gender": "F"
+        "gender": "M"
       },
       {
-        "species": "registeel",
-        "nameEs": "Registeel",
+        "species": "musharna",
+        "nameEs": "Musharna",
         "level": 50,
-        "item": "leftovers",
-        "ability": "clearbody",
+        "item": "chestoberry",
+        "ability": "synchronize",
         "moves": [
-          "stealthrock",
-          "toxic",
-          "seismictoss",
-          "protect"
+          "storedpower",
+          "calmmind",
+          "shadowball",
+          "rest"
         ],
-        "nature": "calm",
+        "nature": "relaxed",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -1558,25 +1496,26 @@
           "spe": 30
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 4,
+          "def": 252,
           "spa": 0,
           "spd": 252,
           "spe": 0
-        }
+        },
+        "gender": "F"
       },
       {
-        "species": "lycanrocmidnight",
-        "nameEs": "Lycanroc",
+        "species": "shiftry",
+        "nameEs": "Shiftry",
         "level": 50,
-        "item": "choicescarf",
-        "ability": "noguard",
+        "item": "lifeorb",
+        "ability": "earlybird",
         "moves": [
-          "stoneedge",
-          "firepunch",
-          "stompingtantrum",
-          "toxic"
+          "swordsdance",
+          "seedbomb",
+          "knockoff",
+          "suckerpunch"
         ],
         "nature": "adamant",
         "ivs": {
@@ -1595,11 +1534,72 @@
           "spd": 0,
           "spe": 252
         },
+        "gender": "F"
+      },
+      {
+        "species": "dragonite",
+        "nameEs": "Dragonite",
+        "level": 50,
+        "item": "flyiniumz",
+        "ability": "multiscale",
+        "moves": [
+          "dragondance",
+          "fly",
+          "earthquake",
+          "extremespeed"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 4,
+          "spe": 252
+        },
         "gender": "M"
+      },
+      {
+        "species": "suicune",
+        "nameEs": "Suicune",
+        "level": 50,
+        "item": "sitrusberry",
+        "ability": "pressure",
+        "moves": [
+          "hydropump",
+          "icebeam",
+          "shadowball",
+          "mirrorcoat"
+        ],
+        "nature": "modest",
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 0
+        }
       }
     ],
     "meta": {
-      "teamAttempts": 1,
+      "teamAttempts": 9,
       "relaxedRules": []
     }
   },
@@ -1813,16 +1813,47 @@
     ],
     "playerTeam": [
       {
-        "species": "conkeldurr",
-        "nameEs": "Conkeldurr",
+        "species": "gyarados",
+        "nameEs": "Gyarados",
         "level": 50,
-        "item": "flameorb",
-        "ability": "sheerforce",
+        "item": "wacanberry",
+        "ability": "intimidate",
         "moves": [
-          "drainpunch",
-          "machpunch",
-          "knockoff",
-          "facade"
+          "dragondance",
+          "waterfall",
+          "icefang",
+          "earthquake"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "noivern",
+        "nameEs": "Noivern",
+        "level": 50,
+        "item": "roseliberry",
+        "ability": "infiltrator",
+        "moves": [
+          "dragonclaw",
+          "wildcharge",
+          "xscissor",
+          "acrobatics"
         ],
         "nature": "adamant",
         "ivs": {
@@ -1834,87 +1865,26 @@
           "spe": 25
         },
         "evs": {
-          "hp": 104,
+          "hp": 0,
           "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 0,
-          "spe": 152
-        },
-        "gender": "F"
-      },
-      {
-        "species": "thundurus",
-        "nameEs": "Thundurus",
-        "level": 50,
-        "item": "electriumz",
-        "ability": "prankster",
-        "moves": [
-          "discharge",
-          "focusblast",
-          "voltswitch",
-          "taunt"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
           "spd": 0,
           "spe": 252
         },
         "gender": "M"
       },
       {
-        "species": "nihilego",
-        "nameEs": "Nihilego",
+        "species": "silvallypoison",
+        "nameEs": "Silvally",
         "level": 50,
-        "item": "blacksludge",
-        "ability": "beastboost",
+        "item": "poisonmemory",
+        "ability": "rkssystem",
         "moves": [
-          "stealthrock",
-          "sludgewave",
-          "protect",
-          "powergem"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 4,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "torterra",
-        "nameEs": "Torterra",
-        "level": 50,
-        "item": "leftovers",
-        "ability": "overgrow",
-        "moves": [
-          "stockpile",
-          "leechseed",
-          "earthquake",
-          "protect"
+          "partingshot",
+          "defog",
+          "poisonfang",
+          "flamethrower"
         ],
         "nature": "careful",
         "ivs": {
@@ -1930,55 +1900,23 @@
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
-          "spe": 0
-        },
-        "gender": "M"
+          "spd": 108,
+          "spe": 148
+        }
       },
       {
-        "species": "gliscor",
-        "nameEs": "Gliscor",
+        "species": "trevenant",
+        "nameEs": "Trevenant",
         "level": 50,
-        "item": "toxicorb",
-        "ability": "poisonheal",
+        "item": "leftovers",
+        "ability": "frisk",
         "moves": [
-          "defog",
-          "earthquake",
-          "roost",
-          "toxic"
+          "toxic",
+          "ingrain",
+          "protect",
+          "phantomforce"
         ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 248,
-          "atk": 0,
-          "def": 64,
-          "spa": 0,
-          "spd": 60,
-          "spe": 136
-        },
-        "gender": "F"
-      },
-      {
-        "species": "decidueye",
-        "nameEs": "Decidueye",
-        "level": 50,
-        "item": "colburberry",
-        "ability": "overgrow",
-        "moves": [
-          "defog",
-          "leafstorm",
-          "roost",
-          "uturn"
-        ],
-        "nature": "timid",
+        "nature": "careful",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1990,16 +1928,78 @@
         "evs": {
           "hp": 0,
           "atk": 0,
+          "def": 252,
+          "spa": 0,
+          "spd": 252,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "garchomp",
+        "nameEs": "Garchomp",
+        "level": 50,
+        "item": "choicescarf",
+        "ability": "sandveil",
+        "moves": [
+          "outrage",
+          "earthquake",
+          "firefang",
+          "crunch"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
+          "spa": 0,
+          "spd": 0,
           "spe": 252
         },
-        "gender": "M"
+        "gender": "F"
+      },
+      {
+        "species": "arcanine",
+        "nameEs": "Arcanine",
+        "level": 50,
+        "item": "lifeorb",
+        "ability": "flashfire",
+        "moves": [
+          "flareblitz",
+          "wildcharge",
+          "extremespeed",
+          "morningsun"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 4,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
       }
     ],
     "meta": {
-      "teamAttempts": 2,
+      "teamAttempts": 1,
       "relaxedRules": []
     }
   },
@@ -2214,78 +2214,16 @@
     ],
     "playerTeam": [
       {
-        "species": "drampa",
-        "nameEs": "Drampa",
+        "species": "komala",
+        "nameEs": "Komala",
         "level": 50,
-        "item": "leftovers",
-        "ability": "sapsipper",
+        "item": "chopleberry",
+        "ability": "comatose",
         "moves": [
-          "calmmind",
-          "dragonpulse",
-          "roost",
-          "flamethrower"
-        ],
-        "nature": "modest",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 140,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 116
-        },
-        "gender": "F"
-      },
-      {
-        "species": "seismitoad",
-        "nameEs": "Seismitoad",
-        "level": 50,
-        "item": "wateriumz",
-        "ability": "waterabsorb",
-        "moves": [
-          "stealthrock",
-          "hydropump",
-          "earthpower",
-          "knockoff"
-        ],
-        "nature": "modest",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 4,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "machamp",
-        "nameEs": "Machamp",
-        "level": 50,
-        "item": "flameorb",
-        "ability": "steadfast",
-        "moves": [
-          "protect",
-          "earthquake",
-          "closecombat",
-          "payback"
+          "flail",
+          "payback",
+          "lowsweep",
+          "playrough"
         ],
         "nature": "adamant",
         "ivs": {
@@ -2301,22 +2239,22 @@
           "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 252,
-          "spe": 0
+          "spd": 0,
+          "spe": 252
         },
         "gender": "F"
       },
       {
-        "species": "ambipom",
-        "nameEs": "Ambipom",
+        "species": "sawk",
+        "nameEs": "Sawk",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "technician",
+        "item": "expertbelt",
+        "ability": "sturdy",
         "moves": [
-          "fakeout",
-          "doublehit",
+          "closecombat",
           "payback",
-          "brickbreak"
+          "lowsweep",
+          "earthquake"
         ],
         "nature": "jolly",
         "ivs": {
@@ -2338,16 +2276,78 @@
         "gender": "M"
       },
       {
-        "species": "aurorus",
-        "nameEs": "Aurorus",
+        "species": "salazzle",
+        "nameEs": "Salazzle",
         "level": 50,
-        "item": "choicescarf",
-        "ability": "snowwarning",
+        "item": "poisoniumz",
+        "ability": "oblivious",
         "moves": [
-          "blizzard",
-          "freezedry",
-          "earthpower",
-          "stoneedge"
+          "nastyplot",
+          "fireblast",
+          "sludgewave",
+          "hiddenpowergrass"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 8,
+          "atk": 0,
+          "def": 0,
+          "spa": 248,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "mantine",
+        "nameEs": "Mantine",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "waterabsorb",
+        "moves": [
+          "scald",
+          "roost",
+          "defog",
+          "haze"
+        ],
+        "nature": "bold",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 252,
+          "spa": 0,
+          "spd": 4,
+          "spe": 0
+        },
+        "gender": "M"
+      },
+      {
+        "species": "gardevoir",
+        "nameEs": "Gardevoir",
+        "level": 50,
+        "item": "gardevoirite",
+        "ability": "trace",
+        "moves": [
+          "willowisp",
+          "psyshock",
+          "hypervoice",
+          "focusblast"
         ],
         "nature": "timid",
         "ivs": {
@@ -2366,21 +2366,21 @@
           "spd": 4,
           "spe": 252
         },
-        "gender": "M"
+        "gender": "F"
       },
       {
-        "species": "archeops",
-        "nameEs": "Archeops",
+        "species": "silvallyfighting",
+        "nameEs": "Silvally",
         "level": 50,
-        "item": "sitrusberry",
-        "ability": "defeatist",
+        "item": "fightingmemory",
+        "ability": "rkssystem",
         "moves": [
-          "rockslide",
-          "earthquake",
-          "aerialace",
-          "protect"
+          "partingshot",
+          "multiattack",
+          "toxic",
+          "defog"
         ],
-        "nature": "jolly",
+        "nature": "impish",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2390,18 +2390,17 @@
           "spe": 25
         },
         "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
+          "hp": 252,
+          "atk": 32,
+          "def": 120,
           "spa": 0,
           "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
+          "spe": 104
+        }
       }
     ],
     "meta": {
-      "teamAttempts": 4,
+      "teamAttempts": 1,
       "relaxedRules": []
     }
   },
@@ -2616,18 +2615,18 @@
     ],
     "playerTeam": [
       {
-        "species": "komala",
-        "nameEs": "Komala",
+        "species": "probopass",
+        "nameEs": "Probopass",
         "level": 50,
-        "item": "chopleberry",
-        "ability": "comatose",
+        "item": "quickclaw",
+        "ability": "sturdy",
         "moves": [
-          "flail",
-          "payback",
-          "lowsweep",
-          "playrough"
+          "explosion",
+          "rockblast",
+          "voltswitch",
+          "sandstorm"
         ],
-        "nature": "adamant",
+        "nature": "jolly",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2641,53 +2640,22 @@
           "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 0,
-          "spe": 252
+          "spd": 252,
+          "spe": 0
         },
         "gender": "F"
       },
       {
-        "species": "sableye",
-        "nameEs": "Sableye",
+        "species": "simisear",
+        "nameEs": "Simisear",
         "level": 50,
-        "item": "focussash",
-        "ability": "keeneye",
+        "item": "firiumz",
+        "ability": "blaze",
         "moves": [
-          "foulplay",
-          "willowisp",
-          "metalburst",
-          "fakeout"
-        ],
-        "nature": "careful",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 0,
-          "def": 0,
-          "spa": 0,
-          "spd": 252,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "rotomfrost",
-        "nameEs": "Rotom",
-        "level": 50,
-        "item": "choicescarf",
-        "ability": "levitate",
-        "moves": [
-          "blizzard",
-          "voltswitch",
-          "thunderbolt",
-          "trick"
+          "nastyplot",
+          "fireblast",
+          "grassknot",
+          "focusblast"
         ],
         "nature": "timid",
         "ivs": {
@@ -2705,50 +2673,20 @@
           "spa": 252,
           "spd": 4,
           "spe": 252
-        }
-      },
-      {
-        "species": "umbreon",
-        "nameEs": "Umbreon",
-        "level": 50,
-        "item": "normaliumz",
-        "ability": "synchronize",
-        "moves": [
-          "payback",
-          "moonlight",
-          "storedpower",
-          "workup"
-        ],
-        "nature": "careful",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
         },
         "gender": "M"
       },
       {
-        "species": "mimikyu",
-        "nameEs": "Mimikyu",
+        "species": "gallade",
+        "nameEs": "Gallade",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "disguise",
+        "item": "scopelens",
+        "ability": "steadfast",
         "moves": [
-          "swordsdance",
+          "psychocut",
+          "stoneedge",
           "shadowsneak",
-          "playrough",
-          "shadowclaw"
+          "xscissor"
         ],
         "nature": "adamant",
         "ivs": {
@@ -2764,24 +2702,55 @@
           "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 4,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "M"
+      },
+      {
+        "species": "salazzle",
+        "nameEs": "Salazzle",
+        "level": 50,
+        "item": "blacksludge",
+        "ability": "corrosion",
+        "moves": [
+          "toxic",
+          "protect",
+          "flamethrower",
+          "substitute"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 248,
+          "atk": 0,
+          "def": 8,
+          "spa": 0,
+          "spd": 0,
           "spe": 252
         },
         "gender": "F"
       },
       {
-        "species": "hippowdon",
-        "nameEs": "Hippowdon",
+        "species": "raichualola",
+        "nameEs": "Raichu",
         "level": 50,
-        "item": "softsand",
-        "ability": "sandstream",
+        "item": "twistedspoon",
+        "ability": "surgesurfer",
         "moves": [
-          "earthquake",
-          "crunch",
-          "yawn",
-          "whirlwind"
+          "voltswitch",
+          "safeguard",
+          "psyshock",
+          "disarmingvoice"
         ],
-        "nature": "impish",
+        "nature": "modest",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2792,13 +2761,43 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 252,
-          "spa": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
           "spd": 0,
-          "spe": 0
+          "spe": 252
         },
-        "gender": "M"
+        "gender": "F"
+      },
+      {
+        "species": "silvallypoison",
+        "nameEs": "Silvally",
+        "level": 50,
+        "item": "poisonmemory",
+        "ability": "rkssystem",
+        "moves": [
+          "multiattack",
+          "surf",
+          "uturn",
+          "defog"
+        ],
+        "nature": "careful",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 196,
+          "spe": 60
+        }
       }
     ],
     "meta": {
@@ -3015,18 +3014,18 @@
     ],
     "playerTeam": [
       {
-        "species": "greninja",
-        "nameEs": "Greninja",
+        "species": "abomasnow",
+        "nameEs": "Abomasnow",
         "level": 50,
-        "item": "kingsrock",
-        "ability": "battlebond",
+        "item": "abomasite",
+        "ability": "soundproof",
         "moves": [
-          "watershuriken",
-          "rockslide",
-          "grassknot",
-          "uturn"
+          "blizzard",
+          "woodhammer",
+          "iceshard",
+          "focusblast"
         ],
-        "nature": "jolly",
+        "nature": "rash",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3037,27 +3036,88 @@
         },
         "evs": {
           "hp": 0,
+          "atk": 92,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 164
+        },
+        "gender": "F"
+      },
+      {
+        "species": "regice",
+        "nameEs": "Regice",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "clearbody",
+        "moves": [
+          "rest",
+          "sleeptalk",
+          "icebeam",
+          "thunderbolt"
+        ],
+        "nature": "calm",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 248,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 8
+        }
+      },
+      {
+        "species": "armaldo",
+        "nameEs": "Armaldo",
+        "level": 50,
+        "item": "choiceband",
+        "ability": "battlearmor",
+        "moves": [
+          "crosspoison",
+          "stoneedge",
+          "earthquake",
+          "xscissor"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
           "atk": 252,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
       {
-        "species": "tapulele",
-        "nameEs": "Tapu Lele",
+        "species": "silvallyfire",
+        "nameEs": "Silvally",
         "level": 50,
-        "item": "fightiniumz",
-        "ability": "psychicsurge",
+        "item": "firememory",
+        "ability": "rkssystem",
         "moves": [
-          "psyshock",
-          "moonblast",
-          "focusblast",
-          "calmmind"
+          "flamethrower",
+          "surf",
+          "partingshot",
+          "thunderbolt"
         ],
-        "nature": "modest",
+        "nature": "timid",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3076,16 +3136,16 @@
         }
       },
       {
-        "species": "nihilego",
-        "nameEs": "Nihilego",
+        "species": "hydreigon",
+        "nameEs": "Hydreigon",
         "level": 50,
-        "item": "blacksludge",
-        "ability": "beastboost",
+        "item": "lifeorb",
+        "ability": "levitate",
         "moves": [
-          "stealthrock",
-          "sludgewave",
-          "protect",
-          "powergem"
+          "dracometeor",
+          "darkpulse",
+          "flashcannon",
+          "roost"
         ],
         "nature": "timid",
         "ivs": {
@@ -3099,86 +3159,26 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
+          "def": 0,
           "spa": 252,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "stoutland",
-        "nameEs": "Stoutland",
-        "level": 50,
-        "item": "choiceband",
-        "ability": "scrappy",
-        "moves": [
-          "return",
-          "superpower",
-          "pursuit",
-          "facade"
-        ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 4,
-          "spa": 0,
-          "spd": 0,
+          "spd": 4,
           "spe": 252
         },
         "gender": "F"
       },
       {
-        "species": "pheromosa",
-        "nameEs": "Pheromosa",
+        "species": "rhyperior",
+        "nameEs": "Rhyperior",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "beastboost",
+        "item": "rockiumz",
+        "ability": "solidrock",
         "moves": [
-          "uturn",
-          "lowkick",
-          "icebeam",
-          "throatchop"
+          "rockslide",
+          "hammerarm",
+          "earthquake",
+          "protect"
         ],
-        "nature": "naive",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 4,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "decidueye",
-        "nameEs": "Decidueye",
-        "level": 50,
-        "item": "brightpowder",
-        "ability": "overgrow",
-        "moves": [
-          "nastyplot",
-          "shadowball",
-          "grassknot",
-          "batonpass"
-        ],
-        "nature": "modest",
+        "nature": "brave",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3189,9 +3189,9 @@
         },
         "evs": {
           "hp": 252,
-          "atk": 0,
+          "atk": 252,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -3199,7 +3199,7 @@
       }
     ],
     "meta": {
-      "teamAttempts": 1,
+      "teamAttempts": 73,
       "relaxedRules": []
     }
   },
@@ -3412,18 +3412,49 @@
     ],
     "playerTeam": [
       {
-        "species": "landorus",
-        "nameEs": "Landorus",
+        "species": "gliscor",
+        "nameEs": "Gliscor",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "sheerforce",
+        "item": "toxicorb",
+        "ability": "poisonheal",
         "moves": [
-          "earthpower",
-          "rockslide",
-          "stealthrock",
-          "hiddenpowerice"
+          "defog",
+          "earthquake",
+          "roost",
+          "toxic"
         ],
-        "nature": "rash",
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 248,
+          "atk": 0,
+          "def": 64,
+          "spa": 0,
+          "spd": 60,
+          "spe": 136
+        },
+        "gender": "M"
+      },
+      {
+        "species": "azelf",
+        "nameEs": "Azelf",
+        "level": 50,
+        "item": "electriumz",
+        "ability": "levitate",
+        "moves": [
+          "chargebeam",
+          "extrasensory",
+          "thunderwave",
+          "grassknot"
+        ],
+        "nature": "naive",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3434,27 +3465,26 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 4,
+          "atk": 0,
           "def": 0,
           "spa": 252,
           "spd": 0,
           "spe": 252
-        },
-        "gender": "M"
+        }
       },
       {
-        "species": "ampharos",
-        "nameEs": "Ampharos",
+        "species": "tyrantrum",
+        "nameEs": "Tyrantrum",
         "level": 50,
-        "item": "leftovers",
-        "ability": "static",
+        "item": "choiceband",
+        "ability": "rockhead",
         "moves": [
-          "thunderbolt",
-          "focusblast",
-          "hiddenpowerice",
-          "healbell"
+          "headsmash",
+          "outrage",
+          "earthquake",
+          "superpower"
         ],
-        "nature": "modest",
+        "nature": "adamant",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3464,26 +3494,88 @@
           "spe": 25
         },
         "evs": {
-          "hp": 184,
-          "atk": 0,
+          "hp": 4,
+          "atk": 252,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 72
+          "spe": 252
         },
         "gender": "M"
       },
       {
-        "species": "pinsir",
-        "nameEs": "Pinsir",
+        "species": "torterra",
+        "nameEs": "Torterra",
         "level": 50,
-        "item": "choicescarf",
-        "ability": "hypercutter",
+        "item": "leftovers",
+        "ability": "overgrow",
         "moves": [
-          "xscissor",
-          "earthquake",
-          "closecombat",
-          "guillotine"
+          "stealthrock",
+          "synthesis",
+          "woodhammer",
+          "earthquake"
+        ],
+        "nature": "careful",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 4,
+          "spa": 0,
+          "spd": 252,
+          "spe": 0
+        },
+        "gender": "M"
+      },
+      {
+        "species": "accelgor",
+        "nameEs": "Accelgor",
+        "level": 50,
+        "item": "focussash",
+        "ability": "hydration",
+        "moves": [
+          "encore",
+          "bugbuzz",
+          "gigadrain",
+          "mefirst"
+        ],
+        "nature": "hasty",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "slaking",
+        "nameEs": "Slaking",
+        "level": 50,
+        "item": "keeberry",
+        "ability": "truant",
+        "moves": [
+          "crushclaw",
+          "nightslash",
+          "slackoff",
+          "amnesia"
         ],
         "nature": "jolly",
         "ivs": {
@@ -3502,102 +3594,11 @@
           "spd": 0,
           "spe": 252
         },
-        "gender": "M"
-      },
-      {
-        "species": "azelf",
-        "nameEs": "Azelf",
-        "level": 50,
-        "item": "expertbelt",
-        "ability": "levitate",
-        "moves": [
-          "psychic",
-          "fireblast",
-          "thunder",
-          "shadowball"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "glaceon",
-        "nameEs": "Glaceon",
-        "level": 50,
-        "item": "normaliumz",
-        "ability": "snowcloak",
-        "moves": [
-          "celebrate",
-          "icebeam",
-          "hiddenpowerfighting",
-          "shadowball"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "silvallyelectric",
-        "nameEs": "Silvally",
-        "level": 50,
-        "item": "electricmemory",
-        "ability": "rkssystem",
-        "moves": [
-          "thunderbolt",
-          "icebeam",
-          "defog",
-          "partingshot"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 4,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        }
+        "gender": "F"
       }
     ],
     "meta": {
-      "teamAttempts": 3,
+      "teamAttempts": 6,
       "relaxedRules": []
     }
   },
@@ -3810,16 +3811,16 @@
     ],
     "playerTeam": [
       {
-        "species": "thundurus",
-        "nameEs": "Thundurus",
+        "species": "jellicent",
+        "nameEs": "Jellicent",
         "level": 50,
-        "item": "chestoberry",
-        "ability": "prankster",
+        "item": "colburberry",
+        "ability": "cursedbody",
         "moves": [
-          "thunderbolt",
-          "protect",
-          "toxic",
-          "rest"
+          "hex",
+          "taunt",
+          "willowisp",
+          "recover"
         ],
         "nature": "bold",
         "ivs": {
@@ -3833,86 +3834,24 @@
         "evs": {
           "hp": 252,
           "atk": 0,
-          "def": 0,
+          "def": 224,
           "spa": 0,
-          "spd": 252,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "tentacruel",
-        "nameEs": "Tentacruel",
-        "level": 50,
-        "item": "blacksludge",
-        "ability": "clearbody",
-        "moves": [
-          "icebeam",
-          "sludgewave",
-          "hex",
-          "toxicspikes"
-        ],
-        "nature": "hasty",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
           "spd": 0,
-          "spe": 252
+          "spe": 32
         },
         "gender": "M"
       },
       {
-        "species": "steelix",
-        "nameEs": "Steelix",
+        "species": "porygonz",
+        "nameEs": "Porygon-Z",
         "level": 50,
-        "item": "quickclaw",
-        "ability": "rockhead",
+        "item": "normaliumz",
+        "ability": "adaptability",
         "moves": [
-          "gyroball",
-          "earthquake",
-          "rockslide",
-          "explosion"
-        ],
-        "nature": "brave",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 252,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "blacephalon",
-        "nameEs": "Blacephalon",
-        "level": 50,
-        "item": "choicespecs",
-        "ability": "beastboost",
-        "moves": [
-          "fireblast",
+          "triattack",
+          "thunderbolt",
           "shadowball",
-          "hiddenpowerground",
-          "trick"
+          "recover"
         ],
         "nature": "timid",
         "ivs": {
@@ -3928,23 +3867,85 @@
           "atk": 0,
           "def": 0,
           "spa": 252,
-          "spd": 4,
+          "spd": 0,
           "spe": 252
         }
       },
       {
-        "species": "torterra",
-        "nameEs": "Torterra",
+        "species": "latias",
+        "nameEs": "Latias",
         "level": 50,
-        "item": "rockiumz",
+        "item": "latiasite",
+        "ability": "levitate",
+        "moves": [
+          "defog",
+          "toxic",
+          "healingwish",
+          "dracometeor"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 76,
+          "spa": 0,
+          "spd": 4,
+          "spe": 176
+        },
+        "gender": "F"
+      },
+      {
+        "species": "blissey",
+        "nameEs": "Blissey",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "serenegrace",
+        "moves": [
+          "thunderbolt",
+          "icebeam",
+          "counter",
+          "calmmind"
+        ],
+        "nature": "bold",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 252,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "decidueye",
+        "nameEs": "Decidueye",
+        "level": 50,
+        "item": "lifeorb",
         "ability": "overgrow",
         "moves": [
-          "woodhammer",
-          "earthquake",
-          "stoneedge",
-          "rockpolish"
+          "spiritshackle",
+          "leafblade",
+          "suckerpunch",
+          "smackdown"
         ],
-        "nature": "jolly",
+        "nature": "adamant",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3958,24 +3959,24 @@
           "atk": 252,
           "def": 0,
           "spa": 0,
-          "spd": 4,
+          "spd": 0,
           "spe": 252
         },
         "gender": "M"
       },
       {
-        "species": "electivire",
-        "nameEs": "Electivire",
+        "species": "suicune",
+        "nameEs": "Suicune",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "motordrive",
+        "item": "lumberry",
+        "ability": "pressure",
         "moves": [
-          "wildcharge",
-          "feint",
-          "icepunch",
-          "crosschop"
+          "snarl",
+          "surf",
+          "blizzard",
+          "protect"
         ],
-        "nature": "adamant",
+        "nature": "timid",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3985,18 +3986,17 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
-          "spa": 0,
+          "spa": 252,
           "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
+          "spe": 252
+        }
       }
     ],
     "meta": {
-      "teamAttempts": 6,
+      "teamAttempts": 4,
       "relaxedRules": []
     }
   },
@@ -4209,169 +4209,16 @@
     ],
     "playerTeam": [
       {
-        "species": "latias",
-        "nameEs": "Latias",
+        "species": "shuckle",
+        "nameEs": "Shuckle",
         "level": 50,
-        "item": "latiasite",
-        "ability": "levitate",
+        "item": "mentalherb",
+        "ability": "gluttony",
         "moves": [
-          "dragonpulse",
-          "roost",
-          "thunderwave",
-          "psychic"
-        ],
-        "nature": "modest",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "F"
-      },
-      {
-        "species": "tapukoko",
-        "nameEs": "Tapu Koko",
-        "level": 50,
-        "item": "choicespecs",
-        "ability": "electricsurge",
-        "moves": [
-          "thunderbolt",
-          "dazzlinggleam",
-          "hiddenpowerice",
-          "voltswitch"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 8,
-          "atk": 0,
-          "def": 4,
-          "spa": 244,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "hawlucha",
-        "nameEs": "Hawlucha",
-        "level": 50,
-        "item": "electricseed",
-        "ability": "unburden",
-        "moves": [
-          "swordsdance",
-          "acrobatics",
-          "highjumpkick",
-          "substitute"
-        ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 96,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 36,
-          "spe": 124
-        },
-        "gender": "F"
-      },
-      {
-        "species": "raikou",
-        "nameEs": "Raikou",
-        "level": 50,
-        "item": "airballoon",
-        "ability": "pressure",
-        "moves": [
-          "thunder",
-          "discharge",
-          "reflect",
-          "extrasensory"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "exeggutor",
-        "nameEs": "Exeggutor",
-        "level": 50,
-        "item": "petayaberry",
-        "ability": "chlorophyll",
-        "moves": [
-          "psyshock",
-          "grassknot",
-          "lightscreen",
-          "synthesis"
-        ],
-        "nature": "mild",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 170,
-          "spd": 170,
-          "spe": 170
-        },
-        "gender": "F"
-      },
-      {
-        "species": "probopass",
-        "nameEs": "Probopass",
-        "level": 50,
-        "item": "sitrusberry",
-        "ability": "magnetpull",
-        "moves": [
-          "triattack",
-          "powergem",
-          "flashcannon",
-          "dazzlinggleam"
+          "stickyweb",
+          "stealthrock",
+          "encore",
+          "infestation"
         ],
         "nature": "calm",
         "ivs": {
@@ -4383,18 +4230,172 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 248,
           "atk": 0,
-          "def": 0,
+          "def": 8,
           "spa": 0,
           "spd": 252,
           "spe": 0
         },
+        "gender": "F"
+      },
+      {
+        "species": "kommoo",
+        "nameEs": "Kommo-o",
+        "level": 50,
+        "item": "salacberry",
+        "ability": "bulletproof",
+        "moves": [
+          "bellydrum",
+          "substitute",
+          "drainpunch",
+          "thunderpunch"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 52,
+          "atk": 204,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "lapras",
+        "nameEs": "Lapras",
+        "level": 50,
+        "item": "choicespecs",
+        "ability": "waterabsorb",
+        "moves": [
+          "freezedry",
+          "hydropump",
+          "icebeam",
+          "hiddenpowerfire"
+        ],
+        "nature": "modest",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 80,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 176
+        },
         "gender": "M"
+      },
+      {
+        "species": "uxie",
+        "nameEs": "Uxie",
+        "level": 50,
+        "item": "chestoberry",
+        "ability": "levitate",
+        "moves": [
+          "calmmind",
+          "rest",
+          "extrasensory",
+          "thunderwave"
+        ],
+        "nature": "bold",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 170,
+          "atk": 0,
+          "def": 170,
+          "spa": 0,
+          "spd": 170,
+          "spe": 0
+        }
+      },
+      {
+        "species": "gourgeist",
+        "nameEs": "Gourgeist",
+        "level": 50,
+        "item": "lifeorb",
+        "ability": "pickup",
+        "moves": [
+          "trickortreat",
+          "phantomforce",
+          "seedbomb",
+          "rockslide"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "F"
+      },
+      {
+        "species": "tyrantrum",
+        "nameEs": "Tyrantrum",
+        "level": 50,
+        "item": "choicescarf",
+        "ability": "rockhead",
+        "moves": [
+          "headsmash",
+          "outrage",
+          "earthquake",
+          "dragonclaw"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 4,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
       }
     ],
     "meta": {
-      "teamAttempts": 1,
+      "teamAttempts": 21,
       "relaxedRules": []
     }
   },
@@ -4607,16 +4608,47 @@
     ],
     "playerTeam": [
       {
-        "species": "slaking",
-        "nameEs": "Slaking",
+        "species": "sandslash",
+        "nameEs": "Sandslash",
         "level": 50,
-        "item": "lifeorb",
-        "ability": "truant",
+        "item": "leftovers",
+        "ability": "sandrush",
         "moves": [
-          "return",
-          "nightslash",
-          "rockslide",
-          "aerialace"
+          "earthquake",
+          "knockoff",
+          "rapidspin",
+          "stealthrock"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 4,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "hawlucha",
+        "nameEs": "Hawlucha",
+        "level": 50,
+        "item": "powerherb",
+        "ability": "unburden",
+        "moves": [
+          "skyattack",
+          "flyingpress",
+          "uturn",
+          "stoneedge"
         ],
         "nature": "jolly",
         "ivs": {
@@ -4635,19 +4667,112 @@
           "spd": 0,
           "spe": 252
         },
+        "gender": "M"
+      },
+      {
+        "species": "tyranitar",
+        "nameEs": "Tyranitar",
+        "level": 50,
+        "item": "choiceband",
+        "ability": "sandstream",
+        "moves": [
+          "stoneedge",
+          "crunch",
+          "pursuit",
+          "earthquake"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 40,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 48,
+          "spe": 168
+        },
+        "gender": "M"
+      },
+      {
+        "species": "cresselia",
+        "nameEs": "Cresselia",
+        "level": 50,
+        "item": "fairiumz",
+        "ability": "levitate",
+        "moves": [
+          "psyshock",
+          "moonblast",
+          "moonlight",
+          "calmmind"
+        ],
+        "nature": "bold",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 240,
+          "spa": 0,
+          "spd": 0,
+          "spe": 16
+        },
         "gender": "F"
       },
       {
-        "species": "thundurus",
-        "nameEs": "Thundurus",
+        "species": "swampert",
+        "nameEs": "Swampert",
         "level": 50,
-        "item": "electriumz",
-        "ability": "prankster",
+        "item": "chestoberry",
+        "ability": "torrent",
         "moves": [
-          "discharge",
-          "focusblast",
-          "voltswitch",
-          "taunt"
+          "curse",
+          "rest",
+          "earthquake",
+          "waterfall"
+        ],
+        "nature": "careful",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 252,
+          "spe": 0
+        },
+        "gender": "M"
+      },
+      {
+        "species": "silvallygrass",
+        "nameEs": "Silvally",
+        "level": 50,
+        "item": "grassmemory",
+        "ability": "rkssystem",
+        "moves": [
+          "grasspledge",
+          "flamethrower",
+          "icebeam",
+          "partingshot"
         ],
         "nature": "timid",
         "ivs": {
@@ -4663,138 +4788,13 @@
           "atk": 0,
           "def": 0,
           "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "heracross",
-        "nameEs": "Heracross",
-        "level": 50,
-        "item": "heracronite",
-        "ability": "swarm",
-        "moves": [
-          "pinmissile",
-          "rockblast",
-          "bulletseed",
-          "closecombat"
-        ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "snorlax",
-        "nameEs": "Snorlax",
-        "level": 50,
-        "item": "sitrusberry",
-        "ability": "gluttony",
-        "moves": [
-          "return",
-          "protect",
-          "crunch",
-          "bellydrum"
-        ],
-        "nature": "brave",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 252,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "luxray",
-        "nameEs": "Luxray",
-        "level": 50,
-        "item": "flameorb",
-        "ability": "guts",
-        "moves": [
-          "wildcharge",
-          "facade",
-          "superpower",
-          "voltswitch"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
           "spd": 4,
           "spe": 252
-        },
-        "gender": "M"
-      },
-      {
-        "species": "glaceon",
-        "nameEs": "Glaceon",
-        "level": 50,
-        "item": "focussash",
-        "ability": "snowcloak",
-        "moves": [
-          "hail",
-          "blizzard",
-          "mirrorcoat",
-          "hyperbeam"
-        ],
-        "nature": "modest",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 252,
-          "spa": 252,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
+        }
       }
     ],
     "meta": {
-      "teamAttempts": 8,
+      "teamAttempts": 52,
       "relaxedRules": []
     }
   },
@@ -5007,141 +5007,18 @@
     ],
     "playerTeam": [
       {
-        "species": "haxorus",
-        "nameEs": "Haxorus",
-        "level": 50,
-        "item": "dragoniumz",
-        "ability": "moldbreaker",
-        "moves": [
-          "dragondance",
-          "outrage",
-          "earthquake",
-          "poisonjab"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 4,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "tapukoko",
-        "nameEs": "Tapu Koko",
+        "species": "beheeyem",
+        "nameEs": "Beheeyem",
         "level": 50,
         "item": "lifeorb",
-        "ability": "electricsurge",
+        "ability": "analytic",
         "moves": [
-          "thunderbolt",
-          "hiddenpowerice",
-          "voltswitch",
-          "roost"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 8,
-          "atk": 0,
-          "def": 4,
-          "spa": 244,
-          "spd": 0,
-          "spe": 252
-        }
-      },
-      {
-        "species": "latias",
-        "nameEs": "Latias",
-        "level": 50,
-        "item": "laxincense",
-        "ability": "levitate",
-        "moves": [
-          "calmmind",
-          "mistball",
-          "dragonpulse",
-          "recover"
-        ],
-        "nature": "bold",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 0,
-          "def": 252,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "F"
-      },
-      {
-        "species": "scrafty",
-        "nameEs": "Scrafty",
-        "level": 50,
-        "item": "cobaberry",
-        "ability": "shedskin",
-        "moves": [
-          "highjumpkick",
-          "rockslide",
-          "taunt",
-          "dragondance"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 0,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "mesprit",
-        "nameEs": "Mesprit",
-        "level": 50,
-        "item": "widelens",
-        "ability": "levitate",
-        "moves": [
+          "trickroom",
           "psychic",
-          "thunder",
-          "blizzard",
-          "protect"
+          "shadowball",
+          "hiddenpowerfighting"
         ],
-        "nature": "modest",
+        "nature": "quiet",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5155,23 +5032,55 @@
           "atk": 0,
           "def": 0,
           "spa": 252,
-          "spd": 0,
+          "spd": 4,
           "spe": 0
-        }
+        },
+        "gender": "F"
       },
       {
-        "species": "staraptor",
-        "nameEs": "Staraptor",
+        "species": "carracosta",
+        "nameEs": "Carracosta",
         "level": 50,
-        "item": "choicescarf",
-        "ability": "intimidate",
+        "item": "rockiumz",
+        "ability": "sturdy",
         "moves": [
-          "pursuit",
-          "closecombat",
-          "bravebird",
-          "finalgambit"
+          "shellsmash",
+          "stoneedge",
+          "aquajet",
+          "hydropump"
         ],
-        "nature": "adamant",
+        "nature": "naughty",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 4,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "heatran",
+        "nameEs": "Heatran",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "flashfire",
+        "moves": [
+          "magmastorm",
+          "earthpower",
+          "toxic",
+          "stealthrock"
+        ],
+        "nature": "calm",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5185,6 +5094,98 @@
           "atk": 0,
           "def": 0,
           "spa": 0,
+          "spd": 180,
+          "spe": 76
+        },
+        "gender": "M"
+      },
+      {
+        "species": "silvallyghost",
+        "nameEs": "Silvally",
+        "level": 50,
+        "item": "ghostmemory",
+        "ability": "rkssystem",
+        "moves": [
+          "shadowball",
+          "partingshot",
+          "defog",
+          "toxic"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 4,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 252
+        }
+      },
+      {
+        "species": "landorustherian",
+        "nameEs": "Landorus",
+        "level": 50,
+        "item": "rockyhelmet",
+        "ability": "intimidate",
+        "moves": [
+          "stealthrock",
+          "earthquake",
+          "hiddenpowerice",
+          "uturn"
+        ],
+        "nature": "impish",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 252,
+          "atk": 0,
+          "def": 112,
+          "spa": 0,
+          "spd": 0,
+          "spe": 144
+        },
+        "gender": "M"
+      },
+      {
+        "species": "gallade",
+        "nameEs": "Gallade",
+        "level": 50,
+        "item": "scopelens",
+        "ability": "justified",
+        "moves": [
+          "psychocut",
+          "stoneedge",
+          "shadowsneak",
+          "xscissor"
+        ],
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
           "spe": 252
         },
@@ -5192,7 +5193,7 @@
       }
     ],
     "meta": {
-      "teamAttempts": 52,
+      "teamAttempts": 50,
       "relaxedRules": []
     }
   },
@@ -5405,18 +5406,18 @@
     ],
     "playerTeam": [
       {
-        "species": "sceptile",
-        "nameEs": "Sceptile",
+        "species": "volcarona",
+        "nameEs": "Volcarona",
         "level": 50,
-        "item": "scopelens",
-        "ability": "overgrow",
+        "item": "leftovers",
+        "ability": "flamebody",
         "moves": [
-          "leafblade",
-          "nightslash",
-          "earthquake",
-          "swordsdance"
+          "quiverdance",
+          "bugbuzz",
+          "flamethrower",
+          "roost"
         ],
-        "nature": "hasty",
+        "nature": "bold",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5426,28 +5427,28 @@
           "spe": 25
         },
         "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
+          "hp": 248,
+          "atk": 0,
+          "def": 196,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 64
         },
         "gender": "M"
       },
       {
-        "species": "seismitoad",
-        "nameEs": "Seismitoad",
+        "species": "cresselia",
+        "nameEs": "Cresselia",
         "level": 50,
-        "item": "leftovers",
-        "ability": "waterabsorb",
+        "item": "chestoberry",
+        "ability": "levitate",
         "moves": [
-          "stealthrock",
-          "scald",
-          "refresh",
-          "earthquake"
+          "calmmind",
+          "psychic",
+          "shadowball",
+          "rest"
         ],
-        "nature": "timid",
+        "nature": "bold",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5459,69 +5460,7 @@
         "evs": {
           "hp": 252,
           "atk": 0,
-          "def": 112,
-          "spa": 0,
-          "spd": 0,
-          "spe": 144
-        },
-        "gender": "F"
-      },
-      {
-        "species": "kommoo",
-        "nameEs": "Kommo-o",
-        "level": 50,
-        "item": "salacberry",
-        "ability": "bulletproof",
-        "moves": [
-          "bellydrum",
-          "substitute",
-          "drainpunch",
-          "thunderpunch"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 52,
-          "atk": 204,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
-      },
-      {
-        "species": "eelektross",
-        "nameEs": "Eelektross",
-        "level": 50,
-        "item": "assaultvest",
-        "ability": "levitate",
-        "moves": [
-          "brickbreak",
-          "uturn",
-          "grassknot",
-          "wildcharge"
-        ],
-        "nature": "brave",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 252,
-          "def": 0,
+          "def": 252,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -5529,44 +5468,13 @@
         "gender": "F"
       },
       {
-        "species": "garchomp",
-        "nameEs": "Garchomp",
+        "species": "gorebyss",
+        "nameEs": "Gorebyss",
         "level": 50,
-        "item": "garchompite",
-        "ability": "roughskin",
-        "moves": [
-          "sandstorm",
-          "stoneedge",
-          "earthquake",
-          "dragonclaw"
-        ],
-        "nature": "adamant",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 252,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
-        "species": "golduck",
-        "nameEs": "Golduck",
-        "level": 50,
-        "item": "lifeorb",
+        "item": "wateriumz",
         "ability": "swiftswim",
         "moves": [
-          "raindance",
+          "shellsmash",
           "hydropump",
           "icebeam",
           "hiddenpowergrass"
@@ -5583,16 +5491,109 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 0,
+          "def": 4,
           "spa": 252,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "hydreigon",
+        "nameEs": "Hydreigon",
+        "level": 50,
+        "item": "dragonfang",
+        "ability": "levitate",
+        "moves": [
+          "dragonpulse",
+          "earthpower",
+          "surf",
+          "dragontail"
+        ],
+        "nature": "rash",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
+      },
+      {
+        "species": "landorustherian",
+        "nameEs": "Landorus",
+        "level": 50,
+        "item": "focussash",
+        "ability": "intimidate",
+        "moves": [
+          "stealthrock",
+          "earthquake",
+          "rocktomb",
+          "explosion"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 4,
           "spe": 252
         },
         "gender": "M"
+      },
+      {
+        "species": "noivern",
+        "nameEs": "Noivern",
+        "level": 50,
+        "item": "widelens",
+        "ability": "infiltrator",
+        "moves": [
+          "dragonpulse",
+          "hurricane",
+          "flamethrower",
+          "focusblast"
+        ],
+        "nature": "modest",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
       }
     ],
     "meta": {
-      "teamAttempts": 43,
+      "teamAttempts": 19,
       "relaxedRules": []
     }
   }
