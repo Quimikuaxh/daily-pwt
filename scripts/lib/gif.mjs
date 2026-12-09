@@ -1,4 +1,4 @@
-/** Decodificador mínimo de GIF: solo calcula la caja no transparente (unión de todos los fotogramas). */
+/** Decodificador mínimo de GIF: solo calcula cajas no transparentes (la unión de todos los fotogramas y la de cada uno). */
 
 function lzwDecode(data, minCodeSize, pixelCount) {
   const clearCode = 1 << minCodeSize
@@ -66,7 +66,10 @@ function lzwDecode(data, minCodeSize, pixelCount) {
   }
 }
 
-/** Devuelve `{ width, height, box: [x, y, w, h] | null }`; `box` es la unión del contenido no transparente de todos los fotogramas. */
+/**
+ * Devuelve `{ width, height, box: [x, y, w, h] | null, frames: [x, y, w, h][] }`; `box` es la unión del contenido no transparente de todos los
+ * fotogramas y `frames`, la de cada parche de fotograma (los de Showdown gen7 usan casi siempre disposición 2, así que el parche es lo visible).
+ */
 export function gifOpaqueBox(buffer) {
   if (buffer.toString('latin1', 0, 3) !== 'GIF') throw new Error('No es un GIF')
   const width = buffer.readUInt16LE(6)
@@ -76,6 +79,7 @@ export function gifOpaqueBox(buffer) {
   if (flags & 0x80) position += 3 * (1 << ((flags & 7) + 1))
   let transparentIndex = -1
   let minX = width, minY = height, maxX = -1, maxY = -1
+  const frames = []
   while (position < buffer.length) {
     const block = buffer[position++]
     if (block === 0x3b) break
@@ -102,6 +106,7 @@ export function gifOpaqueBox(buffer) {
       const indices = lzwDecode(Buffer.concat(chunks), minCodeSize, frameWidth * frameHeight)
       const interlaced = (frameFlags & 0x40) !== 0
       const rowOrder = interlaced ? interlacedRows(frameHeight) : null
+      let fMinX = width, fMinY = height, fMaxX = -1, fMaxY = -1
       for (let row = 0; row < frameHeight; row++) {
         const targetRow = top + (rowOrder ? rowOrder[row] : row)
         for (let column = 0; column < frameWidth; column++) {
@@ -111,11 +116,16 @@ export function gifOpaqueBox(buffer) {
           if (x > maxX) maxX = x
           if (targetRow < minY) minY = targetRow
           if (targetRow > maxY) maxY = targetRow
+          if (x < fMinX) fMinX = x
+          if (x > fMaxX) fMaxX = x
+          if (targetRow < fMinY) fMinY = targetRow
+          if (targetRow > fMaxY) fMaxY = targetRow
         }
       }
+      if (fMaxX >= 0) frames.push([fMinX, fMinY, fMaxX - fMinX + 1, fMaxY - fMinY + 1])
     } else break
   }
-  return { width, height, box: maxX < 0 ? null : [minX, minY, maxX - minX + 1, maxY - minY + 1] }
+  return { width, height, box: maxX < 0 ? null : [minX, minY, maxX - minX + 1, maxY - minY + 1], frames }
 }
 
 function interlacedRows(height) {

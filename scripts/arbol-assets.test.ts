@@ -114,4 +114,16 @@ describe('recursos del Árbol sin red', () => {
     expect(`${JSON.stringify(buildSpriteBoxes())}\n`).toBe(readFileSync(fromRoot('src', 'generated', 'sprite-boxes.json'), 'utf8'))
     expect(`${JSON.stringify(buildIconIndex())}\n`).toBe(readFileSync(fromRoot('src', 'generated', 'icon-index.json'), 'utf8'))
   })
+
+  it('UT-272 encuadra los voladores del Árbol sin el pico del aleteo y deja igual al resto', () => {
+    const generated = readFileSync(fromRoot('src', 'generated', 'arbol', 'sprite-boxes.json'), 'utf8')
+    const boxes = buildSpriteBoxes({ pokemonDirectory: fromRoot('public', 'sprites', 'gen7'), trainerDirectory: null, substituteDirectory: null, cardBoxes: true })
+    expect(`${JSON.stringify(boxes)}\n`).toBe(generated)
+    const fit = (w: number, h: number) => Math.min(100 / w, 80 / h)
+    const [x, y, right, bottom] = boxes.card.talonflame
+    const [, unionY, unionWidth, unionHeight] = boxes.front.talonflame
+    expect(fit(right - x, bottom - y) / fit(unionWidth, unionHeight)).toBeGreaterThan(1.3)
+    expect(bottom).toBe(unionY + unionHeight)
+    for (const grounded of ['garchomp', 'pyukumuku', 'snorlax']) expect(boxes.card[grounded]).toBeUndefined()
+  })
 })

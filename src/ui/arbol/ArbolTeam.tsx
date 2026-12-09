@@ -12,11 +12,14 @@ const base = import.meta.env.BASE_URL
 type SpriteBoxes = { [id: string]: number[] }
 const texts = descriptions as Record<'moves' | 'items' | 'abilities', Record<string, string>>
 
-/** Recorta el espacio transparente con las medidas del lote X4a; no descarga especies ajenas al reto. */
+/**
+ * Recorta el espacio transparente con las medidas del lote X4a; no descarga especies ajenas al reto. Encuadra por la caja `card` si la hay (voladores:
+ * sin el pico del aleteo, Jose 09/12/2026) y si no por la unión de fotogramas (`[x, y, ancho, alto, …]`).
+ */
 export function ArbolSprite({ member, data }: { member: ResolvedSet; data: GameData }) {
   const id = data.dex.species[member.species]?.spriteId ?? member.species
-  const box = (boxes.front as SpriteBoxes)[id]
-  const [x, y, right, bottom, width, height] = box ?? [0, 0, 96, 96, 96, 96]
+  const [unionX, unionY, unionWidth, unionHeight, width, height] = (boxes.front as SpriteBoxes)[id] ?? [0, 0, 96, 96, 96, 96]
+  const [x, y, right, bottom] = (boxes.card as SpriteBoxes)[id] ?? [unionX, unionY, unionX + unionWidth, unionY + unionHeight]
   const scale = Math.min(100 / (right - x), 80 / (bottom - y))
   return <span className="arbol-sprite" aria-hidden="true"><img src={speciesSprite(data.dex, member.species, 'front') ?? undefined} alt="" width={width} height={height}
     style={{ width: width * scale, height: height * scale, left: (100 - (right - x) * scale) / 2 - x * scale, top: 80 - (bottom - y) * scale - y * scale }} /></span>

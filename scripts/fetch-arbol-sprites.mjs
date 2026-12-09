@@ -78,7 +78,7 @@ export async function generateArbolSprites({ offline = false, targets = loadArbo
     }
     writeJson('icon-index.json', index)
   } else if (!iconSource) missing.push({ path: 'icon-index.json', url: ICON_DATA_URL })
-  writeFileSync(resolve(generatedDirectory, 'sprite-boxes.json'), `${JSON.stringify(buildSpriteBoxes({ pokemonDirectory: resolve(publicDirectory, 'sprites', 'gen7'), trainerDirectory: null, substituteDirectory: null }))}\n`)
+  writeFileSync(resolve(generatedDirectory, 'sprite-boxes.json'), `${JSON.stringify(buildSpriteBoxes({ pokemonDirectory: resolve(publicDirectory, 'sprites', 'gen7'), trainerDirectory: null, substituteDirectory: null, cardBoxes: true }))}\n`)
   writeJson('sprites-manifest.json', {
     credit: 'Pokémon Showdown; Pokémon / Nintendo / Game Freak / Creatures. Objetos: PokeAPI/sprites. Recursos fan; sin licencia propia sobre Pokémon.',
     ...(iconSource ? { iconSource: { url: ICON_DATA_URL, sha256: hash(iconSource), bytes: iconSource.length } } : {}), files,
