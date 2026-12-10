@@ -25,10 +25,23 @@ export function arbolTrainerSprite(id: string, fallback: string) {
 }
 
 /** Solo las vistas que utiliza el campo: seis propias, seis rivales y el entrenador. */
+/**
+ * Formas mega posibles de un set con megapiedra (`charizardmegax` y `charizardmegay` para Charizard): se precargan con el equipo para que, al
+ * megaevolucionar, el sprite nuevo ya esté listo. Si no, el navegador seguía pintando el sprite anterior estirado a la caja de la mega hasta
+ * cargar el nuevo (Jose, 10/12/2026: «se hace más grande sin transformarse»).
+ */
+export function megaForms(dex: DexData, set: { species: string; item?: string }): string[] {
+  if (!set.item || !/(ite|itex|itey)$/.test(set.item) || set.item === 'eviolite') return []
+  const base = dex.species[set.species]?.baseSpecies ?? set.species
+  // La piedra decide la forma: «…itex» → mega X, «…itey» → mega Y; las demás, la única mega.
+  const suffix = set.item.endsWith('itex') ? 'megax' : set.item.endsWith('itey') ? 'megay' : 'mega'
+  return dex.species[`${base}${suffix}`] ? [`${base}${suffix}`] : []
+}
+
 export function arbolBattleSpriteUrls(challenge: BattleChallenge, dex: DexData): string[] {
   return [...new Set([
-    ...challenge.playerTeam.map(set => arbolPokemonSprite(dex, set.species, 'back').url),
-    ...challenge.rivalTeam.map(set => arbolPokemonSprite(dex, set.species, 'front').url),
+    ...challenge.playerTeam.flatMap(set => [set.species, ...megaForms(dex, set)].map(species => arbolPokemonSprite(dex, species, 'back').url)),
+    ...challenge.rivalTeam.flatMap(set => [set.species, ...megaForms(dex, set)].map(species => arbolPokemonSprite(dex, species, 'front').url)),
     arbolTrainerSprite(challenge.trainer.id, challenge.trainer.sprite).url,
   ].filter((src): src is string => !!src))]
 }

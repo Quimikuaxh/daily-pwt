@@ -7,9 +7,11 @@ import { formatCountdown } from '../../hooks/useToday'
 import type { BattleMode } from '../../storage/gameStore'
 import { ArbolSprite } from './ArbolTeam'
 import { esArbol } from '../../i18n/esArbol'
+import { ShareButton } from '../share/ShareButton'
 
-export function ArbolResult({ challenge, data, end, mode, onPractice, onToday }: {
-  challenge: ArbolChallenge; data: GameData; end: EngineEnd; mode: BattleMode; onPractice: () => void; onToday: () => void
+/** `share`: texto de «Copiar» del oficial terminado (el mismo del PWT, con «· Árbol»; Jose, 10/12/2026); en práctica, `null`. */
+export function ArbolResult({ challenge, data, end, mode, share = null, onPractice, onToday }: {
+  challenge: ArbolChallenge; data: GameData; end: EngineEnd; mode: BattleMode; share?: string | null; onPractice: () => void; onToday: () => void
 }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => { const timer = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(timer) }, [])
@@ -26,6 +28,7 @@ export function ArbolResult({ challenge, data, end, mode, onPractice, onToday }:
     <p>{esArbol.resultStats(end.turns, end.playerAlive, end.rivalFainted)}</p>
     <p>{mode === 'official' ? esArbol.officialRecorded : esArbol.practiceFinished}{' '}{esArbol.anotherBattleHint}</p>
     <p>{esArbol.nextChallenge}{' '}<span className="arbol-countdown">{formatCountdown(msUntilNextChallenge(now))}</span></p>
+    {share && <ShareButton text={share} />}
     <div className="arbol-actions"><button type="button" className="arbol-primary" onClick={onPractice}>{esArbol.anotherBattle}</button><button type="button" onClick={onToday}>{esArbol.backToToday}</button></div>
   </section>
 }

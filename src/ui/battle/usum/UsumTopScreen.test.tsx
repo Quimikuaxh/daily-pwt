@@ -9,7 +9,7 @@ import { avatarForSeed } from '../introAssets'
 import { arbolBattleSprite, arbolField, UsumTopScreen, usumMessageLines, usumHudRow, usumRivalThrowOffset } from './UsumTopScreen'
 import { speciesSprite } from '../../common/spriteUrls'
 import { usumStageScaleFor, USUM_STAGE_HEIGHT, USUM_STACKED_HEIGHT } from './usumStageScale'
-import { usumTextWidth } from './UsumText'
+import { usumInkSpan, usumTextWidth } from './UsumText'
 import { ConsoleStage } from '../../console/ConsoleStage'
 import { usumTheme } from '../../console/themes/usum'
 import { n2b2Theme } from '../../console/themes/n2b2'
@@ -105,7 +105,9 @@ describe('pantalla superior del Árbol', () => {
     } finally { style.remove() }
   })
 
-  it.each([['player', 'F'], ['player', 'M'], ['rival', 'F'], ['rival', 'M']] as const)('separa los lienzos reales de nombre, género y Lv en %s (%s)', (side, gender) => {
+  // Los lienzos son transparentes y reservan la celda entera: pueden solaparse; lo que no se toca es la tinta (Jose, 10/12/2026: con 12 px
+  // entre lienzos no cabía «Tentacruel»).
+  it.each([['player', 'F'], ['player', 'M'], ['rival', 'F'], ['rival', 'M']] as const)('separa la tinta real de nombre, género y Lv en %s (%s)', (side, gender) => {
     const data = makeGameData()
     const challenge = getDailyChallenge('2026-10-17', data)
     const member = (side === 'player' ? challenge.playerTeam : challenge.rivalTeam)[0]
@@ -113,17 +115,21 @@ describe('pantalla superior del Árbol', () => {
     const view = mkView({ [side]: [side === 'player' ? pMon(member.species) : rMon(member.species)] })
     const { container } = mount({ data, challenge, view })
     const [name, symbol, level] = [...container.querySelectorAll(`[data-testid="${side}-hp"] canvas`)] as HTMLCanvasElement[]
-    const right = (canvas: HTMLCanvasElement) => parseFloat(canvas.style.left) + parseFloat(canvas.style.width)
-    expect(right(name) + 2).toBeLessThanOrEqual(parseFloat(symbol.style.left))
-    expect(right(symbol) + 2).toBeLessThanOrEqual(parseFloat(level.style.left))
+    // El lienzo empieza 1 px antes del origen del texto (contorno).
+    const origin = (canvas: HTMLCanvasElement) => parseFloat(canvas.style.left) + 1
+    const nameText = usumHudRow(data.names.species[member.species] ?? member.species, gender, member.level ?? 50).nameText
+    expect(origin(name) + usumInkSpan(nameText, 'combate').end + 4).toBeLessThanOrEqual(origin(symbol) + usumInkSpan(gender, 'numeros').start)
+    expect(origin(symbol) + usumInkSpan(gender, 'numeros').end + 4).toBeLessThanOrEqual(origin(level) + usumInkSpan('l', 'numeros').start)
   })
 
-  it.each(['Typhlosion', 'Talonflame', 'Manectric'])('reserva género y nivel tras %s con los avances de la ROM', name => {
+  it.each(['Typhlosion', 'Talonflame', 'Manectric', 'Tentacruel', 'Crabominable'])('reserva género y nivel tras %s con los avances de la ROM y sin cortarlo', name => {
     for (const gender of ['F', 'M', undefined] as const) {
       for (const level of [50, 100]) {
         const row = usumHudRow(name, gender, level)
-        expect(row.nameX + row.nameWidth + 4).toBeLessThanOrEqual(row.genderX)
-        expect(row.genderX + usumTextWidth(gender ?? '', 'numeros') + 4).toBeLessThanOrEqual(row.levelX)
+        // En el Árbol todos van a nivel 50: ahí ningún nombre se corta.
+        if (level === 50) expect(row.nameText).toBe(name)
+        expect(row.nameX + usumInkSpan(row.nameText, 'combate').end + 4).toBeLessThanOrEqual(row.genderX)
+        if (gender) expect(row.genderX + usumInkSpan(gender, 'numeros').end + 4).toBeLessThanOrEqual(row.levelX)
         expect(row.levelX + usumTextWidth('l', 'numeros')).toBe(row.numberX)
         expect(row.numberX + usumTextWidth(String(level), 'numeros')).toBe(120)
       }

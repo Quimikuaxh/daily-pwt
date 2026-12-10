@@ -1,3 +1,4 @@
+import { es } from '../../i18n/es'
 import { readFileSync } from 'node:fs'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
@@ -166,6 +167,8 @@ describe('beta jugable del Árbol', () => {
     await settle()
     expect(screen.getByRole('img', { name: 'Victoria' })).toBeInTheDocument()
     expect(store().getDay(DATE)?.status).toBe('won')
+    // UT-275 (Jose, 10/12/2026): el oficial tiene «Copiar», como el PWT; la práctica, no.
+    expect(screen.getByRole('button', { name: es.share.button })).toBeInTheDocument()
     const bytes = storage.getItem(ARBOL_STORAGE_KEY)
     await user.click(screen.getByRole('button', { name: 'Otro combate' }))
     expect(clients).toHaveLength(2)
@@ -173,6 +176,7 @@ describe('beta jugable del Árbol', () => {
     clients[1].emit(mkUpdate({ request: null, ended: { ...WIN, result: 'loss', reason: 'forfeit' } }))
     await settle()
     expect(screen.getByRole('img', { name: 'Derrota' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: es.share.button })).not.toBeInTheDocument()
     expect(storage.getItem(ARBOL_STORAGE_KEY)).toBe(bytes)
     expect(storage.getItem(STORAGE_KEY)).toBe('datos-pwt-intactos')
     await user.click(screen.getByRole('button', { name: 'Volver a Hoy' }))

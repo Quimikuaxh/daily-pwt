@@ -82,6 +82,15 @@ function partyMoves(moveIds: readonly string[], data: GameData, viewMon: MonView
 const STAT_FROM_REQUEST: Record<keyof StatsTable, string> = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe' }
 
 /**
+ * Habilidad que tiene en combate: la del set si su forma actual puede tenerla; si no (una mega: Charizard-Mega-X solo tiene Garra Dura), la
+ * de la forma. Con los datos de 5.ª, sin megas, siempre es la del set.
+ */
+function formeAbility(species: { abilities?: readonly string[] }, setAbility: string): string {
+  const abilities = species.abilities ?? []
+  return abilities.length === 0 || abilities.includes(setAbility) ? setAbility : abilities[0]
+}
+
+/**
  * Los 6 Pokémon del jugador en el orden del simulador (el mismo que usan los botones de cambio), con sus datos reales a Nv. 50.
  * El objeto es el que lleva en ese momento (la vista: cambia con Truco, Desarme o al gastarlo). Habilidad, naturaleza y movimientos salen
  * del set resuelto del reto (`team`); si el set no está (no ocurre en una partida real)
@@ -107,7 +116,7 @@ export function partyMembers(request: BattleRequest | null, view: BattleView | n
       : ({ hp: condition.maxHp, ...Object.fromEntries(STAT_KEYS.filter((key) => key !== 'hp').map((key) => [key, requestStats?.[STAT_FROM_REQUEST[key]] ?? 0])) } as StatsTable)
     // El que lleva ahora (Truco, Desarme, bayas…); sin vista, el del set.
     const itemId = viewMon?.item ?? set?.item ?? member.item ?? ''
-    const abilityId = set?.ability ?? member.baseAbility ?? ''
+    const abilityId = formeAbility(species, set?.ability ?? member.baseAbility ?? '')
     // Debilitado, el simulador manda «0 fnt» sin PS máximos: se toman de las estadísticas.
     const maxHp = condition.maxHp || stats.hp
     return [
@@ -166,9 +175,11 @@ export function requestFromView(view: BattleView | null, team: readonly BattleTe
  */
 export function rivalMembers(view: BattleView | null, data: GameData, team: readonly BattleTeamSet[]): PartyMember[] {
   return team.flatMap((set, index) => {
-    const species = data.dex.species[set.species]
-    if (!species) return []
     const mon = view?.rival.team[index]
+    // Tras megaevolucionar (Gen 7), tipos, estadísticas y habilidad son los de la forma (Jose, 10/12/2026); el nombre sigue siendo el del set.
+    const species = data.dex.species[mon?.forme ?? set.species] ?? data.dex.species[set.species]
+    if (!species) return []
+    const abilityId = formeAbility(species, set.ability)
     const fainted = mon?.fainted ?? false
     const hpPercent = fainted ? 0 : mon?.hpPercent ?? 100
     const natureEffects = natureEffect(set.nature)
@@ -192,8 +203,8 @@ export function rivalMembers(view: BattleView | null, data: GameData, team: read
         types: species.types.map((typeName) => ({ id: typeName, label: data.names.types[typeName] ?? typeName })),
         itemId: mon?.item ?? set.item,
         itemName: itemNameOf(mon?.item ?? set.item, data),
-        abilityName: data.names.abilities[set.ability] ?? es.log.unknownAbility,
-        abilityId: set.ability,
+        abilityName: data.names.abilities[abilityId] ?? es.log.unknownAbility,
+        abilityId,
         natureName: (es.battle.summary.natures as Record<string, string>)[set.nature] ?? set.nature,
         natureUp: natureEffects?.up ?? null,
         natureDown: natureEffects?.down ?? null,

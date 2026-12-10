@@ -32,6 +32,7 @@ import { arbolBattleChallenge, arbolReplayChallenge, arbolPresentationData, ARBO
 import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
 import { DetailInspection } from '../common/DetailInspection'
 import { ArbolResult } from './ArbolResult'
+import { shareTextFor } from '../share/shareText'
 import descriptions from '../../generated/arbol/descriptions-es.json'
 import { BattleDescriptions } from '../battle/side/BattleDetailCard'
 import spriteBoxes from '../../generated/arbol/sprite-boxes.json'
@@ -169,6 +170,7 @@ export default function ArbolScreen({ menu, createClient, playerName, settings, 
       {notice && <p role="alert">{notice}</p>}
       {!store.persistent && <p role="status">{esArbol.storageWarning}</p>}
       {result ? <ArbolResult challenge={result.session.challenge} data={data} end={result.end} mode={result.session.mode}
+        share={result.session.mode === 'official' ? shareTextFor(store.listDays(), result.session.challenge.date) : null}
         onPractice={() => { setResult(null); start('practice') }} onToday={() => setResult(null)} /> : <>
         <section aria-labelledby="arbol-rival-heading"><h2 id="arbol-rival-heading">{esArbol.rivalToday}{' '}<small>· #{challenge.number} · {date}</small></h2>
           <div className="arbol-card arbol-rival"><div className="arbol-vs"><img src={`${import.meta.env.BASE_URL}ui/usum/vs/${challenge.trainer.id}.png`} alt="" width={300} height={180} /></div>

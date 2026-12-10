@@ -5,6 +5,9 @@ import iconIndex from '../../../generated/icon-index.json'
 import { memberHpText, partyMembers, requestFromView, rivalMembers } from './partyModel'
 import { dexNumberText } from './summaryModel'
 import { realChallenge, realData, realRequest, realTeam, realView } from './partyFixtures'
+import { loadArbolData } from '../../../data/arbolData'
+import { battleIdentity } from '../../../battle/identity'
+import { arbolPresentationData } from '../../arbol/arbolModel'
 
 // RF-70 / RF-71: los datos de la pantalla de equipo y de datos salen del ResolvedSet y del estado del combate, sin inventar nada.
 describe('partyMembers', () => {
@@ -183,5 +186,29 @@ describe('rivalMembers', () => {
       expect(move.maxPp).toBeGreaterThan(0)
       expect(move.pp).toBe(move.maxPp)
     }
+  })
+})
+
+// UT-274 (Jose, 10/12/2026): tras megaevolucionar, los paneles muestran la habilidad, los tipos y las estadísticas de la mega.
+describe('megaevolución en los paneles (Árbol)', () => {
+  const data = arbolPresentationData(loadArbolData())
+  const set = { ...realChallenge.rivalTeam[0], species: 'charizard', ability: 'blaze', item: 'charizarditex' }
+  const view = (forme?: string) => ({ ...realView(), rival: { remaining: 1, active: 0, team: [{ species: 'charizard', hpPercent: 100, status: null, fainted: false, forme }] } })
+
+  it('el rival megaevolucionado tiene Garra Dura, tipo Dragón y las estadísticas de Charizard-Mega-X', () => {
+    const [before] = rivalMembers(view(), data, [set])
+    const [after] = rivalMembers(view('charizardmegax'), data, [set])
+    expect(before.abilityId).toBe('blaze')
+    expect(after.abilityId).toBe('toughclaws')
+    expect(after.types.map((type) => type.id)).toEqual(['Fire', 'Dragon'])
+    expect(after.stats).toEqual(calcStats(data.dex.species.charizardmegax.baseStats, set.ivs, set.evs, set.nature, set.level))
+    expect(after.name).toBe(before.name)
+  })
+
+  it('el jugador megaevolucionado (el request trae la forma) tiene la habilidad de la mega', () => {
+    const request = { side: { name: '', id: 'p1', pokemon: [{ ident: `p1: ${battleIdentity('charizard', 0)}`, details: 'Charizard-Mega-X, L50, M', condition: '150/150', active: true }] } }
+    const [member] = partyMembers(request as never, null, data, [{ ...set }])
+    expect(member.abilityId).toBe('toughclaws')
+    expect(member.itemId).toBe('charizarditex')
   })
 })

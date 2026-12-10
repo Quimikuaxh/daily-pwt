@@ -13,7 +13,7 @@ import { battleSpriteFit } from '../battleSpriteFit'
 import { genderOfSpecies, speciesLabel } from '../battleModel'
 import { resolveHiddenPowerId } from '../../../core/hiddenPower'
 import { useAnimatedValue } from '../useAnimatedValue'
-import { UsumText, usumTextWidth, usumFitText } from './UsumText'
+import { UsumText, usumTextWidth, usumFitText, usumInkSpan } from './UsumText'
 import './usum.css'
 import { HpGauge, StatusPiece } from './UsumPieces'
 import { UsumSendOut, type UsumSendKind } from './UsumSendOut'
@@ -26,6 +26,12 @@ const MoveFx = lazy(() => import('../fx/MoveFx').then(module => ({ default: modu
 type Props = ComponentProps<typeof TopScreen>
 const asset = usumTheme.asset
 const box = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ position: 'absolute', left, top, width, height })
+
+/**
+ * Corrección de color de los Pokémon 3D en combate: el render los saca lavados (luz y LUT, PENDIENTE «Sprites 3D»). Opción B que eligió Jose
+ * el 10/12/2026 frente a una más suave; se quita cuando se rehaga el render.
+ */
+export const ARBOL_3D_FILTER = 'brightness(.82) saturate(1.35) contrast(1.15)'
 
 /** Único punto de resolución de sprites del campo del Árbol: 3D publicable o GIF X4a. */
 export function arbolBattleSprite(dex: DexData, mon: MonView, side: 'front' | 'back'): string | null {
@@ -57,11 +63,11 @@ function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side
     const placement = arbolSpritePlacement(metadata, side)
     const [anchorX, anchorY] = arbolSpriteAnchor(metadata)
     return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
-      style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height) : {}), filter: 'none', visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
+      style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height) : {}), filter: ARBOL_3D_FILTER, visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
       <UsumSendOut kind={send} side={side} speed={speed}>
       <span className="usum-mon-shadow" aria-hidden="true" style={{ left: `${anchorX / metadata.width * 100}%`, top: `${anchorY / metadata.height * 100}%`, width: 52, height: 8, transform: 'translate(-50%, -50%)' }} />
       <span className="bt-sprite" style={{ position: 'absolute', inset: 0 }}>
-        <img src={src} alt={speciesLabel(data.names, mon.species)} style={{ width: '100%', height: '100%', maxWidth: 'none', imageRendering: 'auto' }}
+        <img key={src} src={src} alt={speciesLabel(data.names, mon.species)} style={{ width: '100%', height: '100%', maxWidth: 'none', imageRendering: 'auto' }}
           onError={() => setFailedSources(previous => [...previous, src])} />
       </span>
       </UsumSendOut>
@@ -105,12 +111,13 @@ const GENDER_LIFT = 2
 
 /** Fila de 120 px: reserva nivel y género antes de ajustar el nombre largo. */
 export function usumHudRow(name: string, gender: 'M' | 'F' | undefined, level: number) {
-  // UsumText pinta la celda completa (14 px + contorno), no solo su avance.
-  // 12 px separan también esos lienzos al aplicar zoom y redondeo físico.
-  const gap = 12
+  // Huecos medidos por la tinta, no por los lienzos: cada lienzo es transparente y reserva la celda entera (14 px + contorno), así que
+  // pueden solaparse sin taparse. Con 12 px entre lienzos no cabían nombres como Tentacruel (Jose, 10/12/2026).
+  const gap = 4
   const levelX = 120 - usumTextWidth(`l${level}`, 'numeros')
-  const genderX = levelX - gap - (gender ? usumTextWidth(gender, 'numeros') : 0)
-  const nameWidth = Math.min(usumTextWidth(name, 'combate'), genderX - gap - 1)
+  const genderX = gender ? levelX - gap - usumInkSpan(gender, 'numeros').end : levelX
+  // La tinta de la última letra puede pasar 1 px de su avance (la «t»).
+  const nameWidth = Math.min(usumTextWidth(name, 'combate'), genderX - gap - 1 - 1)
   const nameText = usumFitText(name, 'combate', nameWidth)
   return { nameText, nameX: 1, nameWidth, genderX, levelX, numberX: levelX + usumTextWidth('l', 'numeros') }
 }
@@ -133,7 +140,8 @@ function Hud({ mon, side, data, gender, level = 50, speed = 1, reducedMotion = f
       <Piece name={own ? 'ps-jugador' : 'ps-rival'} x={own ? 0 : 272} y={own ? 214 : 9} w={own ? 120 : 128} h={own ? 26 : 20} />
       <UsumText text={row.nameText} x={x + row.nameX} y={own ? 203 : -4} font="combate" maxWidth={row.nameWidth} />
       {gender && <UsumText text={gender} x={x + row.genderX} y={y - GENDER_LIFT} font="numeros" color={gender === 'M' ? '#4a9cff' : '#ff7ad0'} />}
-      <UsumText text="l" x={x + row.levelX} y={y} font="numeros" color="#e3c549" />
+      {/* «Lv» con el pie a la altura del de los números (su tinta está 1 px más baja en la fuente): si no, la barra de PS le tapa el pie. */}
+      <UsumText text="l" x={x + row.levelX} y={y - 1} font="numeros" color="#e3c549" />
       <UsumText text={String(level)} x={x + row.numberX} y={y - 1} font="numeros" />
       <HpGauge percent={percent} x={own ? 2 : 284} y={own ? 219 : 10} />
       {hasHp && <UsumText text={`${Math.round(shown)}／${mon.maxHp}`} x={10} y={229} font="numeros" />}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadArbolData } from '../../../data/arbolData'
 import { getArbolChallenge } from '../../../core/arbol/challenge'
 import { arbolBattleChallenge, arbolPresentationData } from '../../arbol/arbolModel'
-import { arbolBattleSpriteUrls, arbolPokemonSprite, arbolTrainerSprite } from './arbolSprites3d'
+import { arbolBattleSpriteUrls, arbolPokemonSprite, arbolTrainerSprite, megaForms } from './arbolSprites3d'
 import { arbolBattleSprite } from './UsumTopScreen'
 import { pMon } from '../../../test-utils/view'
 import { speciesSprite } from '../../common/spriteUrls'
@@ -27,15 +27,20 @@ describe('sprites 3D del campo USUM', () => {
     expect(arbolPokemonSprite(data.dex, id, 'front').url).toBe(speciesSprite(data.dex, id, 'front'))
   })
 
-  it('publica los catorce rivales y precarga solo las vistas de los doce Pokémon del reto', () => {
+  // Con las formas mega de los que llevan megapiedra (Jose, 10/12/2026: el sprite de la mega tiene que estar listo al megaevolucionar).
+  it('publica los catorce rivales y precarga solo las vistas de los doce Pokémon del reto y de sus megas', () => {
     for (const trainer of source.trainers) expect(arbolTrainerSprite(trainer.id, `arbol/${trainer.sprite}`).url).toMatch(new RegExp(`arbol3d/${trainer.id}-front.webp$`))
     const challenge = arbolBattleChallenge(getArbolChallenge('2026-11-30', source))
     const urls = arbolBattleSpriteUrls(challenge, data.dex)
-    const expected = [...challenge.playerTeam.map(s => arbolPokemonSprite(data.dex, s.species, 'back').url),
-      ...challenge.rivalTeam.map(s => arbolPokemonSprite(data.dex, s.species, 'front').url),
+    const forms = (s: { species: string; item?: string }) => [s.species, ...megaForms(data.dex, s)]
+    const expected = [...challenge.playerTeam.flatMap(s => forms(s).map(species => arbolPokemonSprite(data.dex, species, 'back').url)),
+      ...challenge.rivalTeam.flatMap(s => forms(s).map(species => arbolPokemonSprite(data.dex, species, 'front').url)),
       arbolTrainerSprite(challenge.trainer.id, challenge.trainer.sprite).url]
     expect(urls).toEqual([...new Set(expected)])
-    expect(urls.length).toBeLessThanOrEqual(13)
+    const megas = [...challenge.playerTeam, ...challenge.rivalTeam].flatMap(s => megaForms(data.dex, s)).length
+    expect(urls.length).toBeLessThanOrEqual(13 + megas)
+    // Charizard con Charizardita X: precarga su mega X, y no la Y.
+    expect(megaForms(data.dex, { species: 'charizard', item: 'charizarditex' })).toEqual(['charizardmegax'])
   })
 
   it('el índice y el manifiesto apuntan a assets publicados, con el perfil q90 y huellas SHA-256', () => {
