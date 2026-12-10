@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { isMain } from './lib/cli.mjs'
+import { gen7 } from './lib/arbol-assets.mjs'
 import { gen5 } from './lib/dex.mjs'
 import { fromRoot } from './lib/paths.mjs'
 
@@ -9,6 +10,8 @@ const HEALING = new Set(['recover', 'roost', 'softboiled', 'milkdrink', 'moonlig
 const SELF_TARGETS = new Set(['self', 'allySide', 'allyTeam', 'adjacentAllyOrSelf'])
 // Suben características por código y no por `boosts` en los datos (Tambor, Reserva, Acupresión).
 const STAT_RAISERS = new Set(['bellydrum', 'stockpile', 'acupressure'])
+// Bajan características del rival por código (Última Palabra, Despejar).
+const STAT_DROPPERS = new Set(['partingshot', 'defog'])
 
 /**
  * Animación genérica de cada movimiento según lo que hace: los físicos por cómo golpean (mordisco, puñetazo, corte, patada u otro golpe),
@@ -25,13 +28,15 @@ export function fxKindOf(move) {
     return 'hit'
   }
   if (move.category === 'Special') return 'shot'
-  if (move.weather) return 'weather'
+  // Los campos de 7.ª (Campo de Hierba, Eléctrico…) cubren el campo como un clima.
+  if (move.weather || move.terrain) return 'weather'
   if (move.stallingMove) return 'protect'
   if (move.id === 'substitute') return 'substitute'
   if (move.sideCondition) return move.target === 'foeSide' ? 'hazard' : 'screen'
   if (HEALING.has(move.id) || move.heal || move.flags?.heal) return 'heal'
   const selfTarget = SELF_TARGETS.has(move.target)
   if ((move.boosts && selfTarget) || move.self?.boosts || STAT_RAISERS.has(move.id)) return 'boost'
+  if (STAT_DROPPERS.has(move.id)) return 'drop'
   // Al rival: bajarle (Encanto, Chirrido…) o subirle para confundirlo (Contoneo, que no es bajar).
   if (move.boosts) return Object.values(move.boosts).some((stages) => stages < 0) ? 'drop' : 'status'
   if (move.status || move.volatileStatus) return selfTarget ? 'self' : 'status'
@@ -46,6 +51,11 @@ function usedMoveIds() {
   for (const set of pool) for (const move of set.moves) ids.add(move)
   // Y los de la campaña de Hoenn, que usa las mismas animaciones en su combate (Jose, 13/11/2026: en Esmeralda el atacante no se mueve).
   for (const move of Object.keys(JSON.parse(readFileSync(fromRoot('src', 'generated', 'emerald', 'moves.json'), 'utf8')))) ids.add(move)
+  // Y los del Árbol (rivales y pool del jugador), con los de 7.ª generación que no existen en N2/B2 (Jose, 10/12/2026).
+  const arbolTrainers = JSON.parse(readFileSync(fromRoot('data', 'arbol', 'trainers.json'), 'utf8')).trainers
+  const arbolPool = JSON.parse(readFileSync(fromRoot('data', 'arbol', 'player-sets.json'), 'utf8')).sets
+  for (const trainer of arbolTrainers) for (const set of trainer.pool) for (const move of set.moves) ids.add(move)
+  for (const set of arbolPool) for (const move of set.moves) ids.add(move)
   return [...ids].sort()
 }
 
@@ -53,7 +63,9 @@ export function buildMoveFx() {
   const fx = {}
   for (const id of usedMoveIds()) {
     // Los Poder Oculto de cada tipo comparten datos en @pkmn ('hiddenpower').
-    const move = gen5.moves.get(id.startsWith('hiddenpower') ? 'hiddenpower' : id)
+    // Los de N2/B2 se clasifican con sus datos de 5.ª; los que solo existen desde después, con los de 7.ª (los del Árbol).
+    const dataId = id.startsWith('hiddenpower') ? 'hiddenpower' : id
+    const move = gen5.moves.get(dataId) ?? gen7.moves.get(dataId)
     if (!move) throw new Error(`Movimiento desconocido en los datos: ${id}`)
     fx[id] = fxKindOf(move)
   }

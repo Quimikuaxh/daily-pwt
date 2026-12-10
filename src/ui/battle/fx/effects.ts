@@ -721,7 +721,24 @@ const normalSpecial: Effect = {
 }
 
 /** Ataques especiales: cada tipo con su forma (decisión de Jose: no todo son bolas). La bola genérica queda para tipos desconocidos. */
+/** Hada: un rastro de destellos rosas y blancos que centellean hasta el objetivo (los especiales de Hada del Árbol, 10/12/2026). */
+const fairySpecial: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 5; i += 1) {
+      const t = phase(progress, i * 0.08, i * 0.08 + 0.5)
+      if (t <= 0 || t >= 1) continue
+      const at = along(c, t, 12 + (i % 2) * 10)
+      if ((Math.floor(progress * 20) + i) % 3) star(paint, at, 4, i % 2 ? c.light : '#f8f8f8')
+      else paint.dot(at.x - 1, at.y - 1, 3, c.color)
+    }
+    burst(paint, c.target, phase(progress, 0.55, 0.95), c.color, '#f8f8f8', 8, 26)
+  },
+  shake: shakeTarget(0.55, 0.85),
+}
+
 export const SPECIAL_BY_TYPE: Record<string, Effect> = {
+  Fairy: fairySpecial,
   Fire: fireSpecial,
   Water: waterSpecial,
   Grass: grassSpecial,
@@ -2405,6 +2422,8 @@ const poisonjab: Effect = {
 
 /** Líneas de velocidad entre el usuario y el objetivo (`count` rayas paralelas). */
 function speedLines(paint: Painter, c: FxContext, t: number, count: number, color: string): void {
+  // Sin recorrido aún, la cabeza y la cola coinciden y el haz no tiene dirección.
+  if (t <= 0) return
   const length = Math.hypot(c.target.x - c.user.x, c.target.y - c.user.y)
   const nx = -(c.target.y - c.user.y) / length
   const ny = (c.target.x - c.user.x) / length
@@ -4042,7 +4061,940 @@ const mirrormove: Effect = {
 }
 
 
+// ---------- tandas 10 a 12 (Jose, 10/12/2026): los 60 movimientos del Árbol sin animación propia más usados ----------
+
+/** Corazón en píxel (Encanto, Beso Drenaje). */
+function heart(paint: Painter, at: Point, color: string): void {
+  for (const [dx, dy] of [[-3, -2], [3, -2], [-5, 0], [5, 0], [0, 0], [-3, 2], [3, 2], [0, 4]]) paint.dot(at.x + dx, at.y + dy, 3, color)
+}
+
+/** Nota musical (Canon). */
+function note(paint: Painter, at: Point, color: string): void {
+  for (let k = 0; k < 4; k += 1) paint.dot(at.x + 4, at.y - 10 + k * 3, 2, color)
+  paint.dot(at.x + 6, at.y - 10, 2, color)
+  orb(paint, at, 3, color, color)
+}
+
+/** Orbes que vuelven del objetivo al usuario (absorber vida: Chupavidas, Asta Drenaje, Beso Drenaje). */
+function drainBack(paint: Painter, c: FxContext, t: number, color: string, light: string, count = 5): void {
+  if (t <= 0 || t >= 1) return
+  for (let i = 0; i < count; i += 1) {
+    const k = clamp01(t * 1.4 - i * 0.1)
+    if (k <= 0 || k >= 1) continue
+    const at = along({ ...c, user: c.target, target: c.user }, k, 14 + (i % 3) * 8)
+    paint.dot(at.x, at.y, 4, i % 2 ? light : color)
+  }
+}
+
+/** Ondas de sonido en arcos que van del usuario al objetivo (Vozarrón, Alarido, Chirrido). */
+function soundWaves(paint: Painter, c: FxContext, progress: number, color: string, light: string, jagged = false): void {
+  const heading = Math.atan2(c.target.y - c.user.y, c.target.x - c.user.x)
+  for (let i = 0; i < 4; i += 1) {
+    const t = phase(progress, i * 0.12, i * 0.12 + 0.55)
+    if (t <= 0 || t >= 1) continue
+    const center = along(c, t)
+    for (let k = -3; k <= 3; k += 1) {
+      const angle = heading + k * 0.3
+      const r = 10 + t * 6 + (jagged && k % 2 ? 4 : 0)
+      paint.dot(center.x + Math.cos(angle) * r - Math.cos(heading) * 10, center.y + Math.sin(angle) * r - Math.sin(heading) * 10, 3, i % 2 ? light : color)
+    }
+  }
+}
+
+/** Escudo de seis lados alrededor del usuario, con colores alternos (Detección, Manto Espejo). */
+function hexShield(paint: Painter, c: FxContext, progress: number, colors: readonly [string, string]): void {
+  const radius = 14 + 24 * phase(progress, 0, 0.35)
+  const color = Math.floor(progress * 10) % 2 ? colors[0] : colors[1]
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i / 6) * Math.PI * 2
+    const b = ((i + 1) / 6) * Math.PI * 2
+    beam(paint, { x: c.user.x + Math.cos(a) * radius, y: c.user.y + Math.sin(a) * radius }, { x: c.user.x + Math.cos(b) * radius, y: c.user.y + Math.sin(b) * radius }, 1, color, '#f8f8f8', 3)
+  }
+}
+
+/** Pluma en diagonal (Danza Pluma, Despejar). */
+function feather(paint: Painter, at: Point, tilt: number, color: string): void {
+  for (let k = -3; k <= 3; k += 1) {
+    paint.dot(at.x + k * 2, at.y + k * tilt, 2, color)
+    if (Math.abs(k) < 3) paint.dot(at.x + k * 2 + tilt, at.y + k * tilt - 2, 2, '#f8f8f8')
+  }
+}
+
+/** Red pegajosa extendida bajo el objetivo (Red Viscosa). */
+function web(paint: Painter, center: Point, radius: number, color: string): void {
+  for (let spoke = 0; spoke < 6; spoke += 1) {
+    const angle = (spoke / 6) * Math.PI * 2
+    for (let r = 2; r <= radius; r += 3) paint.dot(center.x + Math.cos(angle) * r, center.y + Math.sin(angle) * r * 0.45, 1, color)
+  }
+  for (let r = 6; r <= radius; r += 7) ring({ dot: (x, y, size, col) => paint.dot(x, center.y + (y - center.y) * 0.45, size, col) }, center, r, color, 1, 18)
+}
+
+/** Grieta que se abre en el suelo bajo un punto (Fisura, Excavar). */
+function crack(paint: Painter, center: Point, open: number, color: string): void {
+  for (let k = -6; k <= 6; k += 1) {
+    const x = center.x + k * 5
+    const y = center.y + ((k * 7) % 3) - 1
+    const depth = Math.round((1 - Math.abs(k) / 7) * 8 * open)
+    for (let d = 0; d <= depth; d += 2) paint.dot(x, y + d, 3, d > depth - 3 ? '#201810' : color)
+  }
+}
+
+// Tanda 10.
+
+/** Desarme: una mano oscura barre al objetivo y le salta el objeto. */
+const knockoff: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    const swipe = phase(progress, 0.05, 0.4)
+    if (swipe > 0 && swipe < 1) for (let k = 0; k < 6; k += 1) paint.dot(c.target.x + 24 - swipe * 48 + k * 2, c.target.y - 12 + k * 4, 4, k % 2 ? '#705848' : '#a08878')
+    burst(paint, c.target, phase(progress, 0.35, 0.7), '#705848', '#d8c8b8', 6, 22)
+    const fly = phase(progress, 0.4, 0.95)
+    if (fly > 0 && fly < 1) itemIcon(paint, { x: c.target.x + (c.target.x > c.user.x ? 1 : -1) * fly * 40, y: c.target.y - 10 - Math.sin(fly * Math.PI) * 30 + fly * 30 }, '#f8d030')
+  },
+  shake: shakeTarget(0.35, 0.7, 3),
+}
+
+/** Despejar: un viento grisáceo barre el campo de lado a lado y arrastra plumas. */
+const defog: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 30)
+    // De un Pokémon al otro con margen, sin medidas fijas: el lienzo del Árbol mide 400 y el del diario 256.
+    const left = Math.min(c.user.x, c.target.x) - 40
+    const span = Math.abs(c.target.x - c.user.x) + 60
+    const top = Math.min(c.user.y, c.target.y) - 50
+    for (let i = 0; i < 15; i += 1) {
+      const x = left + ((seeds[i] + progress * 1.3) % 1) * span
+      const y = top + seeds[i + 15] * (Math.abs(c.target.y - c.user.y) + 90) + Math.sin(progress * 10 + i) * 4
+      for (let k = 0; k < 4; k += 1) paint.dot(x - k * 5, y, 3, k ? '#c8c8d0' : '#f8f8f8')
+      if (i % 5 === 0) feather(paint, { x: x + 8, y: y - 6 }, 1, '#e8e8f0')
+    }
+  },
+}
+
+/** Vendetta: un aura oscura con un anillo rojo que se cierra sobre el objetivo y revienta. */
+const payback: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    const close = phase(progress, 0, 0.45)
+    if (close > 0 && close < 1) ring(paint, c.target, 36 - close * 28, '#c83838', 3, 14, progress * 4)
+    if (progress < 0.5) ring(paint, c.user, 14 + progress * 10, '#584838', 2, 12)
+    burst(paint, c.target, phase(progress, 0.45, 0.9), '#403028', '#c83838', 10, 32)
+  },
+  shake: shakeTarget(0.45, 0.85, 3),
+}
+
+/** Brillo Mágico: destellos rosas y blancos llenan la pantalla desde el usuario. */
+const dazzlinggleam: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 40)
+    const spread = phase(progress, 0, 0.6)
+    // Hacia el lado del objetivo y hasta él, sin medidas fijas de pantalla.
+    const reach = c.target.x - c.user.x
+    for (let i = 0; i < 20; i += 1) {
+      const at = { x: c.user.x + (seeds[i] * 1.2 - 0.2) * reach * spread, y: c.user.y - 30 + (seeds[i + 20] - 0.5) * 120 * spread }
+      if (Math.floor(progress * 14 + i) % 3 !== 0) star(paint, at, 4, i % 2 ? '#f8c8e0' : '#f8f8f8')
+    }
+    burst(paint, c.target, phase(progress, 0.5, 0.95), '#f890c0', '#f8f8f8', 8, 26)
+  },
+  shake: shakeTarget(0.5, 0.85),
+}
+
+/** Fuerza Lunar: una luna rosa aparece sobre el usuario y lanza un haz de luz al objetivo. */
+const moonblast: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const moon = { x: c.user.x + 10, y: Math.max(14, c.user.y - 56) }
+    const show = phase(progress, 0, 0.3)
+    if (progress < 0.8) {
+      orb(paint, moon, Math.round(4 + 8 * show), '#f8a8d0', '#f8f0f8')
+      if (show >= 1) for (let i = 0; i < 6; i += 1) paint.dot(moon.x + Math.cos(i + progress * 8) * 16, moon.y + Math.sin(i + progress * 8) * 16, 2, '#f8f8f8')
+    }
+    const shot = phase(progress, 0.35, 0.65)
+    if (shot > 0 && shot < 1) beam(paint, moon, c.target, shot, '#f890c0', '#f8f8f8', 4)
+    burst(paint, c.target, phase(progress, 0.62, 0.98), '#f890c0', '#f8e8f0', 10, 32)
+  },
+  shake: shakeTarget(0.62, 0.92, 3),
+}
+
+/** Carantoña: una nube de polvo sobre el objetivo de la que salen golpes, estrellas y corazones. */
+const playrough: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 24)
+    if (inPhase(progress, 0.05, 0.85)) {
+      for (let i = 0; i < 8; i += 1) orb(paint, { x: c.target.x - 18 + seeds[i] * 36 + Math.sin(progress * 20 + i) * 3, y: c.target.y - 8 + seeds[i + 8] * 20 }, 5, '#e8d8e0', '#f8f8f8')
+      for (let i = 0; i < 3; i += 1) {
+        const t = (progress * 4 + i / 3) % 1
+        const at = { x: c.target.x - 20 + seeds[i + 16] * 40, y: c.target.y - 10 - t * 26 }
+        if (i % 2) heart(paint, at, '#f878a8')
+        else star(paint, at, 4, '#f8e070')
+      }
+    }
+  },
+  shake: shakeTarget(0.05, 0.85, 3),
+}
+
+/** Hidroariete: el usuario embiste cubierto de agua y salpica al chocar. */
+const liquidation: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    const charge = phase(progress, 0, 0.4)
+    if (charge > 0 && charge < 1) ring(paint, along(c, charge), 14, '#6890f0', 3, 14, progress * 10)
+    bodyHit(10, 8, '#4878e8', '#c8e0f8').draw(paint, phase(progress, 0.35, 1), c)
+    const splash = phase(progress, 0.45, 0.95)
+    if (splash > 0 && splash < 1) for (let i = 0; i < 8; i += 1) { const a = (i / 8) * Math.PI; paint.dot(c.target.x + Math.cos(a) * splash * 30, c.target.y - Math.sin(a) * splash * 30 + splash * splash * 20, 3, '#98c8f8') }
+  },
+  shake: shakeTarget(0.4, 0.8, 3),
+}
+
+/** Onda Tóxica: olas de veneno salen del usuario y rompen sobre el objetivo. */
+const sludgewave: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    // Olas que salen del usuario y avanzan hasta el objetivo (sin medidas fijas: el lienzo del Árbol es más ancho).
+    soundWaves(paint, c, progress, '#9040a0', '#c878d8')
+    if (progress < 0.5) ring(paint, c.user, 12 + progress * 40, '#9040a0', 3, 18)
+    const seeds = seedsFor(c, 12)
+    shards(paint, c.target, phase(progress, 0.5, 0.95), seeds, '#a050b8', 26)
+  },
+  shake: shakeScreen(0.3, 0.8, 2),
+}
+
+/** Gigaimpacto: el usuario carga a toda velocidad y el choque sacude la pantalla. */
+const gigaimpact: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    if (progress < 0.25) ring(paint, c.user, 20 - progress * 40, '#f8f8f8', 3, 14)
+    speedLines(paint, c, phase(progress, 0.2, 0.5), 5, '#f8d8a8')
+    explosionAt(true).draw(paint, phase(progress, 0.48, 1), c)
+  },
+  shake: shakeScreen(0.48, 0.9, 4),
+}
+
+/** Mismodestino: una sombra une al usuario con el objetivo como una cadena. */
+const destinybond: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const frame = Math.floor(progress * 16)
+    const link = phase(progress, 0.15, 0.6)
+    for (let k = 0; k < 10; k += 1) {
+      const t = (k + 0.5) / 10
+      if (t > link) break
+      const at = along(c, t, 18)
+      ring(paint, { x: at.x, y: at.y + Math.sin(progress * 12 + k) * 2 }, 3, k % 2 ? '#705898' : '#a890d0', 2, 6)
+    }
+    if (progress < 0.9) {
+      wisp(paint, { x: c.user.x, y: c.user.y - 24 }, frame, '#705898', '#c8b8e8')
+      if (link >= 1) wisp(paint, { x: c.target.x, y: c.target.y - 24 }, frame + 1, '#705898', '#c8b8e8')
+    }
+  },
+}
+
+/** Manto Espejo: un escudo de espejo irisado envuelve al usuario y refleja destellos. */
+const mirrorcoat: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    hexShield(paint, c, progress, ['#f8a8d8', '#a8d8f8'])
+    if (progress > 0.4) for (let i = 0; i < 4; i += 1) star(paint, { x: c.user.x - 24 + ((progress * 3 + i * 0.25) % 1) * 48, y: c.user.y - 18 + i * 10 }, 3, '#f8f8f8')
+  },
+}
+
+/** Lanza Mugre: pegotes de mugre lanzados en arco que revientan sobre el objetivo. */
+const gunkshot: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 3; i += 1) {
+      const t = phase(progress, i * 0.1, i * 0.1 + 0.5)
+      if (t > 0 && t < 1) orb(paint, along(c, t, 30 - i * 8), 6 - i, '#783888', '#b878c8')
+    }
+    const seeds = seedsFor(c, 16)
+    shards(paint, c.target, phase(progress, 0.55, 1), seeds, '#9050a8', 30)
+    if (inPhase(progress, 0.55, 0.9)) orb(paint, { x: c.target.x, y: c.target.y + 4 }, 10, '#783888', '#c890d8')
+  },
+  shake: shakeTarget(0.55, 0.9, 3),
+}
+
+/** Canon: notas musicales que bailan del usuario al objetivo. */
+const round: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 4; i += 1) {
+      const t = phase(progress, i * 0.12, i * 0.12 + 0.55)
+      if (t > 0 && t < 1) note(paint, { x: along(c, t).x, y: along(c, t, 16).y + Math.sin(t * 12 + i) * 6 }, i % 2 ? '#f8d030' : '#78a8f8')
+    }
+    burst(paint, c.target, phase(progress, 0.6, 0.95), '#f8d030', '#f8f8f8', 6, 20)
+  },
+  shake: shakeTarget(0.6, 0.9),
+}
+
+/** Liofilización: se forman cristales de hielo alrededor del objetivo y lo congelan de golpe. */
+const freezedry: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const close = phase(progress, 0, 0.55)
+    for (let i = 0; i < 8; i += 1) {
+      const a = (i / 8) * Math.PI * 2 + progress * 2
+      const r = 40 - close * 28
+      if (progress < 0.65) snowflake(paint, { x: c.target.x + Math.cos(a) * r, y: c.target.y + Math.sin(a) * r * 0.8 }, i % 2 ? '#a8e0f8' : '#f8f8f8')
+    }
+    if (inPhase(progress, 0.55, 0.95)) {
+      for (let y = -16; y <= 16; y += 4) for (let x = -14; x <= 14; x += 4) if (Math.abs(x) + Math.abs(y) < 22) paint.dot(c.target.x + x, c.target.y + y, 3, (x + y) % 8 === 0 ? '#f8f8f8' : '#98d8f0')
+    }
+  },
+  shake: shakeTarget(0.55, 0.85, 2),
+}
+
+/** Lanzamiento: el usuario arroja su objeto en arco contra el objetivo. */
+const fling: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0.05, 0.55)
+    if (t > 0 && t < 1) itemIcon(paint, along(c, t, 36), '#f8d030')
+    bodyHit(9, 6, '#f8d030', '#f8f8d8').draw(paint, phase(progress, 0.5, 1), c)
+  },
+  shake: shakeTarget(0.55, 0.85, 3),
+}
+
+/** Vozarrón: ondas de sonido enormes que sacuden al objetivo. */
+const hypervoice: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    soundWaves(paint, c, progress, '#f8f8f8', '#f8d8a8')
+    if (progress < 0.6) ring(paint, c.user, 10 + (progress * 5 % 1) * 12, '#f8e8c8', 2, 12)
+  },
+  shake: (progress) => (inPhase(progress, 0.35, 0.95) ? { who: 'target', dx: Math.round(Math.sin(progress * 80) * 3), dy: 0 } : null),
+}
+
+/** Detección: un destello en los ojos del usuario y un escudo de vigilancia. */
+const detect: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    if (progress < 0.25) for (const dx of [-6, 6]) { paint.dot(c.user.x + dx, c.user.y - 16, 3, '#f8f8f8'); burst(paint, { x: c.user.x + dx, y: c.user.y - 16 }, progress * 4, '#f8c850', '#f8f8f8', 4, 10) }
+    if (progress >= 0.2) hexShield(paint, c, (progress - 0.2) / 0.8, ['#f8c850', '#f89838'])
+  },
+}
+
+/** Puño Meteoro: un puño de acero cae del cielo como un meteoro con estela. */
+const meteormash: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0.05, 0.5)
+    const at = { x: c.target.x - 40 + t * 40, y: lerp(-10, c.target.y, t * t) }
+    if (t > 0 && t < 1) {
+      for (let k = 1; k <= 5; k += 1) paint.dot(at.x - k * 6, at.y - k * 8 * t, 3, k % 2 ? '#f8e070' : '#c8c8e0')
+      fist(paint, at, 1, '#a8a8c8', '#f0f0f8')
+    }
+    burst(paint, c.target, phase(progress, 0.5, 0.95), '#c8c8e0', '#f8f070', 10, 32)
+  },
+  shake: shakeTarget(0.5, 0.85, 4),
+}
+
+/** Cuerpo Pesado: el usuario salta y cae con todo su peso; tiembla la pantalla. */
+const heavyslam: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const jump = phase(progress, 0, 0.5)
+    if (jump > 0 && jump < 1) {
+      const at = along(c, jump, 50)
+      for (let k = 0; k < 4; k += 1) paint.dot(at.x - 8 + k * 5, at.y + 10, 3, '#a8a8c0')
+    }
+    if (inPhase(progress, 0.5, 0.9)) for (let i = 0; i < 10; i += 1) paint.dot(c.target.x - 30 + i * 6, c.target.y + 26 - phase(progress, 0.5, 0.9) * 10 * (i % 3), 3, '#c8b898')
+    bodyHit(14, 10, '#a8a8c0', '#f8f8f8', true).draw(paint, phase(progress, 0.45, 1), c)
+  },
+  shake: shakeScreen(0.5, 0.85, 4),
+}
+
+/** Última Palabra: marcas de enfado sobre el objetivo y el usuario se va a toda prisa. */
+const partingshot: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    torment.draw(paint, Math.min(0.99, progress * 1.4), c)
+    const away = phase(progress, 0.5, 0.95)
+    if (away > 0 && away < 1) for (let k = 0; k < 4; k += 1) { const x = c.user.x + (c.user.x < c.target.x ? -1 : 1) * (10 + k * 8 + away * 20); paint.dot(x, c.user.y - 12 + k * 8, 3, '#f8f8f8'); paint.dot(x + 4, c.user.y - 12 + k * 8, 2, '#c8c8c8') }
+    if (progress > 0.4) for (let i = 0; i < 2; i += 1) arrow(paint, { x: c.target.x - 8 + i * 16, y: c.target.y - 14 + phase(progress, 0.4, 1) * 30 }, false, '#6890f0')
+  },
+}
+
+// Tanda 11.
+
+/** Chupavidas: un mordisco y la vida del objetivo vuelve al usuario en orbes rojos. */
+const leechlife: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    if (progress < 0.45) jaws(paint, c.target, phase(progress, 0.05, 0.35), 2, '#d8d070')
+    drainBack(paint, c, phase(progress, 0.4, 0.95), '#e04848', '#f8a8a8')
+  },
+  shake: shakeTarget(0.3, 0.55),
+}
+
+/** Infortunio: sombras moradas giran alrededor del objetivo con un ojo que parpadea. */
+const hex: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const frame = Math.floor(progress * 16)
+    for (let i = 0; i < 4; i += 1) {
+      const a = progress * 8 + (i / 4) * Math.PI * 2
+      wisp(paint, { x: c.target.x + Math.cos(a) * 26, y: c.target.y + Math.sin(a) * 14 }, frame + i, '#704898', '#c8a8e8')
+    }
+    if (inPhase(progress, 0.4, 0.9) && frame % 4 !== 0) {
+      for (let x = -6; x <= 6; x += 3) paint.dot(c.target.x + x, c.target.y - 30 + Math.abs(x) / 3, 3, '#f8f8f8')
+      paint.dot(c.target.x - 1, c.target.y - 30, 3, '#c83838')
+    }
+  },
+  shake: shakeTarget(0.4, 0.9),
+}
+
+/** Esfera Aural: una esfera de energía azul se forma en el usuario y vuela hasta el objetivo. */
+const aurasphere: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const charge = phase(progress, 0, 0.35)
+    const travel = phase(progress, 0.35, 0.7)
+    if (progress < 0.7) {
+      const center = lerpPoint(c.user, c.target, travel)
+      orb(paint, center, Math.round(5 + 7 * charge), '#3878e8', '#c8e0f8')
+      ring(paint, center, 12 + 4 * charge, '#78a8f8', 2, 12, progress * 10)
+    }
+    burst(paint, c.target, phase(progress, 0.7, 1), '#3878e8', '#c8e0f8', 10, 34)
+  },
+  shake: shakeTarget(0.7, 0.95, 3),
+}
+
+/** Represión Metal: el usuario brilla en plata y devuelve el daño en un haz metálico. */
+const metalburst: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    if (progress < 0.35) ring(paint, c.user, 10 + progress * 40, '#c8c8e0', 3, 16)
+    const t = phase(progress, 0.3, 0.6)
+    if (t > 0 && t < 1) for (const off of [-6, 0, 6]) beam(paint, { x: c.user.x, y: c.user.y + off }, { x: c.target.x, y: c.target.y + off }, t, '#a8a8c8', '#f8f8f8', 3)
+    burst(paint, c.target, phase(progress, 0.6, 0.95), '#a8a8c8', '#f8f8f8', 12, 34)
+  },
+  shake: shakeTarget(0.6, 0.9, 3),
+}
+
+/** Red Viscosa: el usuario lanza una red que queda tendida bajo el objetivo. */
+const stickyweb: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0, 0.5)
+    const landing = { x: c.target.x, y: c.target.y + 30 }
+    if (t > 0 && t < 1) {
+      const at = { x: lerp(c.user.x, landing.x, t), y: lerp(c.user.y, landing.y, t) - Math.sin(t * Math.PI) * 40 }
+      web(paint, at, 6 + t * 10, '#f8f8f8')
+    } else if (t >= 1) web(paint, landing, 28, '#e8e8e8')
+  },
+}
+
+/** Veneno X: dos tajos morados en aspa sobre el objetivo. */
+const crosspoison: Effect = {
+  duration: 700,
+  draw(paint, progress, c) {
+    for (const [dir, start] of [[1, 0.05], [-1, 0.25]] as const) {
+      const t = phase(progress, start, start + 0.3)
+      for (let k = 0; k < 10 * t; k += 1) paint.dot(c.target.x - 18 * dir + k * 4 * dir, c.target.y - 18 + k * 4, 3, k % 2 ? '#c878d8' : '#9040a0')
+    }
+    shards(paint, c.target, phase(progress, 0.5, 0.95), seedsFor(c, 12), '#b868c8', 24)
+  },
+  shake: shakeTarget(0.2, 0.7),
+}
+
+/** Multiataque: un golpe con un destello del color del tipo del movimiento. */
+const multiattack: Effect = {
+  duration: 750,
+  draw(paint, progress, c) {
+    if (progress < 0.35) for (let i = 0; i < 3; i += 1) ring(paint, c.user, 22 - progress * 50 + i * 4, i % 2 ? c.light : c.color, 2, 12)
+    speedLines(paint, c, phase(progress, 0.2, 0.45), 3, c.light)
+    bodyHit(11, 10, c.color, c.light).draw(paint, phase(progress, 0.4, 1), c)
+  },
+  shake: shakeTarget(0.45, 0.8, 3),
+}
+
+/** Encanto: corazones que flotan hacia el objetivo y le bajan el ataque. */
+const charm: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let k = 0; k < 3; k += 1) { const t = phase(progress, k * 0.1, 0.5 + k * 0.1); if (t > 0 && t < 1) heart(paint, along(c, t, 14 + k * 4), k % 2 ? '#f8a8c8' : '#f878a8') }
+    if (progress > 0.55) for (let i = 0; i < 3; i += 1) arrow(paint, { x: c.target.x - 14 + i * 14, y: c.target.y - 16 + phase(progress, 0.55, 1) * 28 }, false, '#6890f0')
+  },
+}
+
+/** Asta Drenaje: una cornada y el usuario absorbe la energía en orbes verdes. */
+const hornleech: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0, 0.35)
+    if (t > 0 && t < 1) for (let k = 0; k < 5; k += 1) { const at = along(c, Math.min(1, t * 0.9 + k * 0.02)); paint.dot(at.x - k * 2, at.y + k, 3, k ? '#c8a878' : '#f8f8f8') }
+    burst(paint, c.target, phase(progress, 0.3, 0.6), '#78c850', '#d8f8b8', 6, 22)
+    drainBack(paint, c, phase(progress, 0.5, 0.98), '#58a838', '#c8f098')
+  },
+  shake: shakeTarget(0.3, 0.55, 3),
+}
+
+/** Deseo Cura: estrellas suben del usuario, que se desvanece en un anillo de luz. */
+const healingwish: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 4; i += 1) {
+      const t = phase(progress, i * 0.1, i * 0.1 + 0.6)
+      if (t > 0 && t < 1) star(paint, { x: c.user.x - 18 + i * 12, y: c.user.y - 10 - t * 70 }, 4, i % 2 ? '#f8e070' : '#f8c8e0')
+    }
+    const fade = phase(progress, 0.5, 1)
+    if (fade > 0 && fade < 1) ring(paint, c.user, 26 - fade * 22, '#f8f8f8', 2, 16, progress * 8)
+  },
+}
+
+/** Púas Tóxicas: púas moradas que caen y se quedan bajo el objetivo. */
+const toxicspikes: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 4; i += 1) {
+      const t = phase(progress, i * 0.1, i * 0.1 + 0.55)
+      if (t <= 0) continue
+      const landing = { x: c.target.x - 30 + i * 20, y: c.target.y + 30 }
+      const at = t >= 1 ? landing : { x: lerp(c.user.x, landing.x, t), y: lerp(c.user.y, landing.y, t) - Math.sin(t * Math.PI) * 40 }
+      for (let k = 0; k < 3; k += 1) paint.dot(at.x - 3, at.y - k * 3, 3, k === 2 ? '#e0b8f0' : '#9040a0')
+      paint.dot(at.x - 8, at.y, 3, '#9040a0')
+      paint.dot(at.x + 2, at.y, 3, '#9040a0')
+    }
+  },
+}
+
+/** Amago: el usuario finta en un borrón y golpea por sorpresa. */
+const feint: Effect = {
+  duration: 650,
+  draw(paint, progress, c) {
+    if (progress < 0.35) for (let k = 0; k < 3; k += 1) ring(paint, { x: c.user.x + Math.sin(progress * 40 + k) * 8, y: c.user.y }, 10 + k * 4, '#d8d8e0', 2, 10)
+    speedLines(paint, c, phase(progress, 0.25, 0.5), 3, '#f8f8f8')
+    bodyHit(7, 6, '#f8f8f8', '#ffffff').draw(paint, phase(progress, 0.45, 1), c)
+  },
+  shake: shakeTarget(0.5, 0.75),
+}
+
+/** Arraigo: raíces crecen bajo el usuario y se hunden en el suelo. */
+const ingrain: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const grow = phase(progress, 0, 0.7)
+    for (let i = 0; i < 5; i += 1) {
+      const x = c.user.x - 24 + i * 12
+      const length = Math.round(24 * grow * (i % 2 ? 0.8 : 1))
+      for (let y = 0; y < length; y += 3) paint.dot(x + Math.sin(y * 0.4 + i) * 3, c.user.y + 22 + y * 0.8, 3, y % 6 ? '#886838' : '#58a038')
+    }
+    if (progress > 0.6) ring(paint, c.user, 14 + (progress - 0.6) * 20, '#78c850', 2, 12)
+  },
+}
+
+/** Triataque: tres bolas (fuego, hielo y rayo) giran en triángulo hasta el objetivo. */
+const triattack: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const travel = phase(progress, 0, 0.6)
+    const colors = [['#f08030', '#f8d070'], ['#98d8d8', '#f8f8f8'], ['#f8d030', '#f8f8a0']] as const
+    if (progress < 0.65) for (let i = 0; i < 3; i += 1) {
+      const a = progress * 10 + (i / 3) * Math.PI * 2
+      const center = lerpPoint(c.user, c.target, travel)
+      orb(paint, { x: center.x + Math.cos(a) * 14, y: center.y + Math.sin(a) * 14 }, 5, colors[i][0], colors[i][1])
+    }
+    burst(paint, c.target, phase(progress, 0.6, 0.95), '#f08030', '#f8f8a0', 9, 30)
+  },
+  shake: shakeTarget(0.6, 0.9, 3),
+}
+
+/** Carga Dragón: un aura de dragón rodea al usuario y embiste con fuerza. */
+const dragonrush: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const aura = phase(progress, 0, 0.35)
+    if (aura > 0 && aura < 1) for (let i = 0; i < 3; i += 1) ring(paint, c.user, 14 + i * 6, i % 2 ? '#a890f8' : '#7038f8', 3, 12, progress * 12 + i)
+    speedLines(paint, c, phase(progress, 0.3, 0.55), 5, '#a890f8')
+    bodyHit(13, 10, '#7038f8', '#d8c8f8', true).draw(paint, phase(progress, 0.5, 1), c)
+  },
+  shake: shakeScreen(0.55, 0.85, 3),
+}
+
+/** Fisura: el suelo se abre bajo el objetivo y tiembla toda la pantalla. */
+const fissure: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const open = phase(progress, 0.1, 0.6)
+    if (open > 0) crack(paint, { x: c.target.x, y: c.target.y + 30 }, progress > 0.85 ? 1 - phase(progress, 0.85, 1) : open, '#a08048')
+    const seeds = seedsFor(c, 20)
+    for (let i = 0; i < 10; i += 1) { const t = (progress * 2 + seeds[i]) % 1; paint.dot(c.target.x - 30 + seeds[i + 10] * 60, c.target.y + 30 - t * 34, 3, i % 2 ? '#c8b080' : '#a08048') }
+  },
+  shake: shakeScreen(0.05, 0.9, 4),
+}
+
+/** Velo Aurora: cortinas de aurora ondulan delante del usuario. */
+const auroraveil: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const show = phase(progress, 0, 0.4)
+    const fade = phase(progress, 0.85, 1)
+    if (fade >= 1) return
+    const colors = ['#78f0c8', '#88b8f8', '#d898f0', '#f8f0a8']
+    for (let band = 0; band < 4; band += 1) {
+      for (let x = -36; x <= 36; x += 3) {
+        const y = c.user.y - 40 + band * 8 + Math.sin(x * 0.12 + progress * 10 + band) * 4
+        if ((x + 36) / 72 <= show) paint.dot(c.user.x + x, y, 3, colors[band])
+      }
+    }
+  },
+}
+
+/** Pataleta: el usuario patalea con rabia y levanta polvo. */
+const stompingtantrum: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 3; i += 1) {
+      const t = phase(progress, i * 0.22, i * 0.22 + 0.3)
+      if (t <= 0 || t >= 1) continue
+      const at = { x: c.target.x - 16 + i * 16, y: c.target.y - 30 + t * 44 }
+      boot(paint, at, 3, '#a07848', '#e0c090')
+      if (t > 0.7) burst(paint, { x: at.x, y: c.target.y + 18 }, (t - 0.7) / 0.3, '#c8b080', '#e8d8b0', 6, 16)
+    }
+    if (progress < 0.3) torment.draw(paint, progress * 3, { ...c, target: c.user })
+  },
+  shake: shakeScreen(0.15, 0.85, 3),
+}
+
+/** Acua Aro: anillos de agua giran alrededor del usuario. */
+const aquaring: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 3; i += 1) {
+      const y = c.user.y + 14 - i * 14 + Math.sin(progress * 8 + i) * 2
+      ring({ dot: (x, yy, size, color) => paint.dot(x, y + (yy - y) * 0.35, size, color) }, { x: c.user.x, y }, 22 - i * 3, i % 2 ? '#98c8f8' : '#4878e8', 3, 14, progress * 10 + i)
+    }
+    if (progress > 0.5) for (let k = 0; k < 4; k += 1) paint.dot(c.user.x - 12 + k * 8, c.user.y - 20 - ((progress * 3 + k * 0.3) % 1) * 20, 2, '#f8f8f8')
+  },
+}
+
+/** Carga Tóxica: un chorro de veneno que salpica al objetivo. */
+const venoshock: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    beam(paint, c.user, c.target, phase(progress, 0, 0.45), '#9040a0', '#d0a0e0', 4, 3)
+    const seeds = seedsFor(c, 14)
+    shards(paint, c.target, phase(progress, 0.45, 0.95), seeds, '#b060c8', 28)
+    if (inPhase(progress, 0.45, 0.85)) for (let i = 0; i < 4; i += 1) orb(paint, { x: c.target.x - 15 + i * 10, y: c.target.y + 10 + Math.sin(progress * 20 + i) * 3 }, 4, '#783888', '#c890d8')
+  },
+  shake: shakeTarget(0.45, 0.8, 3),
+}
+
+// Tanda 12.
+
+/** Más Psique: ondas rosas copian los cambios del objetivo y vuelven al usuario. */
+const psychup: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const there = phase(progress, 0, 0.4)
+    if (there > 0 && there < 1) ring(paint, c.target, 30 - there * 20, '#f878a8', 3, 14, progress * 8)
+    const back = phase(progress, 0.35, 0.75)
+    if (back > 0 && back < 1) for (let i = 0; i < 3; i += 1) ring(paint, along({ ...c, user: c.target, target: c.user }, clamp01(back - i * 0.1), 14), 6, '#f8a8c8', 2, 8)
+    if (progress > 0.7) ring(paint, c.user, 10 + (progress - 0.7) * 60, '#f878a8', 2, 14)
+  },
+}
+
+/** Caída Libre: el usuario se lleva al objetivo hacia arriba y lo deja caer contra el suelo. */
+const skydrop: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const rise = phase(progress, 0, 0.4)
+    if (rise > 0 && rise < 1) for (let k = 0; k < 4; k += 1) paint.dot(c.target.x - 12 + k * 8, c.target.y - 10 - rise * 60 + (k % 2) * 6, 3, '#f8f8f8')
+    const fall = phase(progress, 0.45, 0.7)
+    if (fall > 0 && fall < 1) for (let k = 0; k < 5; k += 1) paint.dot(c.target.x - 16 + k * 8, lerp(0, c.target.y - 10, fall) - k * 3, 3, k % 2 ? '#a8c8f8' : '#f8f8f8')
+    bodyHit(12, 10, '#c8b898', '#f8f8f8', true).draw(paint, phase(progress, 0.65, 1), c)
+  },
+  shake: shakeScreen(0.68, 0.95, 4),
+}
+
+/** Premonición: orbes rosas suben del usuario y se pierden en el cielo. */
+const futuresight: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 4; i += 1) {
+      const t = phase(progress, i * 0.12, i * 0.12 + 0.55)
+      if (t > 0 && t < 1) {
+        const at = { x: c.user.x - 15 + i * 10 + Math.sin(t * 8 + i) * 6, y: c.user.y - 10 - t * 80 }
+        orb(paint, at, 4, '#f878a8', '#f8d8e8')
+        ring(paint, at, 7, '#f8a8c8', 1, 8, progress * 6)
+      }
+    }
+  },
+}
+
+/** Espada Santa: una espada de luz baja en vertical sobre el objetivo. */
+const sacredsword: Effect = {
+  duration: 750,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0.05, 0.4)
+    if (t > 0 && t < 1) {
+      for (let k = 0; k < 12; k += 1) paint.dot(c.target.x - 1, c.target.y - 48 + t * 30 + k * 3, 3, k < 3 ? '#a07838' : '#f8f0c8')
+      for (let k = -3; k <= 3; k += 1) paint.dot(c.target.x - 1 + k * 3, c.target.y - 40 + t * 30, 3, '#d8b040')
+    }
+    burst(paint, c.target, phase(progress, 0.35, 0.8), '#f8d850', '#f8f8f8', 8, 28)
+  },
+  shake: shakeTarget(0.35, 0.7, 3),
+}
+
+/** Levitón: arcos magnéticos bajo el usuario, que flota. */
+const magnetrise: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    for (let i = 0; i < 3; i += 1) {
+      const t = (progress * 2 + i / 3) % 1
+      const y = c.user.y + 30 - t * 18
+      for (let k = -4; k <= 4; k += 1) paint.dot(c.user.x + k * 5, y + Math.abs(k) * k * 0.15, 2, i % 2 ? '#f8d030' : '#a8a8c8')
+    }
+    if (inPhase(progress, 0.2, 0.9)) sparks(paint, { x: c.user.x, y: c.user.y + 24 }, phase(progress, 0.2, 0.9), 4)
+  },
+  shake: (progress) => (progress < 0.9 ? { who: 'user', dx: 0, dy: -Math.round(Math.sin(progress * Math.PI) * 4) } : null),
+}
+
+/** Esfuerzo: el usuario, sudando, se lanza con lo último que le queda. */
+const endeavor: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    if (progress < 0.4) for (let i = 0; i < 3; i += 1) { const t = (progress * 3 + i * 0.3) % 1; paint.dot(c.user.x + 14 + i * 4, c.user.y - 26 + t * 14, 2, '#88c8f8'); paint.dot(c.user.x + 14 + i * 4, c.user.y - 28 + t * 14, 2, '#f8f8f8') }
+    speedLines(paint, c, phase(progress, 0.3, 0.55), 3, '#f8f8f8')
+    bodyHit(10, 8, '#f8f8f8', '#ffffff').draw(paint, phase(progress, 0.5, 1), c)
+  },
+  shake: shakeTarget(0.55, 0.85, 3),
+}
+
+/** Beso Drenaje: un corazón al objetivo y su energía vuelve al usuario en orbes rosas. */
+const drainingkiss: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0, 0.45)
+    if (t > 0 && t < 1) heart(paint, along(c, t, 12), '#f878a8')
+    if (inPhase(progress, 0.4, 0.55)) ring(paint, c.target, 12, '#f8a8c8', 2, 10)
+    drainBack(paint, c, phase(progress, 0.5, 0.98), '#f878a8', '#f8d8e8')
+  },
+}
+
+/** Danza Pluma: plumas caen meciéndose sobre el objetivo. */
+const featherdance: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 12)
+    for (let i = 0; i < 6; i += 1) {
+      const t = phase(progress, seeds[i] * 0.3, seeds[i] * 0.3 + 0.7)
+      if (t <= 0 || t >= 1) continue
+      feather(paint, { x: c.target.x - 24 + seeds[i + 6] * 48 + Math.sin(t * 9 + i) * 8, y: c.target.y - 50 + t * 70 }, Math.sin(t * 9 + i) > 0 ? 1 : -1, '#d8d8d0')
+    }
+  },
+}
+
+/** Alarido: un aullido de ondas oscuras sacude al objetivo. */
+const snarl: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    soundWaves(paint, c, progress, '#705848', '#c8a8a0', true)
+    if (progress < 0.4) torment.draw(paint, progress * 2, { ...c, target: c.user })
+  },
+  shake: (progress) => (inPhase(progress, 0.35, 0.95) ? { who: 'target', dx: Math.round(Math.sin(progress * 70) * 2), dy: 0 } : null),
+}
+
+/** Golpe: el usuario arremete sin control con golpes por todas partes. */
+const thrash = flurry(4, (paint, at, t) => { burst(paint, at, t, '#e8a868', '#f8f8f8', 6, 14); if (t < 0.4) orb(paint, at, 4, '#f8f8f8', '#ffffff') }, 850)
+
+/** Puntapié: una patada barre los pies del objetivo y levanta polvo. */
+const lowsweep: Effect = {
+  duration: 700,
+  draw(paint, progress, c) {
+    const t = phase(progress, 0.05, 0.45)
+    if (t > 0 && t < 1) boot(paint, { x: c.target.x + 30 - t * 60, y: c.target.y + 20 }, 3, '#c88858', '#f8d8b0')
+    burst(paint, { x: c.target.x, y: c.target.y + 20 }, phase(progress, 0.3, 0.75), '#c8b080', '#f8f0d0', 6, 20)
+    if (progress > 0.5) arrow(paint, { x: c.target.x + 20, y: c.target.y - 14 + phase(progress, 0.5, 1) * 24 }, false, '#6890f0')
+  },
+  shake: shakeTarget(0.3, 0.65, 3),
+}
+
+/** Vasta Guardia: una muralla ancha protege a todo el lado del usuario. */
+const wideguard: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const build = phase(progress, 0, 0.45)
+    if (progress > 0.9) return
+    const dir = c.target.x > c.user.x ? 1 : -1
+    // Un arco ancho de ladrillos delante del usuario, que crece de abajo arriba.
+    for (let row = 0; row < Math.round(5 * build); row += 1) {
+      for (let col = -4; col <= 4; col += 1) {
+        const angle = col * 0.3
+        const at = { x: c.user.x + dir * Math.cos(angle) * 34, y: c.user.y + Math.sin(angle) * 34 + 10 - row * 7 }
+        paint.dot(at.x, at.y, 4, (row + col) % 2 ? '#c8a878' : '#a08048')
+      }
+    }
+    if (build >= 1) ring(paint, c.user, 30, '#f8e8b0', 2, 16, progress * 6)
+  },
+}
+
+/** Excavar: tierra salta bajo el usuario al hundirse y luego bajo el objetivo. */
+const dig: Effect = {
+  duration: 900,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 16)
+    const down = phase(progress, 0, 0.4)
+    if (down > 0 && down < 1) shards(paint, { x: c.user.x, y: c.user.y + 24 }, down, seeds, '#a08048', 30)
+    const up = phase(progress, 0.5, 0.95)
+    if (up > 0) crack(paint, { x: c.target.x, y: c.target.y + 28 }, up, '#a08048')
+    bodyHit(10, 8, '#a08048', '#e0c890').draw(paint, phase(progress, 0.55, 1), c)
+  },
+  shake: shakeTarget(0.55, 0.85, 3),
+}
+
+/** Escaramuza: un tajo rápido nada más entrar, con un destello. */
+const firstimpression: Effect = {
+  duration: 650,
+  draw(paint, progress, c) {
+    if (progress < 0.2) ring(paint, c.target, 30 - progress * 100, '#f8f8f8', 2, 12)
+    for (let k = 0; k < 3; k += 1) {
+      const t = phase(progress, 0.1 + k * 0.05, 0.4 + k * 0.05)
+      for (let s = 0; s < 8 * t; s += 1) paint.dot(c.target.x - 14 + k * 6 + s * 3, c.target.y - 18 + s * 4, 3, k === 1 ? '#f8f8f8' : '#a8b820')
+    }
+    burst(paint, c.target, phase(progress, 0.4, 0.85), '#a8b820', '#f8f8f8', 8, 26)
+  },
+  shake: shakeTarget(0.3, 0.7, 3),
+}
+
+/** Vaho Gélido: un aliento helado y un destello de golpe crítico. */
+const frostbreath: Effect = {
+  duration: 850,
+  draw(paint, progress, c) {
+    const seeds = seedsFor(c, 30)
+    for (let i = 0; i < 15; i += 1) {
+      const t = phase(progress, seeds[i] * 0.3, seeds[i] * 0.3 + 0.5)
+      if (t <= 0 || t >= 1) continue
+      const at = along(c, t)
+      paint.dot(at.x + (seeds[i + 15] - 0.5) * 20 * t, at.y + (seeds[i + 15] - 0.5) * 16 * t, 3, i % 3 ? '#e8f8f8' : '#98d8f0')
+    }
+    if (inPhase(progress, 0.6, 0.8)) star(paint, c.target, 14, '#f8f8f8')
+    shards(paint, c.target, phase(progress, 0.6, 1), seeds.slice(0, 12), '#a8e0f8', 22)
+  },
+  shake: shakeTarget(0.6, 0.85, 3),
+}
+
+/** Aguante: el usuario se aferra y se rodea de un brillo rojo. */
+const endure: Effect = {
+  duration: 750,
+  draw(paint, progress, c) {
+    const pulse = Math.sin(progress * Math.PI * 3)
+    ring(paint, c.user, 20 + pulse * 4, Math.floor(progress * 10) % 2 ? '#f85838' : '#f8b878', 3, 16, progress * 4)
+    if (progress > 0.3) for (let i = 0; i < 3; i += 1) paint.dot(c.user.x - 10 + i * 10, c.user.y - 24 - ((progress * 2 + i * 0.3) % 1) * 12, 3, '#f8f8f8')
+  },
+  shake: shakeUser(0.1, 0.7, 1),
+}
+
+/** Cuchilla Solar: la luz se concentra en el usuario y descarga un gran tajo dorado. */
+const solarblade: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const gather = phase(progress, 0, 0.4)
+    if (gather > 0 && gather < 1) for (let i = 0; i < 8; i += 1) { const a = (i / 8) * Math.PI * 2; const r = 40 * (1 - gather); paint.dot(c.user.x + Math.cos(a) * r, c.user.y + Math.sin(a) * r, 3, '#f8f0a0') }
+    const slash = phase(progress, 0.45, 0.75)
+    if (slash > 0 && slash < 1) for (let s = 0; s < 14 * slash; s += 1) { paint.dot(c.target.x + 24 - s * 4, c.target.y - 26 + s * 4, 4, '#f8d850'); paint.dot(c.target.x + 27 - s * 4, c.target.y - 26 + s * 4, 2, '#f8f8f8') }
+    burst(paint, c.target, phase(progress, 0.7, 1), '#f8d850', '#f8f8d8', 10, 30)
+  },
+  shake: shakeTarget(0.65, 0.95, 3),
+}
+
+/** Colmillo Rayo: unas fauces muerden y sueltan chispas. */
+const thunderfang: Effect = {
+  duration: 700,
+  draw(paint, progress, c) {
+    if (progress < 0.55) jaws(paint, c.target, phase(progress, 0.1, 0.45), 3, '#f8f8f8')
+    sparks(paint, c.target, phase(progress, 0.45, 0.95), 7)
+  },
+  shake: shakeTarget(0.4, 0.75),
+}
+
+/** Chirrido: ondas chirriantes en zigzag que hacen temblar al objetivo. */
+const screech: Effect = {
+  duration: 800,
+  draw(paint, progress, c) {
+    soundWaves(paint, c, progress, '#f8f8f8', '#c8c8f8', true)
+    if (progress > 0.6) for (let i = 0; i < 2; i += 1) arrow(paint, { x: c.target.x - 8 + i * 16, y: c.target.y - 14 + phase(progress, 0.6, 1) * 26 }, false, '#6890f0')
+  },
+  shake: (progress) => (inPhase(progress, 0.3, 0.9) ? { who: 'target', dx: Math.round(Math.sin(progress * 90) * 2), dy: 0 } : null),
+}
+
+/** Legado: el usuario se apaga en anillos oscuros y al objetivo le bajan dos características. */
+const memento: Effect = {
+  duration: 950,
+  draw(paint, progress, c) {
+    const fade = phase(progress, 0, 0.5)
+    if (fade > 0 && fade < 1) for (let i = 0; i < 3; i += 1) ring(paint, c.user, 8 + fade * 24 + i * 5, i % 2 ? '#585068' : '#302838', 2, 14, i)
+    const t = phase(progress, 0.35, 0.65)
+    if (t > 0 && t < 1) orb(paint, along(c, t, 20), 5, '#403848', '#888098')
+    if (progress > 0.6) for (let i = 0; i < 3; i += 1) arrow(paint, { x: c.target.x - 14 + i * 14, y: c.target.y - 16 + phase(progress, 0.6, 1) * 28 }, false, '#6890f0')
+  },
+}
+
 export const CUSTOM_EFFECTS: Record<string, Effect> = {
+  // Tandas 10 a 12 (Jose, 10/12/2026): los 60 movimientos del Árbol sin animación propia más usados.
+  knockoff,
+  defog,
+  payback,
+  dazzlinggleam,
+  moonblast,
+  playrough,
+  liquidation,
+  sludgewave,
+  gigaimpact,
+  destinybond,
+  mirrorcoat,
+  gunkshot,
+  round,
+  freezedry,
+  fling,
+  hypervoice,
+  detect,
+  meteormash,
+  heavyslam,
+  partingshot,
+  leechlife,
+  hex,
+  aurasphere,
+  metalburst,
+  stickyweb,
+  crosspoison,
+  multiattack,
+  charm,
+  hornleech,
+  healingwish,
+  toxicspikes,
+  feint,
+  ingrain,
+  triattack,
+  dragonrush,
+  fissure,
+  auroraveil,
+  stompingtantrum,
+  aquaring,
+  venoshock,
+  psychup,
+  skydrop,
+  futuresight,
+  sacredsword,
+  magnetrise,
+  endeavor,
+  drainingkiss,
+  featherdance,
+  snarl,
+  thrash,
+  lowsweep,
+  wideguard,
+  dig,
+  firstimpression,
+  frostbreath,
+  endure,
+  solarblade,
+  thunderfang,
+  screech,
+  memento,
   // Tanda 9 (Jose, 13/11/2026): los de los rivales de la campaña de Hoenn.
   tackle,
   headbutt,
