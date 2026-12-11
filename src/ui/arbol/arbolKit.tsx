@@ -63,7 +63,7 @@ function useArbolAssets(challenge: ArbolChallenge, data: GameData) {
   usePreloadChallengeSprites(presentation, data)
   // Sin conexión (DEC-123): el reto de hoy, con los sprites 3D del combate y de Datos.
   useCacheChallengeForOffline('arbol', () => [
-    ...challengeOfflineUrls(presentation, data, challenge.trainer.music ?? undefined),
+    ...challengeOfflineUrls(presentation, data, challenge.trainer.music ?? undefined, ARBOL_VICTORY_MUSIC),
     ...arbolBattleSpriteUrls(presentation, data.dex),
     ...[...challenge.playerTeam, ...challenge.rivalTeam].flatMap((member) => arbolSummarySprites(data.dex, member.species).map((sprite) => sprite.url)).filter((url): url is string => url !== null),
   ], challenge)
@@ -104,6 +104,9 @@ function resultLead(challenge: ArbolChallenge, ended: EngineEnd): string {
   if (ended.result === 'win') return esArbol.wonAgainst(challenge.trainer.nameEs)
   return ended.reason === 'forfeit' ? esArbol.forfeited : ended.reason === 'turnLimit' ? esArbol.turnLimit : esArbol.lost
 }
+
+/** Jingle de victoria del Árbol (Jose, 11/12/2026). */
+export const ARBOL_VICTORY_MUSIC = 'arbol-victory'
 
 let registered = false
 
@@ -152,5 +155,6 @@ export function createArbolKit(): ArbolKit {
       lead: resultLead(challenge, ended),
       team: createElement(ResultTeam, { challenge, data, ended }),
     }),
+    victoryMusic: ARBOL_VICTORY_MUSIC,
   }
 }

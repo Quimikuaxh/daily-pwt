@@ -515,7 +515,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
           onBackToToday={() => setScreen(homeFor(arbol))}
           onRematch={() => startBattle(challenge, leadIndex, 'practice', arbol)}
           // Jingle del Árbol pendiente de decidir (no hay pista de victoria de USUM).
-          {...(arbol ? { art: arbol.kit.resultArt(arbol.challenge, ended), victoryMusic: null } : {})}
+          {...(arbol ? { art: arbol.kit.resultArt(arbol.challenge, ended), victoryMusic: arbol.kit.victoryMusic } : {})}
         />
         </Frame>
       </Suspense>

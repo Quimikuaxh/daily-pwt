@@ -373,6 +373,9 @@ sus rivales y el mapa `trainers`). `validate:data` comprueba que cada rival tien
 | Francine | `arbol-team-skull-admin` | «Battle! (Team Skull Admin)», SM |
 | Blasco | `arbol-wally` | Combate contra Blasco de ROZA, vídeo de YouTube (`9sX_54hHcEE`): ROZA no está en Internet Archive |
 
+Jingle de victoria del Resultado (Jose, 11/12/2026, «el de USUM»): `arbol-victory`, «Victory! (Trainer)» del disco 1 del Super Music
+Collection de SM. El disco de USUM no trae victorias: USUM reutiliza la de Sol y Luna. Suena una vez, sin bucle, como el del PWT.
+
 Decisiones de Jose (29/11/2026): Destra, el de los Cerebros del Frente Batalla de Esmeralda (no el del Árbol); Kiawe y Lulú, capitanes
 sin tema propio, el de los kahunas; Dexio y Sina, sin tema propio en ningún juego, el del Árbol. El Árbol no tiene tema de combate propio
 para sus entrenadores normales: «The Battle Tree» del OST es la música del vestíbulo y sus combates normales suenan, según entendemos (pendiente de confirmar con un vídeo del juego), con el de entrenador,

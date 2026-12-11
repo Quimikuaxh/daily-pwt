@@ -612,6 +612,12 @@
       "loopEndSec": 110.6406
     },
     {
+      "id": "arbol-victory",
+      "source": "ost-sm",
+      "file": "Disc 1/25 - Victory! (Trainer).flac",
+      "_nota": "Jingle de victoria en el Resultado del Árbol (Jose, 11/12/2026: «el de USUM»). USUM no trae uno propio: reutiliza el de Sol y Luna contra entrenadores. Una sola reproducción, sin bucle."
+    },
+    {
       "id": "arbol-cynthia",
       "source": "yt-cynthia-dppt",
       "_nota": "Cintia: su tema de DPPt (USUM no lo tiene). Sin el silencio inicial del vídeo; bucle con scripts/find-loops.py (29/11/2026).",

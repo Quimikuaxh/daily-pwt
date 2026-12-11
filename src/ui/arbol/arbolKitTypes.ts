@@ -27,4 +27,6 @@ export type ArbolKit = {
   BattleFrame: (props: { children: ReactNode }) => ReactNode
   /** Título, escenario y equipo del Resultado (maqueta `docs/maquetas/arbol/resultado.png`). */
   resultArt: (challenge: ArbolChallenge, ended: EngineEnd) => { title: ReactNode; scene: ReactNode; lead: string; team: ReactNode }
+  /** Jingle de victoria del Resultado (el de entrenador de Sol y Luna, que es el que suena en USUM). */
+  victoryMusic: string
 }

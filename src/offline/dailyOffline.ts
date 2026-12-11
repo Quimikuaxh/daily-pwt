@@ -9,15 +9,15 @@ import { offlineSupported, serviceWorkerReady } from './serviceWorkerReady'
 /**
  * Lo que un reto del día necesita fuera del paquete base (DEC-123): sprites e iconos de objeto de los 12 Pokémon y del rival, su música
  * (con la del último Pokémon, la de vida baja y la de victoria) y los 12 gritos. Los efectos y la interfaz ya van en el paquete base.
- * `music`: el tema del rival si no es el de `battleMusicFor` (el Árbol lo trae en sus datos).
+ * `music`: el tema del rival si no es el de `battleMusicFor` (el Árbol lo trae en sus datos); `victory`, el jingle de Resultado del modo.
  */
-export function challengeOfflineUrls(challenge: BattleChallenge, data: GameData, music = battleMusicFor(challenge.trainer)): string[] {
+export function challengeOfflineUrls(challenge: BattleChallenge, data: GameData, music = battleMusicFor(challenge.trainer), victory = VICTORY_MUSIC): string[] {
   const species = [...challenge.playerTeam, ...challenge.rivalTeam].map((set) => set.species)
   const cries = species.map((id) => data.dex.species[id]?.spriteId ?? id)
   return [
     ...challengeSpriteUrls(challenge, data),
     ...challengeItemIconUrls(challenge),
-    ...audioUrls([music, LAST_POKEMON_MUSIC, CRITICAL_HEALTH_MUSIC, VICTORY_MUSIC], cries),
+    ...audioUrls([music, LAST_POKEMON_MUSIC, CRITICAL_HEALTH_MUSIC, victory], cries),
   ]
 }
 
