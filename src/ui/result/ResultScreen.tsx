@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { getAudio, VICTORY_MUSIC } from '../../audio/audio'
 import { MAX_TURNS } from '../../config'
 import type { EngineEnd } from '../../battle/protocol'
@@ -30,6 +30,12 @@ type ResultScreenProps = {
    * F5, RF-135: repetición del oficial que acaba de terminar. `onShare` (solo con sesión) crea el enlace y lo devuelve.
    */
   replay?: { onWatch: () => void; onShare?: ShareReplay }
+  /**
+   * Presentación de otro modo del daily (el Árbol, Jose 11/12/2026): mismas funciones, con su título, escenario, texto y equipo.
+   * `victoryMusic: null` no pone jingle.
+   */
+  art?: { title: ReactNode; scene: ReactNode; lead: string; team: ReactNode }
+  victoryMusic?: string | null
 }
 
 
@@ -79,15 +85,15 @@ function OfficialSummary({ store, date }: { store: GameStore; date: string }) {
   )
 }
 
-export function ResultScreen({ ended, onBackToToday, onRematch, mode, store, date, menu, replay }: ResultScreenProps) {
+export function ResultScreen({ ended, onBackToToday, onRematch, mode, store, date, menu, replay, art, victoryMusic = VICTORY_MUSIC }: ResultScreenProps) {
   const won = ended.result === 'win'
   // Jingle de victoria (DEC-57): una vez si se gana (perder o rendirse no suena); se corta al salir de Resultado.
   useEffect(() => {
-    if (!won) return
+    if (!won || !victoryMusic) return
     const audio = getAudio()
-    audio.playMusic(VICTORY_MUSIC)
+    audio.playMusic(victoryMusic)
     return () => audio.stopMusic()
-  }, [won])
+  }, [won, victoryMusic])
   const countdown = useCountdown()
 
   return (
@@ -97,9 +103,11 @@ export function ResultScreen({ ended, onBackToToday, onRematch, mode, store, dat
           <AppMenu {...menu} today={date} />
         </div>
       )}
-      <section className={won ? 'result-panel plate result-win' : 'result-panel plate result-loss'}>
-        <h1 className="result-title">{won ? es.result.victory : es.result.defeat}</h1>
-        <p className="result-lead namebox">{won ? es.result.victoryLead : defeatReason(ended)}</p>
+      <section className={`${art ? 'result-panel arbol-card arbol-result' : 'result-panel plate'} ${won ? 'result-win' : 'result-loss'}`} data-won={art ? won : undefined}>
+        <h1 className="result-title">{art?.title ?? (won ? es.result.victory : es.result.defeat)}</h1>
+        {art?.scene}
+        <p className="result-lead namebox">{art?.lead ?? (won ? es.result.victoryLead : defeatReason(ended))}</p>
+        {art?.team}
         <ul className="result-stats">
           <li>{es.result.turns(ended.turns)}</li>
           <li>{es.result.alive(ended.playerAlive)}</li>

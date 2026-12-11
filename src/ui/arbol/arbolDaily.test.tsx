@@ -3,9 +3,8 @@ import { readFileSync } from 'node:fs'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import ArbolScreen from './ArbolScreen'
-import { DEFAULT_SETTINGS } from '../../storage/settings'
-import { MemoryStorage } from '../../test-utils/memoryStorage'
+import App from '../../App'
+import { makeGameData } from '../../test-utils/fixtures'
 import { LocalStorageStore, STORAGE_KEY } from '../../storage/localStorageStore'
 import { ARBOL_STORAGE_KEY } from './arbolModel'
 import { mockClient, mkUpdate, type MockClient } from '../../test-utils/clientMock'
@@ -13,18 +12,28 @@ import { settle, settleIntro, setMadridTime } from '../../test-utils/ui'
 import { getArbolChallenge } from '../../core/arbol/challenge'
 import { loadArbolData } from '../../data/arbolData'
 import { Account } from '../../cloud/account'
-import type { MenuContext } from '../menu/AppMenu'
 import type { EngineEnd } from '../../battle/protocol'
 
 const DATE = '2026-11-30'
 const WIN: EngineEnd = { result: 'win', reason: 'faint', turns: 10, playerAlive: 3, rivalFainted: 6, playerFainted: [true, false, true, false, true, false] }
-let storage: MemoryStorage
+// El Árbol va por el Hoy, el combate y el Resultado comunes de `App` (Jose, 11/12/2026: las mismas funciones que el PWT).
+const storage = localStorage
 let clients: MockClient[]
 const store = () => new LocalStorageStore(storage, undefined, ARBOL_STORAGE_KEY)
-function mount(menu?: MenuContext, onExit = vi.fn()) {
+async function mount(date = DATE) {
+  window.history.replaceState(null, '', `/?modo=arbol&date=${date}`)
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-  return { user, ...render(<ArbolScreen menu={menu} settings={DEFAULT_SETTINGS} dateOverride={DATE} store={store()} onSettingsChange={vi.fn()} onExit={onExit}
-    createClient={() => { const client = mockClient(); clients.push(client); return client }} />) }
+  const view = render(<App data={makeGameData()} createClient={() => { const client = mockClient(); clients.push(client); return client }} />)
+  // El kit del Árbol llega con un import diferido.
+  await act(() => vi.dynamicImportSettled())
+  await settle(0)
+  screen.getAllByRole('button', { name: /Sacar primero/ })
+  return { user, ...view }
+}
+async function settleResult() {
+  await settle()
+  await act(() => vi.dynamicImportSettled())
+  await settle(0)
 }
 const official = () => screen.getByRole('button', { name: /^Combate oficial/ })
 async function start(user: ReturnType<typeof userEvent.setup>) {
@@ -32,29 +41,23 @@ async function start(user: ReturnType<typeof userEvent.setup>) {
   await user.click(official())
 }
 
-beforeEach(() => { vi.useFakeTimers(); setMadridTime(DATE); storage = new MemoryStorage(); clients = [] })
-afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers() })
+beforeEach(() => { vi.useFakeTimers(); setMadridTime(DATE); localStorage.clear(); clients = []; vi.stubEnv('VITE_TEST_HOOKS', '1') })
+afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); window.history.replaceState(null, '', '/') })
 
 describe('beta jugable del Árbol', () => {
   it('reutiliza cabecera y paneles PWT con los mismos iconos que el PWT, cuenta atrás, beta y vuelta al PWT', async () => {
-    const pwt = new LocalStorageStore(storage)
-    const exit = vi.fn()
-    const menu: MenuContext = { store: pwt, account: new Account(null, storage, pwt), accountState: { status: 'offline' },
-      settings: DEFAULT_SETTINGS, onSettingsChange: vi.fn(), onClearData: vi.fn(), trainerName: id => id, onWatchReplay: vi.fn() }
-    const { user, container } = mount(menu, exit)
+    const { user, container } = await mount()
     const header = screen.getByRole('banner')
     expect(header).toHaveAttribute('data-theme', 'arbol')
     expect(within(header).getByRole('heading', { name: /Daily Battle Tree.*beta/ })).toBeInTheDocument()
     expect(header.querySelector('.challenge-number')).toHaveTextContent(`#${getArbolChallenge(DATE, loadArbolData()).number}`)
     expect(header.querySelector('time')?.textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/)
-    // Los mismos cinco que el PWT (Jose, 02/12/2026): Historial, como en el PWT, solo en pantallas anchas.
-    expect(within(header).getAllByRole('navigation')[0].querySelectorAll('button')).toHaveLength(5)
-    expect(within(header).getByRole('button', { name: /Historial/ })).toHaveClass('header-action-wide')
-    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Modos de juego', 'Ajustes']) {
+    // Los mismos botones que el PWT sin cuenta (Estadísticas, Modos, Ajustes); con cuenta, también Cuenta e Historial (App.test).
+    for (const label of ['Estadísticas', 'Modos de juego', 'Ajustes']) {
       const button = within(header).getByRole('button', { name: label })
       expect(button.querySelector('svg')).toHaveClass('header-icon')
     }
-    for (const label of ['Cuenta', 'Historial', 'Estadísticas', 'Ajustes']) {
+    for (const label of ['Estadísticas', 'Ajustes']) {
       await user.click(within(header).getByRole('button', { name: label }))
       await act(() => vi.dynamicImportSettled())
       await settle(0)
@@ -62,9 +65,11 @@ describe('beta jugable del Árbol', () => {
       expect(screen.getByRole('dialog', { name: label }).parentElement).toHaveAttribute('data-theme', 'arbol')
       await user.click(screen.getByRole('button', { name: 'Cerrar' }))
     }
+    // El historial ya no va abajo, como en el PWT (Jose, 11/12/2026).
+    expect(screen.queryByText(/Historial del Árbol/)).not.toBeInTheDocument()
+    expect(container.querySelector('.today-footer')).toBeInTheDocument()
     await user.click(within(header).getByRole('button', { name: /Volver al PWT/ }))
-    expect(exit).toHaveBeenCalledOnce()
-    expect(container.querySelector('.today-header-inner')).toBeInTheDocument()
+    expect(screen.getByRole('banner')).not.toHaveAttribute('data-theme')
     expect(storage.getItem(STORAGE_KEY)).toBeNull()
   })
 
@@ -85,7 +90,7 @@ describe('beta jugable del Árbol', () => {
   })
 
   it('presenta el reto real, sus sprites Gen 7 y datos del rival desplegables', async () => {
-    const { user, container } = mount()
+    const { user, container } = await mount()
     const challenge = getArbolChallenge(DATE, loadArbolData())
     expect(screen.getByRole('heading', { name: challenge.trainer.nameEs })).toBeInTheDocument()
     expect(container.querySelector('img[src*="sprites/gen7/front/"]')).toBeInTheDocument()
@@ -95,18 +100,20 @@ describe('beta jugable del Árbol', () => {
     const expand = screen.getByRole('button', { name: /Ver movimientos y objetos/ })
     await user.click(expand)
     expect(expand).toHaveAttribute('aria-expanded', 'true')
-    expect(container.querySelectorAll('#arbol-rival-details article')).toHaveLength(6)
+    expect(document.getElementById(expand.getAttribute('aria-controls')!)!.querySelectorAll('article')).toHaveLength(6)
     expect([...container.querySelectorAll('.arbol-type')].every(img => !img.getAttribute('src')?.match(/water|fire|steel/))).toBe(true)
   })
 
   it('consulta objeto y habilidad con un toque, sin desplegables y con texto de Gen 7', async () => {
-    const { user, container } = mount()
+    const { user, container } = await mount()
     const card = container.querySelector('.arbol-team-card')!
     const facts = card.querySelector('.mon-facts')!
     expect(facts.querySelector('details')).toBeNull()
     const triggers = within(facts as HTMLElement).getAllByRole('button')
     expect(triggers).toHaveLength(2)
     // jsdom no calcula geometría: simula el ancla y el alto de la ficha para comprobar su visibilidad real.
+    // jsdom pone la barra fija de combate (la del PWT) en y = 0: se coloca abajo, donde está en la página.
+    vi.spyOn(container.querySelector('.fight-bar')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 700, 1000, 68))
     const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
     for (const trigger of triggers) {
       vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 100, 160, 44))
@@ -128,11 +135,12 @@ describe('beta jugable del Árbol', () => {
   })
 
   it('reutiliza las fichas PWT de movimientos con datos y descripciones Gen 7', async () => {
-    const { user, container } = mount()
+    const { user, container } = await mount()
     expect(screen.queryByText(/Beta: progreso guardado/)).not.toBeInTheDocument()
     const card = container.querySelector('.arbol-team-card')!
     const moves = card.querySelectorAll<HTMLButtonElement>('.move-list .move-row')
     expect(moves).toHaveLength(4)
+    vi.spyOn(container.querySelector('.fight-bar')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 700, 1000, 68))
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
     const data = loadArbolData()
     const member = getArbolChallenge(DATE, data).playerTeam[0]
@@ -158,14 +166,17 @@ describe('beta jugable del Árbol', () => {
   })
 
   it('Hoy → combate Gen 7 → Resultado; el oficial gasta un intento y la práctica no modifica el historial ni el PWT', async () => {
-    const { user } = mount()
     storage.setItem(STORAGE_KEY, 'datos-pwt-intactos')
+    const { user } = await mount()
     await start(user)
     expect(clients[0].init).toHaveBeenCalledWith(expect.objectContaining({ generation: 7, playerLead: 2 }))
     expect(store().getDay(DATE)).toMatchObject({ status: 'inProgress', variantId: 'arbol', battle: { leadIndex: 2 } })
     clients[0].emit(mkUpdate({ request: null, ended: WIN }))
-    await settle()
+    await settleResult()
     expect(screen.getByRole('img', { name: 'Victoria' })).toBeInTheDocument()
+    // Las mismas piezas que el Resultado del PWT: estadísticas del oficial y su repetición.
+    expect(screen.getByText(es.stats.played)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: es.result.watchReplay })).toBeInTheDocument()
     expect(store().getDay(DATE)?.status).toBe('won')
     // UT-275 (Jose, 10/12/2026): el oficial tiene «Copiar», como el PWT; la práctica, no.
     expect(screen.getByRole('button', { name: es.share.button })).toBeInTheDocument()
@@ -174,24 +185,25 @@ describe('beta jugable del Árbol', () => {
     expect(clients).toHaveLength(2)
     expect(screen.getByTestId('battle-mode')).toHaveAttribute('data-mode', 'practice')
     clients[1].emit(mkUpdate({ request: null, ended: { ...WIN, result: 'loss', reason: 'forfeit' } }))
-    await settle()
+    await settleResult()
     expect(screen.getByRole('img', { name: 'Derrota' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: es.share.button })).not.toBeInTheDocument()
     expect(storage.getItem(ARBOL_STORAGE_KEY)).toBe(bytes)
     expect(storage.getItem(STORAGE_KEY)).toBe('datos-pwt-intactos')
     await user.click(screen.getByRole('button', { name: 'Volver a Hoy' }))
     expect(official()).toBeDisabled()
+    expect(screen.getByTestId('official-status')).toHaveTextContent(/Victoria/i)
     // Con el oficial jugado la práctica ya está abierta: el aviso de «se abre al terminar…» desaparece.
     expect(screen.queryByText(/La práctica se abre al terminar/)).not.toBeInTheDocument()
-    expect(screen.getByText(/Historial del Árbol/)).toBeInTheDocument()
+    expect(screen.queryByText(/Historial del Árbol/)).not.toBeInTheDocument()
   })
 
   it('recargar permite reanudar con la semilla y el inicial guardados, sin otro intento', async () => {
-    const first = mount()
+    const first = await mount()
     await start(first.user)
     const seed = store().getDay(DATE)?.battle?.seed
     first.unmount()
-    const second = mount()
+    const second = await mount()
     expect(official()).toHaveTextContent('Reanudar')
     await second.user.click(official())
     expect(clients[1].init).toHaveBeenCalledWith(expect.objectContaining({ generation: 7, battleSeed: seed, playerLead: 2 }))
@@ -200,7 +212,7 @@ describe('beta jugable del Árbol', () => {
   })
 
   it('permite seleccionar mega o Z y guarda las decisiones completas', async () => {
-    const { user, container } = mount()
+    const { user, container } = await mount()
     await start(user)
     const update = mkUpdate()
     if (update.type !== 'update' || !update.request?.active) throw new Error('Falta la petición del cliente falso')
@@ -217,10 +229,10 @@ describe('beta jugable del Árbol', () => {
     expect(store().getDay(DATE)?.battle?.decisions).toEqual([{ type: 'move', slot: 1, zmove: true }])
   })
 
-  it('cierra el oficial de ayer como derrota y conserva la separación del historial', () => {
+  it('cierra el oficial de ayer como derrota y conserva la separación del historial', async () => {
     const previous = '2026-11-29'
     store().startOfficial({ date: previous, trainerId: 'rojo', variantId: 'arbol', challengeNumber: 1, dataVersion: 'old', startedAt: new Date().toISOString(), battle: { seed: 's', ai: 'heuristic', leadIndex: 0 } })
-    mount()
+    await mount()
     expect(store().getDay(previous)).toMatchObject({ status: 'lost', endReason: 'expired' })
     expect(store().getDay(DATE)).toBeNull()
     expect(new LocalStorageStore(storage).listDays()).toEqual([])
@@ -228,20 +240,14 @@ describe('beta jugable del Árbol', () => {
 })
 
 describe('Árbol en el daily público', () => {
-  it('guarda el #54 en el almacén común y encola el inicio en la cuenta', async () => {
+  it('guarda el #54 en el almacén común, como el PWT', async () => {
     const date = '2026-12-16'
     setMadridTime(date)
-    const common = new LocalStorageStore(storage)
-    const officialStarted = vi.fn()
-    const account = { officialStarted } as unknown as Account
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    render(<ArbolScreen publicDaily account={account} settings={DEFAULT_SETTINGS} dateOverride={date} store={common}
-      onSettingsChange={vi.fn()} onExit={vi.fn()} createClient={() => mockClient()} />)
-    expect(screen.queryByText('BETA')).not.toBeInTheDocument()
+    const { user } = await mount(date)
+    expect(screen.queryByText('(beta)')).not.toBeInTheDocument()
     await user.click(screen.getAllByRole('button', { name: /Sacar primero/ })[0])
     await user.click(official())
-    expect(common.getDay(date)).toMatchObject({ mode: 'arbol', challengeNumber: 54, status: 'inProgress' })
-    expect(officialStarted).toHaveBeenCalledWith(expect.objectContaining({ mode: 'arbol', date, challengeNumber: 54 }), { player: 6, rival: 6 })
-    expect(new LocalStorageStore(storage, undefined, ARBOL_STORAGE_KEY).listDays()).toEqual([])
+    expect(new LocalStorageStore(storage).getDay(date)).toMatchObject({ mode: 'arbol', challengeNumber: 54, status: 'inProgress', variantId: 'arbol' })
+    expect(store().listDays()).toEqual([])
   })
 })

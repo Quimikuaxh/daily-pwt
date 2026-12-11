@@ -65,6 +65,7 @@ documento, se copia el comportamiento del daily PWT.
   El bloque diferido del modo sigue siendo descargable: esta lista controla la visibilidad, no protege el código como secreto.
   En desarrollo o builds con `VITE_TEST_HOOKS=1`, abre la beta para maquetas y e2e; `?betaAccess=denied` simula ausencia de acceso.
   La entrada y su miniatura son exclusivas del betatesting; no son la forma final de acceso.
+- **Mismas funciones que el PWT (Jose, 11/12/2026, DEC-128):** el Árbol usa el Hoy, el combate y el Resultado del PWT con su kit (`arbolKit.tsx`); solo cambia la presentación. Lo que se añada al daily vale para los dos modos.
 - Test de regresión: snapshot propio `src/core/__snapshots__/arbol.reference.json`. El snapshot del PWT y `reto-intacto.test.ts`
   deben seguir en verde sin regenerarse: es la prueba de que el modo nuevo no toca retos publicados.
 

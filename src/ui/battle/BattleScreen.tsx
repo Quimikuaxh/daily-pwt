@@ -198,7 +198,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   const rivals = useMemo(() => rivalMembers(battle.view, data, rivalTeam), [battle.view, data, rivalTeam])
   // Paneles laterales (RF-44c): los PS y el estado, de la vista que se está enseñando (la petición llega antes de que acabe de animarse el
   // turno y adelantaría el resultado).
-  const sideMembers = useMemo(() => partyMembers(requestFromView(battle.view, playerTeam), battle.view, data, playerTeam), [battle.view, data, playerTeam])
+  const sideMembers = useMemo(() => partyMembers(requestFromView(battle.view, playerTeam, data), battle.view, data, playerTeam), [battle.view, data, playerTeam])
   const touchMode: TouchMode = forcedSwitchPending ? (rivalPeek === menuRequest ? 'rival' : 'switch') : touchChoice.request === menuRequest ? touchChoice.mode : 'main'
   const ended = battle.ended !== null
 

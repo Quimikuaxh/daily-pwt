@@ -131,6 +131,7 @@ export const es = {
     name: 'Daily PWT',
     skipToContent: 'Saltar al contenido',
     headerActions: 'Menú',
+    loadingArbol: 'Cargando el Árbol de Combate…',
   },
 
   errors: {

@@ -1,7 +1,6 @@
 /* Paleta y disposición de las maquetas aprobadas: panel liso para conservar el contraste de los textos. */
 .arbol-page { min-height: 100vh; padding: 16px; background: #13221a; color: #f1ead8; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
 .arbol-page *, .arbol-page *::before, .arbol-page *::after { box-sizing: border-box; }
-.arbol-page .arbol-back { margin-bottom: 12px; }
 .arbol-page main { max-width: 1600px; margin-inline: auto; }
 .arbol-page h1, .arbol-page h2, .arbol-page h3, .arbol-page p { margin: 0; }
 .arbol-page p { margin-block: 8px; color: #a9b89f; }
@@ -13,11 +12,10 @@
 .arbol-page button { font: inherit; color: inherit; border: 2px solid #3d6a45; border-radius: 8px; padding: 6px 12px; min-height: 36px; background: transparent; cursor: pointer; }
 .arbol-page button { touch-action: manipulation; transition: background-color .15s, border-color .15s; }
 .arbol-page button:hover:not(:disabled) { background: #27492f; border-color: #e9c46a; }
-.arbol-page button.arbol-primary:hover:not(:disabled) { background: #387d45; }
 @media (prefers-reduced-motion: reduce) { .arbol-page button { transition: none; } }
 .arbol-page button:disabled { cursor: default; opacity: .6; }
 .arbol-page button:focus-visible, .arbol-page summary:focus-visible { outline: 3px solid #e9c46a; outline-offset: 3px; }
-.arbol-page button[aria-pressed="true"], .arbol-page .arbol-primary { background: #2f6b3a; border-color: #e9c46a; }
+.arbol-page button[aria-pressed="true"] { background: #2f6b3a; border-color: #e9c46a; }
 .arbol-card { background: #1d3326; border: 2px solid #3d6a45; border-radius: 10px; padding: 10px; min-width: 0; }
 .arbol-rival { display: flex; flex-wrap: nowrap; gap: 16px; align-items: center; padding: 12px; }
 .arbol-rival > div:last-child { min-width: 0; overflow-wrap: anywhere; }
@@ -43,13 +41,8 @@
 .arbol-stats dd { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; }
 .arbol-moves { display: flex; flex-direction: column; gap: 3px; }
 .arbol-team-card > button { margin-top: auto; border-color: #f1ead8; }
-.arbol-actions { display: flex; gap: 10px; margin-top: 18px; }
-.arbol-actions > button { flex: 1; padding-block: 10px; }
-.arbol-history { margin-top: 18px; }
 .arbol-result { max-width: 440px; margin: 0 auto; text-align: center; padding: 16px; border: 3px solid #7a8a80; }
 .arbol-result[data-won="true"] { border-color: #e9c46a; }
-.arbol-result h2 { border: 0; padding: 0; }
-.arbol-result h2 img { object-fit: contain; max-width: 100%; }
 .arbol-result-scene { background-size: cover; background-position: center; height: 150px; border-radius: 10px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding: 0 12px 18px; }
 /* CSS explícito: el preflight de Tailwind impone height:auto sobre los atributos HTML. */
 .arbol-result-scene img { width: auto; height: 114px; max-width: 100%; object-fit: contain; }
@@ -57,9 +50,8 @@
 .arbol-survivors > span { width: 44px; height: 36px; overflow: hidden; background: #0f1a14; border-radius: 5px; }
 .arbol-survivors .arbol-sprite { transform: scale(.4); transform-origin: 0 0; }
 .arbol-survivors [data-fainted="true"] { opacity: .3; }
-.arbol-countdown { color: #e9c46a; font-variant-numeric: tabular-nums; }
 @media (max-width: 1000px) { .arbol-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arbol-rival-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .arbol-team { grid-template-columns: minmax(0, 1fr); } .arbol-rival-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arbol-page { padding: 12px; } .arbol-actions { flex-wrap: wrap; } .arbol-actions > button { flex-basis: 140px; } }
+@media (max-width: 640px) { .arbol-team { grid-template-columns: minmax(0, 1fr); } .arbol-rival-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arbol-page { padding: 12px; } }
 
 @media (max-width: 640px) {
   /* Conservar ilustración y datos en la misma fila, también con nombres largos. */
@@ -105,3 +97,44 @@
 .arbol-moves .move-stats > :last-child { grid-column: 2 / 4; }
 .arbol-moves .move-name { font: inherit; }
 .arbol-moves .move-stats { font-size: 11px; }
+
+/*
+ * Hoy y Resultado comunes con el tema del Árbol (Jose, 11/12/2026, PRD §0 «Árbol y PWT con las mismas funciones»): las piezas del PWT
+ * (barra de combate, avisos, estadísticas, Copiar, repetición, pie) con la paleta de las maquetas del Árbol. Solo dentro de `.arbol-page`.
+ */
+.arbol-page.page { padding: 0; }
+.arbol-page.page > .today-header { margin: 0; }
+.arbol-page .page-main { max-width: 1600px; padding: 16px; gap: 20px; }
+.arbol-page .page-main .panel { padding: 0; }
+.arbol-page .section-title { display: block; margin: 0 0 8px; padding: 0 0 0 8px; background: none; border: 0; border-left: 4px solid; color: #e9c46a; font-size: 18px; line-height: 1.45; font-weight: 500; text-shadow: none; }
+.arbol-page .section-hint { margin: 8px 0; color: #a9b89f; }
+.arbol-page .alert { color: #f1ead8; background: #1d3326; border: 2px solid #e9c46a; border-radius: 10px; box-shadow: none; }
+.arbol-page :is(.fight-bar, .result-panel) .btn { clip-path: none; background: transparent; border: 2px solid #3d6a45; border-radius: 8px; color: #f1ead8; text-shadow: none; font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.arbol-page :is(.fight-bar, .result-panel) .btn::before { display: none; }
+.arbol-page :is(.fight-bar, .result-panel) .btn-primary { background: #2f6b3a; border-color: #e9c46a; }
+.arbol-page :is(.fight-bar, .result-panel) .btn:hover:not(:disabled) { background: #27492f; border-color: #e9c46a; }
+.arbol-page :is(.fight-bar, .result-panel) .btn-primary:hover:not(:disabled) { background: #387d45; }
+.arbol-page :is(.fight-bar, .result-panel) .btn:focus-visible { outline: 3px solid #e9c46a; outline-offset: 3px; }
+.arbol-page .fight-bar { background: linear-gradient(transparent, rgb(19 34 26 / 0.97) 14px); }
+.arbol-page .btn-fight { min-height: 48px; padding-block: 8px; }
+.arbol-page .btn-fight-status { font-size: 13px; line-height: 16px; color: #e9c46a; }
+.arbol-page .fight-hint { margin: 0; color: #a9b89f; text-shadow: none; }
+.arbol-page .today-footer { background: #13221a; border-top-color: #3d6a45; color: #a9b89f; }
+.arbol-page .today-footer p { margin: 0 auto; }
+
+.arbol-page .result-panel.arbol-result { width: min(100%, 440px); gap: 10px; }
+.arbol-page .result-title { padding: 0; background: none; border: 0; text-shadow: none; line-height: 0; }
+.arbol-page .result-title img { display: block; margin-inline: auto; max-width: 100%; height: auto; object-fit: contain; }
+.arbol-page .result-lead { padding: 0; color: #f1ead8; background: none; border: 0; box-shadow: none; font-size: 16px; }
+.arbol-page .result-stats { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 14px; color: #a9b89f; }
+.arbol-page .result-stats li { padding: 0; background: none; border: 0; }
+.arbol-page .result-note { margin: 0; color: #a9b89f; font-size: 13px; }
+.arbol-page :is(.stats-cell, .share-text) { background: #0f1a14; border: 2px solid #3d6a45; border-radius: 6px; }
+.arbol-page .stats-streaks tbody td { background: #0f1a14; border: 2px solid #3d6a45; }
+.arbol-page .stats-streaks tbody th { background: #2f6b3a; }
+.arbol-page :is(.stats-cell dt, .stats-streaks thead th) { color: #a9b89f; }
+.arbol-page .result-countdown { margin: 0; color: #f1ead8; }
+.arbol-page .result-countdown .countdown-value { clip-path: none; padding: 0; background: none; color: #e9c46a; font-variant-numeric: tabular-nums; }
+.arbol-page .result-countdown .countdown-value::before { display: none; }
+.arbol-page .result-actions .btn { flex: 1 1 140px; padding-block: 10px; }
+.arbol-page .result-panel .share-status { color: #a9b89f; }

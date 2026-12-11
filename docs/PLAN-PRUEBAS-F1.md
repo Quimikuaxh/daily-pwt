@@ -500,7 +500,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 ## Beta del Árbol · K5a
 
 - UT-258 `src/App.arbol.test.tsx`, `src/cloud/betaAccess.test.ts` y `supabase/betaAccess.test.ts`: por la decisión de acceso beta por cuenta (30/11/2026, ARBOL-BATALLA §2.1), sustituye la entrada siempre visible por entrada y URL condicionadas a concesión. Cubre cuenta autorizada/sin acceso, sin sesión/nube, fallo de red cerrado, consulta pendiente sin bloquear Hoy, respuesta tardía tras salir, lectura de modos propios con RLS, ausencia de escrituras cliente e idempotencia de la migración. Conserva miniatura Rojo/Azul y apertura en desarrollo/ganchos; prueba `betaAccess=denied`.
-- UT-259 `src/ui/arbol/ArbolScreen.test.tsx`: reto real, detalle rival, bloqueo de práctica antes del oficial, elección del inicial, inicio Gen 7, Resultado, reanudación con la misma semilla, decisión Z completa, exclusión mutua mega/Z, práctica sin modificar el historial y caducidad del oficial anterior. Verificar aislamiento de `daily-pwt:v1:arbol` frente a la clave PWT.
+- UT-259 `src/ui/arbol/arbolDaily.test.tsx` (antes `ArbolScreen.test.tsx`; desde DEC-128 monta `App`): reto real, detalle rival, bloqueo de práctica antes del oficial, elección del inicial, inicio Gen 7, Resultado, reanudación con la misma semilla, decisión Z completa, exclusión mutua mega/Z, práctica sin modificar el historial y caducidad del oficial anterior. Verificar aislamiento de `daily-pwt:v1:arbol` frente a la clave PWT.
 - UT-260 `src/battle/translate.test.ts` (DEC-122): la vuelta silenciosa a la forma base (`[silent]`) no da mensaje; un cambio de forma normal, sí.
 - UT-261 `src/ui/battle/usum/UsumSummaryTop.sprite.test.tsx` (DEC-122): el frontal fijo de Datos con la base de la silueta en el centro de la sombra, centrado y llenando 156 × 112 por una de sus medidas.
 - UT-262 `src/ui/hiddenPowerDisplay.test.ts` (DEC-122): `hiddenpowerfire` y `hiddenpowerfire60` (tarjeta, datos y menú del combate) se llaman «Poder Oculto» con su tipo.
@@ -516,7 +516,9 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - UT-273 `src/ui/battle/fx/effects.test.ts` (DEC-53, Árbol): todo movimiento de rivales y pool del Árbol tiene clase en `move-fx.json` (los de 7.ª incluidos; Fuerza Lunar `shot`, Campo de Hierba `weather`, Última Palabra `drop`), los 60 de las tandas 10 a 12 tienen animación propia y los especiales de Hada usan el suyo.
 - UT-272 `scripts/arbol-assets.test.ts` (DEC-126): `sprite-boxes.json` del Árbol coincide con `buildSpriteBoxes({ cardBoxes: true })`; Talonflame crece más de un 30 % en la tarjeta con el mismo suelo; Garchomp, Pyukumuku y Snorlax no tienen caja `card`.
 - UT-274 `src/ui/battle/party/partyModel.test.ts` (DEC-127): con la mega en combate, los paneles muestran su habilidad, tipos y estadísticas (rival por `forme`, jugador por los detalles de la petición) y conservan el nombre y el objeto del set. `UsumTopScreen.test.tsx`: la tinta del nombre, género y Lv queda separada al menos 4 px y el nombre completo cabe a nivel 50 (Tentacruel, Crabominable…). `arbolSprites3d.test.ts`: la precarga incluye la mega de quien lleva megapiedra, y solo la de su piedra (cambia el requisito: antes solo las doce vistas).
-- UT-275 `src/ui/arbol/ArbolScreen.test.tsx` (DEC-127): el resultado del combate oficial del Árbol tiene Copiar; el de práctica no.
+- UT-275 `src/ui/arbol/arbolDaily.test.tsx` (DEC-127): el resultado del combate oficial del Árbol tiene Copiar; el de práctica no.
+- UT-276 `src/ui/arbol/arbolDaily.test.tsx` y `src/App.arbol.test.tsx` (DEC-128): el Árbol va por el Hoy, el combate y el Resultado comunes: pie, sin historial abajo, estado del oficial en su botón, Resultado con estadísticas, Copiar y Ver repetición; la beta en su almacén y el día público (#54) en el común. `App.arbol.test.tsx` fija la fecha (11/12/2026): antes dependía del día en que se lanzaba. `partyModel.test.ts`: el panel lateral del jugador (montado con la vista) toma la mega de la forma de la vista.
+- E2E-99 `e2e/arbol.spec.ts` (DEC-128): el 16/12/2026, Hoy del Árbol con barra fija y pie, sin historial abajo; rendirse en el oficial lleva a un Resultado con estadísticas, Copiar y Ver repetición, y Hoy enseña el oficial jugado.
 - E2E-94 `e2e/offline.spec.ts` (DEC-123, chromium): tras abrir Hoy con red y guardarse el reto, sin conexión la web recarga, enseña «Sin conexión» y el oficial se juega con sus sprites.
 - E2E-95 `e2e/offline.spec.ts` (DEC-123, chromium): «Preparar sin conexión» de la Torre se cancela, se vuelve a lanzar, acaba en ✓ (botón «Borrar la descarga») y después, sin red, un sprite y una pista del paquete se sirven desde la caché.
 - E2E-96 `e2e/offline.spec.ts` (DEC-123, chromium): una copia guardada de un sprite del reto con otra huella se vuelve a descargar al recargar con red y queda con la huella del manifiesto.
@@ -559,7 +561,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 
 ### Ajustes de beta del Árbol (DEC-118)
 
-- `ArbolScreen.test.tsx`: objeto y habilidad abren la ficha con un toque, muestran
+- `arbolDaily.test.tsx`: objeto y habilidad abren la ficha con un toque, muestran
   la descripción Gen 7 y cierran con Escape; los movimientos conservan desplegable.
 - `UsumMenus.test.tsx`: comprueba blanco sobre el fondo oscuro de las dos fichas
   laterales, contraste ≥4,5:1 y categoría de 48 × 16 sin invadir PP/tipo/nombre.
@@ -626,7 +628,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - `UsumTopScreen.test.tsx`: posición/escala definitivas y ninguna animación de
   entrenador en todas las fases a x1/x2/x4; origen de lanzamiento fijo ante
   distintos encuadres de Pokémon. Conserva supresión por movimiento reducido.
-- `ArbolScreen.test.tsx`: cuatro filas `MoveList`, categoría/tipo/PP y fichas con
+- `arbolDaily.test.tsx`: cuatro filas `MoveList`, categoría/tipo/PP y fichas con
   descripción y PP de Gen 7; sin desplegables ni aviso de progreso local.
 - Coordinador: ejecutar pruebas focalizadas y cierre completo; capturas de Hoy,
   cabecera (reposo/hover/foco/pulsado), menú de movimientos y mega, intro a las

@@ -154,7 +154,7 @@ export function partyMembers(request: BattleRequest | null, view: BattleView | n
  * Visor de repeticiones (F5): las repeticiones no guardan la petición del simulador, de donde salen las placas del jugador. Se monta una
  * equivalente con la vista grabada (mismo orden, PS reales, estado y activo); nivel y género, del set.
  */
-export function requestFromView(view: BattleView | null, team: readonly BattleTeamSet[]): BattleRequest | null {
+export function requestFromView(view: BattleView | null, team: readonly BattleTeamSet[], data?: GameData): BattleRequest | null {
   if (!view) return null
   return {
     side: {
@@ -163,7 +163,11 @@ export function requestFromView(view: BattleView | null, team: readonly BattleTe
       pokemon: view.player.team.map((mon, index) => {
         const set = mon.teamIndex === undefined ? team.find((candidate) => candidate.species === mon.species) : team[mon.teamIndex]
         const condition = mon.fainted ? '0 fnt' : `${mon.hp ?? 0}/${mon.maxHp ?? 0}${mon.status ? ` ${mon.status}` : ''}`
-        return { ident: `p1: ${battleIdentity(mon.species, mon.teamIndex)}`, details: `${mon.species}, L${set?.level ?? 50}${set?.gender ? `, ${set.gender}` : ''}`, condition, active: view.player.active === index }
+        // La mega (y la regresión primigenia) cambia la especie del set; los paneles laterales salen de aquí y la necesitan para la
+        // habilidad, los tipos y las estadísticas (Jose, 11/12/2026: Scizor mega con la habilidad del normal). Los cambios de forma
+        // pasajeros (Modo Daruma, Castform…) siguen con la especie del set, como antes.
+        const species = mon.forme && /-(Mega|Primal)/.test(data?.dex.species[mon.forme]?.name ?? '') ? mon.forme : mon.species
+        return { ident: `p1: ${battleIdentity(mon.species, mon.teamIndex)}`, details: `${species}, L${set?.level ?? 50}${set?.gender ? `, ${set.gender}` : ''}`, condition, active: view.player.active === index }
       }),
     },
   }

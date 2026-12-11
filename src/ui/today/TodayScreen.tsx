@@ -1,8 +1,10 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import type { CloudApi } from '../../cloud/api'
 import { isPlayer, type AccountState } from '../../cloud/state'
 import { useToday, type RivalOverride } from '../../hooks/useToday'
 import type { Challenge, GameData } from '../../core/types'
+import type { TodayChallenge, TodayKit } from './todayKit'
+export type { TodayChallenge, TodayKit } from './todayKit'
 import type { BattleMode, DayRecord, GameStore } from '../../storage/gameStore'
 import { es } from '../../i18n/es'
 import { PlayerCard } from './PlayerCard'
@@ -32,10 +34,22 @@ type TodayScreenProps = {
   rivalOverride?: RivalOverride
 }
 
-type TodayContentProps = {
-  challenge: Challenge
+function usePwtAssets(challenge: Challenge, data: GameData) {
+  usePreloadChallengeSprites(challenge, data)
+  useCacheChallengeForOffline('daily', challengeOfflineUrls.bind(null, challenge, data), challenge)
+}
+
+function PwtFrame({ children }: { children: ReactNode }) {
+  return <div className="page">{children}</div>
+}
+
+export const PWT_TODAY_KIT: TodayKit<Challenge> = { RivalSection, PlayerCard, useAssets: usePwtAssets, playerGridClass: 'player-grid', Frame: PwtFrame }
+
+type TodayContentProps<C extends TodayChallenge> = {
+  kit: TodayKit<C>
+  challenge: C
   data: GameData
-  onStart: TodayScreenProps['onStart']
+  onStart: (challenge: C, leadIndex: number, mode: BattleMode) => void
   onResume?: TodayScreenProps['onResume']
   store?: GameStore
   dayWins?: DayWins
@@ -70,9 +84,9 @@ function officialStatusText(record: DayRecord | null): string {
   return result(record.turns ?? 0, record.survivors ?? 0)
 }
 
-function TodayContent({ challenge, data, onStart, onResume, store, dayWins }: TodayContentProps) {
-  usePreloadChallengeSprites(challenge, data)
-  useCacheChallengeForOffline('daily', challengeOfflineUrls.bind(null, challenge, data), challenge)
+function TodayContent<C extends TodayChallenge>({ kit, challenge, data, onStart, onResume, store, dayWins }: TodayContentProps<C>) {
+  const { RivalSection, PlayerCard } = kit
+  kit.useAssets(challenge, data)
   const playerHeadingId = useId()
   const hintId = useId()
   const practiceHintId = useId()
@@ -92,7 +106,7 @@ function TodayContent({ challenge, data, onStart, onResume, store, dayWins }: To
       <section aria-labelledby={playerHeadingId} className="panel">
         <h2 id={playerHeadingId} className="section-title">{es.today.playerSection}</h2>
         <p className="section-hint">{es.today.playerSectionHint}</p>
-        <div className="player-grid">
+        <div className={kit.playerGridClass}>
           {challenge.playerTeam.map((set, index) => (
             <PlayerCard key={`${set.species}-${index}`} set={set} data={data} isLead={leadIndex === index} onChooseLead={() => setLeadIndex(index)} />
           ))}
@@ -135,22 +149,41 @@ function TodayContent({ challenge, data, onStart, onResume, store, dayWins }: To
   )
 }
 
-export function TodayScreen({ data, onStart, onResume, store, notice, menu, dateOverride, rivalOverride }: TodayScreenProps) {
-  const { challenge, countdown, error } = useToday(data, dateOverride, rivalOverride)
+type TodayViewProps<C extends TodayChallenge> = {
+  kit: TodayKit<C>
+  challenge: C | null
+  countdown: string
+  error?: string | null
+  data: GameData | null
+  onStart: (challenge: C, leadIndex: number, mode: BattleMode) => void
+  onResume?: TodayScreenProps['onResume']
+  store?: GameStore
+  notice?: string | null
+  menu?: MenuContext
+}
+
+/** Hoy de cualquier modo del daily: lo común aquí, lo propio del modo en `kit`. */
+export function TodayView<C extends TodayChallenge & { number: number }>({ kit, challenge, countdown, error, data, onStart, onResume, store, notice, menu }: TodayViewProps<C>) {
   const dayWins = useDayWins(menu?.account?.api ?? null, challenge?.date ?? '', menu?.accountState)
+  const { Frame, header } = kit
   return (
-    <div className="page">
+    <Frame>
       <a href="#main" className="skip-link">{es.app.skipToContent}</a>
-      <TodayHeader challengeNumber={challenge?.number ?? null} countdown={countdown} menu={menu} date={challenge?.date} />
+      <TodayHeader challengeNumber={challenge?.number ?? null} countdown={countdown} menu={menu} date={challenge?.date} {...header} />
       <main id="main" tabIndex={-1} className="page-main">
         {notice && <p role="alert" className="alert">{notice}</p>}
         {challenge && data ? (
-          <TodayContent key={challenge.date} challenge={challenge} data={data} onStart={onStart} onResume={onResume} store={store} dayWins={dayWins} />
+          <TodayContent key={challenge.date} kit={kit} challenge={challenge} data={data} onStart={onStart} onResume={onResume} store={store} dayWins={dayWins} />
         ) : (
           <p role="alert" className="alert">{error ?? es.today.dataError}</p>
         )}
       </main>
       <TodayFooter />
-    </div>
+    </Frame>
   )
+}
+
+export function TodayScreen({ data, onStart, onResume, store, notice, menu, dateOverride, rivalOverride }: TodayScreenProps) {
+  const { challenge, countdown, error } = useToday(data, dateOverride, rivalOverride)
+  return <TodayView kit={PWT_TODAY_KIT} challenge={challenge} countdown={countdown} error={error} data={data} onStart={onStart} onResume={onResume} store={store} notice={notice} menu={menu} />
 }

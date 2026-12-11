@@ -1,6 +1,6 @@
 import { dailyModeFor } from './core/dailyMode'
 import { ARBOL_LAUNCH_DATE } from './core/launch'
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore, type ComponentProps } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ComponentProps } from 'react'
 import { newBattleSeed } from './battle/seed'
 import type { Account, Cloud } from './cloud/account'
 import { CONNECTING, DISABLED, OFFLINE, isPlayer } from './cloud/state'
@@ -10,7 +10,7 @@ import type { AiKind, EngineEnd } from './battle/protocol'
 import { challengeFor } from './core/challenge'
 import type { Challenge, GameData } from './core/types'
 import type { ReplayPlan } from './hooks/useBattle'
-import { useChallengeDay } from './hooks/useToday'
+import { useChallengeDay, useCountdown } from './hooks/useToday'
 import { es } from './i18n/es'
 import { esCampaign } from './i18n/esCampaign'
 import { esTower } from './i18n/esTower'
@@ -24,7 +24,10 @@ import type { BattleMode, DayRecord, GameStore, VoidReason } from './storage/gam
 import { betaAccessOverride, readTestHooks } from './testHooks'
 import { getAudio } from './audio/audio'
 import { preloadBattleImages } from './ui/battle/preloadAssets'
-import { TodayScreen } from './ui/today/TodayScreen'
+import { TodayScreen, TodayView } from './ui/today/TodayScreen'
+import type { ArbolKit } from './ui/arbol/arbolKitTypes'
+import type { ArbolChallenge } from './core/arbol/types'
+import { ARBOL_STORAGE_KEY } from './ui/arbol/arbolModel'
 import { useBattleScreen } from './ui/battle/battleScreenLoader'
 import type { ReplaySource } from './ui/replay/ReplayScreen'
 import type { HistoryArt } from './ui/replay/historyArt'
@@ -46,7 +49,9 @@ const loadUnovaCampaignScreen = () => Promise.all([loadCampaignScreen(), import(
 const UnovaCampaignScreen = lazy(loadUnovaCampaignScreen)
 const loadTowerScreen = () => import('./ui/battle-tower/TowerScreen')
 const TowerScreen = lazy(loadTowerScreen)
-const ArbolScreen = lazy(() => import('./ui/arbol/ArbolScreen'))
+// Árbol (ARBOL-BATALLA §2.1): sus datos y su presentación, en un trozo aparte que solo se carga en sus días o en la beta.
+let arbolKit: Promise<ArbolKit> | null = null
+const loadArbolKit = () => (arbolKit ??= import('./ui/arbol/arbolKit').then((module) => module.createArbolKit()))
 
 type AppProps = {
   data: GameData | null
@@ -58,14 +63,21 @@ type AppProps = {
 }
 
 /** `recorded`: los pasos del oficial que ha visto la pantalla, para su repetición (F5). */
-type Battle = { challenge: Challenge; leadIndex: number; seed: string; client: BattleClient; mode: BattleMode; ai: AiKind; replay?: ReplayPlan; recorded?: () => ReplayStep[] }
+type Battle = { challenge: Challenge; leadIndex: number; seed: string; client: BattleClient; mode: BattleMode; ai: AiKind; replay?: ReplayPlan; recorded?: () => ReplayStep[]; arbol?: ArbolBattle }
+
+/**
+ * Combate del Árbol en el daily común (Jose, 11/12/2026): `challenge` del combate es el contrato del daily (variante `arbol`) y aquí va el
+ * reto del Árbol para su presentación. `beta`: antes de la rotación, con su historial aparte y sin cuenta (DEC-121).
+ */
+type ArbolBattle = { kit: ArbolKit; challenge: ArbolChallenge; beta: boolean }
+type ArbolContext = Omit<ArbolBattle, 'challenge'>
 
 /** DEC-16: today -> battle -> result -> (today | battle), sin router. El combate conserva el reto con el que empezó. */
 type Screen =
   | { name: 'today'; notice?: string }
   | { name: 'battle'; battle: Battle }
   // `replay`: la del oficial que acaba de terminar (F5, RF-135), y `replaySaved`, su envío (compartir espera a que llegue al servidor).
-  | { name: 'result'; challenge: Challenge; leadIndex: number; ended: EngineEnd; mode: BattleMode; replay?: ReplayData; replaySaved?: Promise<void> }
+  | { name: 'result'; challenge: Challenge; leadIndex: number; ended: EngineEnd; mode: BattleMode; replay?: ReplayData; replaySaved?: Promise<void>; arbol?: ArbolBattle }
   // `back`: a qué pantalla se vuelve (Resultado, si se abrió desde ella; si no, Hoy).
   | { name: 'replay'; source: ReplaySource; back?: Screen }
   // Directo (RF-111c): el oficial en curso de un amigo que ha aceptado.
@@ -73,7 +85,7 @@ type Screen =
   // Campañas Nuzlocke (D7).
   | { name: 'campaign'; region: 'hoenn' | 'unova' }
   | { name: 'tower' }
-  | { name: 'arbol' }
+  | { name: 'arbol'; notice?: string }
 
 const noSubscription = () => () => {}
 /** Gimnasios de cada campaña Nuzlocke antes de la Liga (Hoenn y Teselia). */
@@ -93,12 +105,33 @@ function historyArtFor(item: HistoryItem, data: GameData | null): HistoryArt | n
   }
 }
 
+type ArbolTodayProps = Omit<ComponentProps<typeof TodayView<ArbolChallenge>>, 'kit' | 'challenge' | 'countdown' | 'data'> & {
+  kit: ArbolKit
+  date: string
+  beta: boolean
+  onHome?: () => void
+}
+
+/** Hoy en un día del Árbol (o en la beta): el mismo Hoy del PWT con el reto y las piezas del Árbol. */
+function ArbolToday({ kit, date, beta, onHome, ...props }: ArbolTodayProps) {
+  const countdown = useCountdown()
+  const { challenge, error } = useMemo(() => {
+    try {
+      return { challenge: kit.challengeFor(date), error: null }
+    } catch {
+      return { challenge: null, error: es.today.dataError }
+    }
+  }, [kit, date])
+  return <TodayView {...props} kit={kit.today({ beta, onHome })} challenge={challenge} countdown={countdown} error={error} data={kit.data} />
+}
 
 export default function App({ data, createClient, store: injectedStore, cloud = null }: AppProps) {
   const [hooks] = useState(() => readTestHooks(window.location.search))
   // Fichero aparte, traído en reposo (E2E-21); si aún no ha llegado al empezar un combate, se pinta al llegar.
   const BattleScreen = useBattleScreen()
   const [localStore] = useState<GameStore>(() => injectedStore ?? new LocalStorageStore(browserStorage()))
+  // Historial de la beta del Árbol, aparte del público (DEC-121); deja de usarse con la rotación.
+  const [betaStore] = useState<GameStore>(() => new LocalStorageStore(browserStorage(), undefined, ARBOL_STORAGE_KEY))
   // La cuenta (F4) se carga aparte, solo con Supabase configurado (E2E-21); mientras tanto, todo local.
   const [account, setAccount] = useState(null as Account | null)
   const [accountFailed, setAccountFailed] = useState(false)
@@ -127,13 +160,25 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
   }, [screen.name])
   const [battlesStarted, setBattlesStarted] = useState(0)
   const today = useChallengeDay(hooks.date)
+  const arbolDay = today >= ARBOL_LAUNCH_DATE && dailyModeFor(today) === 'arbol'
+  const arbolBeta = screen.name === 'arbol' && arbolAllowed && today < ARBOL_LAUNCH_DATE
+  const arbolToday = arbolBeta || (arbolDay && (screen.name === 'today' || screen.name === 'arbol'))
+  const [kit, setKit] = useState(null as ArbolKit | null)
+  useEffect(() => {
+    if (!arbolToday || kit) return
+    let active = true
+    loadArbolKit().then((loaded) => active && setKit(loaded))
+    return () => {
+      active = false
+    }
+  }, [arbolToday, kit])
 
   useEffect(() => preloadBattleImages(), [])
   // RF-80b: al abrir la web y a medianoche de Madrid, el oficial de un día anterior sin terminar pasa a derrota (en la cuenta lo cierra
   // también el servidor, `close_days`). Si se estaba jugando, se vuelve a Hoy, con el reto nuevo y el aviso.
   useEffect(() => {
     const finishedAt = new Date().toISOString()
-    const expired = [...new Set([localStore, store])].flatMap((target) => target.expireOfficials(today, finishedAt))
+    const expired = [...new Set([localStore, store, betaStore])].flatMap((target) => target.expireOfficials(today, finishedAt))
     if (expired.length === 0) return
     const notice = es.today.official.expired(expired[expired.length - 1].challengeNumber)
     // El historial vive en `localStorage` (fuera de React): primero se cierra ahí y, solo si cerró algo (al abrir o a medianoche), se
@@ -144,7 +189,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
       const stale = current.name === 'battle' && current.battle.mode === 'official' && current.battle.challenge.date < today
       return stale ? { name: 'today', notice } : current
     })
-  }, [today, store, localStore])
+  }, [today, store, localStore, betaStore])
   useEffect(() => {
     if (!cloud) return
     let active = true
@@ -235,6 +280,11 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     },
   }
 
+  /** Dónde se guarda un combate: la beta del Árbol, en su historial y sin cuenta; lo demás, en el daily común. */
+  const storeFor = (arbol?: ArbolContext): GameStore => (arbol?.beta ? betaStore : store)
+  const accountFor = (arbol?: ArbolContext): Account | null => (arbol?.beta ? null : account)
+  const homeFor = (arbol?: ArbolContext): { name: 'today' } | { name: 'arbol' } => (arbol?.beta ? { name: 'arbol' } : { name: 'today' })
+
   /** Cliente del combate; el oficial, con la grabación para su repetición (F5, RF-120). */
   function battleClient(mode: BattleMode): Pick<Battle, 'client' | 'recorded'> {
     if (mode !== 'official') return { client: createClient() }
@@ -248,11 +298,14 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     return hooks.seed ? (ordinal === 1 ? hooks.seed : `${hooks.seed}-${ordinal}`) : newBattleSeed()
   }
 
-  function startBattle(challenge: Challenge, leadIndex: number, mode: BattleMode) {
+  function startBattle(challenge: Challenge, leadIndex: number, mode: BattleMode, arbol?: ArbolBattle) {
     const seed = nextSeed()
     const ai: AiKind = hooks.ai ?? 'heuristic'
+    const store = storeFor(arbol)
+    const account = accountFor(arbol)
     if (mode === 'official') {
       const entry = {
+        ...(arbol ? { mode: 'arbol' as const } : {}),
         date: challenge.date,
         challengeNumber: challenge.number,
         trainerId: challenge.trainer.id,
@@ -263,42 +316,55 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
       }
       const { record, created } = store.startOfficial(entry)
       // Un segundo intento (otra pestaña, doble clic) no abre otro combate: retoma el que hay o enseña el resultado.
-      if (!created) return record.status === 'inProgress' ? resumeOfficial(record) : setScreen({ name: 'today' })
+      if (!created) return record.status === 'inProgress' ? resumeOfficial(record, arbol) : setScreen(homeFor(arbol))
       account?.officialStarted(entry, { player: challenge.playerTeam.length, rival: challenge.rivalTeam.length })
     }
-    setScreen({ name: 'battle', battle: { challenge, leadIndex, seed, ai, mode, ...battleClient(mode) } })
+    setScreen({ name: 'battle', battle: { challenge, leadIndex, seed, ai, mode, ...battleClient(mode), ...(arbol ? { arbol } : {}) } })
   }
 
-  function abandonUnresumable(record: DayRecord, reason: VoidReason) {
-    store.voidOfficial(record.date, reason, nowIso())
-    account?.officialVoided(record.date, reason)
-    setScreen({ name: 'today', notice: es.today.official.resumeFailed })
+  function abandonUnresumable(record: DayRecord, reason: VoidReason, arbol?: ArbolContext) {
+    storeFor(arbol).voidOfficial(record.date, reason, nowIso())
+    accountFor(arbol)?.officialVoided(record.date, reason)
+    setScreen({ ...homeFor(arbol), notice: es.today.official.resumeFailed })
   }
 
-  function resumeOfficial(record: DayRecord) {
+  function resumeOfficial(record: DayRecord, arbol?: ArbolContext) {
     const saved = record.battle
-    if (!data || !saved) return abandonUnresumable(record, 'corrupt')
+    if (!saved || (!arbol && !data)) return abandonUnresumable(record, 'corrupt', arbol)
     let challenge: Challenge
-    try {
-      challenge = challengeFor({ date: record.date, trainerId: record.trainerId, variantId: record.variantId }, data)
-    } catch {
-      return abandonUnresumable(record, 'dataChanged')
+    let arbolBattle: ArbolBattle | undefined
+    if (arbol) {
+      const tree = arbol.kit.fromRecord(record)
+      if (!tree) return abandonUnresumable(record, 'dataChanged', arbol)
+      challenge = arbol.kit.toChallenge(tree)
+      arbolBattle = { ...arbol, challenge: tree }
+    } else {
+      try {
+        challenge = challengeFor({ date: record.date, trainerId: record.trainerId, variantId: record.variantId }, data as GameData)
+      } catch {
+        return abandonUnresumable(record, 'dataChanged')
+      }
     }
-    if (challenge.dataVersion !== record.dataVersion || saved.leadIndex >= challenge.playerTeam.length) return abandonUnresumable(record, 'dataChanged')
+    if (challenge.dataVersion !== record.dataVersion || saved.leadIndex >= challenge.playerTeam.length) return abandonUnresumable(record, 'dataChanged', arbol)
     const checkpoint = saved.checkpoint
     const expected = checkpoint && checkpoint.decisions === saved.decisions.length ? checkpoint : null
     setScreen({
       name: 'battle',
-      battle: { challenge, leadIndex: saved.leadIndex, seed: saved.seed, ai: saved.ai, mode: 'official', ...battleClient('official'), replay: { decisions: saved.decisions, expected } },
+      battle: { challenge, leadIndex: saved.leadIndex, seed: saved.seed, ai: saved.ai, mode: 'official', ...battleClient('official'), replay: { decisions: saved.decisions, expected }, ...(arbolBattle ? { arbol: arbolBattle } : {}) },
     })
   }
 
-  if (((screen.name === 'today' || (screen.name === 'arbol' && today >= ARBOL_LAUNCH_DATE)) && dailyModeFor(today) === 'arbol') || (screen.name === 'arbol' && arbolAllowed && today < ARBOL_LAUNCH_DATE)) {
-    return <Suspense fallback={<p role="status">Cargando el Árbol de Combate…</p>}>
-      <ArbolScreen account={account} publicDaily={today >= ARBOL_LAUNCH_DATE} store={today >= ARBOL_LAUNCH_DATE ? store : undefined} onReplayRecorded={today >= ARBOL_LAUNCH_DATE ? (date, replay) => account?.replayRecorded(date, replay) : undefined} menu={menu} playerName={nickname} createClient={createClient} dateOverride={hooks.date}
-        ai={hooks.ai === 'trivial' ? 'trivial' : 'heuristic'} settings={settings} onSettingsChange={changeSettings}
-        onExit={() => setScreen({ name: 'today' })} />
-    </Suspense>
+  if (arbolToday) {
+    if (!kit) return <p role="status">{es.app.loadingArbol}</p>
+    const beta = arbolBeta
+    const context: ArbolContext = { kit, beta }
+    const notice = screen.name === 'today' || screen.name === 'arbol' ? screen.notice : undefined
+    return (
+      <ArbolToday kit={kit} date={today} beta={beta} onHome={beta ? () => setScreen({ name: 'today' }) : undefined}
+        menu={menu} store={storeFor(context)} notice={notice}
+        onStart={(challenge, leadIndex, mode) => startBattle(kit.toChallenge(challenge), leadIndex, mode, { ...context, challenge })}
+        onResume={(record) => resumeOfficial(record, context)} />
+    )
   }
 
   if (screen.name === 'tower' && data) {
@@ -359,9 +425,14 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     const { battle } = screen
     const date = battle.challenge.date
     const official = battle.mode === 'official'
+    const { arbol } = battle
+    const store = storeFor(arbol)
+    const account = accountFor(arbol)
+    const Frame = arbol?.kit.BattleFrame ?? Fragment
     return (
-      // `BattleScreen` viene del cargador, pero es siempre el mismo componente (se fija una vez al llegar el fichero): no se crea en el render.
-      // eslint-disable-next-line react-hooks/static-components
+      <Frame>
+      {/* `BattleScreen` viene del cargador, pero es siempre el mismo componente (se fija una vez al llegar el fichero): no se crea en el render. */}
+      {/* eslint-disable-next-line react-hooks/static-components */}
       <BattleScreen
         key={battle.seed}
         trainerName={nickname}
@@ -373,7 +444,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
         ai={battle.ai}
         mode={battle.mode}
         replay={battle.replay}
-        liveApi={official && accountState.status === 'signedIn' ? (account?.api ?? undefined) : undefined}
+        liveApi={official && account && accountState.status === 'signedIn' ? (account.api ?? undefined) : undefined}
         onDecision={official ? (decision) => store.recordDecision(date, decision) : undefined}
         onSettled={
           official
@@ -399,25 +470,30 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
             store.finishOfficial(date, ended, nowIso())
             account?.officialFinished(date, ended, decisions)
             if (battle.recorded) {
-              replay = { version: 1, challenge: battle.challenge, playerLead: battle.leadIndex, battleSeed: battle.seed, ai: battle.ai, steps: battle.recorded(), ended }
+              replay = { version: 1, ...(arbol ? { mode: 'arbol' as const } : {}), challenge: battle.challenge, playerLead: battle.leadIndex, battleSeed: battle.seed, ai: battle.ai, steps: battle.recorded(), ended }
               const recorded = replay
               // La compresión se carga aparte (fuera de la ruta crítica, E2E-21).
               if (account) replaySaved = import('./replay/replayCodec').then(({ encodeReplay }) => encodeReplay(recorded)).then((data) => account.replayRecorded(date, data))
               replaySaved?.catch(() => {})
             }
           }
-          setScreen({ name: 'result', challenge: battle.challenge, leadIndex: battle.leadIndex, ended, mode: battle.mode, replay, replaySaved })
+          setScreen({ name: 'result', challenge: battle.challenge, leadIndex: battle.leadIndex, ended, mode: battle.mode, replay, replaySaved, ...(arbol ? { arbol } : {}) })
         }}
-        onExit={() => setScreen({ name: 'today' })}
+        onExit={() => setScreen(homeFor(arbol))}
+        {...arbol?.kit.battleProps(arbol.challenge)}
       />
+      </Frame>
     )
   }
 
   if (screen.name === 'result') {
-    const { challenge, leadIndex, ended, mode, replay, replaySaved } = screen
+    const { challenge, leadIndex, ended, mode, replay, replaySaved, arbol } = screen
     const playing = accountState.status === 'guest' || accountState.status === 'signedIn'
+    const account = accountFor(arbol)
+    const Frame = arbol?.kit.today({ beta: arbol.beta }).Frame ?? Fragment
     return (
       <Suspense fallback={null}>
+        <Frame>
         <ResultScreen
           replay={
             replay && {
@@ -433,12 +509,15 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
           }
           ended={ended}
           mode={mode}
-          store={store}
+          store={storeFor(arbol)}
           date={challenge.date}
           menu={menu}
-          onBackToToday={() => setScreen({ name: 'today' })}
-          onRematch={() => startBattle(challenge, leadIndex, 'practice')}
+          onBackToToday={() => setScreen(homeFor(arbol))}
+          onRematch={() => startBattle(challenge, leadIndex, 'practice', arbol)}
+          // Jingle del Árbol pendiente de decidir (no hay pista de victoria de USUM).
+          {...(arbol ? { art: arbol.kit.resultArt(arbol.challenge, ended), victoryMusic: null } : {})}
         />
+        </Frame>
       </Suspense>
     )
   }

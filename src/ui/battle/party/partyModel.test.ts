@@ -211,4 +211,13 @@ describe('megaevolución en los paneles (Árbol)', () => {
     expect(member.abilityId).toBe('toughclaws')
     expect(member.itemId).toBe('charizarditex')
   })
+
+  it('el panel lateral del jugador (montado con la vista) toma la mega de la forma de la vista', () => {
+    const scizor = { ...set, species: 'scizor', ability: 'lightmetal', item: 'scizorite' }
+    const battleView = (forme?: string) => ({ ...realView(), player: { remaining: 1, active: 0, team: [{ species: 'scizor', teamIndex: 0, hp: 100, maxHp: 173, hpPercent: 58, status: null, fainted: false, forme }] } })
+    const side = (forme?: string) => partyMembers(requestFromView(battleView(forme) as never, [scizor], data), battleView(forme) as never, data, [scizor])[0]
+    expect(side().abilityId).toBe('lightmetal')
+    expect(side('scizormega').abilityId).toBe('technician')
+    expect(side('scizormega').stats).toEqual(calcStats(data.dex.species.scizormega.baseStats, scizor.ivs, scizor.evs, scizor.nature, scizor.level))
+  })
 })
