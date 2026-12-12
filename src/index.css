@@ -1633,10 +1633,11 @@ img.sprite,
 .modes-art-arbol > span { position: relative; width: 50%; height: 100%; overflow: hidden; }
 .modes-art-arbol > span > img { position: absolute; left: 50%; top: 0; height: 140%; width: auto; max-width: none; transform: translateX(-50%); }
 
-/* Tema de la cabecera compartida: el PWT conserva sus valores y su trama. */
-.today-header[data-theme="arbol"] { --header-surface: #1d3326; --header-hover: #27492f; --header-active: #285533; --header-ink: #e9c46a; }
-.today-header[data-theme="arbol"] :is(.header-action, .countdown-value) { --plate-texture: none; --fill: var(--header-surface); --icon-hole: var(--header-surface); background: var(--header-surface); color: var(--header-ink); }
-.today-header[data-theme="arbol"] .header-action:hover:not(:disabled) { --icon-hole: var(--header-hover); background: var(--header-hover); }
-.today-header[data-theme="arbol"] .header-action:active:not(:disabled),
-.today-header[data-theme="arbol"] .header-action[aria-pressed="true"] { --icon-hole: var(--header-active); background: var(--header-active); }
-.today-header[data-theme="arbol"] .header-action:focus-visible { outline: 3px solid var(--header-ink); outline-offset: 3px; }
+/* Tema de la cabecera compartida: el PWT conserva sus valores y su trama. El menú del Resultado del Árbol (fuera de la cabecera) lleva
+ * el mismo tema que la cabecera de su Hoy (12/12/2026: salía con los iconos del PWT). */
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) { --header-surface: #1d3326; --header-hover: #27492f; --header-active: #285533; --header-ink: #e9c46a; }
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) :is(.header-action, .countdown-value) { --plate-texture: none; --fill: var(--header-surface); --icon-hole: var(--header-surface); background: var(--header-surface); color: var(--header-ink); }
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) .header-action:hover:not(:disabled) { --icon-hole: var(--header-hover); background: var(--header-hover); }
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) .header-action:active:not(:disabled),
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) .header-action[aria-pressed="true"] { --icon-hole: var(--header-active); background: var(--header-active); }
+:is(.today-header[data-theme="arbol"], .arbol-page .result-toolbar) .header-action:focus-visible { outline: 3px solid var(--header-ink); outline-offset: 3px; }

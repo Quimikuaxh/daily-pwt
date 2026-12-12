@@ -72,7 +72,7 @@
 .arbol-page .today-header p { margin: 0; }
 .arbol-page .today-header .challenge-number { background: #2f6b3a; color: #e9c46a; }
 .arbol-page .today-header .countdown-value { background: var(--header-surface); color: var(--header-ink); border: 2px solid #3d6a45; clip-path: none; border-radius: 8px; }
-.arbol-page .today-header .header-action { width: 44px; min-height: 44px; padding: 0; background: var(--header-surface); color: var(--header-ink); --icon-hole: var(--header-surface); clip-path: none; border-radius: 8px; }
+.arbol-page :is(.today-header, .result-toolbar) .header-action { width: 44px; min-height: 44px; padding: 0; background: var(--header-surface); color: var(--header-ink); --icon-hole: var(--header-surface); clip-path: none; border-radius: 8px; }
 @media (max-width: 640px) {
   .arbol-page .today-header { margin: -12px -12px 18px; }
   .arbol-page .today-header-inner { gap: 4px; padding: 8px 6px; }
@@ -83,7 +83,7 @@
   .arbol-page .today-header .challenge-number { font-size: 12px; padding: 0 4px; }
   .arbol-page .today-header .countdown-value { font-size: 12px; padding: 0 4px; }
 }
-.arbol-page .today-header :is(.header-action, .countdown-value)::before { display: none; }
+.arbol-page :is(.today-header, .result-toolbar) :is(.header-action, .countdown-value)::before { display: none; }
 
 .arbol-page .today-header .header-account { justify-content: center; }
 .arbol-page .today-header .header-nickname { display: none; }
