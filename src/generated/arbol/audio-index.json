@@ -48,6 +48,10 @@
       "loopStartSec": 23.64,
       "loopEndSec": 110.6406
     },
+    "arbol-victory": {
+      "path": "audio/music/arbol-victory.m4a",
+      "durationSec": 39.213
+    },
     "arbol-cynthia": {
       "path": "audio/music/arbol-cynthia.m4a",
       "durationSec": 179.216,
