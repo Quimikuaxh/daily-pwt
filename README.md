@@ -542,6 +542,8 @@ red; conserva glTF, PNG y renders sin pérdida en `scripts/.cache/arbol/`.
 ```sh
 npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d
 npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d --comprobar
+# Solo los ids re-renderizados; el resto del lote se conserva sin recodificar (también con --fijos):
+npm run gen:arbol-sprites3d -- --solo azumarill,volbeat
 ```
 
 La ruta de origen contiene las carpetas de PNG y sus `.sprite.json`; el manifiesto

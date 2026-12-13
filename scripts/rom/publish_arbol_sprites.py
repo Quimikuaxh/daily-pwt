@@ -74,7 +74,9 @@ def publish(source, output, plan, check):
     Image.init()
     import numpy  # noqa: F401
     with ProcessPoolExecutor(max_workers=plan.get('workers', 4)) as executor:
-        tasks = [(job, str(source), str(output), settings, encoder, old.get(job['name'], {}),
+        published = {s['name']: s for s in previous.get('sprites', [])}
+        tasks = [(job, str(source), str(output), settings, encoder,
+                  published.get(job['name'], {}) if job.get('keep') else old.get(job['name'], {}),
                   (previous.get('settings') == settings and previous.get('encoder') == encoder) or job['name'] in trusted_stamps, check)
                  for job in plan['jobs']]
         sprites = list(executor.map(convert, tasks))
@@ -93,6 +95,12 @@ def convert(task):
     job, source, output, settings, encoder, cached, profile_matches, check = task
     source, output = Path(source), Path(output)
     name = job['name']
+    if job.get('keep'):
+        # --solo: conserva la entrada publicada si el WebP sigue siendo el suyo.
+        dest = output / f'{name}.webp'
+        if not cached or not dest.exists() or cached.get('sha256') != sha(dest.read_bytes()):
+            raise ValueError(f'{name}: no hay publicación previa que conservar')
+        return cached
     print(f'Procesando {name}', flush=True)
     folder = source / name
     metadata_bytes = (source / f'{name}.sprite.json').read_bytes()

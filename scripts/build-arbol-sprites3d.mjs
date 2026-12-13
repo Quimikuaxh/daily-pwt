@@ -15,6 +15,10 @@ const output = fromRoot(`public/sprites/${batch}`)
 const check = args.includes('--comprobar')
 const workers = Number(option('--procesos', '4'))
 if (!Number.isInteger(workers) || workers < 1 || workers > 8) throw new Error('--procesos debe estar entre 1 y 8')
+// --solo id1,id2: recodifica solo esos ids y conserva tal cual el resto del lote publicado.
+// Las cachés de render no reproducen byte a byte todo lo publicado: sin --solo se recodificaría el lote entero.
+const only = option('--solo') ? new Set(option('--solo').split(',').filter(Boolean)) : null
+if (only && check) throw new Error('--solo no se combina con --comprobar')
 const targets = readPool()
 const manifest = JSON.parse(readFileSync(models, 'utf8'))
 // Defectos visuales acreditados aunque el extractor marque estos modelos como ok.
@@ -22,6 +26,8 @@ const rejected = new Set(['vivillon', 'pheromosa', 'torkoal'])
 const wanted = new Set(fixed ? targets.requirements.map(s => s.id) : [...targets.requirements.map(s => s.id), ...targets.trainers])
 const animated = fixed ? JSON.parse(readFileSync(fromRoot('src/generated/arbol/sprites3d.json'), 'utf8')) : {}
 const jobs = [], fallback = []
+const previousManifest = existsSync(join(output, 'manifest.json')) ? JSON.parse(readFileSync(join(output, 'manifest.json'), 'utf8')) : { sprites: [], fallback: [] }
+const publishedBefore = Object.assign(new Set(previousManifest.sprites.map(s => s.name)), { fallback: previousManifest.fallback })
 const previousFallback = fixed ? JSON.parse(readFileSync(fromRoot('public/sprites/arbol3d/manifest.json'), 'utf8')).fallback : []
 for (const model of manifest.models.filter(m => wanted.has(m.id)).sort((a, b) => a.id.localeCompare(b.id))) {
   if (fixed && animated[`${model.id}-front`]) continue
@@ -32,13 +38,21 @@ for (const model of manifest.models.filter(m => wanted.has(m.id)).sort((a, b) =>
   }
   for (const side of (fixed ? ['front'] : model.sides)) {
     const name = `${model.id}-${side}`
-    if (!existsSync(join(source, `${name}.sprite.json`))) {
+    const keep = only && !only.has(model.id)
+    if (keep && !publishedBefore.has(name)) {
+      const row = publishedBefore.fallback.find(r => r.id === model.id && (r.side ?? side) === side)
+      if (!row) throw new Error(`--solo: ${name} no estaba publicado ni en fallback`)
+      fallback.push(row)
+      continue
+    }
+    if (!keep && !existsSync(join(source, `${name}.sprite.json`))) {
       fallback.push({ id: model.id, side, reason: 'Render ausente en la caché', status: 'missing' })
       continue
     }
-    jobs.push({ id: model.id, side, name, kind: model.kind, source: model.source, ...(fixed ? { static: true } : {}) })
+    jobs.push({ id: model.id, side, name, kind: model.kind, source: model.source, ...(fixed ? { static: true } : {}), ...(keep ? { keep: true } : {}) })
   }
 }
+if (only) for (const id of only) if (!jobs.some(job => job.id === id && !job.keep)) throw new Error(`--solo: ${id} no está en el lote`)
 const covered = new Set(manifest.models.map(m => m.id))
 for (const id of wanted) {
   if (covered.has(id) || (fixed && animated[`${id}-front`])) continue

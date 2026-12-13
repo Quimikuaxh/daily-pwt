@@ -107,6 +107,10 @@ try {
       [mat.blendSrc, mat.blendDst, mat.blendSrcAlpha, mat.blendDstAlpha] = state.blendFactors.map(f => factors[f]);
       mat.blendEquation = equations[state.blendFunction & 7]; mat.blendEquationAlpha = equations[(state.blendFunction >> 8) & 7];
       mat.blendColor.setRGB(...state.blendColor.slice(0,3).map(v => v/255)); mat.blendAlpha = state.blendColor[3]/255;
+      // pokabu_Tail suma luz sobre un framebuffer opaco: su fondo negro no aporta nada.
+      // En el lienzo transparente la cobertura sale de la intensidad (ver el shader) y se compone source-over.
+      if (policy.glow) [mat.blendSrc, mat.blendDst, mat.blendSrcAlpha, mat.blendDstAlpha, mat.blendEquation, mat.blendEquationAlpha] =
+        [THREE.SrcAlphaFactor, THREE.OneMinusSrcAlphaFactor, THREE.OneFactor, THREE.OneMinusSrcAlphaFactor, THREE.AddEquation, THREE.AddEquation];
     } else mat.blending = THREE.NoBlending;
     const textureUnits = old.userData.textureUnits || [];
     const units = new Map();
@@ -180,6 +184,9 @@ try {
         float gfToon = gfNL < 0.2 ? 0.24 : gfNL < 0.65 ? 0.63 : 1.0;
         vec4 gfPrimary = vec4(clamp(${color('emission')} + ${color('ambient')} * 0.65 + ${color('diffuse')} * gfToon, 0.0, 1.0), 1.0);
         ${tevCode}
+        ${policy.glow ? `float gfGlow = max(max(gfOutput.r, gfOutput.g), gfOutput.b) * gfOutput.a;
+        if (gfGlow <= 0.0) discard;
+        gfOutput = vec4(gfOutput.rgb * gfOutput.a / gfGlow, gfGlow);` : ''}
         ${track ? BALL_SURFACE_GLSL : ''}
         ${diagnosticCode}
         // PICA shades in encoded RGB; three.js output conversion expects linear RGB.

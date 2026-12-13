@@ -562,17 +562,17 @@
       "bounds": [
         46,
         13,
-        198,
+        196,
         250
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 7756,
-      "sha256": "dcd1f93699086a74d99fb67e9d7c7d83c960636d06835832418b6ba859109fa5",
+      "bytes": 7614,
+      "sha256": "0ac8cd56985c29024193b2b862db7f628336c1bf0b3eb457acd733a25e04fe31",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/ampharos-front",
-        "sha256": "ab7443246cd15569d76dbf17fb8894a1c8701f3b92a7b53b87681bcfba3a5f23",
-        "metadataSha256": "2fbc3dfb52641acd17f3ad631604d968fc72a13a1be9a47788661d8467d89235",
+        "sha256": "acb42c1caafeee2b772257726d163cf64af075b7c6c3a0e2830049d2b3e387be",
+        "metadataSha256": "f519fe265503ec6f1173b186c6006f03b2dc0177ba8658a18b80b564638d6255",
         "model": {
           "id": "ampharos",
           "name": "Ampharos",
@@ -629,12 +629,12 @@
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 10660,
-      "sha256": "4303d87761aeff2ee096f9e63eb35d62ccb8b7201a068a4f609f6ce77b04e0cf",
+      "bytes": 10698,
+      "sha256": "817cb00b6fe8ee56a3a772007682e4b982e8b9ef39b495da0382ef3408282e08",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/ampharosmega-front",
-        "sha256": "a418b13ea1f3f359af9ea3f54819815235fb34881c7dfd79b99619dcb4f78810",
-        "metadataSha256": "b64c64bdeca97d79e1157ee019e5bacc0db12fae744df35c046ae65b28d49838",
+        "sha256": "aeb9c616687eba21607a8668e7c70ae9f0bd46c785da6637a272a2ac8127d0e0",
+        "metadataSha256": "c98c4401449b4cdffeb5a2d365b1209abfd52fe312ba9ad97b91874dcd15bfbf",
         "model": {
           "id": "ampharosmega",
           "name": "Ampharos-Mega",
@@ -4653,19 +4653,19 @@
         "y": 252.51203661729255
       },
       "bounds": [
-        11,
-        22,
-        249,
-        238
+        18,
+        32,
+        239,
+        233
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 9670,
-      "sha256": "adbaea65b92442fc9499ae29efa493be9af073a431b77d743c2cde48f8af79ea",
+      "bytes": 10328,
+      "sha256": "f8f4a2361a428365114bf841543443d823d35f3e5c8a29aab62347456f70bab7",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/cresselia-front",
-        "sha256": "719d31d6157e09b9c2cf5ce64de3a7da6c1104e804694044aff5d58a94232c3a",
-        "metadataSha256": "a5c1b629fea5fef99d84a55b0828caf06d655f7d59b3af6a355068d892102018",
+        "sha256": "b0ad89959a78e1f170b12ed759a2aa48695285ed742f29d80642afdfb4ceaaa0",
+        "metadataSha256": "c6d6996b5e280a8ca8b62c45a88f959b6f4970f9c340269b55efc7eb319e54e9",
         "model": {
           "id": "cresselia",
           "name": "Cresselia",
@@ -4784,12 +4784,12 @@
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 6142,
-      "sha256": "45dec87ebf1ca378eade32370cb3a01d1d9e1b359e67e277816605f3cddd9d5d",
+      "bytes": 6248,
+      "sha256": "26e2779c45eb5bd635369a6799ec199436841419942e19533e13700bc8a20ed2",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/cryogonal-front",
-        "sha256": "4cbda0956dcbcde23e6decaf971ec5abd369f3a09f0dabc6533da8bab2cd43bf",
-        "metadataSha256": "2ca31ca73795212f14f2f161afe0ffc2389151280204331d349016dad5d56b1f",
+        "sha256": "768996c7df3f8bdbe5ccdd7b7e4dfa0a5d6c41a6ad4dac72651e8cb9291aaecd",
+        "metadataSha256": "4b0723551ff2ceda5353f3f3a59e6de673e44d9624207c5c5be2a3b012159e53",
         "model": {
           "id": "cryogonal",
           "name": "Cryogonal",
@@ -6024,12 +6024,12 @@
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 9360,
-      "sha256": "e09491802c56fb04959ff80bf3cf227a23ccc9cdb5b40a0d700b615ed44446e5",
+      "bytes": 9358,
+      "sha256": "ac41f891efaca5bd8aabf1e1a502c523943fe1e7c21412b52de10b3abdc22fe9",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/dusknoir-front",
-        "sha256": "37a66bc22dd24043d9c682f38168f2d55af0251dd9f00c5c5d6213fc1fb80b1b",
-        "metadataSha256": "a7ad16060862bfd52487515b9449533bd2c1695dc5a8a08e4b02598ab6292718",
+        "sha256": "95b9b955c186a333a3a0400ac0082bbdb0ee378c02101cd96d9bc04511dbec62",
+        "metadataSha256": "2df324e669a1959c4fcabed2b1877c6d2853e7f8858ca0ac21b07e82526da1aa",
         "model": {
           "id": "dusknoir",
           "name": "Dusknoir",
@@ -8260,8 +8260,8 @@
       "sha256": "171075fbc2871dbc326f5ea759e237748b8334a0d394b2af26331d37f63a8938",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/golemalola-front",
-        "sha256": "ad9c1191403fecf1e47dcf4bf43a8d96e1ddac202f22b0446153bdb7db53fe5b",
-        "metadataSha256": "b2188dd2515430aa97dedc2f73e63cd6f6269e9098adeaff2d2fae0389be31db",
+        "sha256": "48dd7fff15b369c2fec9cbecff1206809aa1435276ec8a5d26588b531180764a",
+        "metadataSha256": "8024d08317a126125cc4a2c3bc90c7d924692333b4aefa9ce4ba2c9f0b19f34d",
         "model": {
           "id": "golemalola",
           "name": "Golem-Alola",
@@ -22962,17 +22962,17 @@
       "bounds": [
         22,
         37,
-        153,
+        150,
         245
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 8656,
-      "sha256": "e4557db869610b82b6a6b0a63e3770bc1f789bee18c6026e82c232d6440dbcaa",
+      "bytes": 8636,
+      "sha256": "25f00a301e992cef1b679142666ca9244abe8c022a39187434de415e48a42f6d",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/volbeat-front",
-        "sha256": "0e9ac414aacefd0002613c806d2949257d8f6c335f78efb8d15279050a7edccc",
-        "metadataSha256": "3b0bc6740bfe42eb903a7580f9f1383ad876aa79318b1a51fb512f7fa434dd49",
+        "sha256": "79991798543c35ae7518da17c8bd9ef6280cfd2bd11f3e5af26137ae8d041910",
+        "metadataSha256": "40cbff06cd7b9d1b71bfa59b629f1fef6d3d626626ce735b8a8041f5f8c545e9",
         "model": {
           "id": "volbeat",
           "name": "Volbeat",

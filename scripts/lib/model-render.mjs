@@ -204,6 +204,10 @@ export function materialPolicy(material, family = []) {
       idleHidden: (gasFamily && /^FireCore_/.test(shader)) ||
         (/pm_chonchie_Glow/.test(shader) && material.gfState.alphaMode === 'BLEND' &&
         material.gfState.blendFactors?.join(',') === '6,1,6,1'),
+      // pokabu_Tail suma luz (SRC_ALPHA/ONE) con alfa opaco: sobre el lienzo transparente su fondo
+      // negro quedaba como un halo negro (Azumarill, Volbeat). Cobertura desde la intensidad RGB.
+      glow: /pm_pokabu_Tail/.test(shader) && material.gfState.alphaMode === 'BLEND' &&
+        material.gfState.blendFactors?.[1] === 1,
       // The incandescent disks are layered open surfaces, not closed bodies:
       // an opaque back-face hull writes depth over their interior, leaving rings.
       // An extruded back-face hull thickens open expression geometry (e.g. lips).

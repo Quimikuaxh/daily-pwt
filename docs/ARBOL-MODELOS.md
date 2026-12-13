@@ -2122,6 +2122,9 @@ npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d
 npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d --comprobar
 ```
 
+Para republicar solo algunos ids sin recodificar el resto, usa `--solo` (ver
+[publicación selectiva](#halo-negro-de-pokabu_tail-y-publicación-selectiva-13122026)).
+
 El manifiesto de modelos se busca en `../models/manifest.json` respecto al origen;
 usa `--modelos /ruta/manifest.json` si está en otra ubicación. Instala Pillow con
 soporte WebP animado y numpy; no se necesita Chromium para publicar.
@@ -2360,3 +2363,41 @@ globales, los renders y la revisión visual antes de integrar.
 ```sh
 node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --brightness 1.18 --size 384 --fps 30 --output scripts/.cache/arbol/render-pururill-amplio --only altariamega,jellicent,masquerain,tsareena --force
 ```
+
+## Halo negro de `pokabu_Tail` y publicación selectiva (13/12/2026)
+
+**Causa.** `PDC_pm_pokabu_TailGRE` es una capa de luz aditiva (SRC_ALPHA/ONE) con alfa
+opaco. En la 3DS se suma a un framebuffer opaco y su fondo negro no aporta nada; en el
+lienzo transparente del render, la misma mezcla escribía alfa 1 y el negro quedaba
+visible: halo negro en la bola de la cola de Azumarill, la cola de Volbeat y los anillos
+de Cresselia. La regla de Volbeat de la entrega 4 («cobertura desde la intensidad RGB»)
+solo existía en la política anterior a la TEV; la política TEV (`materialPolicy` con
+`tev.version === 1`) no la tenía.
+
+**Regla.** `materialPolicy(...).glow` es cierto solo para `pm_pokabu_Tail` en modo BLEND
+con factor de destino ONE. En esas capas, `model-render.html` toma como alfa la
+intensidad máxima RGB (por el alfa TEV), divide el color por ella y compone source-over;
+descarta los píxeles sin intensidad. No la generalices a toda mezcla aditiva:
+`megagangar_Mask` va oculto como auxiliar, `chonchie_Glow` (Lanturn, Xurkitree) se omite
+en la espera (`idleHidden`) y `0769_Y_Eff` (Gallade-Mega) ya se ve bien; cambiarlos exige
+contraste visual propio.
+
+**Afectados del pool** (re-renderizados y publicados): Ampharos, Ampharos-Mega,
+Azumarill, Cresselia, Cryogonal, Dusknoir, Golem-Alola y Volbeat, animados y fijos.
+
+**Publicación selectiva.** Las cachés locales de render no reproducen byte a byte todo lo
+publicado: regenerar el lote completo recodifica cientos de WebP sin cambio visual. Usa
+`--solo` con los ids re-renderizados; el resto del manifiesto se conserva tal cual
+(y falla si su WebP ya no coincide con el publicado):
+
+```sh
+IDS=ampharos,ampharosmega,azumarill,cresselia,cryogonal,dusknoir,golemalola,volbeat
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only $IDS --force
+node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest-frontales.json --include-doubtful --size 256 --fps 2 --brightness 1.18 --output scripts/.cache/arbol/frontales/todo --only $IDS --force
+npm run gen:arbol-sprites3d -- --solo $IDS
+npm run gen:arbol-sprites3d-fijos -- --solo ${IDS/azumarill,/}
+```
+
+Si el manifiesto de modelos de la caché no es el de la publicación, el generador puede
+retirar entradas (p. ej. `sina-front`) o cambiar la cabecera: compara el manifiesto con
+HEAD y conserva todo salvo las entradas de los ids publicados.

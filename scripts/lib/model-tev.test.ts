@@ -192,6 +192,13 @@ describe('special vertex and scene inputs, without species ids', () => {
     expect(materialPolicy({...glow, gfMaterial: {...glow.gfMaterial, fragmentShader: 'PDC_Def_Iris_TraGRE'}}).idleHidden).toBe(false)
     expect(materialPolicy({...glow, gfState: {...glow.gfState, alphaMode: 'OPAQUE'}}).idleHidden).toBe(false)
   })
+  it('takes coverage from intensity only on additive pokabu_Tail light passes', () => {
+    const tail = material('PDC_pm_pokabu_TailGRE', {alphaMode: 'BLEND', blendFactors: [6,1,6,1]})
+    expect(materialPolicy(tail).glow).toBe(true)
+    expect(materialPolicy({...tail, gfState: {...tail.gfState, blendFactors: [6,7,6,7]}}).glow).toBe(false)
+    expect(materialPolicy({...tail, gfState: {...tail.gfState, alphaMode: 'OPAQUE'}}).glow).toBe(false)
+    expect(materialPolicy(material('PDC_pm_chonchie_GlowGRE', {alphaMode: 'BLEND', blendFactors: [6,1,6,1]})).glow).toBe(false)
+  })
   it('uses a solid dark silhouette only for the captured edge/stencil pass', () => {
     const m = material('PDC_BodyALW', {stencilTest: 0xfff0ff11})
     m.gfMaterial.edgeType = 3
