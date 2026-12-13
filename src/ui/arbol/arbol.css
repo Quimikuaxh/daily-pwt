@@ -85,9 +85,10 @@
 }
 .arbol-page :is(.today-header, .result-toolbar) :is(.header-action, .countdown-value)::before { display: none; }
 
-.arbol-page .today-header .header-account { justify-content: center; }
-.arbol-page .today-header .header-nickname { display: none; }
-.arbol-page .today-header .header-verified { position: absolute; top: auto; margin: 0; }
+.arbol-page :is(.today-header, .result-toolbar) .header-account { justify-content: center; }
+.arbol-page :is(.today-header, .result-toolbar) .header-nickname { display: none; }
+/* El botón Cuenta mide 44 px también en el menú del Resultado: sin el nombre, icono centrado y tick en la esquina, como en Hoy (13/12/2026: en el Resultado el icono desaparecía). */
+.arbol-page :is(.today-header, .result-toolbar) .header-verified { position: absolute; top: auto; margin: 0; }
 @media (min-width: 641px) and (max-width: 1000px) {
   .arbol-page .today-header .countdown-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
