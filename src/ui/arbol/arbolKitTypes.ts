@@ -5,6 +5,8 @@ import type { Challenge, GameData } from '../../core/types'
 import type { DayRecord } from '../../storage/gameStore'
 import type { BattleScreen } from '../battle/BattleScreen'
 import type { TodayKit } from '../today/TodayScreen'
+import type { HistoryItem } from '../../cloud/api'
+import type { ArbolHistoryArt } from '../replay/historyArt'
 
 type BattleProps = ComponentProps<typeof BattleScreen>
 
@@ -27,6 +29,8 @@ export type ArbolKit = {
   BattleFrame: (props: { children: ReactNode }) => ReactNode
   /** Título, escenario y equipo del Resultado (maqueta `docs/maquetas/arbol/resultado.png`). */
   resultArt: (challenge: ArbolChallenge, ended: EngineEnd) => { title: ReactNode; scene: ReactNode; lead: string; team: ReactNode }
+  /** Rival, nombre e iconos de un día del Árbol en el historial (maqueta `docs/maquetas/arbol/historial-*.png`). */
+  historyArt: (item: HistoryItem) => ArbolHistoryArt | null
   /** Jingle de victoria del Resultado (el de entrenador de Sol y Luna, que es el que suena en USUM). */
   victoryMusic: string
 }

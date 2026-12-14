@@ -24,6 +24,7 @@ import { UsumTouchScreen } from '../battle/usum/UsumTouchScreen'
 import { OverlayTheme } from '../common/OverlayTheme'
 import type { DayWins } from '../today/RivalSection'
 import type { ArbolKit } from './arbolKitTypes'
+import { arbolHistoryArt } from './arbolHistoryArt'
 import { arbolBattleChallenge, arbolPresentationData, arbolReplayChallenge } from './arbolModel'
 import { ArbolSprite, ArbolTeamCard } from './ArbolTeam'
 import './arbol.css'
@@ -123,6 +124,7 @@ export function createArbolKit(): ArbolKit {
     data,
     challengeFor: (date) => getArbolChallenge(date, source),
     toChallenge: arbolReplayChallenge,
+    historyArt: (item) => arbolHistoryArt(item, source, data),
     fromRecord: (record) => {
       try {
         const challenge = getArbolChallenge(record.date, source)

@@ -92,6 +92,23 @@ describe('ventana Historial (UT-108)', () => {
     expect(dimmed(unknown)).toEqual([false, false, false, false, false, false])
   })
 
+  it('un día del Árbol: busto de la ilustración del VS, su nombre e iconos de Gen 7, con los debilitados en gris (maqueta arbol/historial)', async () => {
+    const api = fakeApi({ myHistory: async () => [item({ mode: 'arbol', date: '2026-12-16', challengeNumber: 54, trainerId: 'lulu', variantId: 'arbol', playerFainted: [true, false, false, false, false, false] })] })
+    const art = () => ({ kind: 'arbol' as const, name: 'Lulú', vs: '/ui/usum/vs/lulu.png', focusX: 211, top: 29, icons: [26, 222, 229, 171, 445, 469] })
+    render(<MatchHistoryDialog api={api} trainerName={trainerName} art={art} onWatch={vi.fn()} onClose={vi.fn()} />)
+    const [entry] = await screen.findAllByRole('listitem')
+    expect(entry).toHaveTextContent('#54 · 16/12/2026 · Árbol · Lulú')
+    const bust = entry.querySelector('.history-trainer-bust img') as HTMLImageElement
+    expect(bust.getAttribute('src')).toBe('/ui/usum/vs/lulu.png')
+    // Ilustración a la mitad, con el centro de la cabeza en el centro del hueco de 64 px.
+    expect(bust.style.left).toBe(`${32 - 211 / 2}px`)
+    const icons = [...entry.querySelectorAll<HTMLElement>('.bt-member-icon')]
+    expect(icons).toHaveLength(6)
+    expect(icons[0].style.backgroundImage).toMatch(/ui\/usum\/pokemonicons-sheet\.png/)
+    expect(icons[1].style.backgroundPosition).toBe(`-${(222 % 12) * 40}px -${Math.floor(222 / 12) * 30}px`)
+    expect(icons.map((icon) => icon.getAttribute('data-dimmed') === 'true')).toEqual([true, false, false, false, false, false])
+  })
+
   it('mientras carga, la Poké Ball de carga (UT-115, DEC-72)', () => {
     render(<MatchHistoryDialog api={fakeApi({ myHistory: () => new Promise(() => undefined) })} trainerName={trainerName} onWatch={vi.fn()} onClose={vi.fn()} />)
     expect(screen.getByRole('status')).toHaveTextContent('Cargando…')

@@ -185,3 +185,29 @@ describe('nickname desde la cuenta hasta la pancarta VS (UT-180, RF-137)', () =>
     expect(within(screen.getByRole('img', { name: `${expected} contra ${challenge.trainer.nameEs}` })).getByText(expected)).toBeInTheDocument()
   })
 })
+
+// Historial con días del Árbol (Jose, 14/12/2026; maqueta docs/maquetas/arbol/historial-*.png): sus dibujos salen del kit del Árbol, que se
+// trae al abrir un historial que los tenga (en un día del PWT no está cargado).
+describe('historial con días del Árbol', () => {
+  it('trae el kit del Árbol y pinta su busto, su nombre y sus iconos; los días del PWT, como siempre', async () => {
+    vi.useRealTimers()
+    const challenge = getDailyChallenge(LAUNCH, data)
+    const cloud = fakeCloud({ userId: 'g1', anonymous: false }, fakeApi({
+      myHistory: async () => [
+        { mode: 'arbol', date: '2026-12-16', challengeNumber: 54, trainerId: 'lulu', variantId: 'arbol', status: 'won', turns: 20, survivors: 3, playerFainted: null, sharedId: null },
+        { date: LAUNCH, challengeNumber: 1, trainerId: challenge.trainer.id, variantId: challenge.variant.id, status: 'won', turns: 10, survivors: 3, playerFainted: null, sharedId: null },
+      ],
+    }))
+    setMadridTime(LAUNCH, 12, 0, 0)
+    vi.useRealTimers()
+    const user = userEvent.setup()
+    render(<App data={data} store={new LocalStorageStore(new MemoryStorage())} cloud={Promise.resolve(cloud)} createClient={() => mockClient() as any} />)
+    await user.click(await screen.findByRole('button', { name: 'Historial' }, { timeout: 5000 }))
+    const [arbol, pwt] = await within(await screen.findByRole('dialog', { name: 'Historial' })).findAllByRole('listitem', {}, { timeout: 5000 })
+    await vi.waitFor(() => expect(arbol).toHaveTextContent('Árbol · Lulú'), { timeout: 10_000 })
+    expect(arbol.querySelector('.history-trainer-bust img')?.getAttribute('src')).toMatch(/ui\/usum\/vs\/lulu\.png$/)
+    expect(arbol.querySelectorAll('.bt-member-icon')).toHaveLength(6)
+    expect(pwt).toHaveTextContent(`PWT · ${challenge.trainer.nameEs}`)
+    expect(pwt.querySelector('img.history-trainer')).not.toBeNull()
+  }, 20_000)
+})

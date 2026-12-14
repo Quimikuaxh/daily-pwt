@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import iconIndex from '../../../generated/icon-index.json'
 import { uiAsset } from '../../common/uiAssets'
 
-const ICON_COLUMNS = 12
+export const ICON_COLUMNS = 12
 export const ICON_WIDTH = 40
 export const ICON_HEIGHT = 30
 

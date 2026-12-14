@@ -5,8 +5,8 @@ import { esReplay } from '../../i18n/esReplay'
 import { Modal } from '../common/Modal'
 import { shareResult } from '../share/shareText'
 import { replayLink } from './replayLink'
-import type { HistoryArt } from './historyArt'
-import { MemberIcon } from '../battle/party/MemberIcon'
+import { isArbolArt, type ArbolHistoryArt, type HistoryArt, type PwtHistoryArt } from './historyArt'
+import { ICON_COLUMNS, ICON_HEIGHT, ICON_WIDTH, MemberIcon } from '../battle/party/MemberIcon'
 // Con la base de la web (`/daily-pwt/` en Pages), como el resto de sprites: las de `data/sprites` sin base apuntan a la raíz del dominio.
 import { trainerMiniSprite, trainerSprite } from '../common/spriteUrls'
 import './replay.css'
@@ -172,16 +172,17 @@ function ResultCup({ won }: { won: boolean }) {
 
 /** Sprite de mapa del rival, número, fecha, nombre y resultado, y los iconos de caja de los 6 del equipo. */
 function HistoryItemHeader({ item, name, art, children }: { item: HistoryItem; name: string; art: HistoryArt | null; children: React.ReactNode }) {
+  const arbol = art && isArbolArt(art) ? art : null
   return (
     <div className="history-item-head" data-art={art ? 'true' : undefined}>
       {art && (
         <div className="history-trainer-slot">
-          <TrainerMini sprite={art.trainerSprite} />
+          {arbol ? <TrainerBust art={arbol} /> : <TrainerMini sprite={(art as PwtHistoryArt).trainerSprite} />}
         </div>
       )}
       <div className="history-item-text">
         <p className="history-item-title">
-          {text.item(item.challengeNumber, shortDate(item.date))} · {(item.mode ?? dailyModeFor(item.date)) === 'arbol' ? 'Árbol' : 'PWT'} · {name}
+          {text.item(item.challengeNumber, shortDate(item.date))} · {(item.mode ?? dailyModeFor(item.date)) === 'arbol' ? 'Árbol' : 'PWT'} · {arbol?.name ?? name}
         </p>
         <p className="history-item-result">
           <ResultCup won={item.status === 'won'} />
@@ -191,9 +192,11 @@ function HistoryItemHeader({ item, name, art, children }: { item: HistoryItem; n
       </div>
       {art && (
         <div className="history-item-team" aria-hidden="true">
-          {art.team.map((spriteId, index) => (
-            <MemberIcon key={`${spriteId}-${index}`} spriteId={spriteId} dimmed={item.playerFainted?.[index] ?? false} />
-          ))}
+          {arbol
+            ? arbol.icons.map((position, index) => <UsumMemberIcon key={`${position}-${index}`} position={position} dimmed={item.playerFainted?.[index] ?? false} />)
+            : (art as PwtHistoryArt).team.map((spriteId, index) => (
+              <MemberIcon key={`${spriteId}-${index}`} spriteId={spriteId} dimmed={item.playerFainted?.[index] ?? false} />
+            ))}
         </div>
       )}
       {children}
@@ -209,6 +212,26 @@ function TrainerMini({ sprite }: { sprite: string }) {
   ) : (
     <img className="history-trainer" src={trainerMiniSprite(sprite)} alt="" onError={() => setMissing(true)} />
   )
+}
+
+/** Rival del Árbol: busto de su ilustración del VS a la mitad (200 × 120) en el mismo hueco de 64 px. */
+function TrainerBust({ art }: { art: ArbolHistoryArt }) {
+  return (
+    <span className="history-trainer-bust">
+      <img src={art.vs} alt="" width={200} height={120} style={{ left: 32 - art.focusX / 2, top: 2 - art.top / 2 }} />
+    </span>
+  )
+}
+
+/** Icono de Gen 7 (hoja del combate USUM, 40 × 30 como los del PWT) de un Pokémon del Árbol. */
+function UsumMemberIcon({ position, dimmed }: { position: number; dimmed: boolean }) {
+  const style = {
+    width: ICON_WIDTH,
+    height: ICON_HEIGHT,
+    backgroundImage: `url(${import.meta.env.BASE_URL}ui/usum/pokemonicons-sheet.png)`,
+    backgroundPosition: `-${(position % ICON_COLUMNS) * ICON_WIDTH}px -${Math.floor(position / ICON_COLUMNS) * ICON_HEIGHT}px`,
+  }
+  return <span className="bt-member-icon" data-dimmed={dimmed ? 'true' : undefined} style={style} aria-hidden="true" />
 }
 
 function HistoryBody({ api, items, failed, children }: { api: CloudApi | null; items: HistoryItem[] | null; failed: boolean; children: React.ReactNode }) {

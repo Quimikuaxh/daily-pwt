@@ -281,6 +281,20 @@
   height: 64px;
 }
 
+/* Rival del Árbol (maqueta docs/maquetas/arbol/historial-*.png): busto de su ilustración del VS, sin pixelar (es arte HD). */
+.history-trainer-bust {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+}
+
+.history-trainer-bust img {
+  position: absolute;
+  max-width: none;
+}
+
 .history-item-team {
   display: flex;
   gap: 2px;

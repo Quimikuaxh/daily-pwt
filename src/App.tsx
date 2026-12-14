@@ -274,7 +274,14 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     ],
     onWatchFriendReplay: (nickname, date) => setScreen({ name: 'replay', source: { kind: 'friend', nickname, date } }),
     onWatchLive: (nickname) => setScreen({ name: 'live', nickname }),
-    historyArt: (item) => historyArtFor(item, data),
+    historyArt: (item) => {
+      if ((item.mode ?? dailyModeFor(item.date)) !== 'arbol') return historyArtFor(item, data)
+      // Los días del Árbol salen de su kit (datos de Gen 7, en su trozo diferido): se trae al abrir un historial que los tenga y la lista se
+      // vuelve a pintar al llegar (maqueta docs/maquetas/arbol/historial-*.png).
+      if (kit) return kit.historyArt(item)
+      void loadArbolKit().then(setKit, () => undefined)
+      return null
+    },
     store,
     account: account ?? undefined,
     accountState,
