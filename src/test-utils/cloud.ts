@@ -23,6 +23,7 @@ export function fakeApi(over: Partial<CloudApi> = {}): CloudApi & { [K in keyof 
     saveTurn: async () => undefined,
     finishOfficial: async () => ({ validated: true }),
     voidOfficial: async () => undefined,
+    restartOfficial: async () => undefined,
     importDays: async (days) => days.length,
     myDays: async () => [],
     mySummary: async () => ({ nickname: null, registered: false, points: [], incomingRequests: 0 }),

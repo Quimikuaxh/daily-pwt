@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Equipo de Hoy y versión nueva (DEC-129, 14/12/2026, en `main`)
+
+- **Antes de desplegar el cliente:** aplicar en producción la migración `20261214000000_pwt_reiniciar_oficial.sql` (RPC `restart_official`), con confirmación de Jose. Sin ella, volver a empezar con cuenta falla en el servidor y el oficial nuevo choca con el viejo («otro dispositivo»).
+- Falta que Jose lo pruebe en el móvil con un despliegue real (abrir Hoy con la versión anterior instalada).
+
 ## Jugar sin conexión (`feature/sin-conexion`, 04/12/2026)
 
 - **En `main` (DEC-123):** service worker, reto del día guardado solo (daily y Árbol), «Preparar sin conexión» de campañas y Torre, etiqueta «Sin conexión» y cuenta sin red sin bloqueo; después, huella por fichero para actualizar lo guardado y «Borrar la descarga» de un modo. Falta que Jose lo pruebe en el móvil en modo avión (con y sin cuenta). Sesión de Google y partidas sin conexión sin abrirlas antes: DEC-124 (`feature/sesion-sin-conexion`).

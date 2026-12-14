@@ -97,6 +97,21 @@ describe('CloudSync (UT-97)', () => {
     expect(online.saveReplay).toHaveBeenCalledWith(DATE, 'H4sI')
   })
 
+  it('DEC-129: volver a empezar va en orden, detrás del empezar viejo y antes del nuevo, también sin red', async () => {
+    const storage = new MemoryStorage()
+    const sync = new CloudSync(fakeApi({ startOfficial: async () => Promise.reject(networkError()) }), storage, KEY)
+    const again = { ...entry, battle: { ...entry.battle, seed: 's2', leadIndex: 3 } }
+    await sync.enqueue({ kind: 'start', entry, sizes })
+    await sync.enqueue({ kind: 'restart', date: DATE })
+    await sync.enqueue({ kind: 'start', entry: again, sizes })
+    const online = fakeApi()
+    await new CloudSync(online, storage, KEY).flush()
+    expect(online.restartOfficial).toHaveBeenCalledWith(DATE)
+    expect(online.startOfficial.mock.invocationCallOrder[0]).toBeLessThan(online.restartOfficial.mock.invocationCallOrder[0])
+    expect(online.restartOfficial.mock.invocationCallOrder[0]).toBeLessThan(online.startOfficial.mock.invocationCallOrder[1])
+    expect(online.startOfficial).toHaveBeenLastCalledWith(again, sizes)
+  })
+
   it('sin almacenamiento funciona en memoria', async () => {
     const api = fakeApi()
     const sync = new CloudSync(api, null, KEY)

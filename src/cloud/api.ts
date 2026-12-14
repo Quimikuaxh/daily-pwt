@@ -97,6 +97,8 @@ export interface CloudApi {
   saveTurn(date: string, decisions: Decision[], state: { turn: number; playerRemaining: number; rivalRemaining: number }): Promise<void>
   finishOfficial(date: string, ended: EngineEnd, decisions: Decision[]): Promise<{ validated: boolean }>
   voidOfficial(date: string, reason: VoidReason): Promise<void>
+  /** DEC-129: borra el oficial en curso de hoy para volver a empezarlo (una vez por día). */
+  restartOfficial(date: string): Promise<void>
   importDays(days: DayRecord[]): Promise<number>
   myDays(): Promise<CloudDay[]>
   mySummary(): Promise<Summary>

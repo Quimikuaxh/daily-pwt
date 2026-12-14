@@ -29,6 +29,7 @@ import type { ArbolKit } from './ui/arbol/arbolKitTypes'
 import type { ArbolChallenge } from './core/arbol/types'
 import { ARBOL_STORAGE_KEY } from './ui/arbol/arbolModel'
 import { useBattleScreen } from './ui/battle/battleScreenLoader'
+import { onUpdateStatus, reloadForUpdate, updateStatus } from './offline/swUpdate'
 import type { ReplaySource } from './ui/replay/ReplayScreen'
 import type { HistoryArt } from './ui/replay/historyArt'
 import type { HistoryItem } from './cloud/api'
@@ -95,6 +96,9 @@ const CAMPAIGN_GYMS = 8
  * Sprite del rival y equipo de un combate del historial (F5): el reto es determinista, así que sale de la fecha, el rival y la variante con
  * los datos del juego. Si los datos ya no dan ese reto (rival o variante retirados), `null` y el historial va sin dibujos.
  */
+/** Especies del equipo del jugador en orden: la huella con la que se empezó el oficial (DEC-129). */
+const teamOf = (challenge: Challenge): string[] => challenge.playerTeam.map((member) => member.species)
+
 function historyArtFor(item: HistoryItem, data: GameData | null): HistoryArt | null {
   if (!data) return null
   try {
@@ -174,6 +178,13 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
   }, [arbolToday, kit])
 
   useEffect(() => preloadBattleImages(), [])
+  // DEC-129: en Hoy (antes de empezar) la versión nueva de la web entra en cuanto toma el control; en un combate o en otra pantalla, no.
+  const onHome = screen.name === 'today' || screen.name === 'arbol'
+  useEffect(() => {
+    if (!onHome) return
+    if (updateStatus() === 'ready') return reloadForUpdate()
+    return onUpdateStatus((status) => status === 'ready' && reloadForUpdate())
+  }, [onHome])
   // RF-80b: al abrir la web y a medianoche de Madrid, el oficial de un día anterior sin terminar pasa a derrota (en la cuenta lo cierra
   // también el servidor, `close_days`). Si se estaba jugando, se vuelve a Hoy, con el reto nuevo y el aviso.
   useEffect(() => {
@@ -299,6 +310,14 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
   }
 
   function startBattle(challenge: Challenge, leadIndex: number, mode: BattleMode, arbol?: ArbolBattle) {
+    // DEC-129: con una versión nueva de la web descargándose o ya al mando, este Hoy puede enseñar un equipo que no es el de hoy. No se
+    // empieza: se espera en Hoy y se recarga en cuanto la versión nueva toma el control (efecto de `onUpdateStatus`).
+    const update = updateStatus()
+    if (update !== 'none') {
+      setScreen({ ...homeFor(arbol), notice: es.today.updating })
+      if (update === 'ready') reloadForUpdate()
+      return
+    }
     const seed = nextSeed()
     const ai: AiKind = hooks.ai ?? 'heuristic'
     const store = storeFor(arbol)
@@ -312,7 +331,7 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
         variantId: challenge.variant.id,
         dataVersion: challenge.dataVersion,
         startedAt: nowIso(),
-        battle: { seed, ai, leadIndex },
+        battle: { seed, ai, leadIndex, team: teamOf(challenge) },
       }
       const { record, created } = store.startOfficial(entry)
       // Un segundo intento (otra pestaña, doble clic) no abre otro combate: retoma el que hay o enseña el resultado.
@@ -346,6 +365,13 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
       }
     }
     if (challenge.dataVersion !== record.dataVersion || saved.leadIndex >= challenge.playerTeam.length) return abandonUnresumable(record, 'dataChanged', arbol)
+    // DEC-129: empezado con otro equipo (una pestaña con la versión anterior de la web): se vuelve a Hoy a elegir otra vez, sin gastar el
+    // intento (en la cuenta, `restart_official`).
+    if (saved.team && saved.team.join() !== teamOf(challenge).join()) {
+      storeFor(arbol).restartOfficial(record.date)
+      accountFor(arbol)?.officialRestarted(record.date)
+      return setScreen({ ...homeFor(arbol), notice: es.today.official.teamChanged })
+    }
     const checkpoint = saved.checkpoint
     const expected = checkpoint && checkpoint.decisions === saved.decisions.length ? checkpoint : null
     setScreen({

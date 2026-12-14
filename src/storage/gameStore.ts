@@ -29,6 +29,11 @@ export type SavedBattle = {
   seed: string
   ai: AiKind
   leadIndex: number
+  /**
+   * Especies del equipo del jugador en el orden de Hoy al empezar (DEC-129). Al retomar se compara con el reto recalculado: una pestaña con
+   * la versión anterior de la web pudo enseñar otro equipo. Falta en los oficiales empezados antes y en los traídos de la cuenta.
+   */
+  team?: string[]
   decisions: Decision[]
   checkpoint: Checkpoint | null
 }
@@ -85,6 +90,8 @@ export interface GameStore {
   recordCheckpoint(date: string, checkpoint: Checkpoint): void
   finishOfficial(date: string, ended: EngineEnd, finishedAt: string): void
   voidOfficial(date: string, reason: VoidReason, finishedAt: string): void
+  /** DEC-129: olvida el oficial en curso de `date` para volver a empezarlo (el equipo cambió con la versión nueva de la web). */
+  restartOfficial(date: string): void
   /**
    * RF-80b: los oficiales en curso de días anteriores a `today` pasan a derrota (`expired`), con los turnos y los Pokémon en pie del último
    * estado guardado. Devuelve los que ha cerrado.

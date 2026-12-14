@@ -90,6 +90,7 @@ export function supabaseApi(client: SupabaseClient, functionsUrl: string): Cloud
         p_decisions: decisions,
       }),
     voidOfficial: (date, reason) => rpc('void_official', { p_date: date, p_reason: reason }),
+    restartOfficial: (date) => rpc('restart_official', { p_date: date }),
     // Solo días terminados: sin `battle` (es null), con los nombres de `DayRecord` que lee `import_days`.
     importDays: (days) => rpc('import_days', { p_days: days.map((day) => ({ ...day, battle: null })) }),
     myDays: () => rpc<CloudDay[]>('my_days'),

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { getDailyChallenge } from './core/challenge'
@@ -9,6 +9,7 @@ import { settle, settleIntro, setMadridTime } from './test-utils/ui'
 import { LAUNCH, addDays } from './test-utils/dates'
 import { MemoryStorage } from './test-utils/memoryStorage'
 import { LocalStorageStore } from './storage/localStorageStore'
+import { resetUpdateStatusForTests, updateReload, watchController, watchUpdates } from './offline/swUpdate'
 
 // DEC-43 · PRD §4.3 y §11 · criterios 7, 8, 9, 10: un oficial por día, reanudar, rendirse = derrota, prácticas sin efecto.
 vi.mock('./battle/seed', () => {
@@ -349,5 +350,102 @@ describe('Ajustes (F3): velocidad guardada y borrar datos locales', () => {
     expect(screen.getByRole('button', { name: 'x1' })).toHaveAttribute('aria-pressed', 'true')
     await user.keyboard('{Escape}')
     expect(official()).toHaveTextContent('Jugar')
+  })
+})
+
+// DEC-129: una pestaña con la versión anterior de la web puede enseñar otro equipo. Se simula el service worker con objetos de eventos.
+describe('versión nueva de la web y equipo cambiado (DEC-129)', () => {
+  let reload: ReturnType<typeof vi.fn>
+  beforeEach(() => {
+    resetUpdateStatusForTests()
+    reload = vi.fn()
+    updateReload.reload = reload as () => void
+  })
+  /** Página controlada por un service worker al abrir y una versión nueva instalándose; `activate()` la pone al mando. */
+  function newVersionInstalling() {
+    const container = Object.assign(new EventTarget(), { controller: {} }) as unknown as ServiceWorkerContainer
+    const worker = Object.assign(new EventTarget(), { state: 'installing' }) as unknown as ServiceWorker
+    const registration = Object.assign(new EventTarget(), { installing: worker, waiting: null }) as unknown as ServiceWorkerRegistration
+    watchController(container)
+    watchUpdates(registration, true)
+    return {
+      activate: () => act(() => { container.dispatchEvent(new Event('controllerchange')) }),
+      fail: () => act(() => { Object.assign(worker, { state: 'redundant' }); worker.dispatchEvent(new Event('statechange')) }),
+    }
+  }
+  const teamOfDay = () => getDailyChallenge(LAUNCH, data).playerTeam.map((member) => member.species)
+
+  it('al empezar se guarda el equipo, en el orden de Hoy', async () => {
+    const { user } = mountApp()
+    await startOfficial(user)
+    expect(store().getDay(LAUNCH)?.battle?.team).toEqual(teamOfDay())
+  })
+
+  it('retomar con otro equipo vuelve a Hoy con el aviso y el oficial libre, sin gastar el intento', async () => {
+    const challenge = getDailyChallenge(LAUNCH, data)
+    const other = [...teamOfDay()].reverse()
+    store().startOfficial({ date: LAUNCH, challengeNumber: 1, trainerId: challenge.trainer.id, variantId: challenge.variant.id, dataVersion: data.dataVersion, startedAt: new Date().toISOString(), battle: { seed: 'seed-x', ai: 'heuristic', leadIndex: 0, team: other } })
+    const { user } = mountApp()
+    expect(official()).toHaveTextContent(/reanudar/i)
+    await user.click(official())
+    expect(screen.getByRole('alert')).toHaveTextContent(/tu equipo de hoy es otro/i)
+    expect(store().getDay(LAUNCH)).toBeNull()
+    expect(clients).toHaveLength(0)
+    expect(official()).not.toHaveTextContent(/reanudar/i)
+    await startOfficial(user)
+    expect(store().getDay(LAUNCH)).toMatchObject({ status: 'inProgress', battle: { leadIndex: 2, team: teamOfDay() } })
+  })
+
+  it('un oficial sin equipo guardado (empezado antes) se retoma como siempre', async () => {
+    const challenge = getDailyChallenge(LAUNCH, data)
+    store().startOfficial({ date: LAUNCH, challengeNumber: 1, trainerId: challenge.trainer.id, variantId: challenge.variant.id, dataVersion: data.dataVersion, startedAt: new Date().toISOString(), battle: { seed: 'seed-x', ai: 'heuristic', leadIndex: 0 } })
+    const { user } = mountApp()
+    await user.click(official())
+    expect(lastClient().init.mock.calls[0][0]).toMatchObject({ battleSeed: 'seed-x', playerLead: 0 })
+  })
+
+  it('con la versión nueva descargándose no se empieza: aviso en Hoy y recarga al tomar el control', async () => {
+    const update = newVersionInstalling()
+    const { user } = mountApp()
+    await startOfficial(user)
+    expect(screen.getByRole('alert')).toHaveTextContent(/versión nueva/i)
+    expect(store().getDay(LAUNCH)).toBeNull()
+    expect(clients).toHaveLength(0)
+    expect(reload).not.toHaveBeenCalled()
+    update.activate()
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  it('si la instalación falla, se puede empezar con la versión actual', async () => {
+    const update = newVersionInstalling()
+    const { user } = mountApp()
+    update.fail()
+    await startOfficial(user)
+    expect(store().getDay(LAUNCH)).toMatchObject({ status: 'inProgress' })
+  })
+
+  it('en Hoy la versión nueva recarga al tomar el control; a mitad de combate, no', async () => {
+    const update = newVersionInstalling()
+    update.fail()
+    const { user } = mountApp()
+    await startOfficial(user)
+    const second = newVersionInstalling()
+    second.activate()
+    expect(reload).not.toHaveBeenCalled()
+    await exitBattle(user)
+    expect(reload).toHaveBeenCalledTimes(1)
+    void update
+  })
+
+  it('la primera instalación (página sin controlar) no cuenta como versión nueva', async () => {
+    const container = Object.assign(new EventTarget(), { controller: null }) as unknown as ServiceWorkerContainer
+    const worker = Object.assign(new EventTarget(), { state: 'installing' }) as unknown as ServiceWorker
+    watchController(container)
+    watchUpdates(Object.assign(new EventTarget(), { installing: worker, waiting: null }) as unknown as ServiceWorkerRegistration, false)
+    act(() => { container.dispatchEvent(new Event('controllerchange')) })
+    const { user } = mountApp()
+    await startOfficial(user)
+    expect(store().getDay(LAUNCH)).toMatchObject({ status: 'inProgress' })
+    expect(reload).not.toHaveBeenCalled()
   })
 })

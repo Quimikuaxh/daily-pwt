@@ -227,6 +227,12 @@ export class LocalStorageStore implements GameStore {
     this.save()
   }
 
+  restartOfficial(date: string): void {
+    if (!this.inProgress(date)) return
+    delete this.file.days[date]
+    this.save()
+  }
+
   expireOfficials(today: string, finishedAt: string): DayRecord[] {
     this.refresh()
     const expired = Object.values(this.file.days).filter((record) => record.status === 'inProgress' && record.date < today)

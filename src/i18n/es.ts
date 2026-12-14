@@ -150,6 +150,8 @@ export const es = {
     challengeNumber: (number: number) => `#${number}`,
     nextChallengeIn: 'Próximo reto en',
     dataError: 'No se han podido preparar los datos del reto de hoy. Recarga la página o vuelve más tarde.',
+    // DEC-129: al pulsar Empezar con una versión nueva de la web llegando; la página se recarga sola al terminar.
+    updating: 'Hay una versión nueva de la web. Se está cargando y la página se recargará sola en un momento.',
 
     rivalSection: 'Tu rival de hoy',
     rivalTeam: 'Equipo rival',
@@ -197,6 +199,7 @@ export const es = {
       expired: (number: number) => `Tu combate oficial del reto #${number} se quedó sin terminar a medianoche: cuenta como derrota. Ya tienes el reto nuevo.`,
       notSaved: 'Este navegador no deja guardar datos: el combate oficial no se podrá reanudar si recargas ni se recordará mañana.',
       otherDevice: 'Ya habías empezado el combate oficial de hoy en otro dispositivo: este no cuenta. Puedes reanudar aquel desde aquí.',
+      teamChanged: 'Con la versión nueva de la web tu equipo de hoy es otro. Tu combate oficial vuelve a empezar: elige de nuevo tu primer Pokémon.',
       resumeFailed: 'No se ha podido reanudar tu combate oficial (los datos del reto o el guardado no coinciden). Cuenta como jugado, sin victoria ni derrota, y no se puede repetir hoy. Puedes practicar.',
     },
 

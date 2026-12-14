@@ -1,4 +1,5 @@
 import { markServiceWorkerUnavailable, serviceWorkerReady } from './serviceWorkerReady'
+import { watchController, watchUpdates } from './swUpdate'
 
 /**
  * Jugar sin conexión (PRD §0, 04/12/2026; DEC-123): registra el service worker que genera `vite-plugin-pwa` (`sw.js`, junto a index.html).
@@ -7,10 +8,14 @@ import { markServiceWorkerUnavailable, serviceWorkerReady } from './serviceWorke
  */
 export function registerOffline(): void {
   if (import.meta.env.DEV || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  // Si ya había uno al mando al abrir, la página corre su versión y lo que se instale ahora es otra (DEC-129, `swUpdate.ts`).
+  const wasControlled = navigator.serviceWorker.controller !== null
+  watchController(navigator.serviceWorker)
   const register = () => {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).then((registration) => {
       // Un navegador siempre devuelve el registro; el bloqueo de service workers de Playwright (e2e) resuelve con `undefined`.
-      if (!registration) markServiceWorkerUnavailable()
+      if (!registration) return markServiceWorkerUnavailable()
+      watchUpdates(registration, wasControlled)
     }, () => {
       // Sin service worker (navegación privada, almacenamiento bloqueado…) la web funciona igual, solo que sin modo sin conexión: Modos
       // quita la columna, que hasta ahora salía en gris.

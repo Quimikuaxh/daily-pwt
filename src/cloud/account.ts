@@ -399,6 +399,11 @@ export class Account {
     void this.sync?.enqueue({ kind: 'void', date, reason })
   }
 
+  /** DEC-129: el oficial en curso se vuelve a empezar. Va en la cola detrás de su `start`, así que llega aunque este aún no se haya enviado. */
+  officialRestarted(date: string): void {
+    void this.sync?.enqueue({ kind: 'restart', date })
+  }
+
   /** Reintenta lo pendiente (al volver la conexión). */
   retry(): void {
     void this.sync?.flush()
