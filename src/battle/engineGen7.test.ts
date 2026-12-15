@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createBattleEngine } from './engine'
 import { translateLine } from './translate'
+import { moveNameEs } from './moveNameEs'
 import { canInflict } from './ai/heuristic'
 import { moveInfo } from './ai/moveInfo'
 import { decisionOf } from '../storage/gameStore'
@@ -72,7 +73,7 @@ describe('decisiones con megaevolución y Z', () => {
 describe('mensajes de Gen 7', () => {
   const names: NamesEs = {
     species: { charizard: 'Charizard', turtonator: 'Turtonator', gardevoir: 'Gardevoir' },
-    moves: {}, abilities: {}, items: {}, types: {},
+    moves: { dragondance: 'Danza Dragón', devastatingdrake: 'Dracoaliento Devastador' }, abilities: {}, items: {}, types: {},
   }
   const ctx = { names, trainer: { nameEs: 'Cintia', category: 'champion' as const, gender: 'F' as const } }
 
@@ -85,6 +86,13 @@ describe('mensajes de Gen 7', () => {
   it('el poder Z y la protección rota tienen texto', () => {
     expect(translateLine('|-zpower|p2a: turtonator', ctx)).toBe('¡El Turtonator de Cintia se rodea de Poder Z!')
     expect(translateLine('|-zbroken|p1a: charizard', ctx)).toBe('¡Charizard no ha podido protegerse del todo!')
+  })
+
+  it('los movimientos Z salen en español: los de estado como «Z-» y el nombre del base (Jose, 15/12/2026)', () => {
+    expect(translateLine('|move|p1a: charizard|Z-Dragon Dance|p1a: charizard|[anim]Dragon Dance', ctx)).toBe(translateLine('|move|p1a: charizard|Dragon Dance|p1a: charizard', ctx)!.replace('Danza Dragón', 'Z-Danza Dragón'))
+    expect(translateLine('|move|p1a: charizard|Devastating Drake|p2a: turtonator', ctx)).toContain('Dracoaliento Devastador')
+    expect(moveNameEs(names.moves, 'Z-Dragon Dance')).toBe('Z-Danza Dragón')
+    expect(moveNameEs(names.moves, 'Z-Splash')).toBeUndefined()
   })
 
   it('los demás cambios de forma siguen con su mensaje', () => {

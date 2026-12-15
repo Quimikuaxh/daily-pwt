@@ -212,7 +212,9 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
       // Ilusión: el registro del simulador ya llega con el disfraz; la vista lo dice para que el combate no pinte al real.
       const disguise = !fainted && pokemon.isActive && pokemon.illusion ? roster.indexOf(pokemon.illusion) : -1
       if (disguise >= 0 && disguise !== index) view.illusion = disguise
-      if (battle.gen === 7 && pokemon.species.id !== toId(view.species)) view.forme = pokemon.species.id
+      // Forma del combate (megas, Castform, Cherrim, Darmanitan Zen, Meloetta Danza) en todas las generaciones: la instantánea del final
+      // de cada actualización sustituye a la vista y, sin la forma, Castform volvía a la normal en el PWT (Jose, 15/12/2026).
+      if (pokemon.species.id !== toId(view.species)) view.forme = pokemon.species.id
       return view
     })
     return { remaining: team.filter((mon) => !mon.fainted).length, active: roster.indexOf(side.active[0]), team }

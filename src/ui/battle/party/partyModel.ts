@@ -104,7 +104,9 @@ export function partyMembers(request: BattleRequest | null, view: BattleView | n
     const set = identity.teamIndex === undefined ? team.find((candidate) => candidate.species === speciesId) : team[identity.teamIndex]
     const viewMon = view?.player.team.find(mon => identity.teamIndex === undefined
       ? mon.species === speciesId : mon.teamIndex === identity.teamIndex)
-    const species = data.dex.species[speciesId]
+    // La petición del simulador no recoge los cambios de forma pasajeros (Castform, Cherrim, Modo Daruma, Meloetta Danza): la forma sale
+    // de la vista, como en el panel del rival, para el icono, los tipos, las estadísticas y la habilidad (Jose, 15/12/2026).
+    const species = (viewMon?.forme ? data.dex.species[viewMon.forme] : undefined) ?? data.dex.species[speciesId]
     if (!species) return []
     const condition = parseCondition(member)
     const level = levelOf(member.details)
@@ -165,7 +167,7 @@ export function requestFromView(view: BattleView | null, team: readonly BattleTe
         const condition = mon.fainted ? '0 fnt' : `${mon.hp ?? 0}/${mon.maxHp ?? 0}${mon.status ? ` ${mon.status}` : ''}`
         // La mega (y la regresión primigenia) cambia la especie del set; los paneles laterales salen de aquí y la necesitan para la
         // habilidad, los tipos y las estadísticas (Jose, 11/12/2026: Scizor mega con la habilidad del normal). Los cambios de forma
-        // pasajeros (Modo Daruma, Castform…) siguen con la especie del set, como antes.
+        // pasajeros (Modo Daruma, Castform…) siguen con la especie del set: `partyMembers` toma su forma de la vista.
         const species = mon.forme && /-(Mega|Primal)/.test(data?.dex.species[mon.forme]?.name ?? '') ? mon.forme : mon.species
         return { ident: `p1: ${battleIdentity(mon.species, mon.teamIndex)}`, details: `${species}, L${set?.level ?? 50}${set?.gender ? `, ${set.gender}` : ''}`, condition, active: view.player.active === index }
       }),

@@ -1,6 +1,7 @@
 import type { NamesEs, TrainerGender } from '../core/types'
 import { es } from '../i18n/es'
 import { parseBattleIdentity } from './identity'
+import { moveNameEs } from './moveNameEs'
 import { toId } from '../core/id'
 
 /** Frases de los mensajes del combate: las del reto diario (N2/B2) o las de otro juego (la campaña de Hoenn, Esmeralda). */
@@ -68,7 +69,7 @@ function effectName(ctx: TranslateContext, text: string | undefined): string | u
 const speciesName = (ctx: TranslateContext, name: string): string =>
   lookup(ctx.names.species, parseBattleIdentity(name).species) ?? name.replace(/__\d+$/, '')
 
-const moveName = (ctx: TranslateContext, name: string | undefined): string => lookup(ctx.names.moves, name) ?? log.unknownMove
+const moveName = (ctx: TranslateContext, name: string | undefined): string => moveNameEs(ctx.names.moves, name) ?? log.unknownMove
 const itemName = (ctx: TranslateContext, name: string | undefined): string => lookup(ctx.names.items, name) ?? log.unknownItem
 const abilityName = (ctx: TranslateContext, name: string | undefined): string => lookup(ctx.names.abilities, name) ?? log.unknownAbility
 

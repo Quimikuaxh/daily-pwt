@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Formas de combate en el PWT y nombres de los Z (`fix/forma-castform-pwt`, 15/12/2026)
+
+- Castform (y Cherrim, Modo Daruma, Meloetta Danza) volvía a su forma normal al cerrar cada turno en el PWT: la instantánea del motor solo guardaba la forma en Gen 7. Ahora la guarda en todas, y el panel lateral del jugador toma la forma de la vista (icono, tipos, estadísticas). Falta que Jose lo compruebe en un combate real.
+- Los movimientos Z de estado salían en inglés («Z-Dragon Dance») en el menú y en los mensajes del Árbol: el simulador los nombra así y no tienen entrada en los nombres. `moveNameEs` (`src/battle/moveNameEs.ts`) los escribe como en USUM: «Z-» y el nombre del base («Z-Danza Dragón»).
+
 ## Equipo de Hoy y versión nueva (DEC-129, 14/12/2026, en `main`)
 
 - **Antes de desplegar el cliente:** aplicar en producción la migración `20261214000000_pwt_reiniciar_oficial.sql` (RPC `restart_official`), con confirmación de Jose. Sin ella, volver a empezar con cuenta falla en el servidor y el oficial nuevo choca con el viejo («otro dispositivo»).

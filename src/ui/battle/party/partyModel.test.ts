@@ -221,3 +221,22 @@ describe('megaevolución en los paneles (Árbol)', () => {
     expect(side('scizormega').stats).toEqual(calcStats(data.dex.species.scizormega.baseStats, scizor.ivs, scizor.evs, scizor.nature, scizor.level))
   })
 })
+
+describe('cambios de forma pasajeros en los paneles (PWT)', () => {
+  const castform = { ...realChallenge.playerTeam[0], species: 'castform', ability: 'forecast', item: 'lumberry' }
+  const playerView = (forme?: string) => ({ ...realView(), player: { remaining: 1, active: 0, team: [{ species: 'castform', teamIndex: 0, hp: 140, maxHp: 140, hpPercent: 100, status: null, fainted: false, forme }] } })
+  const rivalView = (forme?: string) => ({ ...realView(), rival: { remaining: 1, active: 0, team: [{ species: 'castform', hpPercent: 100, status: null, fainted: false, forme }] } })
+
+  it('Castform en Forma Lluvia: icono y tipo Agua en el panel del jugador (la petición del simulador sigue diciendo «Castform»)', () => {
+    const request = { side: { name: '', id: 'p1', pokemon: [{ ident: `p1: ${battleIdentity('castform', 0)}`, details: 'Castform, L50, F', condition: '140/140', active: true }] } }
+    const [normal] = partyMembers(request as never, playerView() as never, realData, [castform])
+    const [rainy] = partyMembers(request as never, playerView('castformrainy') as never, realData, [castform])
+    expect(normal.types.map((type) => type.id)).toEqual(['Normal'])
+    expect([rainy.spriteId, rainy.types.map((type) => type.id), rainy.abilityId, rainy.name]).toEqual(['castform-rainy', ['Water'], 'forecast', normal.name])
+  })
+
+  it('Castform rival en Forma Sol: icono y tipo Fuego', () => {
+    const [sunny] = rivalMembers(rivalView('castformsunny') as never, realData, [castform])
+    expect([sunny.spriteId, sunny.types.map((type) => type.id)]).toEqual(['castform-sunny', ['Fire']])
+  })
+})

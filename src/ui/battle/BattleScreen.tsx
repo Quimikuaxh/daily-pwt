@@ -1,3 +1,4 @@
+import { moveNameEs } from '../../battle/moveNameEs'
 import { OverlayTheme } from '../common/OverlayTheme'
 import { presentedActive } from '../../battle/presented'
 import { trainerSprite, trainerVsSprite } from '../common/spriteUrls'
@@ -464,7 +465,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
                       onToggle: (kind: 'mega' | 'zmove') => setGimmick(activeGimmick === kind ? null : { request: menuRequest, kind }),
                     } } : {})}
                     moves={activeGimmick === 'zmove' ? moves.map(move => activeRequest?.canZMove?.[move.slot - 1]
-                      ? { ...move, name: data.names.moves[activeRequest.canZMove[move.slot - 1]!.move.toLowerCase().replace(/[^a-z0-9]/g, '')] ?? activeRequest.canZMove[move.slot - 1]!.move }
+                      ? { ...move, name: moveNameEs(data.names.moves, activeRequest.canZMove[move.slot - 1]!.move) ?? activeRequest.canZMove[move.slot - 1]!.move }
                       : { ...move, disabledReason: esArbol.zUnavailable }) : moves}
                     switchBlockedReason={blockedReason}
                     onMode={(mode) => {

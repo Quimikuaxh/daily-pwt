@@ -631,3 +631,23 @@ describe('visibilidad en movimientos de dos turnos', () => {
     expect(viewReducer(start.view, { type: 'lines', lines: result.lines }).player.team[0].semiInvulnerable).toBeUndefined()
   })
 })
+
+describe('forma del combate en la vista (Gen 5)', () => {
+  const castform = () => mon('castform', ['splash', 'raindance', 'splash', 'splash'], { ability: 'forecast' })
+  const rival = () => [mon('blissey', ['splash', 'splash', 'splash', 'splash'], { ability: 'naturalcure' })]
+
+  it('Castform que entra con lluvia ya puesta sigue en Forma Lluvia en la instantánea del final del turno', () => {
+    const battle = make({ player: [mon('politoed', ['raindance', 'splash', 'splash', 'splash'], { ability: 'waterabsorb' }), castform()], rival: rival() })
+    battle.start()
+    battle.choose(moveOf(1))
+    const update = battle.choose(switchTo(2))
+    expect(update.lines.some((line) => line.startsWith('|-formechange|') && line.includes('Castform-Rainy'))).toBe(true)
+    expect(update.view.player.team[1].forme).toBe('castformrainy')
+  })
+
+  it('Castform que pone la lluvia cambia de forma y no la pierde al acabar el turno; sin clima no lleva forma', () => {
+    const battle = make({ player: [castform()], rival: rival() })
+    expect(battle.start().view.player.team[0].forme).toBeUndefined()
+    expect(battle.choose(moveOf(2)).view.player.team[0].forme).toBe('castformrainy')
+  })
+})
