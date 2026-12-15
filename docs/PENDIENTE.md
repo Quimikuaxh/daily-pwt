@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Cambios de tipo en combate (`fix/cambio-de-tipo`, 15/12/2026)
+
+- Mutatipo (y Cambio Color, Anegar…) ya funcionaba en el simulador, pero no se veía: ahora se anuncia («¡Greninja ha cambiado a tipo Hielo!») y la vista lleva `types` (`MonView`), que el panel lateral y los Datos enseñan en los dos bandos. Se pierde al retirarlo. Falta que Jose confirme el texto con el de USUM.
+
 ## Formas de combate en el PWT y nombres de los Z (`fix/forma-castform-pwt`, 15/12/2026)
 
 - Castform (y Cherrim, Modo Daruma, Meloetta Danza) volvía a su forma normal al cerrar cada turno en el PWT: la instantánea del motor solo guardaba la forma en Gen 7. Ahora la guarda en todas, y el panel lateral del jugador toma la forma de la vista (icono, tipos, estadísticas). Falta que Jose lo compruebe en un combate real.

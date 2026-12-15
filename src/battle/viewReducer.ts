@@ -133,6 +133,7 @@ function applyLine(view: BattleView, line: string): void {
       if (previous) {
         delete previous.substitute
         delete previous.semiInvulnerable
+        delete previous.types
       }
       side.active = index
       const condition = parseCondition(fields[4])
@@ -165,6 +166,13 @@ function applyLine(view: BattleView, line: string): void {
     case '-start':
     case '-end': {
       const effect = toId((fields[3] ?? '').replace(/^move:\s*/, ''))
+      // Cambio de tipo (Mutatipo, Cambio Color, Anegar…): `-start|POKÉMON|typechange|Ice/Flying`.
+      if (type === '-start' && effect === 'typechange') {
+        const mon = lineMon(view, fields[2])
+        const types = (fields[4] ?? '').split('/').filter(Boolean)
+        if (mon && types.length) mon.types = types
+        return
+      }
       if (type === '-end' && effect === 'skydrop') {
         const lifted = lineMon(view, fields[2])
         if (lifted?.semiInvulnerable) delete lifted.semiInvulnerable

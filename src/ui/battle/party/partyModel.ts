@@ -137,7 +137,7 @@ export function partyMembers(request: BattleRequest | null, view: BattleView | n
         fainted: condition.fainted,
         active: member.active,
         canSendOut: !condition.fainted && !member.active,
-        types: species.types.map((typeName) => ({ id: typeName, label: data.names.types[typeName] ?? typeName })),
+        types: (viewMon?.types ?? species.types).map((typeName) => ({ id: typeName, label: data.names.types[typeName] ?? typeName })),
         itemId,
         itemName: itemNameOf(itemId, data),
         abilityName: data.names.abilities[abilityId] ?? es.log.unknownAbility,
@@ -206,7 +206,7 @@ export function rivalMembers(view: BattleView | null, data: GameData, team: read
         // Con Ilusión, «en combate» es el que imita, para no descubrir al real (Jose, 17/11/2026).
         active: view ? presentedActiveIndex(view.rival) === index : false,
         canSendOut: false,
-        types: species.types.map((typeName) => ({ id: typeName, label: data.names.types[typeName] ?? typeName })),
+        types: (mon?.types ?? species.types).map((typeName) => ({ id: typeName, label: data.names.types[typeName] ?? typeName })),
         itemId: mon?.item ?? set.item,
         itemName: itemNameOf(mon?.item ?? set.item, data),
         abilityName: data.names.abilities[abilityId] ?? es.log.unknownAbility,

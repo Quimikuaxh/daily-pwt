@@ -240,3 +240,17 @@ describe('cambios de forma pasajeros en los paneles (PWT)', () => {
     expect([sunny.spriteId, sunny.types.map((type) => type.id)]).toEqual(['castform-sunny', ['Fire']])
   })
 })
+
+describe('tipos cambiados en combate en los paneles', () => {
+  const greninja = { ...realChallenge.playerTeam[0], species: 'greninja', ability: 'protean', item: '' }
+  const view = (types?: string[]) => ({ ...realView(), player: { remaining: 1, active: 0, team: [{ species: 'greninja', teamIndex: 0, hp: 150, maxHp: 150, hpPercent: 100, status: null, fainted: false, types }] },
+    rival: { remaining: 1, active: 0, team: [{ species: 'greninja', hpPercent: 100, status: null, fainted: false, types }] } })
+
+  it('el panel del jugador y el del rival enseñan el tipo actual (Mutatipo)', () => {
+    const data = arbolPresentationData(loadArbolData())
+    const side = (types?: string[]) => partyMembers(requestFromView(view(types) as never, [greninja], data), view(types) as never, data, [greninja])[0]
+    expect(side().types.map((type) => type.id)).toEqual(['Water', 'Dark'])
+    expect(side(['Ice']).types.map((type) => type.id)).toEqual(['Ice'])
+    expect(rivalMembers(view(['Poison']) as never, data, [greninja])[0].types.map((type) => type.id)).toEqual(['Poison'])
+  })
+})

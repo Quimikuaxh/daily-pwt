@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createBattleEngine } from './engine'
 import { translateLine } from './translate'
+import { viewReducer } from './viewReducer'
 import { moveNameEs } from './moveNameEs'
 import { canInflict } from './ai/heuristic'
 import { moveInfo } from './ai/moveInfo'
@@ -95,6 +96,13 @@ describe('mensajes de Gen 7', () => {
     expect(moveNameEs(names.moves, 'Z-Splash')).toBeUndefined()
   })
 
+  it('el cambio de tipo (Mutatipo, Cambio Color…) se anuncia con los tipos en español', () => {
+    const typed = { ...ctx, names: { ...names, types: { Ice: 'Hielo', Water: 'Agua', Flying: 'Volador' } } }
+    expect(translateLine('|-start|p1a: charizard|typechange|Ice|[from] ability: Protean', typed)).toBe('¡Charizard ha cambiado a tipo Hielo!')
+    expect(translateLine('|-start|p1a: charizard|typechange|Water/Flying', typed)).toBe('¡Charizard ha cambiado a tipo Agua y Volador!')
+    expect(translateLine('|-start|p1a: charizard|typechange|Water|[silent]', typed)).toBeNull()
+  })
+
   it('los demás cambios de forma siguen con su mensaje', () => {
     expect(translateLine('|detailschange|p1a: charizard|Charizard, L50, M', ctx)).toBe('¡Charizard ha cambiado de forma!')
   })
@@ -176,5 +184,22 @@ describe('inmunidades de Gen 7 en la heurística (R7-02)', () => {
   it('en Gen 5 (PWT) la heurística sigue como estaba', () => {
     expect(canInflict('par', moveInfo('glare', 5), foe('jolteon', 'voltabsorb'), 5)).toBe(true)
     expect(canInflict('slp', moveInfo('sleeppowder', 5), foe('venusaur', 'overgrow'), 5)).toBe(true)
+  })
+})
+
+describe('Mutatipo en la vista', () => {
+  const greninja = () => mon('greninja', ['icebeam', 'uturn', 'hydropump', 'spikes'], { ability: 'protean' })
+  const blissey = () => mon('blissey', ['softboiled', 'softboiled', 'softboiled', 'softboiled'], { ability: 'naturalcure' })
+
+  it('Greninja pasa a tipo Hielo con Rayo Hielo, en la instantánea y al aplicar las líneas; al retirarse lo pierde', () => {
+    const battle = createBattleEngine({ battleSeed: 'protean', generation: 7, player: [greninja(), blissey()], playerLead: 0, rival: [blissey()], ai: 'trivial', maxTurns: 50 } as never)
+    const start = battle.start()
+    expect(start.view.player.team[0].types).toBeUndefined()
+    const update = battle.choose({ type: 'move', slot: 1 })
+    expect(update.view.player.team[0].types).toEqual(['Ice'])
+    expect(viewReducer(start.view, { type: 'lines', lines: update.lines }).player.team[0].types).toEqual(['Ice'])
+    const switched = battle.choose({ type: 'switch', slot: 2 })
+    expect(switched.view.player.team[0].types).toBeUndefined()
+    expect(viewReducer(update.view, { type: 'lines', lines: switched.lines }).player.team[0].types).toBeUndefined()
   })
 })

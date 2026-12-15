@@ -103,10 +103,15 @@ export type MonView = {
    */
   illusion?: number
   /**
-   * Forma en combate cuando no es la de su set (id: `charizardmegax` tras megaevolucionar, `mimikyubusted`…). Solo la traen los combates
-   * de Gen 7; el sprite y los tipos que se muestran salen de aquí.
+   * Forma en combate cuando no es la de su set (id: `charizardmegax` tras megaevolucionar, `castformrainy`…). El sprite y los tipos que
+   * se muestran salen de aquí. Desde el 15/12/2026 la traen todas las generaciones (antes, solo Gen 7).
    */
   forme?: string
+  /**
+   * Tipos actuales cuando no son los de su forma (Mutatipo, Cambio Color, Anegar…; nombres del simulador, «Ice»). Se pierden al
+   * retirarlo. El panel lateral los enseña (Jose, 15/12/2026).
+   */
+  types?: string[]
 }
 
 import type { FieldState } from './fieldState'

@@ -159,6 +159,12 @@ function translateStart(f: Fields, ctx: TranslateContext): string | null {
   if (id === 'confusion') return f.tags.has('silent') ? null : log.confused(mon)
   if (id === 'substitute') return log.substituteCreated(mon)
   if (id === 'leechseed') return log.seeded(mon)
+  if (id === 'typechange') {
+    // `[silent]`: el simulador lo pone al copiar tipos sin anuncio propio.
+    if (f.tags.has('silent')) return null
+    const types = (f.args[2] ?? '').split('/').filter(Boolean).map((type) => ctx.names.types[type] ?? type)
+    return types.length ? log.typeChanged(mon, types.join(' y ')) : null
+  }
   const named = effectName(ctx, effect)
   return named ? log.effectStarted(mon, named) : null
 }

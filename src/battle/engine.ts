@@ -215,6 +215,9 @@ export function createBattleEngine(init: EngineInit): BattleEngine {
       // Forma del combate (megas, Castform, Cherrim, Darmanitan Zen, Meloetta Danza) en todas las generaciones: la instantánea del final
       // de cada actualización sustituye a la vista y, sin la forma, Castform volvía a la normal en el PWT (Jose, 15/12/2026).
       if (pokemon.species.id !== toId(view.species)) view.forme = pokemon.species.id
+      // `types` y no `getTypes()`: Respiro quita el tipo Volador solo durante el turno y no es un cambio de tipo que enseñar.
+      const types = [...pokemon.types, ...(pokemon.addedType ? [pokemon.addedType] : [])]
+      if (!fainted && pokemon.isActive && types.join('/') !== pokemon.species.types.join('/')) view.types = types
       return view
     })
     return { remaining: team.filter((mon) => !mon.fainted).length, active: roster.indexOf(side.active[0]), team }
