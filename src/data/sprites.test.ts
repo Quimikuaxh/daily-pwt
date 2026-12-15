@@ -9,7 +9,9 @@ import type { DexData, PokemonSet, Trainer } from '../test-utils/types'
 const dex: DexData = readJson('src', 'generated', 'dex-gen5.json')
 const trainers: Trainer[] = readJson('data', 'trainers.json').trainers
 const pool: PokemonSet[] = readJson('data', 'player-sets.json')
-const species = [...new Set([...trainers.flatMap((t) => t.variants.flatMap((v) => v.team)), ...pool].map((s) => s.species))]
+const { withBattleForms } = await importScript('scripts/fetch-sprites.mjs')
+// Con las formas a las que cambian en combate (15/12/2026: Castform con el tiempo salía sin sprite; el combate pinta la forma).
+const species: string[] = [...withBattleForms([...trainers.flatMap((t) => t.variants.flatMap((v) => v.team)), ...pool].map((s) => s.species), dex)]
 
 const head = (p: string, n = 8) => readFileSync(p).subarray(0, n)
 const isGif = (b: Buffer) => ['GIF87a', 'GIF89a'].includes(b.subarray(0, 6).toString('latin1'))
@@ -27,6 +29,10 @@ describe('sprites de Pokémon', () => {
       return existsSync(p) && !isGif(head(p) as Buffer)
     })
     expect(bad).toEqual([])
+  })
+
+  it('la lista incluye las formas de combate de las especies usadas (Castform, Cherrim, Darmanitan)', () => {
+    expect(species).toEqual(expect.arrayContaining(['castformsunny', 'castformrainy', 'castformsnowy', 'cherrimsunshine', 'darmanitanzen']))
   })
 
   it('hay al menos un sprite (la lista de especies no está vacía)', () => {

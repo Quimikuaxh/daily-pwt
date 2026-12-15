@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
+import { Dex } from '@pkmn/dex'
 import { isMain } from './lib/cli.mjs'
 import { cropImage, decodePng, encodePng, opaqueBox } from './lib/png.mjs'
 import { fromRoot } from './lib/paths.mjs'
@@ -125,11 +126,27 @@ function assertSafeSpriteId(kind, id) {
   return id
 }
 
+/**
+ * Formas a las que una especie cambia en mitad del combate (Pronóstico de Castform, Don Floral de Cherrim, Modo Daruma, Danza Recuerdo de
+ * Meloetta…): el combate pinta la forma (`forme` de la vista) y su sprite tiene que existir (15/12/2026: Castform salía sin sprite al cambiar
+ * con el tiempo). Solo las que tiene el dex de 5.ª generación del juego.
+ */
+export function withBattleForms(speciesIds, dex) {
+  const gen5 = Dex.forGen(5)
+  const out = new Set(speciesIds)
+  for (const forme of gen5.species.all()) {
+    if (!forme.battleOnly || !dex.species[forme.id]) continue
+    const bases = [forme.battleOnly].flat().map((name) => gen5.species.get(name).id)
+    if (bases.some((base) => out.has(base))) out.add(forme.id)
+  }
+  return out
+}
+
 export function loadTargets() {
   const dex = JSON.parse(readFileSync(fromRoot('src', 'generated', 'dex-gen5.json'), 'utf8'))
   const { trainers } = JSON.parse(readFileSync(fromRoot('data', 'trainers.json'), 'utf8'))
   const pool = JSON.parse(readFileSync(fromRoot('data', 'player-sets.json'), 'utf8'))
-  const species = new Set([...trainers.flatMap((t) => t.variants.flatMap((v) => v.team)), ...pool].map((set) => set.species))
+  const species = withBattleForms([...trainers.flatMap((t) => t.variants.flatMap((v) => v.team)), ...pool].map((set) => set.species), dex)
   const spriteIds = [...species].map((id) => assertSafeSpriteId('spriteId', dex.species[id].spriteId)).sort()
   for (const trainer of trainers) assertSafeSpriteId('sprite de entrenador', trainer.sprite)
   return { spriteIds, trainers }
@@ -142,7 +159,7 @@ export function loadTargets() {
 export function loadN2b2Targets() {
   const dex = JSON.parse(readFileSync(fromRoot('src', 'generated', 'dex-gen5.json'), 'utf8'))
   const { species } = JSON.parse(readFileSync(fromRoot('data', 'nuzlocke', 'unova-n2b2-progression.json'), 'utf8'))
-  return Object.keys(species).map((id) => assertSafeSpriteId('spriteId', dex.species[id].spriteId)).sort()
+  return [...withBattleForms(Object.keys(species), dex)].map((id) => assertSafeSpriteId('spriteId', dex.species[id].spriteId)).sort()
 }
 
 /** Los 13 rivales de la locke de N2/B2 (`<Nombre>_N2B2.gif` de WikiDex); los que ya tiene el diario no se vuelven a bajar. */
@@ -282,8 +299,10 @@ async function fetchAll() {
 
 // `--substitute`: solo el muñeco del sustituto (el resto tarda por los iconos de WikiDex que faltan).
 // `--n2b2`: solo lo de la locke de N2/B2: las 649 especies y sus 13 rivales.
+// `--pokemon`: solo los Pokémon del diario y de la locke de N2/B2 (con sus formas de combate); los que ya están no se vuelven a bajar.
 if (isMain(import.meta.url)) {
   const failures = process.argv.includes('--substitute') ? await fetchSubstituteSprites()
+    : process.argv.includes('--pokemon') ? await fetchPokemonSprites([...new Set([...loadTargets().spriteIds, ...loadN2b2Targets()])].sort())
     : process.argv.includes('--n2b2') ? [...await fetchPokemonSprites(loadN2b2Targets()), ...await fetchTrainerSprites(loadN2b2Rivals())] : await fetchAll()
   if (failures.length) {
     console.error(`Faltan ${failures.length} sprites: ${failures.join(', ')}`)
