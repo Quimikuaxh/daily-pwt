@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
@@ -10,9 +10,14 @@ import { mockCampaignCanvas } from './test-utils/campaignUi'
 import { LocalCampaignStore } from './storage/campaignStore'
 import { createCampaign } from './core/nuzlocke/campaign'
 import { fakeApi, fakeCloud } from './test-utils/cloud'
+import { LAUNCH } from './test-utils/dates'
+import { setMadridTime } from './test-utils/ui'
 
 mockCampaignCanvas()
-afterEach(() => window.localStorage.clear())
+// Día de PWT fijo: con la fecha real, los días del Árbol (rotación desde el 16/12/2026) Hoy carga el Árbol y no hay «Combate oficial»
+// del PWT (fallaban todos al pasar la medianoche del 16/12). Solo se simula `Date`: los temporizadores siguen siendo reales.
+beforeEach(() => setMadridTime(LAUNCH))
+afterEach(() => { window.localStorage.clear(); vi.useRealTimers() })
 
 it('Hoy → Modos → Nuzlocke de Hoenn → Volver a Hoy', async () => {
   const user = userEvent.setup()

@@ -9,13 +9,15 @@
 .arbol-page h3 { font-size: 18px; font-weight: 500; }
 .arbol-page small { font-size: 12px; }
 .arbol-page section + section { margin-top: 20px; }
-.arbol-page button { font: inherit; color: inherit; border: 2px solid #3d6a45; border-radius: 8px; padding: 6px 12px; min-height: 36px; background: transparent; cursor: pointer; }
-.arbol-page button { touch-action: manipulation; transition: background-color .15s, border-color .15s; }
-.arbol-page button:hover:not(:disabled) { background: #27492f; border-color: #e9c46a; }
-@media (prefers-reduced-motion: reduce) { .arbol-page button { transition: none; } }
-.arbol-page button:disabled { cursor: default; opacity: .6; }
-.arbol-page button:focus-visible, .arbol-page summary:focus-visible { outline: 3px solid #e9c46a; outline-offset: 3px; }
-.arbol-page button[aria-pressed="true"] { background: #2f6b3a; border-color: #e9c46a; }
+/* Solo los botones de la página: las ventanas (Estadísticas, Ajustes…) se abren dentro de `.arbol-page` y tienen su tema (overlayTheme.css);
+   sin la exclusión, el nombre de los rankings salía como un botón con borde (Jose, 15/12/2026). `:where` no sube la especificidad. */
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)) { font: inherit; color: inherit; border: 2px solid #3d6a45; border-radius: 8px; padding: 6px 12px; min-height: 36px; background: transparent; cursor: pointer; }
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)) { touch-action: manipulation; transition: background-color .15s, border-color .15s; }
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)):hover:not(:disabled) { background: #27492f; border-color: #e9c46a; }
+@media (prefers-reduced-motion: reduce) { .arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)) { transition: none; } }
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)):disabled { cursor: default; opacity: .6; }
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *)):focus-visible, .arbol-page summary:focus-visible { outline: 3px solid #e9c46a; outline-offset: 3px; }
+.arbol-page button:where(:not(:is(.dialog-backdrop, .detail-popover) *))[aria-pressed="true"] { background: #2f6b3a; border-color: #e9c46a; }
 .arbol-card { background: #1d3326; border: 2px solid #3d6a45; border-radius: 10px; padding: 10px; min-width: 0; }
 .arbol-rival { display: flex; flex-wrap: nowrap; gap: 16px; align-items: center; padding: 12px; }
 .arbol-rival > div:last-child { min-width: 0; overflow-wrap: anywhere; }

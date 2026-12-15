@@ -1,6 +1,8 @@
 /* Solo Gen 7: las dimensiones y fuentes del PWT quedan fuera de estas reglas. */
 .bt-root[data-theme="usum"] .bt-underlay { display: flex; flex-direction: column; gap: 4px; width: 400px; }
-.bt-root[data-theme="usum"] .bt-underlay > .bt-touch { margin-left: 0; transform: none; zoom: 1.25; }
+/* Repetición y error: la caja táctil del PWT (256 × 192 a 1,25 = 320 px) va centrada bajo la de arriba (400 px), como la de 3DS y
+   `.usum-touch` (Jose, 15/12/2026: estaba pegada a la izquierda). */
+.bt-root[data-theme="usum"] .bt-underlay > .bt-touch { margin-inline: auto; transform: none; zoom: 1.25; }
 .bt-root[data-theme="usum"] .bt-mode { z-index: 8; left: 3px; right: auto; }
 .usum-top { flex: none; position: relative; width: 400px; height: 240px; overflow: hidden; background: #000; }
 .bt-ds .usum-top img { image-rendering: auto; }

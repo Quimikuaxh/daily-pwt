@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Rankings y repetición del Árbol (`fix/abajo-y-rankings`, 15/12/2026)
+
+- Las ventanas (Estadísticas, Cuenta…) se abren dentro de `.arbol-page`, y su regla de botones les ponía borde: el nombre de los rankings salía como botón y cada celda era una caja. Ahora esa regla excluye las ventanas y cada fila del ranking es una sola caja.
+- En la repetición del Árbol, la pantalla de abajo va centrada bajo la de arriba (E2E-100).
+
 ## Cambios de tipo en combate (`fix/cambio-de-tipo`, 15/12/2026)
 
 - Mutatipo (y Cambio Color, Anegar…) ya funcionaba en el simulador, pero no se veía: ahora se anuncia («¡Greninja ha cambiado a tipo Hielo!») y la vista lleva `types` (`MonView`), que el panel lateral y los Datos enseñan en los dos bandos. Se pierde al retirarlo. Falta que Jose confirme el texto con el de USUM.

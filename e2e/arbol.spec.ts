@@ -44,3 +44,19 @@ test('E2E-99 día del Árbol: Hoy y Resultado con las piezas del PWT @smoke', as
   await page.getByRole('button', { name: 'Volver a Hoy' }).click()
   await expect(page.getByTestId('official-status')).toHaveText(/Derrota/i)
 })
+
+// E2E-100 (Jose, 15/12/2026): en la repetición del Árbol, la pantalla de abajo estaba pegada a la izquierda de la de arriba.
+test('E2E-100 repetición del Árbol: la pantalla de abajo va centrada bajo la de arriba', async ({ page }) => {
+  await page.goto('/?date=2026-12-16')
+  await page.getByRole('button', { name: /Sacar primero/ }).first().click()
+  await page.getByRole('button', { name: /^Combate oficial/ }).click()
+  await page.getByRole('button', { name: /rendirse/i }).first().click({ timeout: 30_000 })
+  await page.getByRole('button', { name: /Sí, rendirme/ }).click()
+  await page.getByRole('button', { name: 'Ver repetición' }).click({ timeout: 30_000 })
+  const center = async (selector: string) => {
+    const box = (await page.locator(selector).boundingBox())!
+    return box.x + box.width / 2
+  }
+  await expect(page.locator('.bt-replay')).toBeVisible()
+  expect(Math.abs(await center('.bt-underlay > .bt-replay') - await center('.usum-top'))).toBeLessThanOrEqual(1)
+})

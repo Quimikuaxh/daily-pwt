@@ -65,6 +65,12 @@
 
 :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .stats-streaks tbody th, :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .ranking-me td { background: var(--overlay-active); color: var(--overlay-text); }
 
+/* Cada fila del ranking es una sola caja: las celdas no se redondean por separado (se veían tres recuadros por fila; Jose, 15/12/2026). */
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .ranking-table td { border-radius: 0; }
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .ranking-table td:first-child { border-left: 2px solid var(--overlay-border); border-radius: 6px 0 0 6px; }
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .ranking-table td:last-child { border-right: 2px solid var(--overlay-border); border-radius: 0 6px 6px 0; }
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] .friend-open::after { color: var(--overlay-muted); }
+
 :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.segmented, .stats-tabs) { border-color: var(--overlay-border); border-radius: 8px; }
 
 :is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] :is(.settings-options, .stats-tabs) { flex-wrap: wrap; }
