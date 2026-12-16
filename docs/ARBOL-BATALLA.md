@@ -47,6 +47,12 @@ documento, se copia el comportamiento del daily PWT.
   al final del primer ciclo de la bolsa del PWT (53 entrenadores desde el 24/10: retos #1–#53, último el 15/12). Del 16 al 22/12 toca
   Árbol, del 23 al 29/12 PWT, y así de miércoles a martes. Motivo: no cortar el ciclo del PWT a medias. El patrón puede cambiar más
   adelante, así que vive en una sola función con la fecha de inicio y la duración del bloque como constantes.
+  **Sorteo diario (Jose, 16/12/2026, sustituye a las semanas alternas desde el 17/12/2026):** cada día sale PWT o Árbol al 50 %, con la
+  semilla de su fecha (`modo-daily:<fecha>`), y nunca más de 3 días seguidos del mismo modo (contando los de antes del 17/12). El modo de
+  cada día no se anuncia antes. `DAILY_RANDOM_FROM` y `DAILY_MODE_MAX_STREAK` en `launch.ts`; hasta el 16/12, los bloques de 7 días. El
+  calendario SQL (`pwt.daily_mode_for`, migración `20261216000000_pwt_daily_random.sql`) lleva el resultado de `dailyModeFor` ya calculado
+  hasta el 16/12/2046 y un test lo compara día a día. *Descartado:* 50 % puro (rachas largas de un modo), 3-4 días de cada uno por semana,
+  avisar en Hoy del modo de mañana, y reimplementar el generador en SQL.
   - La bolsa de cada modo avanza solo con sus días: el PWT sigue donde lo dejó y no se salta entrenadores; el Árbol igual con los 14
     suyos. *Descartado:* contar todos los días del calendario (cada ciclo perdería los entrenadores que caen en semanas del otro modo).
   - Un solo número de reto para el daily (#N global por fecha: el 16/12 es el #54, sea del modo que sea).

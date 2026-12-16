@@ -1,14 +1,19 @@
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createTestDb, type TestDb } from './testDb'
+import { dailyModeFor } from '../src/core/dailyMode'
+import { addDays } from '../src/core/date'
 
 let t: TestDb
 beforeAll(async () => { t = await createTestDb() }, 60_000)
 afterAll(async () => { await t?.db.close() })
-it('el calendario SQL coincide con las fronteras públicas', async () => {
-  for (const [date, mode] of [['2026-12-15', 'pwt'], ['2026-12-16', 'arbol'], ['2026-12-22', 'arbol'], ['2026-12-23', 'pwt'], ['2026-12-29', 'pwt'], ['2026-12-30', 'arbol']]) {
-    expect(await t.call(null, 'select pwt.daily_mode_for($1::date)', [date])).toBe(mode)
-  }
+// Rotación aleatoria (16/12/2026): el calendario precalculado de la migración tiene que dar lo mismo que dailyModeFor, día a día.
+it('el calendario SQL coincide con dailyModeFor en cada día, de 2026 a 2046', async () => {
+  const dates: string[] = []
+  for (let date = '2026-11-30'; date < '2046-12-17'; date = addDays(date, 1)) dates.push(date)
+  const rows = await t.admin<{ date: string; mode: string }>(`select d::text as date, pwt.daily_mode_for(d) as mode from unnest($1::date[]) d`, [dates])
+  expect(rows.map((row) => row.mode)).toEqual(dates.map(dailyModeFor))
+  await expect(t.call(null, 'select pwt.daily_mode_for($1::date)', ['2046-12-17'])).rejects.toThrow(/fuera del calendario/)
 })
 it('la migración es idempotente y un oficial Árbol conserva mega/Z, se valida y puntúa', async () => {
   await t.db.exec(readFileSync(new URL('./migrations/20261202000000_pwt_daily_rotation.sql', import.meta.url), 'utf8'))

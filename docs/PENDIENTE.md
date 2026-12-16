@@ -4,6 +4,12 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Rotación aleatoria del daily (`feature/rotacion-aleatoria`, 16/12/2026)
+
+- Desde el 17/12/2026 cada día sale PWT o Árbol al 50 %, sin más de 3 seguidos del mismo (DEC-130).
+- **Antes de desplegar:** aplicar en producción la migración `20261216000000_pwt_daily_random.sql` (con confirmación de Jose). Si el cliente sale sin ella, el servidor marcaría los días con el modo de las semanas alternas. Si el despliegue no llega antes del 17/12, mover `DAILY_RANDOM_FROM` al día siguiente al despliegue (y regenerar la migración y el snapshot).
+- El calendario SQL acaba el 16/12/2046: ampliarlo antes.
+
 ## Intro y bola del Árbol con reducir movimiento (`fix/animaciones-completas`, 16/12/2026)
 
 - Causa: `usum.css` tenía reglas `@media (prefers-reduced-motion: reduce)` que no miraban Ajustes; con las animaciones de Windows desactivadas, el iris, la bola y el crecimiento del Pokémon desaparecían aunque Animaciones estuviera en «Siempre». Se quitan: `data-reduced-motion` ya cubre «Según el sistema» y «Nunca». El PWT no tenía el fallo. No hay nada que recorte animaciones por rendimiento. E2E-101.

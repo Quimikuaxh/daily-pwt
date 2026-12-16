@@ -5,6 +5,7 @@ import App from './App'
 import { fakeApi, fakeCloud, networkError } from './test-utils/cloud'
 import { makeGameData } from './test-utils/fixtures'
 import { mockClient } from './test-utils/clientMock'
+import { dailyModeFor } from './core/dailyMode'
 
 vi.mock('./ui/battle-tower/TowerScreen', () => ({ default: () => null }))
 vi.mock('./ui/campaign/CampaignScreen', () => ({ default: () => null }))
@@ -91,9 +92,10 @@ describe('acceso beta en producción', () => {
 
 
 describe('rotación pública en Hoy', () => {
-  it.each([
-    ['2026-12-15', false], ['2026-12-16', true], ['2026-12-22', true],
-    ['2026-12-23', false], ['2026-12-29', false], ['2026-12-30', true],
+  // Desde el 17/12/2026 el modo se sortea cada día (DEC-130): el esperado sale de dailyModeFor; antes, bloques semanales fijos.
+  it.each<[string, boolean]>([
+    ['2026-12-15', false], ['2026-12-16', true],
+    ...['2026-12-17', '2026-12-20', '2026-12-23', '2026-12-29', '2026-12-30'].map((date): [string, boolean] => [date, dailyModeFor(date) === 'arbol']),
   ])('%s selecciona el modo sin acceso beta, incluso con el enlace antiguo', async (date, tree) => {
     vi.stubEnv('DEV', false)
     vi.stubEnv('VITE_TEST_HOOKS', '1')

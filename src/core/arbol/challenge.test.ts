@@ -5,7 +5,8 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { arbolChallengeFor, arbolItemKind, getArbolChallenge } from './challenge'
 import { loadArbolData } from '../../data/arbolData'
-import { ARBOL_LAUNCH_DATE } from '../launch'
+import { ARBOL_LAUNCH_DATE, LAUNCH_DATE } from '../launch'
+import { dayIndex } from '../date'
 import { addDays, range } from '../../test-utils/dates'
 import rules from './arbol-rules.json'
 
@@ -14,7 +15,7 @@ const data = loadArbolData()
 const gen7 = new Generations(Dex).get(7)
 const base = (id: string) => data.dex.species[id]?.baseSpecies ?? id
 const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
-const challenges = days(84).filter(date => dailyModeFor(date) === 'arbol').slice(0, 42).map((date) => getArbolChallenge(date, data))
+const challenges = days(120).filter(date => dailyModeFor(date) === 'arbol').slice(0, 42).map((date) => getArbolChallenge(date, data))
 
 describe('reto del Daily Battle Tree', () => {
   it('Rojo y Azul solo sacan sus sets del combate 50 (super) o completaciones, nunca los del 20', () => {
@@ -35,7 +36,8 @@ describe('reto del Daily Battle Tree', () => {
   it('es determinista y depende de la fecha', () => {
     expect(getArbolChallenge(ARBOL_LAUNCH_DATE, data)).toEqual(getArbolChallenge(ARBOL_LAUNCH_DATE, data))
     expect(challenges[0].number).toBe(54)
-    expect(challenges[41].number).toBe(130)
+    // Rotación diaria aleatoria desde el 17/12/2026 (Jose, 16/12/2026): el número es el del día, con o sin Árbol entre medias.
+    expect(challenges[41].number).toBe(dayIndex(challenges[41].date, LAUNCH_DATE) + 1)
   })
 
   it('la bolsa saca a los 14 rivales en cada ciclo de 14 días y no junta a las dos Leyendas', () => {

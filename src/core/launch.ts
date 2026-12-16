@@ -66,5 +66,12 @@ export const hasAttack = (set: { moves: readonly string[] }, moves: Record<strin
 /** Inicio público de la alternancia; conserva intacto el primer ciclo del PWT. */
 export const ARBOL_LAUNCH_DATE = '2026-12-16'
 export const DAILY_MODE_BLOCK_DAYS = 7
+/**
+ * Desde este día el modo del daily se sortea cada día (Jose, 16/12/2026): 50 % PWT y 50 % Árbol, sin más de `DAILY_MODE_MAX_STREAK` días
+ * seguidos del mismo. Lo anterior conserva los bloques semanales. Como las demás fechas de reglas: el día siguiente al despliegue, y
+ * cambiarla (o la semilla del sorteo) cambia los retos ya publicados y el calendario SQL (`pwt.daily_mode_for`).
+ */
+export const DAILY_RANDOM_FROM = '2026-12-17'
+export const DAILY_MODE_MAX_STREAK = 3
 /** La beta tiene una bolsa local independiente del calendario público. */
 export const ARBOL_BETA_DATE = '2026-11-30'
