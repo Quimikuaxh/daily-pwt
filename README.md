@@ -546,6 +546,9 @@ npm run gen:arbol-sprites3d -- --origen /ruta/a/arbol/sprites3d --comprobar
 npm run gen:arbol-sprites3d -- --solo azumarill,volbeat
 ```
 
+Después, `npm run gen:arbol-heights` regenera `src/generated/arbol/heights.json` (altura de la Pokédex y alto mediano por
+fotograma de cada frontal, que fijan el tamaño del rival; también con Python y Pillow). Un test falla si falta algún frontal.
+
 La ruta de origen contiene las carpetas de PNG y sus `.sprite.json`; el manifiesto
 de modelos está en `../models/manifest.json` (o pásalo con `--modelos`). El manifiesto
 público registra origen, parámetros, versiones y SHA-256. `--comprobar` valida también

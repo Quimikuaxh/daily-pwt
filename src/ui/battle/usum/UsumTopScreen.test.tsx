@@ -23,7 +23,8 @@ import { battleSpriteFit } from '../battleSpriteFit'
 import { loadArbolData } from '../../../data/arbolData'
 import { getArbolChallenge } from '../../../core/arbol/challenge'
 import { arbolBattleChallenge, arbolPresentationData } from '../../arbol/arbolModel'
-import { arbolSpritePlacement } from '../../common/arbolSpritePlacement'
+import { arbolPokemonSize } from './arbolSprites3d'
+import { arbolSpritePlacement, arbolTrainerHand } from '../../common/arbolSpritePlacement'
 import sprites3d from '../../../generated/arbol/sprites3d.json'
 
 function mount(over = {}) {
@@ -58,13 +59,14 @@ describe('pantalla superior del Árbol', () => {
     challenge.trainer = { ...challenge.trainer, id: 'cintia' }
     const { container } = mount({ data, challenge,
       view: mkView({ player: [pMon('incineroar')], rival: [rMon('garchomp')] }) })
-    for (const [selector, metadata, slot] of [
-      ['.usum-trainer', sprites3d['cintia-front'], 'trainer'],
-      ['.bt-mon-player', sprites3d['incineroar-back'], 'back'],
-      ['.bt-mon-rival', sprites3d['garchomp-front'], 'front'],
+    // Entrenador retrasado en t1 y rival según su altura (Jose, 16/12/2026).
+    for (const [selector, metadata, slot, options] of [
+      ['.usum-trainer', sprites3d['cintia-front'], 'trainer', { field: 't1' }],
+      ['.bt-mon-player', sprites3d['incineroar-back'], 'back', {}],
+      ['.bt-mon-rival', sprites3d['garchomp-front'], 'front', { size: arbolPokemonSize('garchomp') }],
     ] as const) {
       const style = (container.querySelector(selector) as HTMLElement).style
-      const expected = arbolSpritePlacement(metadata, slot)
+      const expected = arbolSpritePlacement(metadata, slot, options)
       for (const key of ['left', 'top', 'width', 'height'] as const) expect(parseFloat(style[key])).toBeCloseTo(expected[key])
     }
   })
@@ -325,10 +327,13 @@ describe('mensajes y estados USUM', () => {
 })
 
 
-it('el origen de la bola rival permanece en la mano del entrenador ante distintos encuadres', () => {
+it.each(['t1', 't2'] as const)('el origen de la bola rival permanece en la mano del entrenador ante distintos encuadres (%s)', field => {
+  // La mano sigue al entrenador retrasado de cada escenario (Jose, 16/12/2026).
+  const hand = arbolTrainerHand(field)
+  expect(hand.x).toBe(field === 't1' ? 351 : 346)
   for (const [x, y] of [[300, 100], [270, 140], [310, 80]]) {
-    const offset = usumRivalThrowOffset(x, y)
-    expect(x + parseFloat(offset['--rival-throw-x' as keyof typeof offset] as string)).toBe(366)
-    expect(y + parseFloat(offset['--rival-throw-y' as keyof typeof offset] as string)).toBe(106)
+    const offset = usumRivalThrowOffset(x, y, field)
+    expect(x + parseFloat(offset['--rival-throw-x' as keyof typeof offset] as string)).toBeCloseTo(hand.x)
+    expect(y + parseFloat(offset['--rival-throw-y' as keyof typeof offset] as string)).toBeCloseTo(hand.y)
   }
 })

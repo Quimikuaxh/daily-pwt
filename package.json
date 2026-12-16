@@ -68,7 +68,8 @@
     "gen:arbol-sprites3d-fijos": "node scripts/build-arbol-sprites3d.mjs --fijos",
     "gen:arbol-sprites3d": "node scripts/build-arbol-sprites3d.mjs",
     "gen:arbol-sprites": "node scripts/fetch-arbol-sprites.mjs",
-    "gen:arbol-cries": "node scripts/fetch-arbol-cries.mjs"
+    "gen:arbol-cries": "node scripts/fetch-arbol-cries.mjs",
+    "gen:arbol-heights": "node scripts/build-arbol-heights.mjs"
   },
   "dependencies": {
     "@pkmn/sim": "0.10.11",

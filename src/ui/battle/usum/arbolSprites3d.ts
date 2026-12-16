@@ -1,9 +1,10 @@
 import index from '../../../generated/arbol/sprites3d.json'
 import fixedIndex from '../../../generated/arbol/sprites3dFijos.json'
+import heights from '../../../generated/arbol/heights.json'
 import type { DexData } from '../../../core/types'
 import type { BattleChallenge } from '../battleTypes'
 import { speciesSprite, trainerSprite } from '../../common/spriteUrls'
-import type { Sprite3d } from '../../common/arbolSpritePlacement'
+import type { ArbolSize, Sprite3d } from '../../common/arbolSpritePlacement'
 
 type Side = 'front' | 'back'
 // v1 conserva anchor como par; v2 aporta {x,y}, framing y spriteScale > 1.
@@ -22,6 +23,11 @@ export function arbolPokemonSprite(dex: DexData, species: string, side: Side) {
 export function arbolTrainerSprite(id: string, fallback: string) {
   const metadata = sprites[`${id}-front`]
   return { url: metadata ? url(`${id}-front`) : trainerSprite(fallback), metadata }
+}
+
+/** Altura de la Pokédex y alto por fotograma de un Pokémon con modelo frontal; fijan su tamaño como rival (`gen:arbol-heights`). */
+export function arbolPokemonSize(species: string): ArbolSize | undefined {
+  return (heights as Record<string, ArbolSize>)[species]
 }
 
 /** Solo las vistas que utiliza el campo: seis propias, seis rivales y el entrenador. */

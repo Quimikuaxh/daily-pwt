@@ -541,13 +541,36 @@ Resultado conservan sus GIF; la pancarta VS y el entrenador propio conservan los
 recursos de la maqueta. Publicación, exclusiones y mediciones en
 [ARBOL-MODELOS](ARBOL-MODELOS.md#publicación-web-q90-dec-117-jose-30112026).
 
-#### Tamaño mínimo en el campo (02/12/2026)
+#### Tamaño mínimo en el campo (02/12/2026; el del rival, sustituido el 16/12/2026)
 
 El rival se acerca hasta que su dimensión dominante ocupe al menos **72 px**; el Pokémon propio, 104 px;
 entrenadores e intro no se acercan (`MIN_SIZE` en `arbolSpritePlacement.ts`). Motivo: con 104 px en el rival,
 Lucario (1,2 m) salía tan alto como el entrenador. Se descartó agrandar a los entrenadores ×1,35: quedaban más
 altos que Garchomp (1,9 m), que con la escala de `combate.png` ya guarda la proporción. Aplica solo al campo
 de combate; Datos y la intro no usan este mínimo.
+
+#### Tamaño del rival según su altura y entrenador retrasado (16/12/2026)
+
+Sustituye, para el rival, el mínimo de 72 px. Un Pokémon de **1,6 m** sale tan alto como el entrenador medio:
+`ARBOL_SIZE.referencePx` = 92 px, la media de las siluetas de los 14 entrenadores sin retrasar (`arbolTrainerReference`;
+un test lo comprueba). Es la misma en todos los combates, así que cada Pokémon tiene siempre el mismo tamaño; con la del
+entrenador de la escena, Sina (modelo bajo, 53 px) y Guzmán (agachado, 72 px) dejaban diminutos a sus Pokémon. La altura
+en pantalla de la silueta del rival es `92 × (altura / 1,6)^k`, con k = ½ hasta 1,6 m y k = ⅓ por encima (con ½,
+Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo y 158 px (el hueco del rival) en la dimensión mayor; por
+eso Gyarados y los muy largos no pasan de ahí. Se mide la altura de la silueta y no la dimensión mayor: Garchomp es más
+ancho que alto y con la mayor salía más bajo que el entrenador. Y se mide la **mediana por fotograma**, no la unión de
+toda la animación: la unión incluye el aleteo y el vaivén, y dejaba pequeños a los voladores (Mandibuzz: 328 px de unión
+frente a 219 de mediana; Crobat, 1,6 veces). La unión sigue acotando el hueco del rival. Las alturas salen de la Pokédex
+de `@pkmn/sim` y las medianas, de los WebP publicados (`npm run gen:arbol-heights`, con Python y Pillow, escribe
+`src/generated/arbol/heights.json` para cada modelo frontal; un test exige que no falte ninguno). El Pokémon del jugador, Datos y la intro no cambian.
+
+El entrenador se retrasa para que el Pokémon quede delante: 90 % de tamaño y pies 8 px más arriba, a la altura de los
+del Pokémon (y ≈ 153). Más abajo parecía más cerca de la cámara aunque se pintara detrás (Rojo y Azul tapaban a su
+Pokémon a la vista); más arriba quedaba en el borde de la tarima, contra el escalón y el mar. Se acerca al centro del
+puente, donde el borde está más lejos: en `t1`, 15 px a la izquierda; en `t2` (Rojo y Azul), 20 px, sin llegar a la
+barandilla (`TRAINER_DEPTH`). La bola sale de la mano desplazada (`arbolTrainerHand`). Maquetas aprobadas en `docs/maquetas/arbol/`:
+`tamanos-por-altura.png`, `entrenador-retrasado-t1.png`, `entrenador-retrasado-t2.png` (desplazamiento horizontal) y
+`entrenador-detras.png` (altura de los pies; versiones intermedias) y `entrenador-final.png` (posición aprobada).
 
 #### Frontales fijos de Datos (02/12/2026, DEC-117)
 

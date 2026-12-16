@@ -19,8 +19,8 @@ import { HpGauge, StatusPiece } from './UsumPieces'
 import { UsumSendOut, type UsumSendKind } from './UsumSendOut'
 import { USUM_INTRO_DURATIONS } from './usumIntroTimings'
 import { UsumIntro } from './UsumIntro'
-import { arbolPokemonSprite, arbolTrainerSprite } from './arbolSprites3d'
-import { arbolSpriteAnchor, arbolSpritePlacement } from '../../common/arbolSpritePlacement'
+import { arbolPokemonSize, arbolPokemonSprite, arbolTrainerSprite } from './arbolSprites3d'
+import { arbolSpriteAnchor, arbolSpritePlacement, arbolTrainerHand, type ArbolField } from '../../common/arbolSpritePlacement'
 
 const MoveFx = lazy(() => import('../fx/MoveFx').then(module => ({ default: module.MoveFx })))
 type Props = ComponentProps<typeof TopScreen>
@@ -48,11 +48,12 @@ function Piece({ name, x, y, w, h, style }: { name: string; x: number; y: number
 }
 
 /** Mano estimada en el encuadre fijo del entrenador; no depende del tamaño del Pokémon. */
-export function usumRivalThrowOffset(targetX: number, targetY: number) {
-  return { '--rival-throw-x': `${366 - targetX}px`, '--rival-throw-y': `${106 - targetY}px` } as CSSProperties
+export function usumRivalThrowOffset(targetX: number, targetY: number, field: ArbolField = 't1') {
+  const hand = arbolTrainerHand(field)
+  return { '--rival-throw-x': `${hand.x - targetX}px`, '--rival-throw-y': `${hand.y - targetY}px` } as CSSProperties
 }
 
-function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side: 'front' | 'back'; data: GameData; bounds?: number[]; send?: UsumSendKind; speed?: number }) {
+function FieldMon({ mon, side, data, bounds, send, speed, field }: { mon: MonView; side: 'front' | 'back'; data: GameData; bounds?: number[]; send?: UsumSendKind; speed?: number; field: ArbolField }) {
   const preferred = arbolBattleSprite(data.dex, mon, side)
   const fallback = mon.substitute ? substituteSprite(side) : speciesSprite(data.dex, mon.forme ?? mon.species, side)
   const [failedSources, setFailedSources] = useState([] as string[])
@@ -60,10 +61,11 @@ function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side
   const metadata = !mon.substitute && src === preferred ? arbolPokemonSprite(data.dex, mon.forme ?? mon.species, side).metadata : undefined
   if (metadata && src && !failedSources.includes(src)) {
     const player = side === 'back'
-    const placement = arbolSpritePlacement(metadata, side)
+    // Solo el rival toma el tamaño de su altura; el jugador conserva su encuadre (Jose, 16/12/2026).
+    const placement = arbolSpritePlacement(metadata, side, player ? {} : { size: arbolPokemonSize(mon.forme ?? mon.species) })
     const [anchorX, anchorY] = arbolSpriteAnchor(metadata)
     return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
-      style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height) : {}), filter: ARBOL_3D_FILTER, visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
+      style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height, field) : {}), filter: ARBOL_3D_FILTER, visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
       <UsumSendOut kind={send} side={side} speed={speed}>
       <span className="usum-mon-shadow" aria-hidden="true" style={{ left: `${anchorX / metadata.width * 100}%`, top: `${anchorY / metadata.height * 100}%`, width: 52, height: 8, transform: 'translate(-50%, -50%)' }} />
       <span className="bt-sprite" style={{ position: 'absolute', inset: 0 }}>
@@ -80,7 +82,7 @@ function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side
   const width = fit?.width ?? (player ? 72 : 88)
   const height = fit?.height ?? (player ? 64 : 72)
   return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
-    style={{ ...box((player ? 85 : 297) - width * scale / 2, (player ? 240 : 174) - height * scale, width * scale, height * scale), ...(!player ? usumRivalThrowOffset(297, 174 - height * scale / 2) : {}), visibility: mon.semiInvulnerable ? 'hidden' : undefined }}>
+    style={{ ...box((player ? 85 : 297) - width * scale / 2, (player ? 240 : 174) - height * scale, width * scale, height * scale), ...(!player ? usumRivalThrowOffset(297, 174 - height * scale / 2, field) : {}), visibility: mon.semiInvulnerable ? 'hidden' : undefined }}>
     <UsumSendOut kind={send} side={side} speed={speed}>
     <span className="usum-mon-shadow" aria-hidden="true" />
     <span className="bt-sprite" style={{ ...box(0, 0, width, height), overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: '0 0' }}>
@@ -93,12 +95,12 @@ function FieldMon({ mon, side, data, bounds, send, speed }: { mon: MonView; side
 }
 
 
-function FieldTrainer({ id, sprite }: { id: string; sprite: string }) {
+function FieldTrainer({ id, sprite, field }: { id: string; sprite: string; field: ArbolField }) {
   const preferred = arbolTrainerSprite(id, sprite)
   const [failed, setFailed] = useState(null as string | null)
   const metadata = failed !== preferred.url ? preferred.metadata : undefined
   // Un único lienzo de espera: cambiar left/top/ancho entre fases recolocaba la silueta de golpe.
-  const placement = metadata ? arbolSpritePlacement(metadata, 'trainer') : { left: 342, top: 76, width: 50, height: 92 }
+  const placement = metadata ? arbolSpritePlacement(metadata, 'trainer', { field }) : { left: 342, top: 76, width: 50, height: 92 }
   return <img className="usum-trainer" src={metadata ? preferred.url : trainerSprite(sprite)} alt=""
     style={{ ...placement, ...(metadata ? { objectFit: 'fill', filter: 'none', imageRendering: 'auto' } : {}) } as CSSProperties}
     onError={() => setFailed(preferred.url)} />
@@ -184,6 +186,7 @@ export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, s
   const ref = useRef(null as HTMLElement | null)
   const own = view ? presentedActive(view.player) : null
   const rival = view ? presentedActive(view.rival) : null
+  const field = arbolField(challenge.trainer.id)
   const bounds = (mon: MonView, side: 'front' | 'back') => { return spriteBoxes?.[side][data.dex.species[mon.forme ?? mon.species]?.spriteId ?? mon.forme ?? mon.species] }
   const user = moveFx?.user === 'rival' ? rival : own
   const team = moveFx?.user === 'rival' ? challenge.rivalTeam : challenge.playerTeam
@@ -197,10 +200,10 @@ export function UsumTopScreen({ view, data, challenge, introPhase, switchAnim, s
   }
   return <section ref={ref} className="usum-top" data-testid="field" data-intro={introPhase} data-message={message ? true : undefined} data-switch={switchAnim ?? undefined} data-switch-stage={switchStage ?? undefined} data-reduced-motion={reducedMotion || undefined}
     style={{ '--speed': speed ?? 1, '--trainer-send': `${USUM_INTRO_DURATIONS.rivalSend}ms` } as CSSProperties} aria-label={esArbol.battleField}>
-    <img className="usum-field" src={asset(`escenario/${arbolField(challenge.trainer.id)}`)} alt="" />
-    <FieldTrainer id={challenge.trainer.id} sprite={challenge.trainer.sprite} />
-    {rival && <FieldMon speed={speed} key={`rival-${rival.teamIndex ?? rival.species}`} send={sendFor('rival')} mon={rival} side="front" data={data} bounds={bounds(rival, 'front')} />}
-    {own && <FieldMon speed={speed} key={`player-${own.teamIndex ?? own.species}`} send={sendFor('player')} mon={own} side="back" data={data} bounds={bounds(own, 'back')} />}
+    <img className="usum-field" src={asset(`escenario/${field}`)} alt="" />
+    <FieldTrainer id={challenge.trainer.id} sprite={challenge.trainer.sprite} field={field} />
+    {rival && <FieldMon speed={speed} key={`rival-${rival.teamIndex ?? rival.species}`} send={sendFor('rival')} mon={rival} side="front" data={data} bounds={bounds(rival, 'front')} field={field} />}
+    {own && <FieldMon speed={speed} key={`player-${own.teamIndex ?? own.species}`} send={sendFor('player')} mon={own} side="back" data={data} bounds={bounds(own, 'back')} field={field} />}
     <Suspense fallback={null}><MoveFx event={moveFx ?? null} type={type} points={{ player: { x: 85, y: 176 }, rival: { x: 297, y: 115 } }}
       speed={speed ?? 1} fieldRef={ref} width={400} height={240} /></Suspense>
     {rival && <Hud mon={rival} side="rival" data={data} gender={genderOfSpecies(challenge.rivalTeam, rival.species)} level={challenge.rivalTeam[rival.teamIndex ?? view?.rival.active ?? 0]?.level} speed={speed} reducedMotion={reducedMotion} />}

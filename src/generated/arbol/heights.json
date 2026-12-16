@@ -1,0 +1,422 @@
+{
+  "abomasnow": {
+    "heightm": 2.2,
+    "frameHeight": 285
+  },
+  "abomasnowmega": {
+    "heightm": 2.7,
+    "frameHeight": 371
+  },
+  "absol": {
+    "heightm": 1.2,
+    "frameHeight": 369
+  },
+  "absolmega": {
+    "heightm": 1.2,
+    "frameHeight": 370
+  },
+  "aerodactyl": {
+    "heightm": 1.8,
+    "frameHeight": 174
+  },
+  "aerodactylmega": {
+    "heightm": 2.1,
+    "frameHeight": 206
+  },
+  "alakazam": {
+    "heightm": 1.5,
+    "frameHeight": 368
+  },
+  "alakazammega": {
+    "heightm": 1.2,
+    "frameHeight": 355
+  },
+  "altaria": {
+    "heightm": 1.1,
+    "frameHeight": 201
+  },
+  "altariamega": {
+    "heightm": 1.5,
+    "frameHeight": 336
+  },
+  "arcanine": {
+    "heightm": 1.9,
+    "frameHeight": 371
+  },
+  "azumarill": {
+    "heightm": 0.8,
+    "frameHeight": 274
+  },
+  "bisharp": {
+    "heightm": 1.6,
+    "frameHeight": 373
+  },
+  "blastoise": {
+    "heightm": 1.6,
+    "frameHeight": 363
+  },
+  "blastoisemega": {
+    "heightm": 1.6,
+    "frameHeight": 365
+  },
+  "braviary": {
+    "heightm": 1.5,
+    "frameHeight": 194
+  },
+  "charizard": {
+    "heightm": 1.7,
+    "frameHeight": 235
+  },
+  "charizardmegax": {
+    "heightm": 1.7,
+    "frameHeight": 198
+  },
+  "charizardmegay": {
+    "heightm": 1.7,
+    "frameHeight": 212
+  },
+  "comfey": {
+    "heightm": 0.1,
+    "frameHeight": 348
+  },
+  "crobat": {
+    "heightm": 1.8,
+    "frameHeight": 189
+  },
+  "decidueye": {
+    "heightm": 1.6,
+    "frameHeight": 364
+  },
+  "drampa": {
+    "heightm": 3,
+    "frameHeight": 324
+  },
+  "drapion": {
+    "heightm": 1.3,
+    "frameHeight": 217
+  },
+  "electrode": {
+    "heightm": 1.2,
+    "frameHeight": 295
+  },
+  "entei": {
+    "heightm": 2.1,
+    "frameHeight": 352
+  },
+  "espeon": {
+    "heightm": 0.9,
+    "frameHeight": 365
+  },
+  "exeggutor": {
+    "heightm": 2,
+    "frameHeight": 263
+  },
+  "gallade": {
+    "heightm": 1.6,
+    "frameHeight": 373
+  },
+  "gallademega": {
+    "heightm": 1.6,
+    "frameHeight": 372
+  },
+  "garchomp": {
+    "heightm": 1.9,
+    "frameHeight": 349
+  },
+  "garchompmega": {
+    "heightm": 1.9,
+    "frameHeight": 333
+  },
+  "gengar": {
+    "heightm": 1.5,
+    "frameHeight": 366
+  },
+  "gengarmega": {
+    "heightm": 1.4,
+    "frameHeight": 368
+  },
+  "glaceon": {
+    "heightm": 0.8,
+    "frameHeight": 323
+  },
+  "golisopod": {
+    "heightm": 2,
+    "frameHeight": 373
+  },
+  "gyarados": {
+    "heightm": 6.5,
+    "frameHeight": 255
+  },
+  "gyaradosmega": {
+    "heightm": 6.5,
+    "frameHeight": 232
+  },
+  "honchkrow": {
+    "heightm": 0.9,
+    "frameHeight": 208
+  },
+  "houndoom": {
+    "heightm": 1.4,
+    "frameHeight": 370
+  },
+  "houndoommega": {
+    "heightm": 1.9,
+    "frameHeight": 367
+  },
+  "incineroar": {
+    "heightm": 1.8,
+    "frameHeight": 276
+  },
+  "kangaskhan": {
+    "heightm": 2.2,
+    "frameHeight": 340
+  },
+  "kangaskhanmega": {
+    "heightm": 2.2,
+    "frameHeight": 340
+  },
+  "klinklang": {
+    "heightm": 0.6,
+    "frameHeight": 231
+  },
+  "lapras": {
+    "heightm": 2.5,
+    "frameHeight": 334
+  },
+  "latios": {
+    "heightm": 2,
+    "frameHeight": 224
+  },
+  "latiosmega": {
+    "heightm": 2.3,
+    "frameHeight": 144
+  },
+  "liepard": {
+    "heightm": 1.1,
+    "frameHeight": 367
+  },
+  "lilligant": {
+    "heightm": 1.1,
+    "frameHeight": 365
+  },
+  "lucario": {
+    "heightm": 1.2,
+    "frameHeight": 372
+  },
+  "lucariomega": {
+    "heightm": 1.3,
+    "frameHeight": 373
+  },
+  "lurantis": {
+    "heightm": 0.9,
+    "frameHeight": 371
+  },
+  "lycanroc": {
+    "heightm": 0.8,
+    "frameHeight": 350
+  },
+  "lycanrocmidnight": {
+    "heightm": 1.1,
+    "frameHeight": 368
+  },
+  "machamp": {
+    "heightm": 1.6,
+    "frameHeight": 360
+  },
+  "magnezone": {
+    "heightm": 1.2,
+    "frameHeight": 246
+  },
+  "mandibuzz": {
+    "heightm": 1.2,
+    "frameHeight": 219
+  },
+  "marowak": {
+    "heightm": 1,
+    "frameHeight": 372
+  },
+  "marowakalola": {
+    "heightm": 1,
+    "frameHeight": 325
+  },
+  "metagross": {
+    "heightm": 1.6,
+    "frameHeight": 217
+  },
+  "metagrossmega": {
+    "heightm": 2.5,
+    "frameHeight": 275
+  },
+  "milotic": {
+    "heightm": 6.2,
+    "frameHeight": 351
+  },
+  "muk": {
+    "heightm": 1.2,
+    "frameHeight": 209
+  },
+  "mukalola": {
+    "heightm": 1,
+    "frameHeight": 201
+  },
+  "ninetales": {
+    "heightm": 1.1,
+    "frameHeight": 355
+  },
+  "ninetalesalola": {
+    "heightm": 1.1,
+    "frameHeight": 290
+  },
+  "oranguru": {
+    "heightm": 1.5,
+    "frameHeight": 369
+  },
+  "passimian": {
+    "heightm": 2,
+    "frameHeight": 332
+  },
+  "pidgeot": {
+    "heightm": 1.5,
+    "frameHeight": 230
+  },
+  "pidgeotmega": {
+    "heightm": 2.2,
+    "frameHeight": 147
+  },
+  "pikachu": {
+    "heightm": 0.4,
+    "frameHeight": 365
+  },
+  "pinsir": {
+    "heightm": 1.5,
+    "frameHeight": 311
+  },
+  "pinsirmega": {
+    "heightm": 1.7,
+    "frameHeight": 262
+  },
+  "porygon2": {
+    "heightm": 0.6,
+    "frameHeight": 309
+  },
+  "porygonz": {
+    "heightm": 0.9,
+    "frameHeight": 339
+  },
+  "primarina": {
+    "heightm": 1.8,
+    "frameHeight": 318
+  },
+  "raikou": {
+    "heightm": 1.9,
+    "frameHeight": 366
+  },
+  "rhyperior": {
+    "heightm": 2.4,
+    "frameHeight": 347
+  },
+  "roserade": {
+    "heightm": 0.9,
+    "frameHeight": 368
+  },
+  "salazzle": {
+    "heightm": 1.2,
+    "frameHeight": 326
+  },
+  "sandslash": {
+    "heightm": 1,
+    "frameHeight": 365
+  },
+  "sandslashalola": {
+    "heightm": 1.2,
+    "frameHeight": 368
+  },
+  "sceptile": {
+    "heightm": 1.7,
+    "frameHeight": 319
+  },
+  "sceptilemega": {
+    "heightm": 1.9,
+    "frameHeight": 356
+  },
+  "scrafty": {
+    "heightm": 1.1,
+    "frameHeight": 366
+  },
+  "sharpedo": {
+    "heightm": 1.8,
+    "frameHeight": 358
+  },
+  "sharpedomega": {
+    "heightm": 2.5,
+    "frameHeight": 358
+  },
+  "slowbro": {
+    "heightm": 1.6,
+    "frameHeight": 279
+  },
+  "slowbromega": {
+    "heightm": 2,
+    "frameHeight": 372
+  },
+  "snorlax": {
+    "heightm": 2.1,
+    "frameHeight": 373
+  },
+  "spiritomb": {
+    "heightm": 1,
+    "frameHeight": 318
+  },
+  "talonflame": {
+    "heightm": 1.2,
+    "frameHeight": 232
+  },
+  "togekiss": {
+    "heightm": 1.5,
+    "frameHeight": 220
+  },
+  "toucannon": {
+    "heightm": 1.1,
+    "frameHeight": 275
+  },
+  "toxapex": {
+    "heightm": 0.7,
+    "frameHeight": 285
+  },
+  "toxicroak": {
+    "heightm": 1.3,
+    "frameHeight": 297
+  },
+  "trevenant": {
+    "heightm": 1.5,
+    "frameHeight": 366
+  },
+  "tsareena": {
+    "heightm": 1.2,
+    "frameHeight": 373
+  },
+  "turtonator": {
+    "heightm": 2,
+    "frameHeight": 370
+  },
+  "tyranitar": {
+    "heightm": 2,
+    "frameHeight": 366
+  },
+  "tyranitarmega": {
+    "heightm": 2.5,
+    "frameHeight": 364
+  },
+  "venusaur": {
+    "heightm": 2,
+    "frameHeight": 325
+  },
+  "venusaurmega": {
+    "heightm": 2.4,
+    "frameHeight": 270
+  },
+  "whimsicott": {
+    "heightm": 0.7,
+    "frameHeight": 345
+  }
+}

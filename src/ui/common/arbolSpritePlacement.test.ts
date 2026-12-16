@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import index from '../../generated/arbol/sprites3d.json'
-import { arbolSpritePlacement, arbolSpriteAnchor, type Sprite3d } from './arbolSpritePlacement'
+import heights from '../../generated/arbol/heights.json'
+import { type ArbolSize, ARBOL_SIZE, arbolRivalHeight, arbolSpritePlacement, arbolSpriteAnchor, arbolTrainerReference, TRAINER_DEPTH, type Sprite3d } from './arbolSpritePlacement'
 
 import fixture from '../../test-utils/fixtures/arbol-sprites3d.json'
 
@@ -8,9 +9,10 @@ const samples = fixture.samples
 const references: Record<string, Sprite3d> = { ...fixture.references, ...Object.fromEntries(samples.map(s => [s.name, s.v1])) }
 
 const sprites: Record<string, Sprite3d> = index
+const TRAINERS = Object.fromEntries(['acromo', 'aza', 'azul', 'blasco', 'cintia', 'destra', 'dexio', 'francine', 'guzman', 'kiawe', 'kukui', 'lulu', 'rojo', 'sina'].map(id => [id, true]))
 
-function ink(metadata: Sprite3d, slot: Parameters<typeof arbolSpritePlacement>[1]) {
-  const placed = arbolSpritePlacement(metadata, slot)
+function ink(metadata: Sprite3d, slot: Parameters<typeof arbolSpritePlacement>[1], options: Parameters<typeof arbolSpritePlacement>[2] = {}) {
+  const placed = arbolSpritePlacement(metadata, slot, options)
   const factor = placed.width / metadata.width
   const [l, t, r, b] = metadata.bounds
   return { left: placed.left + l * factor, top: placed.top + t * factor,
@@ -104,6 +106,67 @@ describe('colocación 3D compartida entre maqueta y combate', () => {
   })
 })
 
+describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12/2026)', () => {
+  const sizeOf = (species: string) => (heights as Record<string, ArbolSize>)[species]
+  const sized = (species: string) => ink(sprites[`${species}-front`], 'front', { size: sizeOf(species) })
+  // Alto en pantalla de la silueta en un fotograma típico (la mediana con la que se calcula el tamaño).
+  const frame = (species: string) => { const box = sized(species); return box.height * sizeOf(species).frameHeight / (sprites[`${species}-front`].bounds[3] - sprites[`${species}-front`].bounds[1]) }
+
+  it('hay altura para cada Pokémon con modelo frontal', () => {
+    const fronts = Object.keys(sprites).filter(id => id.endsWith('-front')).map(id => id.slice(0, -6)).filter(id => !(id in TRAINERS))
+    for (const species of fronts) {
+      expect(sizeOf(species)?.heightm, species).toBeGreaterThan(0)
+      const [, top, , bottom] = sprites[`${species}-front`].bounds
+      expect(sizeOf(species).frameHeight, species).toBeLessThanOrEqual(bottom - top)
+    }
+  })
+
+  it('un Pokémon de 1,6 m mide lo que el entrenador; raíz cuadrada por debajo, cúbica por encima y topes', () => {
+    expect(arbolRivalHeight(1.6)).toBeCloseTo(92)
+    expect(arbolRivalHeight(.6)).toBeCloseTo(92 * Math.sqrt(.375))
+    expect(arbolRivalHeight(1.6 * 8)).toBeCloseTo(184)
+    expect(arbolRivalHeight(.1)).toBe(ARBOL_SIZE.minHeight)
+  })
+
+  it('la referencia de 1,6 m es la altura media de los entrenadores, igual para todos', () => {
+    const trainers = Object.keys(TRAINERS).map(id => arbolTrainerReference(sprites[`${id}-front`]))
+    expect(trainers.reduce((a, b) => a + b) / trainers.length).toBeCloseTo(ARBOL_SIZE.referencePx, -0.5)
+  })
+
+  it('ordena las alturas reales frente al entrenador medio', () => {
+    expect(frame('garchomp')).toBeGreaterThan(ARBOL_SIZE.referencePx)
+    expect(frame('lucario')).toBeLessThan(ARBOL_SIZE.referencePx)
+    expect(frame('pikachu')).toBeLessThan(frame('lucario'))
+    expect(frame('lapras')).toBeGreaterThan(frame('garchomp'))
+    expect(frame('drampa')).toBeLessThan(140)
+    // Los voladores se miden por fotograma: Mandibuzz (1,2 m) mide en pantalla lo que Lucario (1,2 m).
+    expect(frame('mandibuzz')).toBeCloseTo(frame('lucario'), 0)
+  })
+
+  it('acota todos los rivales publicados', () => {
+    for (const species of Object.keys(heights)) {
+      const box = sized(species)
+      expect(Math.max(box.right - box.left, box.height), species).toBeLessThanOrEqual(ARBOL_SIZE.maxSize + 1e-8)
+      expect(frame(species), species).toBeGreaterThanOrEqual(ARBOL_SIZE.minHeight - 1e-8)
+      expect(box.top, species).toBeGreaterThanOrEqual(32 - 1e-8)
+      expect(box.left, species).toBeGreaterThanOrEqual(180 - 1e-8)
+      expect(box.right, species).toBeLessThanOrEqual(395 + 1e-8)
+      expect(box.bottom, species).toBeLessThanOrEqual(190 + 1e-8)
+    }
+  })
+
+  it.each(['t1', 't2'] as const)('retrasa al entrenador en %s sin cambiar la referencia de 1,6 m', field => {
+    const metadata = sprites['cintia-front']
+    const base = arbolSpritePlacement(metadata, 'trainer')
+    const placed = arbolSpritePlacement(metadata, 'trainer', { field })
+    const depth = TRAINER_DEPTH[field]
+    expect(placed.width).toBeCloseTo(base.width * depth.scale)
+    const [ax, ay] = arbolSpriteAnchor(metadata)
+    expect(placed.left + ax * placed.width / metadata.width).toBeCloseTo(base.left + ax * base.width / metadata.width + depth.dx)
+    expect(placed.top + ay * placed.height / metadata.height).toBeCloseTo(base.top + ay * base.height / metadata.height - depth.dy)
+    expect(arbolTrainerReference(metadata)).toBeCloseTo(ink(metadata, 'trainer').height)
+  })
+})
 
 describe('contrato de encuadre v1/v2', () => {
   it.each(['front', 'back', 'trainer', 'intro'] as const)('conserva silueta y posición al ampliar y desplazar el render: %s', slot => {
