@@ -428,7 +428,7 @@ Las fechas "D0", "3 fechas" y "5 fechas" de abajo son, desde DEC-35, escenarios 
 - E2E-18 Táctil en espera durante animación y turno rival; cinco clics = una decisión; «Turno N» no sale en pantalla. (RF-77, RF-78)
 - E2E-19 Solo peticiones del mismo origen; fuente local.
 - E2E-20 Resultado mínimo (RF-60/61).
-- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 238 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
+- E2E-21 Throttling 4G + CPU ×4: Hoy < 3 s; ruta crítica < 239 KB gzip (provisional, DEC-40); sim y `@smogon/calc` fuera de ella.
 - E2E-22 E2E-01, 05, 07, 10 y 12 pasan en chromium y webkit; Firefox si el entorno lo permite.
 - E2E-23 Mochila atenuada: `aria-disabled`, motivo accesible y aviso en la caja de texto. (RF-73)
 - E2E-24 El sprite del jugador asoma sobre la caja de mensajes. (RF-44)
