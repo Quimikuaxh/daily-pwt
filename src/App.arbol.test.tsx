@@ -20,18 +20,19 @@ describe('entrada beta del Árbol', () => {
   it('acepta ?modo=arbol sin alterar la entrada normal del PWT', async () => {
     window.history.replaceState(null, '', '/?modo=arbol')
     render(<App data={makeGameData()} createClient={mockClient} />)
-    expect(await screen.findByRole('heading', { level: 1, name: BETA })).toBeInTheDocument()
+    // El Árbol y el diálogo de Modos se cargan aparte: con la máquina cargada tardan más del segundo por defecto.
+    expect(await screen.findByRole('heading', { level: 1, name: BETA }, { timeout: 5000 })).toBeInTheDocument()
   })
 
   it('ofrece el Árbol en desarrollo en Modos con las ilustraciones aprobadas y lo abre', async () => {
     const user = userEvent.setup()
     const { container } = render(<App data={makeGameData()} createClient={mockClient} />)
     await user.click(screen.getByRole('button', { name: /Modos de juego/i }))
-    const entry = await screen.findByRole('button', { name: /^Daily Battle Tree \(beta\)/ })
+    const entry = await screen.findByRole('button', { name: /^Daily Battle Tree \(beta\)/ }, { timeout: 5000 })
     expect(container.querySelector('img[src$="ui/usum/vs/rojo.png"]')).toBeInTheDocument()
     expect(container.querySelector('img[src$="ui/usum/vs/azul.png"]')).toBeInTheDocument()
     await user.click(entry)
-    expect(await screen.findByRole('heading', { level: 1, name: BETA })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: BETA }, { timeout: 5000 })).toBeInTheDocument()
   })
 })
 

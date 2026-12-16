@@ -4,6 +4,11 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Panel del jugador tras megaevolucionar (`fix/panel-mega`, 16/12/2026)
+
+- Con un equipo sin especies repetidas, tras megaevolucionar el panel lateral del jugador se quedaba sin estadísticas, objeto ni movimientos: buscaba el set por la especie de la mega. Ahora lo busca por la especie de la identidad, que no cambia (test en `partyModel.test.ts`).
+- `App.arbol.test.tsx`: dos tests fallaban a ratos con la máquina cargada porque esperaban 1 s a que cargara el Árbol (código que se carga aparte); ahora esperan hasta 5 s, como `App.campaign` y `App.cloud`.
+
 ## Tamaño del rival según su altura en el Árbol (`feature/arbol-tamanos`, 16/12/2026)
 
 - El rival toma el tamaño de su altura de la Pokédex frente al entrenador medio (1,6 m = 92 px, igual en todos los combates), con raíz cuadrada hasta 1,6 m, cúbica por encima y topes de 48 y 158 px. El entrenador se retrasa (90 %, pies 8 px más arriba) y se acerca al centro del puente (15 px en t1, 20 px en t2) para que se vea detrás del Pokémon sin quedar en el borde. Detalle en `ARBOL-BATALLA.md`.

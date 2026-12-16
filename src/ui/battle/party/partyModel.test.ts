@@ -212,6 +212,15 @@ describe('megaevolución en los paneles (Árbol)', () => {
     expect(member.itemId).toBe('charizarditex')
   })
 
+  it('sin especies repetidas (sin índice en la identidad), el panel del jugador mega conserva estadísticas, objeto y movimientos', () => {
+    const garchomp = { ...realTeam[0], species: 'garchomp', item: 'garchompite', ability: 'roughskin', moves: ['earthquake', 'dragonclaw', 'swordsdance', 'stoneedge'] }
+    const megaView = { player: { active: 0, team: [{ species: 'garchomp', forme: 'garchompmega', hpPercent: 100, status: null, fainted: false, hp: 183, maxHp: 183, item: 'garchompite' }] }, rival: { active: 0, team: [] } }
+    const [member] = partyMembers(requestFromView(megaView as never, [garchomp], data), megaView as never, data, [garchomp])
+    expect(member.stats).toEqual(calcStats(data.dex.species.garchompmega.baseStats, garchomp.ivs, garchomp.evs, garchomp.nature, garchomp.level))
+    expect(member.itemId).toBe('garchompite')
+    expect(member.moves.map(move => move.id)).toEqual(garchomp.moves)
+  })
+
   it('el panel lateral del jugador (montado con la vista) toma la mega de la forma de la vista', () => {
     const scizor = { ...set, species: 'scizor', ability: 'lightmetal', item: 'scizorite' }
     const battleView = (forme?: string) => ({ ...realView(), player: { remaining: 1, active: 0, team: [{ species: 'scizor', teamIndex: 0, hp: 100, maxHp: 173, hpPercent: 58, status: null, fainted: false, forme }] } })

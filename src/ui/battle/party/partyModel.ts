@@ -101,9 +101,13 @@ export function partyMembers(request: BattleRequest | null, view: BattleView | n
   return pokemon.flatMap((member, index) => {
     const speciesId = toId(member.details.split(',')[0])
     const identity = parseBattleIdentity(member.ident.split(': ')[1] ?? '')
-    const set = identity.teamIndex === undefined ? team.find((candidate) => candidate.species === speciesId) : team[identity.teamIndex]
+    // Sin índice (equipo sin especies repetidas), el set se busca por la especie de la identidad, que no cambia: tras megaevolucionar,
+    // `details` trae la mega (`garchompmega`) y con ella el panel perdía estadísticas, objeto y movimientos (Jose, 16/12/2026).
+    const baseId = identity.species || speciesId
+    const matches = (species: string) => species === baseId || species === speciesId
+    const set = identity.teamIndex === undefined ? team.find((candidate) => matches(candidate.species)) : team[identity.teamIndex]
     const viewMon = view?.player.team.find(mon => identity.teamIndex === undefined
-      ? mon.species === speciesId : mon.teamIndex === identity.teamIndex)
+      ? matches(mon.species) : mon.teamIndex === identity.teamIndex)
     // La petición del simulador no recoge los cambios de forma pasajeros (Castform, Cherrim, Modo Daruma, Meloetta Danza): la forma sale
     // de la vista, como en el panel del rival, para el icono, los tipos, las estadísticas y la habilidad (Jose, 15/12/2026).
     const species = (viewMon?.forme ? data.dex.species[viewMon.forme] : undefined) ?? data.dex.species[speciesId]
