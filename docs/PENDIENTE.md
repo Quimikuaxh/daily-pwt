@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Intro y bola del Árbol con reducir movimiento (`fix/animaciones-completas`, 16/12/2026)
+
+- Causa: `usum.css` tenía reglas `@media (prefers-reduced-motion: reduce)` que no miraban Ajustes; con las animaciones de Windows desactivadas, el iris, la bola y el crecimiento del Pokémon desaparecían aunque Animaciones estuviera en «Siempre». Se quitan: `data-reduced-motion` ya cubre «Según el sistema» y «Nunca». El PWT no tenía el fallo. No hay nada que recorte animaciones por rendimiento. E2E-101.
+
 ## Panel del jugador tras megaevolucionar (`fix/panel-mega`, 16/12/2026)
 
 - Con un equipo sin especies repetidas, tras megaevolucionar el panel lateral del jugador se quedaba sin estadísticas, objeto ni movimientos: buscaba el set por la especie de la mega. Ahora lo busca por la especie de la identidad, que no cambia (test en `partyModel.test.ts`).

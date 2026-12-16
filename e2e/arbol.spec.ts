@@ -60,3 +60,21 @@ test('E2E-100 repetición del Árbol: la pantalla de abajo va centrada bajo la d
   await expect(page.locator('.bt-replay')).toBeVisible()
   expect(Math.abs(await center('.bt-underlay > .bt-replay') - await center('.usum-top'))).toBeLessThanOrEqual(1)
 })
+
+// E2E-101 (Jose, 16/12/2026): con las animaciones de Windows desactivadas (reducir movimiento) y «Siempre» (por defecto), la intro y la bola
+// del Árbol se veían cortadas porque usum.css usaba @media (prefers-reduced-motion) sin mirar Ajustes.
+test.describe('Árbol con movimiento reducido en el sistema', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('E2E-101 con Animaciones «Siempre» se ven el iris de la intro y la bola enteros', async ({ page }) => {
+    await page.goto('/?date=2026-12-16')
+    await page.getByRole('button', { name: /Sacar primero/ }).first().click()
+    await page.getByRole('button', { name: /^Combate oficial/ }).click()
+    const display = (selector: string) => page.locator(selector).first().evaluate((element) => getComputedStyle(element).display)
+    await page.locator('.usum-poke-iris').first().waitFor({ state: 'attached', timeout: 30_000 })
+    expect(await display('.usum-poke-iris')).not.toBe('none')
+    await page.locator('.usum-send-ball').first().waitFor({ state: 'attached', timeout: 30_000 })
+    expect(await display('.usum-send-ball')).not.toBe('none')
+    expect(await page.locator('.usum-send-ball').first().evaluate((element) => getComputedStyle(element).animationName)).not.toBe('none')
+  })
+})

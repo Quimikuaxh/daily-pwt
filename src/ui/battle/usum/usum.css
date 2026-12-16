@@ -30,7 +30,6 @@
 .usum-top[data-intro="challenge"] .usum-mon,
 .usum-top[data-intro="rivalSend"] .bt-mon-player { opacity: 0; }
 .bt-root[data-reduced-motion="true"] .usum-mon { animation: none; }
-@media (prefers-reduced-motion: reduce) { .usum-mon { animation: none; } }
 .usum-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 /* Pantallas reales: no escalar la interfaz del PWT para simular una 3DS. */
 .usum-touch { flex: none; position: relative; width: 320px; height: 240px; margin-inline: auto; overflow: hidden; background: #0a3134; }
@@ -70,7 +69,6 @@
 @keyframes usum-iris-close { 0% { transform: scale(1) rotate(-20deg); } 67%, 100% { transform: scale(.002) rotate(20deg); } }
 @keyframes usum-iris-open { from { transform: scale(.04) rotate(25deg); } to { transform: scale(5) rotate(0); } }
 .usum-intro[data-reduced-motion] *, .bt-root[data-reduced-motion="true"] .usum-intro * { animation: none; }
-@media (prefers-reduced-motion: reduce) { .usum-intro * { animation: none; } }
 .usum-side { width: var(--side-width, 380px); flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; box-sizing: border-box; border: 3px solid var(--arbol-accent); border-radius: 14px; background: var(--arbol-side); color: var(--arbol-text); font-family: system-ui, sans-serif; font-size: 14px; }
 .usum-side[data-side="player"] { border-color: var(--arbol-player); }
 .usum-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -122,6 +120,8 @@
 .usum-send-flash { width: 80px; height: 80px; margin: -40px; border-radius: 50%; background: radial-gradient(circle, #fff 0 16%, #fffbcbe6 25%, #b9f5ff80 45%, transparent 70%); animation: usum-ball-flash calc(var(--send-grow) / var(--speed, 1)) ease-out calc(var(--send-open) / var(--speed, 1)) forwards; }
 @keyframes usum-ball-flash { 0% { opacity: 0; transform: scale(.1); } 20% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.7); } }
 /* Orden posterior a todas las fases: ajustes y sistema suprimen también crecimiento y retirada. */
+/* Solo por atributo, nunca con @media (prefers-reduced-motion): data-reduced-motion ya resuelve Ajustes + sistema, y con «Siempre» (por
+   defecto) la intro y la bola se ven enteras aunque Windows tenga desactivadas las animaciones (Jose, 16/12/2026). */
 .usum-top[data-reduced-motion] :is(.usum-mon, .usum-appearance, .usum-trainer),
 .bt-root[data-reduced-motion="true"] :is(.usum-mon, .usum-appearance, .usum-trainer) { animation: none !important; }
 .usum-top[data-reduced-motion] :is(.usum-send-ball, .usum-send-flash),
@@ -129,17 +129,11 @@
 .usum-top[data-reduced-motion] .usum-mon[data-fainted="true"],
 .bt-root[data-reduced-motion="true"] .usum-mon[data-fainted="true"] { visibility: hidden; }
 .usum-intro[data-reduced-motion] .usum-poke-iris { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .usum-top :is(.usum-mon, .usum-appearance, .usum-trainer) { animation: none !important; }
-  .usum-send-ball, .usum-send-flash, .usum-poke-iris { display: none; }
-  .usum-mon[data-fainted="true"] { visibility: hidden; }
-}
 .usum-vs-silhouette { filter: none; }
 .usum-vs-silhouette img { filter: brightness(0) invert(1); }
 .usum-top[data-intro="vs"] .usum-message { animation: usum-intro-message calc(3100ms / var(--speed, 1)) both; }
 @keyframes usum-intro-message { 0%, 23% { opacity: 0; } 24%, 100% { opacity: 1; } }
 .bt-root[data-reduced-motion="true"] .usum-top[data-intro="vs"] .usum-message { animation: none; }
-@media (prefers-reduced-motion: reduce) { .usum-top[data-intro="vs"] .usum-message { animation: none; } }
 .usum-side-hint { color: var(--arbol-muted); font-size: 12px; line-height: 1.6; }
 .usum-side-hp-row { display: flex; align-items: center; gap: 12px; }
 .usum-side-hp-row > .usum-side-hp { flex: 1; border: 1px solid #d5dacd; }
@@ -154,7 +148,7 @@
 .usum-hud[data-testid="player-hp"] > div { transform: translateY(-5px); transition: transform calc(150ms / var(--speed, 1)) ease-out; }
 /* Con mensaje, la ficha del jugador sube por encima de la caja de texto (Jose, 02/12/2026: la tapaba), como en USUM. */
 .usum-top[data-message] .usum-hud[data-testid="player-hp"] > div { transform: translateY(-53px); }
-@media (prefers-reduced-motion: reduce) { .usum-hud[data-testid="player-hp"] > div { transition: none; } }
+.bt-root[data-reduced-motion="true"] .usum-hud[data-testid="player-hp"] > div { transition: none; }
 .usum-hud[data-testid="rival-hp"] > div { transform: translateY(5px); }
 
 /* La barra compacta a 1280 px conserva «Velocidad: x4» en una línea. */
