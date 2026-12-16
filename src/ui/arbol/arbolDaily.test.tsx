@@ -13,6 +13,7 @@ import { getArbolChallenge } from '../../core/arbol/challenge'
 import { loadArbolData } from '../../data/arbolData'
 import { Account } from '../../cloud/account'
 import type { EngineEnd } from '../../battle/protocol'
+import { contrastRatio, resolveArbolColor } from '../../test-utils/arbolPalette'
 
 const DATE = '2026-11-30'
 const WIN: EngineEnd = { result: 'win', reason: 'faint', turns: 10, playerAlive: 3, rivalFainted: 6, playerFainted: [true, false, true, false, true, false] }
@@ -76,14 +77,10 @@ describe('beta jugable del Árbol', () => {
   it('el tema de cabecera conserva contraste AA en reposo, hover y pulsado, sin trama', () => {
     const css = readFileSync('src/index.css', 'utf8')
     const theme = css.match(/\.today-header\[data-theme="arbol"\] \{([^}]+)\}/)![1]
-    const token = (name: string) => theme.match(new RegExp(`--header-${name}: (#[a-f0-9]{6})`))![1]
-    const luminance = (hex: string) => {
-      const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-        .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
-      return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722
-    }
+    // Paleta verde azulada (Jose, 16/12/2026): la cabecera toma los tokens --arbol-* de :root.
+    const token = (name: string) => resolveArbolColor(theme.match(new RegExp(`--header-${name}: ([^;]+);`))![1].trim())
     for (const state of ['surface', 'hover', 'active']) {
-      expect((luminance(token('ink')) + .05) / (luminance(token(state)) + .05)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(token('ink'), token(state))).toBeGreaterThanOrEqual(4.5)
     }
     expect(css).toContain('--plate-texture: none')
     expect(css).toContain('.header-action:focus-visible')

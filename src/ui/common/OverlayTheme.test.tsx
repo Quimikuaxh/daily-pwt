@@ -7,6 +7,7 @@ import { Dialog } from './Dialog'
 import { Modal } from './Modal'
 import { DetailInspection, DetailTrigger } from './DetailInspection'
 import { HistoryDialog } from '../battle/HistoryDialog'
+import { contrastRatio, resolveArbolColor } from '../../test-utils/arbolPalette'
 
 const css = readFileSync('src/ui/common/overlayTheme.css', 'utf8')
 
@@ -66,20 +67,13 @@ describe('tema de las ventanas compartidas', () => {
   })
 
   it('los colores de texto cumplen AA y los bordes de controles superan 3:1', () => {
-    const luminance = (hex: string) => {
-      const rgb = hex.match(/\w\w/g)!.map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
-      return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722
-    }
-    const contrast = (a: string, b: string) => {
-      const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
-      return (light + .05) / (dark + .05)
-    }
-    const token = (name: string) => css.match(new RegExp(`--overlay-${name}: #(\\w{6})`))![1]
+    // Paleta verde azulada (Jose, 16/12/2026): los --overlay-* apuntan a los tokens --arbol-* de :root.
+    const token = (name: string) => resolveArbolColor(css.match(new RegExp(`--overlay-${name}: ([^;]+);`))![1].trim())
     for (const background of [token('bg'), token('surface'), token('active'), token('hover'), token('danger')]) {
-      expect(contrast(token('text'), background)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(token('accent'), background)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(token('text'), background)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(token('accent'), background)).toBeGreaterThanOrEqual(4.5)
     }
-    expect(contrast(token('muted'), token('surface'))).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(token('border'), token('surface'))).toBeGreaterThanOrEqual(3)
+    expect(contrastRatio(token('muted'), token('surface'))).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(token('border'), token('surface'))).toBeGreaterThanOrEqual(3)
   })
 })

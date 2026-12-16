@@ -14,6 +14,7 @@ import { UsumFieldPanel } from './UsumFieldPanel'
 import { UsumSidePanel } from './UsumSidePanel'
 import { readFileSync } from 'node:fs'
 import { usumTextWidth } from './UsumText'
+import { contrastRatio, hexToRgb, inlineArbolTokens, resolveArbolColor } from '../../../test-utils/arbolPalette'
 import { UsumIntro } from './UsumIntro'
 import { ListHp, PARTY_INK, paintListButton } from './UsumPieces'
 import { menuSoundFor } from '../menuSounds'
@@ -111,7 +112,8 @@ describe('menús USUM con datos de combate', () => {
   it('las fichas laterales de objeto y habilidad muestran tinta blanca con contraste AA', async () => {
     const user = userEvent.setup()
     const style = document.createElement('style')
-    style.textContent = readFileSync('src/ui/battle/side/side.css', 'utf8') + readFileSync('src/ui/battle/usum/usum.css', 'utf8')
+    // jsdom no resuelve var(): se sustituyen los tokens --arbol-* por su valor antes de inyectar.
+    style.textContent = inlineArbolTokens(readFileSync('src/ui/battle/side/side.css', 'utf8') + readFileSync('src/ui/battle/usum/usum.css', 'utf8'))
     document.head.append(style)
     try {
       const { container } = render(<UsumSidePanel side="player" title="Tu equipo" members={members} boosts={null} data={realData} opponent={members[0]} chart={realData.dex.typeChart} />)
@@ -119,12 +121,11 @@ describe('menús USUM con datos de combate', () => {
       for (const button of within(facts as HTMLElement).getAllByRole('button')) {
         await user.click(button)
         const detail = container.querySelector('.bt-side-info')!
-        expect(getComputedStyle(detail).backgroundColor).toBe('rgb(15, 26, 20)')
+        // Paleta verde azulada (Jose, 16/12/2026): fondo var(--arbol-deep).
+        expect(getComputedStyle(detail).backgroundColor).toBe(hexToRgb(resolveArbolColor('var(--arbol-deep)')))
         expect(getComputedStyle(detail.querySelector('p')!).color).toBe('rgb(255, 255, 255)')
       }
-      const linear = [15, 26, 20].map(value => value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4)
-      const luminance = linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722
-      expect(1.05 / (luminance + .05)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio('#ffffff', resolveArbolColor('var(--arbol-deep)'))).toBeGreaterThanOrEqual(4.5)
     } finally { style.remove() }
   })
 

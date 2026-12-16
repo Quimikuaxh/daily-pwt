@@ -1,14 +1,14 @@
 /* Tema de superficies compartidas: ninguna regla alcanza al PWT sin opt-in.
    Borde más claro que las tarjetas del Árbol para superar 3:1 en controles. */
-:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] { --overlay-bg: #13221a;
-  --overlay-surface: #1d3326;
-  --overlay-text: #f1ead8;
-  --overlay-muted: #a9b89f;
-  --overlay-accent: #e9c46a;
-  --overlay-border: #668f6c;
-  --overlay-active: #285533;
-  --overlay-hover: #27492f;
-  --overlay-danger: #61302c;
+:is(.dialog-backdrop, .detail-popover)[data-theme="arbol"] { --overlay-bg: var(--arbol-bg);
+  --overlay-surface: var(--arbol-surface);
+  --overlay-text: var(--arbol-text);
+  --overlay-muted: var(--arbol-muted);
+  --overlay-accent: var(--arbol-accent);
+  --overlay-border: var(--arbol-border-light);
+  --overlay-active: var(--arbol-active);
+  --overlay-hover: var(--arbol-hover);
+  --overlay-danger: var(--arbol-danger);
   color: var(--overlay-text);
   font: 14px/1.45 system-ui, sans-serif;
   text-shadow: none; }
