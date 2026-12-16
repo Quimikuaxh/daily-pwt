@@ -89,7 +89,7 @@ export function MoveFx({ event, type, points, speed, fieldRef, width = WIDTH, he
     const render = (now: number) => {
       const progress = Math.min(1, (now - start) / duration)
       context.clearRect(0, 0, w, h)
-      const fx: FxContext = { user, target, type: moveType ?? 'Normal', ...colors, random: seeded(event.moveId) }
+      const fx: FxContext = { user, target, type: moveType ?? 'Normal', ...colors, random: seeded(event.moveId), width: w, height: h }
       effect.draw(paint, progress, fx)
       const shake = effect.shake?.(progress) ?? null
       clearShake()

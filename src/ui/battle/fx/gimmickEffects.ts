@@ -6,12 +6,20 @@ const TAU = Math.PI * 2
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const along = (a: Point, b: Point, t: number): Point => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) })
 
-/** El lienzo actual mide 256×192: recortar aquí permite rayos largos sin pintar fuera ni suavizar píxeles. */
+/** Pinta en píxeles enteros; lo que cae fuera del lienzo lo descarta `bounded`. */
 function pixel(p: Painter, x: number, y: number, size: number, color: string) {
-  x = Math.round(x)
-  y = Math.round(y)
-  if (x >= 0 && x + size <= 256 && y >= 0 && y + size <= 192) p.dot(x, y, size, color)
+  p.dot(Math.round(x), Math.round(y), size, color)
 }
+
+/**
+ * Recorta al lienzo (256 × 192 en el PWT, 400 × 240 en el Árbol): permite rayos largos sin pintar fuera. Con 256 × 192 fijos, los Z se
+ * cortaban en el Árbol (Jose, 15/12/2026).
+ */
+const bounded = (p: Painter, c: FxContext): Painter => ({
+  dot: (x, y, size, color) => {
+    if (x >= 0 && x + size <= c.width && y >= 0 && y + size <= c.height) p.dot(x, y, size, color)
+  },
+})
 function line(p: Painter, a: Point, b: Point, color: string, size = 3) {
   const steps = Math.max(1, Math.ceil(Math.hypot(a.x - b.x, a.y - b.y) / size))
   for (let i = 0; i <= steps; i++) {
@@ -43,7 +51,9 @@ function rays(p: Painter, at: Point, t: number, color: string, count = 16, radiu
 const rainbow = ['#f888b8', '#b898f8', '#80e8f8', '#b0f090', '#f8d050']
 const mega: Effect = {
   duration: MEGA_FX_MS,
-  draw(p, t, { user }) {
+  draw(screen, t, c) {
+    const { user } = c
+    const p = bounded(screen, c)
     if (t <= 0 || t >= 1) return
     if (t < 0.68) {
       const radius = 12 + Math.min(1, t / 0.3) * 27
@@ -66,7 +76,8 @@ const mega: Effect = {
 }
 const zpower: Effect = {
   duration: Z_POWER_FX_MS,
-  draw(p, t, c) {
+  draw(screen, t, c) {
+    const p = bounded(screen, c)
     if (t <= 0 || t >= 1) return
     const colors = fxColorsFor('Electric')
     ring(p, c.user, 12 + Math.sin(t * Math.PI) * 25, colors.color, t * TAU, 1.25)
@@ -145,7 +156,7 @@ function strike(id: string, p: Painter, t: number, c: FxContext) {
     case 'aciddownpour':
       for (let i = 0; i < 70; i++) {
         const x = v.x + (c.random() - 0.5) * 120
-        const y = ((t * 150 + c.random() * 192) % 192)
+        const y = ((t * 150 + c.random() * c.height) % c.height)
         line(p, { x, y }, { x: x - 5, y: y + 12 }, i % 4 ? color : light)
       }
       ring(p, v, 15 + t * 55, dark, 0, 0.3)
@@ -212,7 +223,7 @@ function strike(id: string, p: Painter, t: number, c: FxContext) {
       break
     case 'sinisterarrowraid':
       for (let i = 0; i < 28; i++) {
-        const from = { x: (i * 37) % 256, y: -25 - i % 5 * 12 }
+        const from = { x: (i * 37) % c.width, y: -25 - i % 5 * 12 }
         const arrow = along(from, v, t)
         line(p, along(from, v, Math.max(0, t - 0.15)), arrow, color, 2)
         line(p, { x: arrow.x - 5, y: arrow.y - 7 }, arrow, light, 2)
@@ -241,7 +252,8 @@ function strike(id: string, p: Painter, t: number, c: FxContext) {
 
 export const Z_EFFECTS: Readonly<Record<string, Effect>> = Object.fromEntries(Object.entries(Z_MOVE_TYPES).map(([id, type]) => [id, {
   duration: Z_MOVE_FX_MS,
-  draw(p: Painter, t: number, context: FxContext) {
+  draw(screen: Painter, t: number, context: FxContext) {
+    const p = bounded(screen, context)
     if (t <= 0 || t >= 1) return
     // El tipo se fija por ID: el dex de Gen 5 del combate actual aún no conoce todos los Z ni Hada.
     const c = { ...context, type, ...fxColorsFor(type) }

@@ -25,7 +25,7 @@ function drawn(effect: Effect, progress: number, seed = 'x') {
     target: { x: 186, y: 78 },
     type: 'Fire',
     ...fxColorsFor('Fire'),
-    random: () => prng.next(),
+    width: 256, height: 192, random: () => prng.next(),
   })
   return dots
 }
@@ -110,7 +110,7 @@ describe('efectos de movimientos', () => {
     const at = (user: { x: number; y: number }, target: { x: number; y: number }) => {
       const dots: { x: number; y: number }[] = []
       const prng = new Prng('c')
-      CUSTOM_EFFECTS.curse.draw({ dot: (x, y) => dots.push({ x, y }) }, 0.4, { user, target, type: 'Ghost', ...fxColorsFor('Ghost'), random: () => prng.next() })
+      CUSTOM_EFFECTS.curse.draw({ dot: (x, y) => dots.push({ x, y }) }, 0.4, { user, target, type: 'Ghost', ...fxColorsFor('Ghost'), width: 256, height: 192, random: () => prng.next() })
       return dots
     }
     const user = { x: 62, y: 110 }
@@ -156,3 +156,25 @@ describe('efectos de movimientos', () => {
   })
 })
 
+
+// Jose, 15/12/2026: en el Árbol (lienzo de 400 × 240) Surf y los climas se quedaban en los 256 px de la izquierda.
+describe('efectos de pantalla completa en el lienzo del Árbol', () => {
+  const maxX = (effect: Effect, width: number, height: number) => {
+    let max = 0
+    for (let step = 1; step < 20; step += 1) {
+      const prng = new Prng('w')
+      effect.draw({ dot: (x) => { max = Math.max(max, x) } }, step / 20, {
+        // Centros de cada Pokémon en la pantalla del Árbol (UsumTopScreen) y en la del PWT.
+        ...(width === 400 ? { user: { x: 85, y: 176 }, target: { x: 297, y: 115 } } : { user: { x: 62, y: 110 }, target: { x: 186, y: 78 } }),
+        type: 'Water', ...fxColorsFor('Water'), width, height, random: () => prng.next(),
+      })
+    }
+    return max
+  }
+
+  it.each(['surf', 'raindance', 'sunnyday', 'sandstorm', 'hail', 'blizzard', 'tailwind'])('%s llega al borde derecho de 400 px y no pasa de 256 en el PWT', (id) => {
+    const effect = CUSTOM_EFFECTS[id]
+    expect(maxX(effect, 400, 240)).toBeGreaterThan(360)
+    expect(maxX(effect, 256, 192)).toBeLessThanOrEqual(266)
+  })
+})

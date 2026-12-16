@@ -15,7 +15,7 @@ function frame(effect: Effect, t: number, reverse = false) {
   const rival: Point = { x: 186, y: 78 }
   effect.draw({ dot: (x, y, size, color) => dots.push({ x, y, size, color }) }, t, {
     user: reverse ? rival : player, target: reverse ? player : rival,
-    type: 'Normal', ...fxColorsFor('Normal'), random: () => rng.next(),
+    type: 'Normal', ...fxColorsFor('Normal'), width: 256, height: 192, random: () => rng.next(),
   })
   return dots
 }

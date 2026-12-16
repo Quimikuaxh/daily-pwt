@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Animaciones a pantalla completa en el Árbol (`fix/animaciones-arbol`, 16/12/2026)
+
+- Surf, los climas, Ventisca, Viento Afín y los movimientos Z usaban medidas fijas de la pantalla del PWT (256 × 192) y en el Árbol (400 × 240) se quedaban cortados. Ahora reciben el tamaño del lienzo (`FxContext.width`/`height`); con 256 × 192 los cálculos dan lo mismo que antes, así que el PWT no cambia.
+
 ## Rankings y repetición del Árbol (`fix/abajo-y-rankings`, 15/12/2026)
 
 - Las ventanas (Estadísticas, Cuenta…) se abren dentro de `.arbol-page`, y su regla de botones les ponía borde: el nombre de los rankings salía como botón y cada celda era una caja. Ahora esa regla excluye las ventanas y cada fila del ranking es una sola caja.

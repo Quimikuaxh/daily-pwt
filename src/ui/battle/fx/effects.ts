@@ -19,7 +19,13 @@ export type FxContext = {
   light: string
   dark: string
   random: () => number
+  /** Tamaño del lienzo: 256 × 192 en el PWT, 400 × 240 en el Árbol (Jose, 15/12/2026: Surf y los climas se quedaban cortados). */
+  width: number
+  height: number
 }
+
+/** Alto del campo bajo el que se pintan los efectos de pantalla completa: 150 de 192 en el PWT (por encima de la caja de mensajes). */
+const fieldHeight = (c: FxContext, ds: number): number => Math.round((ds * c.height) / 192)
 
 /** Temblor de un sprite o de toda la pantalla en un instante del efecto, en píxeles lógicos. */
 export type Shake = { who: 'user' | 'target' | 'screen'; dx: number; dy: number }
@@ -336,7 +342,7 @@ const SUN_COLORS = { core: '#f8f8d8', glow: '#f8d850', ray: '#f8f0b0', rayEdge: 
  * Día Soleado: un sol que asoma por la esquina y haces de luz que bajan en diagonal sobre el campo, crecen y laten antes de apagarse
  * (Jose, 30/10/2026: con puntos que caían parecía que llovía fuego).
  */
-function sunRays(paint: Painter, progress: number, random: () => number): void {
+function sunRays(paint: Painter, progress: number, random: () => number, screenWidth: number, screenHeight: number): void {
   const grow = phase(progress, 0, 0.4)
   const fade = 1 - phase(progress, 0.8, 1)
   if (fade <= 0) return
@@ -345,23 +351,23 @@ function sunRays(paint: Painter, progress: number, random: () => number): void {
     // De casi horizontal a casi vertical, hacia abajo a la derecha; cada haz late con su propio desfase.
     const angle = 0.18 + (i / (rays - 1)) * 1.15
     const pulse = 0.85 + 0.15 * Math.sin(progress * 16 + i * 1.7)
-    const length = 280 * grow * pulse * fade
+    const length = (screenWidth + 24) * grow * pulse * fade
     const width = i % 2 === 0 ? 5 : 3
     for (let distance = 14; distance < length; distance += 3) {
       // Macizo cerca del sol y punteado hacia la punta: la luz se difumina.
       if (distance > length * 0.65 && Math.floor(distance / 3) % 2 === 1) continue
       const x = SUN.x + Math.cos(angle) * distance
       const y = SUN.y + Math.sin(angle) * distance
-      if (x > 256 || y > 192) break
+      if (x > screenWidth || y > screenHeight) break
       paint.dot(x - width / 2, y - width / 2, width, distance < length * 0.4 ? SUN_COLORS.ray : SUN_COLORS.rayEdge)
     }
   }
   // Destellos sueltos dentro del cono de luz.
   for (let i = 0; i < 10; i += 1) {
     const angle = 0.18 + random() * 1.15
-    const distance = 40 + random() * 200 * grow
+    const distance = 40 + random() * (screenWidth - 56) * grow
     const sparkle = { x: SUN.x + Math.cos(angle) * distance, y: SUN.y + Math.sin(angle) * distance }
-    if ((i + Math.floor(progress * 12)) % 3 === 0 && sparkle.x < 256 && sparkle.y < 192) paint.dot(sparkle.x, sparkle.y, 2, '#ffffff')
+    if ((i + Math.floor(progress * 12)) % 3 === 0 && sparkle.x < screenWidth && sparkle.y < screenHeight) paint.dot(sparkle.x, sparkle.y, 2, '#ffffff')
   }
   orb(paint, SUN, Math.round(9 + 5 * grow), SUN_COLORS.glow, SUN_COLORS.core)
   orb(paint, SUN, Math.round(5 + 3 * grow), SUN_COLORS.core, '#ffffff')
@@ -372,9 +378,10 @@ const weather: Effect = {
   duration: 900,
   draw(paint, progress, c) {
     const seeds = seedsFor(c, 60)
+    const field = fieldHeight(c, 150)
     for (let i = 0; i < 30; i += 1) {
-      const x = (seeds[i] * 256 + progress * 120) % 256
-      const y = (seeds[i + 30] * 150 + progress * 260) % 150
+      const x = (seeds[i] * c.width + progress * 120) % c.width
+      const y = (seeds[i + 30] * field + progress * 260) % field
       if (c.type === 'Water') {
         paint.dot(x, y, 1, c.light)
         paint.dot(x - 1, y + 2, 1, c.light)
@@ -767,7 +774,7 @@ const earthquake: Effect = {
     const seeds = seedsFor(c, 40)
     for (let i = 0; i < 20; i += 1) {
       const t = (progress * 2 + seeds[i]) % 1
-      paint.dot(seeds[i + 20] * 256, 140 - t * 30, 4, i % 2 ? c.color : c.light)
+      paint.dot(seeds[i + 20] * c.width, fieldHeight(c, 140) - t * 30, 4, i % 2 ? c.color : c.light)
     }
   },
   shake: (progress) => (progress < 0.9 ? { who: 'screen', dx: Math.round(Math.sin(progress * 70) * 3), dy: Math.round(Math.cos(progress * 55)) } : null),
@@ -1097,8 +1104,8 @@ const blizzard: Effect = {
     const dir = c.target.x > c.user.x ? 1 : -1
     for (let i = 0; i < 40; i += 1) {
       const t = (progress * 1.5 + seeds[i]) % 1
-      const x = dir > 0 ? t * 264 - 4 : 260 - t * 264
-      const y = seeds[i + 40] * 150 + Math.sin(t * 9 + i) * 6
+      const x = dir > 0 ? t * (c.width + 8) - 4 : c.width + 4 - t * (c.width + 8)
+      const y = seeds[i + 40] * fieldHeight(c, 150) + Math.sin(t * 9 + i) * 6
       snowflake(paint, { x, y }, i % 3 ? c.light : c.color)
     }
     if (progress > 0.5 && progress < 0.95) orb(paint, c.target, 10 + Math.round(phase(progress, 0.5, 0.8) * 6), c.light, '#ffffff')
@@ -1392,7 +1399,7 @@ const waterfall: Effect = {
 // ---------- tercera tanda (las 20 siguientes por uso, 23/10/2026, acordada con Jose) ----------
 
 /** Centro de la pantalla de arriba: los movimientos de campo (Danza Lluvia, Espacio Raro) no van sobre nadie. */
-const FIELD_CENTER: Point = { x: 128, y: 80 }
+const fieldCenter = (c: FxContext): Point => ({ x: c.width / 2, y: fieldHeight(c, 80) })
 
 /** Mofa: una vena de enfado roja late sobre el objetivo, que se agita. */
 const taunt: Effect = {
@@ -1415,7 +1422,7 @@ const taunt: Effect = {
 const surf: Effect = {
   duration: 950,
   draw(paint, progress, c) {
-    const front = lerp(-8, 264, phase(progress, 0.05, 0.8))
+    const front = lerp(-8, c.width + 8, phase(progress, 0.05, 0.8))
     const fade = phase(progress, 0.8, 1)
     if (fade >= 1) return
     for (let x = -8; x < front; x += 4) {
@@ -1534,12 +1541,14 @@ const raindance: Effect = {
   draw(paint, progress, c) {
     const seeds = seedsFor(c, 80)
     const clouds = phase(progress, 0, 0.3)
-    for (let i = 0; i < 8; i += 1) orb(paint, { x: 16 + i * 32, y: -6 + clouds * 14 + (i % 2) * 4 }, 9, '#586070', '#8890a0')
+    for (let i = 0; i < Math.ceil(c.width / 32); i += 1) orb(paint, { x: 16 + i * 32, y: -6 + clouds * 14 + (i % 2) * 4 }, 9, '#586070', '#8890a0')
     const rain = phase(progress, 0.2, 1)
     if (rain <= 0) return
-    for (let i = 0; i < 40; i += 1) {
-      const x = (seeds[i] * 280 + rain * 60) % 264
-      const y = 14 + ((seeds[i + 40] * 170 + rain * 420) % 170)
+    const fall = fieldHeight(c, 170)
+    const drops = Math.round((40 * c.width) / 256)
+    for (let i = 0; i < drops; i += 1) {
+      const x = (seeds[i % 40] * (c.width + 24) + rain * 60 + Math.floor(i / 40) * 37) % (c.width + 8)
+      const y = 14 + ((seeds[(i % 40) + 40] * fall + rain * 420) % fall)
       for (let k = 0; k < 3; k += 1) paint.dot(x - k, y + k * 2, 1, '#a8c8f8')
     }
   },
@@ -1624,7 +1633,8 @@ const spikes: Effect = {
 /** Espacio Raro: una cuadrícula rosa se despliega por todo el campo y se tuerce. */
 const trickroom: Effect = {
   duration: 1000,
-  draw(paint, progress) {
+  draw(paint, progress, c) {
+    const center = fieldCenter(c)
     const open = phase(progress, 0, 0.4)
     const fade = phase(progress, 0.8, 1)
     if (fade >= 1) return
@@ -1633,8 +1643,8 @@ const trickroom: Effect = {
     for (let k = -4; k <= 4; k += 1) {
       for (let s = -1; s <= 1; s += 0.08) {
         const color = (k + Math.floor(progress * 10)) % 2 ? '#f878c8' : '#f8c8e8'
-        paint.dot(FIELD_CENTER.x + (k / 4) * half.x + s * twist, FIELD_CENTER.y + s * half.y, 2, color)
-        paint.dot(FIELD_CENTER.x + s * half.x, FIELD_CENTER.y + (k / 4) * half.y + s * twist, 2, color)
+        paint.dot(center.x + (k / 4) * half.x + s * twist, center.y + s * half.y, 2, color)
+        paint.dot(center.x + s * half.x, center.y + (k / 4) * half.y + s * twist, 2, color)
       }
     }
   },
@@ -1751,7 +1761,7 @@ const zenheadbutt: Effect = {
 const sunnyday: Effect = {
   duration: 1000,
   draw(paint, progress, c) {
-    sunRays(paint, progress, c.random)
+    sunRays(paint, progress, c.random, c.width, c.height)
   },
 }
 
@@ -1763,17 +1773,19 @@ const sandstorm: Effect = {
     const fade = 1 - phase(progress, 0.85, 1)
     if (fade <= 0) return
     const colors = ['#d8b070', '#b08848', '#f0d898']
-    for (let i = 0; i < 44; i += 1) {
-      const x = (seeds[i] * 300 + progress * 520) % 300 - 22
-      const y = seeds[i + 44] * 176 + Math.sin(progress * 14 + i) * 5
+    const gusts = Math.round((44 * c.width) / 256)
+    for (let i = 0; i < gusts; i += 1) {
+      const seed = seeds[i % 44] + Math.floor(i / 44) * 0.37
+      const x = (seed * (c.width + 44) + progress * 520) % (c.width + 44) - 22
+      const y = seeds[(i % 44) + 44] * fieldHeight(c, 176) + Math.sin(progress * 14 + i) * 5
       // Racha: de cuatro a seis cuadros en fila, el de delante más claro.
       const length = 4 + (i % 3)
-      for (let k = 0; k < length; k += 1) if (x - k * 4 > -8 && x - k * 4 < 260) paint.dot(x - k * 4, y + k * 0.5, 3, k === 0 ? colors[2] : colors[i % 2])
+      for (let k = 0; k < length; k += 1) if (x - k * 4 > -8 && x - k * 4 < c.width + 4) paint.dot(x - k * 4, y + k * 0.5, 3, k === 0 ? colors[2] : colors[i % 2])
     }
     // Polvo: bandas punteadas que velan el campo.
-    for (let band = 0; band < 5; band += 1) {
+    for (let band = 0; band < Math.round((5 * c.height) / 192); band += 1) {
       const y = 20 + band * 34 + Math.sin(progress * 6 + band) * 4
-      for (let x = (progress * 200 + band * 13) % 8; x < 256; x += 8) paint.dot(x, y + ((x / 8) % 2) * 2, 2, colors[1])
+      for (let x = (progress * 200 + band * 13) % 8; x < c.width; x += 8) paint.dot(x, y + ((x / 8) % 2) * 2, 2, colors[1])
     }
   },
 }
@@ -1784,13 +1796,14 @@ const hail: Effect = {
   draw(paint, progress, c) {
     const seeds = seedsFor(c, 60)
     const clouds = phase(progress, 0, 0.3)
-    for (let i = 0; i < 8; i += 1) orb(paint, { x: 16 + i * 32, y: -6 + clouds * 14 + (i % 2) * 4 }, 9, '#9098a8', '#c8d0e0')
+    for (let i = 0; i < Math.ceil(c.width / 32); i += 1) orb(paint, { x: 16 + i * 32, y: -6 + clouds * 14 + (i % 2) * 4 }, 9, '#9098a8', '#c8d0e0')
     const fall = phase(progress, 0.2, 1)
     if (fall <= 0) return
-    for (let i = 0; i < 28; i += 1) {
-      const t = (fall * 1.6 + seeds[i]) % 1
-      const x = (seeds[i + 28] * 240 + t * 30) % 250
-      const y = 12 + t * 168
+    const stones = Math.round((28 * c.width) / 256)
+    for (let i = 0; i < stones; i += 1) {
+      const t = (fall * 1.6 + seeds[i % 28] + Math.floor(i / 28) * 0.43) % 1
+      const x = (seeds[(i % 28) + 28] * (c.width - 16) + t * 30 + Math.floor(i / 28) * 53) % (c.width - 6)
+      const y = 12 + t * fieldHeight(c, 168)
       if (t > 0.92) {
         // Rebote: un destello en cruz donde cae.
         for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3]]) paint.dot(x + dx, y + dy, 1, '#ffffff')
@@ -1996,11 +2009,11 @@ const tailwind: Effect = {
     const dir = c.target.x > c.user.x ? 1 : -1
     for (let i = 0; i < 16; i += 1) {
       const t = (progress * 1.3 + seeds[i]) % 1
-      const x = dir > 0 ? -10 + t * 270 : 266 - t * 270
-      const y = 20 + seeds[i + 20] * 140 + Math.sin(t * 8 + i) * 6
+      const x = dir > 0 ? -10 + t * (c.width + 14) : c.width + 10 - t * (c.width + 14)
+      const y = 20 + seeds[i + 20] * fieldHeight(c, 140) + Math.sin(t * 8 + i) * 6
       for (let k = 0; k < 5; k += 1) {
         const px = x - dir * k * 5
-        if (px > -8 && px < 262) paint.dot(px, y - Math.sin((t + k * 0.05) * 8) * 2, 3, k < 2 ? '#f8f8f8' : '#98d8a8')
+        if (px > -8 && px < c.width + 6) paint.dot(px, y - Math.sin((t + k * 0.05) * 8) * 2, 3, k < 2 ? '#f8f8f8' : '#98d8a8')
       }
     }
   },
@@ -2136,9 +2149,9 @@ const trick: Effect = {
 // ---------- quinta tanda (30/10/2026): los 20 siguientes por uso ----------
 
 /** Pintor que descarta lo que cae fuera de la pantalla (efectos que la cruzan entera: meteoros, ondas expansivas). */
-const clipped = (paint: Painter): Painter => ({
+const clipped = (paint: Painter, c: FxContext): Painter => ({
   dot: (x, y, size, color) => {
-    if (x >= -4 && x <= 260 && y >= -8 && y <= 196) paint.dot(x, y, size, color)
+    if (x >= -4 && x <= c.width + 4 && y >= -8 && y <= c.height + 4) paint.dot(x, y, size, color)
   },
 })
 
@@ -2251,7 +2264,7 @@ const overheat: Effect = {
 const dracometeor: Effect = {
   duration: 1000,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     for (let i = 0; i < 4; i += 1) {
       const t = phase(progress, i * 0.12, 0.45 + i * 0.12)
       if (t <= 0 || t >= 1) continue
@@ -2316,7 +2329,7 @@ const doubleedge: Effect = {
 const explosion: Effect = {
   duration: 1000,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     const blast = phase(progress, 0.1, 0.6)
     if (blast > 0 && progress < 0.8) {
       orb(paint, c.user, 8 + blast * 30, blast < 0.4 ? '#ffffff' : '#f87830', '#f8f0a0')
@@ -2984,7 +2997,7 @@ const spore: Effect = {
 const whirlwind: Effect = {
   duration: 900,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     const travel = phase(progress, 0, 0.5)
     const push = phase(progress, 0.5, 1)
     if (push >= 1) return
@@ -3115,7 +3128,7 @@ const psychocut: Effect = {
 const weatherball: Effect = {
   duration: 850,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     const up = phase(progress, 0.05, 0.35)
     const down = phase(progress, 0.4, 0.65)
     if (progress < 0.35) orb(paint, { x: c.user.x, y: c.user.y - up * 140 }, 10, c.color, c.light)
@@ -3146,7 +3159,7 @@ const ancientpower: Effect = {
 const avalanche: Effect = {
   duration: 900,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     for (let i = 0; i < 5; i += 1) {
       const t = phase(progress, i * 0.08, 0.45 + i * 0.08)
       if (t <= 0 || t >= 1) continue
@@ -3189,7 +3202,7 @@ function icicle(paint: Painter, center: Point): void {
 const iciclecrash: Effect = {
   duration: 850,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     const seeds = seedsFor(c, 16)
     for (let i = 0; i < 3; i += 1) {
       const t = phase(progress, i * 0.1, 0.4 + i * 0.1)
@@ -3237,7 +3250,7 @@ const petaldance: Effect = {
 const roar: Effect = {
   duration: 900,
   draw(screenPaint, progress, c) {
-    const paint = clipped(screenPaint)
+    const paint = clipped(screenPaint, c)
     const heading = Math.atan2(c.target.y - c.user.y, c.target.x - c.user.x)
     for (let k = 0; k < 4; k += 1) {
       const t = phase(progress, k * 0.1, k * 0.1 + 0.55)
