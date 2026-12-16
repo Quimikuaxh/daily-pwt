@@ -50,16 +50,16 @@ const MIN_SIZE: Record<Slot, number> = { front: 72, back: 104, trainer: 0, intro
 /**
  * Tamaño del rival según su altura (Jose, 16/12/2026): un Pokémon de 1,6 m sale tan alto como el entrenador medio (`referencePx`,
  * media de las siluetas de los 14 entrenadores sin retrasar). Es la misma para todos: el tamaño de cada Pokémon no depende del
- * rival (con la del entrenador de la escena, Sina, de modelo bajo, y Guzmán, agachado, dejaban diminutos a sus Pokémon). Por debajo, la altura en pantalla crece con la raíz cuadrada de la proporción; por encima, con la cúbica, para
+ * rival (con la del entrenador de la escena, Sina, de modelo bajo, y Guzmán, agachado, dejaban diminutos a sus Pokémon). Por debajo, la altura en pantalla crece con la proporción elevada a 0,75 (con la raíz cuadrada, Toucannon, de 1,1 m, salía casi como Trevenant, de 1,5 m); por encima, con la raíz cúbica, para
  * que los grandes no tapen la escena (con la cuadrada, Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo y 158 px
- * (el hueco del rival) en la dimensión mayor. Se mide la altura de la silueta, no la mayor: Garchomp es más ancho que alto y
+ * de alto (el hueco del rival) y 200 px de ancho (con 158 también de ancho, alas y colas encogían a Gyarados por debajo de Drampa). Se mide la altura de la silueta, no la mayor: Garchomp es más ancho que alto y
  * con la mayor salía más bajo que el entrenador. El alto es la mediana por fotograma, no la unión de toda la animación.
  */
-export const ARBOL_SIZE = { referenceHeight: 1.6, referencePx: 92, minHeight: 48, maxSize: 158 } as const
+export const ARBOL_SIZE = { referenceHeight: 1.6, referencePx: 92, minHeight: 48, maxHeight: 158, maxWidth: 200 } as const
 
 export function arbolRivalHeight(heightm: number) {
   const ratio = heightm / ARBOL_SIZE.referenceHeight
-  return Math.max(ARBOL_SIZE.minHeight, ARBOL_SIZE.referencePx * ratio ** (ratio > 1 ? 1 / 3 : 1 / 2))
+  return Math.max(ARBOL_SIZE.minHeight, ARBOL_SIZE.referencePx * ratio ** (ratio > 1 ? 1 / 3 : 3 / 4))
 }
 
 /** Altura en pantalla de la silueta del entrenador sin retrasar; su media da `ARBOL_SIZE.referencePx`. */
@@ -90,7 +90,7 @@ export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot, options: Op
   // (Mandibuzz, 328 px de unión frente a 219). La unión sigue acotando el hueco del rival.
   const size = slot === 'front' ? options.size : undefined
   const battleFactor = size
-    ? Math.min(arbolRivalHeight(size.heightm) / size.frameHeight, ARBOL_SIZE.maxSize / Math.max(width, height))
+    ? Math.min(arbolRivalHeight(size.heightm) / size.frameHeight, ARBOL_SIZE.maxHeight / height, ARBOL_SIZE.maxWidth / width)
     : Math.max(scene.scale / metadata.spriteScale, minimum / Math.max(width, height))
   const depth = slot === 'trainer' && options.field ? TRAINER_DEPTH[options.field] : { scale: 1, dx: 0, dy: 0 }
   const factor = slot === 'intro' ? scene.scale / metadata.spriteScale : Math.min(battleFactor,

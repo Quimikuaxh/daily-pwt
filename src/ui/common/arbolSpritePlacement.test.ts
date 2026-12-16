@@ -121,9 +121,11 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
     }
   })
 
-  it('un Pokémon de 1,6 m mide lo que el entrenador; raíz cuadrada por debajo, cúbica por encima y topes', () => {
+  it('un Pokémon de 1,6 m mide lo que el entrenador; exponente 0,75 por debajo, raíz cúbica por encima y topes', () => {
     expect(arbolRivalHeight(1.6)).toBeCloseTo(92)
-    expect(arbolRivalHeight(.6)).toBeCloseTo(92 * Math.sqrt(.375))
+    expect(arbolRivalHeight(.8)).toBeCloseTo(92 * .5 ** .75)
+    // Toucannon (1,1 m) frente a Trevenant (1,5 m): 79 %, no el 86 % de la raíz cuadrada.
+    expect(arbolRivalHeight(1.1) / arbolRivalHeight(1.5)).toBeCloseTo(.792, 2)
     expect(arbolRivalHeight(1.6 * 8)).toBeCloseTo(184)
     expect(arbolRivalHeight(.1)).toBe(ARBOL_SIZE.minHeight)
   })
@@ -139,6 +141,8 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
     expect(frame('pikachu')).toBeLessThan(frame('lucario'))
     expect(frame('lapras')).toBeGreaterThan(frame('garchomp'))
     expect(frame('drampa')).toBeLessThan(140)
+    // El tope de ancho no encoge a los alargados por debajo de otros mucho más bajos: Gyarados (6,5 m), Drampa (3 m).
+    expect(frame('gyarados')).toBeGreaterThan(frame('drampa'))
     // Los voladores se miden por fotograma: Mandibuzz (1,2 m) mide en pantalla lo que Lucario (1,2 m).
     expect(frame('mandibuzz')).toBeCloseTo(frame('lucario'), 0)
   })
@@ -146,7 +150,8 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
   it('acota todos los rivales publicados', () => {
     for (const species of Object.keys(heights)) {
       const box = sized(species)
-      expect(Math.max(box.right - box.left, box.height), species).toBeLessThanOrEqual(ARBOL_SIZE.maxSize + 1e-8)
+      expect(box.right - box.left, species).toBeLessThanOrEqual(ARBOL_SIZE.maxWidth + 1e-8)
+      expect(box.height, species).toBeLessThanOrEqual(ARBOL_SIZE.maxHeight + 1e-8)
       expect(frame(species), species).toBeGreaterThanOrEqual(ARBOL_SIZE.minHeight - 1e-8)
       expect(box.top, species).toBeGreaterThanOrEqual(32 - 1e-8)
       expect(box.left, species).toBeGreaterThanOrEqual(180 - 1e-8)

@@ -21,7 +21,7 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 ## Tamaño del rival según su altura en el Árbol (`feature/arbol-tamanos`, 16/12/2026)
 
-- El rival toma el tamaño de su altura de la Pokédex frente al entrenador medio (1,6 m = 92 px, igual en todos los combates), con raíz cuadrada hasta 1,6 m, cúbica por encima y topes de 48 y 158 px. El entrenador se retrasa (90 %, pies 8 px más arriba) y se acerca al centro del puente (15 px en t1, 20 px en t2) para que se vea detrás del Pokémon sin quedar en el borde. Detalle en `ARBOL-BATALLA.md`.
+- El rival toma el tamaño de su altura de la Pokédex frente al entrenador medio (1,6 m = 92 px, igual en todos los combates), con exponente 0,75 hasta 1,6 m, raíz cúbica por encima mínimo de 48 px de alto y topes de 158 px de alto y 200 px de ancho. El entrenador se retrasa (90 %, pies 8 px más arriba) y se acerca al centro del puente (15 px en t1, 20 px en t2) para que se vea detrás del Pokémon sin quedar en el borde. Detalle en `ARBOL-BATALLA.md`.
 - Alturas y alto mediano por fotograma en `src/generated/arbol/heights.json` (`npm run gen:arbol-heights`, Python con Pillow); al publicar o re-renderizar modelos frontales hay que regenerarlo (un test exige que estén todos). Con la unión de la animación los voladores salían pequeños.
 - Cambio de requisito en dos tests de `UsumTopScreen` (encuadre del entrenador y mano de la bola).
 

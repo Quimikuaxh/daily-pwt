@@ -561,14 +561,19 @@ Sustituye, para el rival, el mínimo de 72 px. Un Pokémon de **1,6 m** sale tan
 `ARBOL_SIZE.referencePx` = 92 px, la media de las siluetas de los 14 entrenadores sin retrasar (`arbolTrainerReference`;
 un test lo comprueba). Es la misma en todos los combates, así que cada Pokémon tiene siempre el mismo tamaño; con la del
 entrenador de la escena, Sina (modelo bajo, 53 px) y Guzmán (agachado, 72 px) dejaban diminutos a sus Pokémon. La altura
-en pantalla de la silueta del rival es `92 × (altura / 1,6)^k`, con k = ½ hasta 1,6 m y k = ⅓ por encima (con ½,
-Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo y 158 px (el hueco del rival) en la dimensión mayor; por
-eso Gyarados y los muy largos no pasan de ahí. Se mide la altura de la silueta y no la dimensión mayor: Garchomp es más
+en pantalla de la silueta del rival es `92 × (altura / 1,6)^k`, con k = ¾ hasta 1,6 m (con ½, Toucannon, de 1,1 m, salía al 86 % de Trevenant, de 1,5 m; con 1, todo lo que mide 0,8 m o menos se queda en el mínimo) y k = ⅓ por encima (con ½,
+Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo, 158 px de alto (el hueco del rival) y 200 px de ancho
+(con 158 también de ancho, alas y colas encogían: Gyarados, de 6,5 m, salía más bajo que Drampa, de 3 m; maqueta aprobada: `docs/maquetas/arbol/rivales-ancho-200.png`). Se mide la altura de la silueta y no la dimensión mayor: Garchomp es más
 ancho que alto y con la mayor salía más bajo que el entrenador. Y se mide la **mediana por fotograma**, no la unión de
 toda la animación: la unión incluye el aleteo y el vaivén, y dejaba pequeños a los voladores (Mandibuzz: 328 px de unión
 frente a 219 de mediana; Crobat, 1,6 veces). La unión sigue acotando el hueco del rival. Las alturas salen de la Pokédex
 de `@pkmn/sim` y las medianas, de los WebP publicados (`npm run gen:arbol-heights`, con Python y Pillow, escribe
 `src/generated/arbol/heights.json` para cada modelo frontal; un test exige que no falte ninguno). El Pokémon del jugador, Datos y la intro no cambian.
+
+El Pokémon del jugador conserva su encuadre (cámara del render y mínimo de 104 px), aunque no siga la altura de la
+Pokédex (Yanmega, 1,9 m, sale más bajo que Corsola, 0,6 m; de Raichu se ve sobre todo la cola). Se probó y Jose la
+descartó (16/12/2026) una regla por altura y volumen del cuerpo con el 55 % de la silueta sobre el mensaje: con mensaje,
+la ficha de PS seguía tapando a los pequeños, y Yanmega y Stunfisk salían 2,5 veces mayores, borrosos o cortados.
 
 El entrenador se retrasa para que el Pokémon quede delante: 90 % de tamaño y pies 8 px más arriba, a la altura de los
 del Pokémon (y ≈ 153). Más abajo parecía más cerca de la cámara aunque se pintara detrás (Rojo y Azul tapaban a su
