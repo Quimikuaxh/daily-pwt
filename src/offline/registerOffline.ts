@@ -4,7 +4,8 @@ import { watchController, watchUpdates } from './swUpdate'
 /**
  * Jugar sin conexión (PRD §0, 04/12/2026; DEC-123): registra el service worker que genera `vite-plugin-pwa` (`sw.js`, junto a index.html).
  * Solo en el build (en desarrollo no hay `sw.js`) y en reposo, para no competir con la carga inicial. La primera visita con red guarda el
- * paquete base; la actualización es automática (la versión nueva entra al volver a abrir la web, sin recargar la página abierta).
+ * paquete base; la actualización es automática y no recarga la página abierta. La página va primero a la red (DEC-134): con conexión, cada
+ * apertura trae la versión publicada; lo guardado se usa sin red o si la red tarda.
  */
 export function registerOffline(): void {
   if (import.meta.env.DEV || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return

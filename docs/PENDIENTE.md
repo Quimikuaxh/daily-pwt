@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Página primero de la red (`fix/cache-version-nueva`, 17/12/2026)
+
+- Con conexión, la web carga siempre la versión publicada; lo guardado, solo sin red o si la red tarda más de 3 s (DEC-134, E2E-102). Falta que Jose lo pruebe en el móvil tras el despliegue: la primera apertura aún sale del worker anterior; desde la siguiente, cada despliegue se ve a la primera.
+
 ## Entrenadores especiales, insignia en último lugar y Árbol sin entrenamiento (en `main` desde el 17/12/2026)
 
 Implementado y con los tests unitarios, tipos, lint, build y `validate:data` en verde (DEC-131 y DEC-132; casos en PLAN-PRUEBAS, «Entrenadores especiales e insignia»). Capturas revisadas en móvil y escritorio. La lista de insignias está aprobada por Jose (17/12/2026). Sin desplegar. Queda, en este orden:

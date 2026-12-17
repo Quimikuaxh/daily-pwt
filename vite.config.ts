@@ -21,14 +21,24 @@ export default defineConfig({
       globIgnores: ['maquetas.html', 'sprites/**', 'audio/music/**', 'audio/cries*/**', 'og.png'],
       // El worker del combate pesa ~7 MB.
       maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
-      navigateFallback: 'index.html',
-      navigateFallbackDenylist: [/privacidad\.html$/],
+      // La página va primero a la red (Jose, 17/12/2026; DEC-134): con conexión, cada apertura carga el index.html publicado y su código,
+      // y lo guardado solo se usa sin red o si la red tarda más de 3 s. Servida desde el precaché, la primera apertura tras un despliegue
+      // corría la versión anterior hasta que la nueva acababa de descargarse, y había que recargar varias veces para ver el reto correcto.
+      // Sin `directoryIndex`, «/daily-pwt/» no coincide con el index.html del precaché y pasa por la ruta de red de `runtimeCaching`; el precaché lo
+      // conserva como respaldo sin red.
+      directoryIndex: '',
+      // vite-plugin-pwa pone `navigateFallback: 'index.html'` si no se indica, y esa ruta serviría la página desde el precaché.
+      navigateFallback: null,
       // Actualización automática: la versión nueva toma el control sin esperar a cerrar pestañas; la página abierta no se recarga (nunca a
-      // mitad de un combate) y la versión nueva entra al volver a abrir la web.
+      // mitad de un combate). La página y su código nuevos llegan por la ruta de red de `runtimeCaching` (DEC-134).
       skipWaiting: true,
       clientsClaim: true,
       cleanupOutdatedCaches: true,
       runtimeCaching: [{
+        urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.endsWith('/privacidad.html'),
+        handler: 'NetworkFirst',
+        options: { cacheName: 'daily-pwt-paginas', networkTimeoutSeconds: 3, expiration: { maxEntries: 5 }, precacheFallback: { fallbackURL: 'index.html' } },
+      }, {
         // Lo que se ve con red se guarda al verlo: sprites, música y gritos. Los paquetes de cada modo usan la misma caché.
         urlPattern: ({ url }) => /\/(sprites|audio)\//.test(url.pathname),
         handler: 'CacheFirst',

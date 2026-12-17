@@ -526,6 +526,7 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - E2E-96 `e2e/offline.spec.ts` (DEC-123, chromium): una copia guardada de un sprite del reto con otra huella se vuelve a descargar al recargar con red y queda con la huella del manifiesto.
 - E2E-97 `e2e/offline.spec.ts` (DEC-123, chromium): con la Torre preparada, su casilla pide confirmación; Cancelar y Escape cierran solo la confirmación sin borrar; Borrar quita de la caché los ficheros solo de la Torre, conserva los del reto de hoy y la casilla vuelve a «Preparar».
 - E2E-98 `e2e/offline.spec.ts` (DEC-123, chromium): con Hoenn preparado y un grito guardado con otra huella, al volver a abrir Modos el ⬇ enseña solo lo que falta (en KB), no el paquete entero.
+- E2E-102 `e2e/offline.spec.ts` (DEC-134, chromium): con el service worker al mando y un `index.html` guardado distinto del publicado, al recargar con red se carga el publicado; sin red y sin la caché de páginas, el del precaché.
 - E2E-93 `e2e/arbol.spec.ts` (`@smoke`): con ganchos, entrar por URL, desplegar rival y seleccionar inicial; práctica bloqueada hasta terminar el oficial. Con `betaAccess=denied`, el enlace presenta Hoy del PWT y Modos no ofrece la entrada beta.
 - VIS-22: comparar Hoy con rival plegado/desplegado y Resultado de victoria/derrota con `docs/maquetas/arbol/`, a 360 px y escritorio; comprobar además los selectores provisionales mega/Z en Luchar. La revisión USUM del combate completo corresponde a K4. Capturas y mediciones pendientes del coordinador por `listen EPERM` en el sandbox de K5a.
 

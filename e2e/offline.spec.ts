@@ -146,3 +146,40 @@ test.describe('Sin conexión: tamaño de una actualización', () => {
     await expect(page.getByRole('button', { name: /^Preparar Nuzlocke de Hoenn para jugar sin conexión \(\d+\sKB\)$/ })).toBeVisible({ timeout: 30_000 })
   })
 })
+
+// DEC-134 (Jose, 17/12/2026): la página va primero a la red. Servida desde el precaché, la primera apertura tras un despliegue corría la
+// versión anterior y había que recargar varias veces para ver el reto del día correcto.
+test.describe('Sin conexión: la página va primero a la red', () => {
+  test('E2E-102 con red se carga el index.html publicado aunque el guardado sea otro; sin red, el guardado', async ({ page, context, browserName }) => {
+    test.skip(browserName === 'webkit', 'Mismo motivo que E2E-94')
+    test.setTimeout(120_000)
+    const today = new TodayPage(page)
+    await page.goto(QUERY)
+    await today.challengeNumber.waitFor()
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 60_000 }).toBe(true)
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.offlineReady), { timeout: 60_000 }).toBe('1')
+    // Simula una versión anterior guardada: el index.html del precaché y el de la caché de páginas llevan una marca.
+    await page.evaluate(async () => {
+      for (const name of await caches.keys()) {
+        const cache = await caches.open(name)
+        for (const request of await cache.keys()) {
+          const path = new URL(request.url).pathname
+          if (!/\/index\.html$/.test(path) && !(name === 'daily-pwt-paginas')) continue
+          const html = (await (await cache.match(request))!.text()).replace('<head>', '<head><meta name="version-e2e" content="vieja">')
+          await cache.put(request, new Response(html, { headers: { 'content-type': 'text/html' } }))
+        }
+      }
+    })
+    const marked = () => page.evaluate(() => document.querySelector('meta[name="version-e2e"]') !== null)
+
+    await page.reload()
+    await today.challengeNumber.waitFor()
+    expect(await marked()).toBe(false)
+
+    await context.setOffline(true)
+    await page.evaluate(async () => { await caches.delete('daily-pwt-paginas') })
+    await page.reload()
+    await today.challengeNumber.waitFor()
+    expect(await marked()).toBe(true)
+  })
+})
