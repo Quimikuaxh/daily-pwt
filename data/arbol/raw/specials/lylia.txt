@@ -1,0 +1,108 @@
+## lillie
+Clefable @ Life Orb
+Ability: Magic Guard
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Calm Mind
+- Moonblast
+- Soft-Boiled
+- Flamethrower
+
+Clefable @ Leftovers
+Ability: Unaware
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Moonblast
+- Moonlight
+- Thunder Wave
+- Stealth Rock
+
+Ribombee @ Focus Sash
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Bug Buzz
+- Sticky Web
+- Stun Spore
+
+Ribombee @ Choice Specs
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Bug Buzz
+- Psychic
+- Energy Ball
+
+Comfey @ Leftovers
+Ability: Triage
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Draining Kiss
+- Giga Drain
+- Synthesis
+- Calm Mind
+
+Comfey @ Sitrus Berry
+Ability: Triage
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Draining Kiss
+- Toxic
+- Synthesis
+- Taunt
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Freeze-Dry
+
+Ninetales-Alola @ Choice Specs
+Ability: Snow Warning
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Blizzard
+- Moonblast
+- Freeze-Dry
+- Dazzling Gleam
+
+Lilligant @ Life Orb
+Ability: Own Tempo
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Quiver Dance
+- Petal Dance
+- Giga Drain
+- Sleep Powder
+
+Lilligant @ Focus Sash
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Giga Drain
+- Sleep Powder
+- Stun Spore
+- Energy Ball
+
+Altaria @ Altarianite
+Ability: Natural Cure
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Dragon Dance
+- Return
+- Earthquake
+- Roost
+
+Altaria @ Leftovers
+Ability: Natural Cure
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+- Moonblast
+- Roost
+- Cotton Guard
+- Dragon Pulse

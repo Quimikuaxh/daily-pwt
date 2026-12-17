@@ -672,3 +672,11 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - Verificación visual del coordinador: Datos con frontal animado/fijo/GIF en
   móvil y escritorio, incluida comparación con el campo y las seis variantes
   marcadas `dudoso` en el manifiesto original.
+
+### Entrenadores especiales e insignia (DEC-131 y DEC-132)
+
+- `scripts/arbol-specials.test.ts`: sets oficiales de la ROM, propuestas con origen y `verified: false`, EV, legendarios exclusivos de su jefe y límites de megapiedra y cristal Z en 100 semillas por rival.
+- `src/core/arbol/challenge.test.ts`: 14 rivales en el primer ciclo y 22 desde el segundo; los 14 primeros retos conservan su contenido; el insignia, si sale, va el último; el legendario cierra siempre.
+- `src/core/signature.test.ts` y UT-16: en el PWT, el insignia abre hasta `SIGNATURE_LAST_FROM` y cierra desde entonces; Rojo y Azul no tienen.
+- `scripts/validate-arbol.test.ts`, `scripts/import-arbol.test.ts`, `scripts/build-arbol-player-sets.test.ts`: los datos regenerados sin red son iguales, el calendario amplía la lista en el día 14 y el pool del jugador no cambia.
+- `scripts/rom/test_model_catalog.py`: entradas de los modelos nuevos, legendarios solo de frente y Sina en 2D.

@@ -139,6 +139,10 @@
     "path": "audio/cries/dhelmise.m4a",
     "durationSec": 1.787
   },
+  "dialga": {
+    "path": "audio/cries/dialga.m4a",
+    "durationSec": 1.567
+  },
   "diggersby": {
     "path": "audio/cries/diggersby.m4a",
     "durationSec": 1.461
@@ -223,6 +227,10 @@
     "path": "audio/cries/greninja.m4a",
     "durationSec": 1.175
   },
+  "groudon": {
+    "path": "audio/cries/groudon.m4a",
+    "durationSec": 1.788
+  },
   "gumshoos": {
     "path": "audio/cries/gumshoos.m4a",
     "durationSec": 1.751
@@ -274,6 +282,14 @@
   "kommoo": {
     "path": "audio/cries/kommoo.m4a",
     "durationSec": 1.959
+  },
+  "kyogre": {
+    "path": "audio/cries/kyogre.m4a",
+    "durationSec": 1.612
+  },
+  "kyurem-white": {
+    "path": "audio/cries/kyurem-white.m4a",
+    "durationSec": 1.792
   },
   "latias-mega": {
     "path": "audio/cries/latias-mega.m4a",
@@ -339,6 +355,10 @@
     "path": "audio/cries/metagross-mega.m4a",
     "durationSec": 2.339
   },
+  "mewtwo": {
+    "path": "audio/cries/mewtwo.m4a",
+    "durationSec": 1.581
+  },
   "mimikyu": {
     "path": "audio/cries/mimikyu.m4a",
     "durationSec": 1.092
@@ -390,6 +410,10 @@
   "oricorio-sensu": {
     "path": "audio/cries/oricorio-sensu.m4a",
     "durationSec": 1.102
+  },
+  "palkia": {
+    "path": "audio/cries/palkia.m4a",
+    "durationSec": 1.609
   },
   "palossand": {
     "path": "audio/cries/palossand.m4a",
@@ -643,8 +667,16 @@
     "path": "audio/cries/wishiwashi.m4a",
     "durationSec": 0.857
   },
+  "xerneas": {
+    "path": "audio/cries/xerneas.m4a",
+    "durationSec": 1.579
+  },
   "xurkitree": {
     "path": "audio/cries/xurkitree.m4a",
     "durationSec": 1.987
+  },
+  "yveltal": {
+    "path": "audio/cries/yveltal.m4a",
+    "durationSec": 1.976
   }
 }

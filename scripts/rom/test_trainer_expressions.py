@@ -47,17 +47,18 @@ class TrainerExpressionTest(unittest.TestCase):
 
 @unittest.skipUnless(Path(ROM).is_file(), 'ROM ausente; configura USUM_ROM')
 class TrainerExpressionRomTest(unittest.TestCase):
-    def test_all_fourteen_expression_surfaces_keep_rom_uv_and_sampler(self):
+    def test_all_trainer_expression_surfaces_keep_rom_uv_and_sampler(self):
         rom = Rom(ROM)
         try:
             archive = Archive(rom, TRAINER_GARC)
-            self.assertEqual(len(TRAINERS), 14)
+            self.assertEqual(len(TRAINERS), 21)
             for identifier in TRAINERS:
                 with self.subTest(trainer=identifier):
                     pack, animation, _ = trainer_sources(archive, identifier)
                     rows = audit_trainer(pack, animation)
-                    self.assertEqual({row['material'] for row in rows},
-                                     {'Eye', 'BodyB' if identifier == 'kukui' else 'Mouth'})
+                    # Giovanni y Lylia llevan la boca en el mismo material que los ojos.
+                    mouth = {'kukui': {'BodyB'}, 'giovanni': set(), 'lylia': set()}.get(identifier, {'Mouth'})
+                    self.assertEqual({row['material'] for row in rows}, {'Eye'} | mouth)
                     for row in rows:
                         self.assertEqual(row['matrix'], [1, 0, 0, 0, 1, 0])
                         self.assertEqual(row['frameZeroScale'], row['materialScale'])

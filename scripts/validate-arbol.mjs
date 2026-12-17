@@ -23,7 +23,7 @@ export const ARBOL_RULES = fromRoot('src', 'core', 'arbol', 'arbol-rules.json')
 
 const SAFE_ID = /^[a-z0-9-]+$/
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe']
-const SOURCES = ['tree', 'completion', 'smogon']
+const SOURCES = ['tree', 'completion', 'smogon', 'propuesta']
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 
@@ -33,18 +33,19 @@ const baseSpeciesId = (species) => toId(species.baseSpecies ?? species.name)
 export const isForbiddenArbolSpecies = (rules, species) => rules.forbiddenSpecies.includes(baseSpeciesId(species))
 
 /** Problemas de un set frente a @pkmn/data Gen 7, las reglas del Árbol y, si se pasan, los nombres en español. */
-export async function arbolSetProblems(set, where, { rules, names = null, player = false }) {
+export async function arbolSetProblems(set, where, { rules, names = null, player = false, trainerId = null }) {
   const problems = []
   if (!SAFE_ID.test(set.id ?? '')) problems.push(`${where}: id de set no válido «${set.id}»`)
   const species = gen7.species.get(set.species)
   if (!species?.exists || species.gen > 7) return [...problems, `${where}: especie inexistente en Gen 7 «${set.species}»`]
   if (species.id !== set.species) problems.push(`${where}: el id de especie «${set.species}» no es canónico (${species.id})`)
   if (species.isMega || species.forme?.startsWith('Mega')) problems.push(`${where}: «${species.id}» es una megaevolución; el set lleva la especie base y la megapiedra`)
-  if (isForbiddenArbolSpecies(rules, species)) problems.push(`${where}: especie especial prohibida en el Árbol «${species.id}»`)
+  if (isForbiddenArbolSpecies(rules, species) && (player || !(rules.allowedForbidden?.[trainerId] ?? []).includes(species.id))) problems.push(`${where}: especie especial prohibida en el Árbol «${species.id}»`)
   if (player && species.nfe) problems.push(`${where}: no está totalmente evolucionado`)
   if (set.level !== 50) problems.push(`${where}: nivel ${set.level} (debe ser 50)`)
   if (!SOURCES.includes(set.source)) problems.push(`${where}: source no válido «${set.source}»`)
   if (!/^https:\/\//.test(set.sourceUrl ?? '')) problems.push(`${where}: sourceUrl no es https`)
+  if (set.source === 'propuesta' && (set.verified !== false || !set.origin || player)) problems.push(`${where}: propuesta requiere verified:false y origin, solo en rivales`)
   if (set.source === 'completion' && !set.origin) problems.push(`${where}: set añadido (completion) sin origin`)
 
   const item = gen7.items.get(set.item)
@@ -99,7 +100,7 @@ const distinctSpecies = (pool) => new Set(pool.map((set) => { const species = ge
 export function arbolTrainerProblems(trainer, rules) {
   const problems = []
   const where = trainer.id
-  if (!rules.trainerIds.includes(trainer.id)) problems.push(`${where}: no es uno de los 14 rivales del Árbol`)
+  if (!rules.trainerIds.includes(trainer.id)) problems.push(`${where}: no es uno de los rivales del Árbol`)
   if (!trainer.nameEs || !trainer.nameEn) problems.push(`${where}: sin nameEs o nameEn`)
   if (!trainer.classEs) problems.push(`${where}: sin classEs`)
   if (!['M', 'F'].includes(trainer.gender)) problems.push(`${where}: gender debe ser M o F`)
@@ -122,12 +123,11 @@ export function arbolTrainerProblems(trainer, rules) {
 }
 
 export function arbolScheduleProblems(schedule, rules) {
-  if (!Array.isArray(schedule) || schedule.length !== 1) return ['rosterSchedule: se espera una sola entrada (los 14 rivales barajados juntos)']
-  const [entry] = schedule
-  const problems = []
-  if (entry.fromDayIndex !== 0) problems.push('rosterSchedule: la entrada debe empezar en el día 0')
-  if (JSON.stringify([...(entry.trainerIds ?? [])].sort()) !== JSON.stringify([...rules.trainerIds].sort())) problems.push('rosterSchedule: debe tener exactamente los 14 rivales')
-  return problems
+  const expected = [
+    { fromDayIndex: 0, trainerIds: rules.legacyTrainerIds },
+    { fromDayIndex: rules.rosterExpansionDay, trainerIds: rules.trainerIds },
+  ]
+  return JSON.stringify(schedule) === JSON.stringify(expected) ? [] : ['rosterSchedule: los 14 originales desde el día 0 y la bolsa ampliada desde rosterExpansionDay (DEC-131)']
 }
 
 /** Valida los dos ficheros. `trainersFile` o `playerSetsFile` pueden faltar (`null`) mientras no existan. */
@@ -151,7 +151,7 @@ export async function validateArbol({ trainersFile, playerSetsFile, names = null
       problems.push(...arbolTrainerProblems(trainer, rules))
       for (const set of trainer.pool ?? []) {
         checkId(set)
-        problems.push(...(await arbolSetProblems(set, set.id ?? trainer.id, { rules, names })))
+        problems.push(...(await arbolSetProblems(set, set.id ?? trainer.id, { rules, names, trainerId: trainer.id })))
         if (evTotal(set) < rules.fullEvTotal) lowEvRivalSets.push(`${set.id} (${evTotal(set)})`)
       }
     }
@@ -176,10 +176,11 @@ export async function validateArbol({ trainersFile, playerSetsFile, names = null
 
 /** Al iniciar X4 (manifest o índices presentes), exige la cobertura entera, incluidas las megas. */
 export function arbolAssetProblems({ trainersFile, playerSetsFile, boxes, icons, hasFile }) {
-  const { spriteIds, trainers } = arbolAssetTargets(trainersFile, playerSetsFile)
+  const { spriteIds, backSpriteIds, trainers } = arbolAssetTargets(trainersFile, playerSetsFile)
+  const withBack = new Set(backSpriteIds)
   const problems = []
   for (const id of spriteIds) {
-    for (const side of ['front', 'back']) {
+    for (const side of withBack.has(id) ? ['front', 'back'] : ['front']) {
       const path = `sprites/gen7/${side}/${id}.gif`
       if (!hasFile(path)) problems.push(`Árbol: falta ${path}`)
       const box = boxes?.[side]?.[id]

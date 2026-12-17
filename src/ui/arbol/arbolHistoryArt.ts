@@ -8,11 +8,13 @@ import type { ArbolHistoryArt } from '../replay/historyArt'
 /**
  * Encuadre del busto de cada rival en su ilustración del VS (`public/ui/usum/vs/<id>.png`, 400 × 240), en px de la ilustración: centro de la
  * cabeza (`x`) y primera fila con dibujo (`top`). Medido una vez (14/12/2026) sobre la transparencia: la caja del dibujo entre 20 y 70 px por
- * debajo de su borde superior (sin las puntas del pelo); revisado a ojo con los 14 bustos. Un rival nuevo sin entrada se centra en la imagen.
+ * debajo de su borde superior (sin las puntas del pelo); revisado a ojo con los 22 bustos. Un rival nuevo sin entrada se centra en la imagen.
  */
 export const BUST: Record<string, [x: number, top: number]> = {
   rojo: [207, 13], azul: [204, 3], destra: [203, 2], acromo: [198, 0], cintia: [215, 8], dexio: [208, 8], aza: [211, 0],
   guzman: [138, 1], kiawe: [178, 1], kukui: [203, 10], lulu: [211, 29], francine: [212, 20], sina: [190, 25], blasco: [188, 27],
+  giovanni: [198, 2], magno: [198, 10], aquiles: [205, 8], helio: [205, 5], ghechis: [192, 0], lysson: [202, 0], lylia: [192, 47],
+  chris: [206, 44],
 }
 
 /** Dibujos de un día del Árbol en el historial; `null` si los datos ya no dan ese reto (como en el PWT, sin dibujos). */

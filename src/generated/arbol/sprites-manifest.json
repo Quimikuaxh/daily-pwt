@@ -1420,6 +1420,13 @@
       "sourceSha256": "3fb4819d2e3ff93f6b5d9c0845310f656229e99cec7621ce0b8b8160682b08f4",
       "sourceBytes": 100305
     },
+    "sprites/gen7/front/dialga.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/dialga.gif",
+      "sha256": "dbeb6506c2e1adf1451f34e86f4b89a75644e2dd239027f0b93bf1569d45a781",
+      "bytes": 292358,
+      "sourceSha256": "dbeb6506c2e1adf1451f34e86f4b89a75644e2dd239027f0b93bf1569d45a781",
+      "sourceBytes": 292358
+    },
     "sprites/gen7/front/diggersby.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/diggersby.gif",
       "sha256": "6124ba065048a2fda4b5843695172f64fd18367e31e796b7e6d5a8ad19f01e51",
@@ -2428,6 +2435,13 @@
       "sourceSha256": "ffbc1c03cf1393ef3c481dedb0e43ebcbebdada9b147070e4871a6481465ab7c",
       "sourceBytes": 43435
     },
+    "sprites/gen7/front/groudon.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/groudon.gif",
+      "sha256": "8327eba8481af9fdb624eb7d09b02c286edc0e1d9aafeb11afc0dd420bd22e27",
+      "bytes": 121352,
+      "sourceSha256": "8327eba8481af9fdb624eb7d09b02c286edc0e1d9aafeb11afc0dd420bd22e27",
+      "sourceBytes": 121352
+    },
     "sprites/gen7/front/grumpig.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/grumpig.gif",
       "sha256": "4ad60de5299bffeba0aefa3877aebdab1c543f533fa5ed0b101f102b7dfa37c4",
@@ -3015,6 +3029,20 @@
       "bytes": 129268,
       "sourceSha256": "bc9c03b8a6e6123cdb267f56c713da2ac5f4ed5f14006945d16ad0aed49f89a0",
       "sourceBytes": 129268
+    },
+    "sprites/gen7/front/kyogre.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/kyogre.gif",
+      "sha256": "4b83d97a8026fdde56a19748ed4c1ab9dbd2e3be644e5618515a75ab763dd81b",
+      "bytes": 97645,
+      "sourceSha256": "4b83d97a8026fdde56a19748ed4c1ab9dbd2e3be644e5618515a75ab763dd81b",
+      "sourceBytes": 97645
+    },
+    "sprites/gen7/front/kyurem-white.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/kyurem-white.gif",
+      "sha256": "4eb3cec546bcf47eb3eb4b0285e2f13e7a9f4481f9769970fb872aab92991838",
+      "bytes": 512473,
+      "sourceSha256": "4eb3cec546bcf47eb3eb4b0285e2f13e7a9f4481f9769970fb872aab92991838",
+      "sourceBytes": 512473
     },
     "sprites/gen7/front/landorus.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/landorus.gif",
@@ -3746,6 +3774,13 @@
       "sourceSha256": "dd1fa8c68b0b9f2b77e1af7592a0abfe4bb3df3c5419d007fc535f9a484cf831",
       "sourceBytes": 231278
     },
+    "sprites/gen7/front/mewtwo.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/mewtwo.gif",
+      "sha256": "1400c8a716797f7c87bdf249b8eddc87722711b4195b7df7583a44ca9c4709dd",
+      "bytes": 130147,
+      "sourceSha256": "1400c8a716797f7c87bdf249b8eddc87722711b4195b7df7583a44ca9c4709dd",
+      "sourceBytes": 130147
+    },
     "sprites/gen7/front/mienshao.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/mienshao.gif",
       "sha256": "7d8cb5b542050d72f76331a5756f2f6d3c300b1dd0308e499123377e3461393f",
@@ -4193,6 +4228,13 @@
       "bytes": 49242,
       "sourceSha256": "b6373883f168041f0d6441bbd95f454439e52c7f00cec3e489aab7453e1ee9ef",
       "sourceBytes": 49242
+    },
+    "sprites/gen7/front/palkia.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/palkia.gif",
+      "sha256": "dcedcb4ea6674fff581a220b548c57b1387cb4a077fa1cbe8416dd9a2187dc48",
+      "bytes": 198931,
+      "sourceSha256": "dcedcb4ea6674fff581a220b548c57b1387cb4a077fa1cbe8416dd9a2187dc48",
+      "sourceBytes": 198931
     },
     "sprites/gen7/front/palossand.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/palossand.gif",
@@ -6798,6 +6840,13 @@
       "sourceSha256": "5cf0c48e840b695106a4f347f53f0d82c505d8bbaf28399fc691ad460042baa8",
       "sourceBytes": 30144
     },
+    "sprites/gen7/front/xerneas.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/xerneas.gif",
+      "sha256": "3a64f454a2c74e32a3c1cc75466f57c68a73b1eef4d9cdc96badc730c03466bf",
+      "bytes": 163505,
+      "sourceSha256": "3a64f454a2c74e32a3c1cc75466f57c68a73b1eef4d9cdc96badc730c03466bf",
+      "sourceBytes": 163505
+    },
     "sprites/gen7/front/xurkitree.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/xurkitree.gif",
       "sha256": "a8822bb0f429636e3190af385718d67cebe7ead1c434c4889a472d69d2a13cc6",
@@ -6825,6 +6874,13 @@
       "bytes": 43990,
       "sourceSha256": "fe37bde9135373f5ef946294c96c77d9e1ecc4bbfa1bd388471f85a8c82758b6",
       "sourceBytes": 43990
+    },
+    "sprites/gen7/front/yveltal.gif": {
+      "url": "https://play.pokemonshowdown.com/sprites/ani/yveltal.gif",
+      "sha256": "b46b452cc444e9aa11d13dad4a857d0e869e5dc320072ce8dce2f3bd597d48d7",
+      "bytes": 130749,
+      "sourceSha256": "b46b452cc444e9aa11d13dad4a857d0e869e5dc320072ce8dce2f3bd597d48d7",
+      "sourceBytes": 130749
     },
     "sprites/gen7/front/zangoose.gif": {
       "url": "https://play.pokemonshowdown.com/sprites/ani/zangoose.gif",
@@ -6992,6 +7048,70 @@
       "bytes": 865,
       "sourceSha256": "0b0452cc88383e1709c6ec74c3fbbff32e010bdf17c2c54650cfa6c611ed5d6e",
       "sourceBytes": 652,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/giovanni.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/giovanni.png",
+      "sha256": "d073654cbbf1e1b9c4e56b4852c5d0511a2160c70842a73b5352f0c0eb80c5e0",
+      "bytes": 925,
+      "sourceSha256": "44a80c7f8d4d9de86f66d45623890d3965bc67e2691e4d6caea9f6f5122c6c13",
+      "sourceBytes": 630,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/chris.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sophocles.png",
+      "sha256": "ab1e044fb04be32cc5d0faaa84af9add25b3f563f57b8cd07b9d687c791af2ac",
+      "bytes": 1061,
+      "sourceSha256": "dfac55f0016b174e4429b8eefd4ae13ee16953076866732845eb96e28423391f",
+      "sourceBytes": 795,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/lylia.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lillie-z.png",
+      "sha256": "0cb5bffbefb5dcd09434db65de5e12a058ca27f3caf0a1f1b8cb63fc93f666ce",
+      "bytes": 949,
+      "sourceSha256": "af393cf7235e3eded0d7449b86f8111aca5c5ba3f436059eb5a4d25cc8708b01",
+      "sourceBytes": 703,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/magno.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/maxie-gen6.png",
+      "sha256": "d591325f7a4e098abfff81fd2035438cd3dc67260d06d3324d7f24959be58981",
+      "bytes": 949,
+      "sourceSha256": "7f8fb3e269da8db3cc841795e95c0cd020afb32da7d32c270c6c31db09fa49ca",
+      "sourceBytes": 709,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/aquiles.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/archie-usum.png",
+      "sha256": "c4ddb5d8a75df76ee069eb9e1cf543136cc7c81d682861e1084527095ca4dcc6",
+      "bytes": 1138,
+      "sourceSha256": "eef33d3991b462ac1836ff82fbba0804c5cb6a9cf1984c99c6834efb9786c5f7",
+      "sourceBytes": 812,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/helio.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cyrus.png",
+      "sha256": "fe75018718daa786b6e318013ead679ff3396998001d1ca6e68143c5a9b69f9b",
+      "bytes": 1087,
+      "sourceSha256": "b2469b09d08e7ca33bf0b5d5c0ccb1e7d596ba6aaa7c54fa6e77614caf7dc46a",
+      "sourceBytes": 770,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/ghechis.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ghetsis.png",
+      "sha256": "e9117a4293228d0c0baec2f8e81a3ad59165028802bc5219d308a52567e00a19",
+      "bytes": 1291,
+      "sourceSha256": "0ab1abf4fdb161b3c19edc60d69b463365ee3f976c3b5fd63afe94bb2c6ef700",
+      "sourceBytes": 947,
+      "transform": "recorte visible PNG"
+    },
+    "sprites/trainers/arbol/lysson.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lysandre.png",
+      "sha256": "44f71dc0f19390edadf4b7de1517de321d7e7b40822ff83ae57151a2be5e8c78",
+      "bytes": 959,
+      "sourceSha256": "307db1acc3ade43d5e24a8e7f6eaf463b6073ceb171038962e10d67860a1e0d3",
+      "sourceBytes": 716,
       "transform": "recorte visible PNG"
     },
     "sprites/items/abomasite.png": {

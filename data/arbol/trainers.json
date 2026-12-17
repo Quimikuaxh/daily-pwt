@@ -6642,6 +6642,2897 @@
           "source": "completion"
         }
       ]
+    },
+    {
+      "id": "giovanni",
+      "nameEs": "Giovanni",
+      "nameEn": "Giovanni",
+      "gender": "M",
+      "classEs": "Entrenador",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "giovanni",
+      "music": "arbol-rr-giovanni",
+      "pool": [
+        {
+          "id": "giovanni-marowak-1",
+          "species": "marowak",
+          "item": "redcard",
+          "moves": [
+            "bonerush",
+            "doublekick",
+            "endeavor",
+            "smackdown"
+          ],
+          "nature": "sassy",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "abilities": [
+            "rockhead",
+            "lightningrod"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 224. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-exeggutor-1",
+          "species": "exeggutor",
+          "item": "petayaberry",
+          "moves": [
+            "psyshock",
+            "grassknot",
+            "lightscreen",
+            "synthesis"
+          ],
+          "nature": "mild",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 170,
+            "spd": 170,
+            "spe": 170
+          },
+          "abilities": [
+            "chlorophyll"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 334. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-dugtrio-1",
+          "species": "dugtrio",
+          "item": "brightpowder",
+          "moves": [
+            "fissure",
+            "toxic",
+            "substitute",
+            "sandstorm"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "sandveil",
+            "arenatrap"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 573. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-marowak-2",
+          "species": "marowak",
+          "item": "thickclub",
+          "moves": [
+            "earthquake",
+            "stoneedge",
+            "brickbreak",
+            "brutalswing"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "rockhead",
+            "lightningrod"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 574. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-kangaskhan-1",
+          "species": "kangaskhan",
+          "item": "kangaskhanite",
+          "moves": [
+            "fakeout",
+            "facade",
+            "rockslide",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "earlybird",
+            "scrappy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 614. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-exeggutor-2",
+          "species": "exeggutor",
+          "item": "grassiumz",
+          "moves": [
+            "leafstorm",
+            "psychic",
+            "sludgebomb",
+            "grassyterrain"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "chlorophyll"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 684. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-gyarados-1",
+          "species": "gyarados",
+          "item": "wacanberry",
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "icefang",
+            "earthquake"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 714. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-arcanine-1",
+          "species": "arcanine",
+          "item": "whiteherb",
+          "moves": [
+            "overheat",
+            "sunnyday",
+            "solarbeam",
+            "extremespeed"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 724. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-kangaskhan-2",
+          "species": "kangaskhan",
+          "item": "kangaskhanite",
+          "moves": [
+            "fakeout",
+            "doubleedge",
+            "earthquake",
+            "suckerpunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "earlybird",
+            "scrappy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 789. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-gyarados-2",
+          "species": "gyarados",
+          "item": "gyaradosite",
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "stoneedge",
+            "crunch"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 889. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-arcanine-2",
+          "species": "arcanine",
+          "item": "fightiniumz",
+          "moves": [
+            "closecombat",
+            "flareblitz",
+            "crunch",
+            "extremespeed"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "intimidate",
+            "flashfire"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 208; a/2/8/1 set 899. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "giovanni-mewtwo-1",
+          "species": "mewtwo",
+          "item": "lifeorb",
+          "abilities": [
+            "unnerve"
+          ],
+          "moves": [
+            "psystrike",
+            "icebeam",
+            "fireblast",
+            "focusblast"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia del 16/12/2026 a partir de Smogon Gen 7 Ubers, sin megapiedra: Kangaskhan ya la lleva en todos sus sets y solo cabe una por equipo. Legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets."
+        },
+        {
+          "id": "giovanni-mewtwo-2",
+          "species": "mewtwo",
+          "item": "leftovers",
+          "abilities": [
+            "pressure"
+          ],
+          "moves": [
+            "calmmind",
+            "psystrike",
+            "aurasphere",
+            "recover"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia del 16/12/2026 a partir de Smogon Gen 7 Ubers, sin megapiedra: Kangaskhan ya la lleva en todos sus sets y solo cabe una por equipo. Legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets."
+        }
+      ]
+    },
+    {
+      "id": "chris",
+      "nameEs": "Chris",
+      "nameEn": "Sophocles",
+      "gender": "M",
+      "classEs": "Capitán",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "chris",
+      "music": "arbol-trainer-usum",
+      "pool": [
+        {
+          "id": "chris-vikavolt-1",
+          "species": "vikavolt",
+          "item": "electriumz",
+          "moves": [
+            "thunderbolt",
+            "mudshot",
+            "flashcannon",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 137. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-togedemaru-1",
+          "species": "togedemaru",
+          "item": "redcard",
+          "moves": [
+            "zingzap",
+            "nuzzle",
+            "fellstinger",
+            "poisonjab"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "ironbarbs",
+            "lightningrod"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 148. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-electivire-1",
+          "species": "electivire",
+          "item": "expertbelt",
+          "moves": [
+            "wildcharge",
+            "earthquake",
+            "firepunch",
+            "icepunch"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "motordrive"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 179. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-vikavolt-2",
+          "species": "vikavolt",
+          "item": "groundiumz",
+          "moves": [
+            "mudshot",
+            "thunder",
+            "bugbuzz",
+            "guillotine"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "levitate"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 191. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-togedemaru-2",
+          "species": "togedemaru",
+          "item": "electriumz",
+          "moves": [
+            "endeavor",
+            "zingzap",
+            "uturn",
+            "spikyshield"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "ironbarbs",
+            "lightningrod"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 202. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-golemalola-1",
+          "species": "golemalola",
+          "item": "airballoon",
+          "moves": [
+            "wildcharge",
+            "doubleedge",
+            "rockblast",
+            "earthquake"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 261. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-magnezone-1",
+          "species": "magnezone",
+          "item": "brightpowder",
+          "moves": [
+            "thunder",
+            "flashcannon",
+            "magnetrise",
+            "thunderwave"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 708. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-golemalola-2",
+          "species": "golemalola",
+          "item": "weaknesspolicy",
+          "moves": [
+            "rockslide",
+            "earthquake",
+            "explosion",
+            "rockpolish"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 786. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-magnezone-2",
+          "species": "magnezone",
+          "item": "assaultvest",
+          "moves": [
+            "thunderbolt",
+            "flashcannon",
+            "triattack",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "magnetpull",
+            "sturdy"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 883. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-electivire-2",
+          "species": "electivire",
+          "item": "lifeorb",
+          "moves": [
+            "wildcharge",
+            "feint",
+            "icepunch",
+            "crosschop"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "abilities": [
+            "motordrive"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 207; a/2/8/1 set 992. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "chris-raichualola-1",
+          "species": "raichualola",
+          "item": "lifeorb",
+          "abilities": [
+            "surgesurfer"
+          ],
+          "moves": [
+            "thunderbolt",
+            "psychic",
+            "focusblast",
+            "nastyplot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        },
+        {
+          "id": "chris-raichualola-2",
+          "species": "raichualola",
+          "item": "focussash",
+          "abilities": [
+            "surgesurfer"
+          ],
+          "moves": [
+            "thunderbolt",
+            "psyshock",
+            "grassknot",
+            "voltswitch"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        }
+      ]
+    },
+    {
+      "id": "lylia",
+      "nameEs": "Lylia",
+      "nameEn": "Lillie",
+      "gender": "F",
+      "classEs": "Entrenadora",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "lylia",
+      "music": "arbol-trainer-usum",
+      "pool": [
+        {
+          "id": "lylia-ribombee-1",
+          "species": "ribombee",
+          "item": "lightclay",
+          "moves": [
+            "pollenpuff",
+            "reflect",
+            "lightscreen",
+            "uturn"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "honeygather",
+            "shielddust"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 206; a/2/8/1 set 82. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "lylia-comfey-1",
+          "species": "comfey",
+          "item": "grassiumz",
+          "moves": [
+            "dazzlinggleam",
+            "petalblizzard",
+            "grassyterrain",
+            "floralhealing"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "abilities": [
+            "flowerveil",
+            "triage"
+          ],
+          "level": 50,
+          "source": "tree",
+          "verified": true,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_Battle_Tree_Trainers",
+          "origin": "ROM USUM: a/2/8/2 entrada 206; a/2/8/1 set 132. EV por banderas; habilidades normales de Gen 7 (sin oculta), como el fallback del importador del Árbol."
+        },
+        {
+          "id": "lylia-clefable-1",
+          "species": "clefable",
+          "item": "lifeorb",
+          "abilities": [
+            "magicguard"
+          ],
+          "moves": [
+            "calmmind",
+            "moonblast",
+            "softboiled",
+            "flamethrower"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-clefable-2",
+          "species": "clefable",
+          "item": "leftovers",
+          "abilities": [
+            "unaware"
+          ],
+          "moves": [
+            "moonblast",
+            "moonlight",
+            "thunderwave",
+            "stealthrock"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-ribombee-2",
+          "species": "ribombee",
+          "item": "focussash",
+          "abilities": [
+            "shielddust"
+          ],
+          "moves": [
+            "moonblast",
+            "bugbuzz",
+            "stickyweb",
+            "stunspore"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-ribombee-3",
+          "species": "ribombee",
+          "item": "choicespecs",
+          "abilities": [
+            "shielddust"
+          ],
+          "moves": [
+            "moonblast",
+            "bugbuzz",
+            "psychic",
+            "energyball"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-comfey-2",
+          "species": "comfey",
+          "item": "leftovers",
+          "abilities": [
+            "triage"
+          ],
+          "moves": [
+            "drainingkiss",
+            "gigadrain",
+            "synthesis",
+            "calmmind"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 4,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-comfey-3",
+          "species": "comfey",
+          "item": "sitrusberry",
+          "abilities": [
+            "triage"
+          ],
+          "moves": [
+            "drainingkiss",
+            "toxic",
+            "synthesis",
+            "taunt"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-ninetalesalola-1",
+          "species": "ninetalesalola",
+          "item": "lightclay",
+          "abilities": [
+            "snowwarning"
+          ],
+          "moves": [
+            "auroraveil",
+            "blizzard",
+            "moonblast",
+            "freezedry"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-ninetalesalola-2",
+          "species": "ninetalesalola",
+          "item": "choicespecs",
+          "abilities": [
+            "snowwarning"
+          ],
+          "moves": [
+            "blizzard",
+            "moonblast",
+            "freezedry",
+            "dazzlinggleam"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lylia-lilligant-1",
+          "species": "lilligant",
+          "item": "lifeorb",
+          "abilities": [
+            "owntempo"
+          ],
+          "moves": [
+            "quiverdance",
+            "petaldance",
+            "gigadrain",
+            "sleeppowder"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        },
+        {
+          "id": "lylia-lilligant-2",
+          "species": "lilligant",
+          "item": "focussash",
+          "abilities": [
+            "chlorophyll"
+          ],
+          "moves": [
+            "gigadrain",
+            "sleeppowder",
+            "stunspore",
+            "energyball"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        },
+        {
+          "id": "lylia-altaria-1",
+          "species": "altaria",
+          "item": "altarianite",
+          "abilities": [
+            "naturalcure"
+          ],
+          "moves": [
+            "dragondance",
+            "return",
+            "earthquake",
+            "roost"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 4
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        },
+        {
+          "id": "lylia-altaria-2",
+          "species": "altaria",
+          "item": "leftovers",
+          "abilities": [
+            "naturalcure"
+          ],
+          "moves": [
+            "moonblast",
+            "roost",
+            "cottonguard",
+            "dragonpulse"
+          ],
+          "nature": "calm",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 4,
+            "spd": 252,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador. Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris."
+        }
+      ]
+    },
+    {
+      "id": "magno",
+      "nameEs": "Magno",
+      "nameEn": "Maxie",
+      "gender": "M",
+      "classEs": "Equipo Magma",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "magno",
+      "music": "arbol-rr-magma-aqua",
+      "pool": [
+        {
+          "id": "magno-camerupt-1",
+          "species": "camerupt",
+          "item": "cameruptite",
+          "abilities": [
+            "solidrock"
+          ],
+          "moves": [
+            "fireblast",
+            "earthpower",
+            "ancientpower",
+            "protect"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-camerupt-2",
+          "species": "camerupt",
+          "item": "choicescarf",
+          "abilities": [
+            "solidrock"
+          ],
+          "moves": [
+            "eruption",
+            "earthpower",
+            "flamethrower",
+            "ancientpower"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-mightyena-1",
+          "species": "mightyena",
+          "item": "lifeorb",
+          "abilities": [
+            "moxie"
+          ],
+          "moves": [
+            "crunch",
+            "suckerpunch",
+            "firefang",
+            "playrough"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-mightyena-2",
+          "species": "mightyena",
+          "item": "sitrusberry",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "crunch",
+            "yawn",
+            "suckerpunch",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-crobat-1",
+          "species": "crobat",
+          "item": "lifeorb",
+          "abilities": [
+            "innerfocus"
+          ],
+          "moves": [
+            "bravebird",
+            "crosspoison",
+            "uturn",
+            "quickattack"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-crobat-2",
+          "species": "crobat",
+          "item": "leftovers",
+          "abilities": [
+            "infiltrator"
+          ],
+          "moves": [
+            "toxic",
+            "roost",
+            "airslash",
+            "taunt"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-weezing-1",
+          "species": "weezing",
+          "item": "blacksludge",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "willowisp",
+            "sludgebomb",
+            "flamethrower",
+            "painsplit"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-weezing-2",
+          "species": "weezing",
+          "item": "expertbelt",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "sludgebomb",
+            "flamethrower",
+            "thunderbolt",
+            "shadowball"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-claydol-1",
+          "species": "claydol",
+          "item": "leftovers",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "earthquake",
+            "psychic",
+            "stealthrock",
+            "rapidspin"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-claydol-2",
+          "species": "claydol",
+          "item": "whiteherb",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "trickroom",
+            "psychic",
+            "earthpower",
+            "icebeam"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 4,
+            "spa": 252,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-groudon-1",
+          "species": "groudon",
+          "item": "lifeorb",
+          "abilities": [
+            "drought"
+          ],
+          "moves": [
+            "precipiceblades",
+            "firepunch",
+            "stoneedge",
+            "swordsdance"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "magno-groudon-2",
+          "species": "groudon",
+          "item": "leftovers",
+          "abilities": [
+            "drought"
+          ],
+          "moves": [
+            "stealthrock",
+            "earthquake",
+            "lavaplume",
+            "roar"
+          ],
+          "nature": "impish",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        }
+      ]
+    },
+    {
+      "id": "aquiles",
+      "nameEs": "Aquiles",
+      "nameEn": "Archie",
+      "gender": "M",
+      "classEs": "Equipo Aqua",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "aquiles",
+      "music": "arbol-rr-magma-aqua",
+      "pool": [
+        {
+          "id": "aquiles-sharpedo-1",
+          "species": "sharpedo",
+          "item": "sharpedonite",
+          "abilities": [
+            "speedboost"
+          ],
+          "moves": [
+            "icefang",
+            "crunch",
+            "waterfall",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-sharpedo-2",
+          "species": "sharpedo",
+          "item": "wateriumz",
+          "abilities": [
+            "speedboost"
+          ],
+          "moves": [
+            "waterfall",
+            "crunch",
+            "icefang",
+            "protect"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-kingdra-1",
+          "species": "kingdra",
+          "item": "lifeorb",
+          "abilities": [
+            "swiftswim"
+          ],
+          "moves": [
+            "hydropump",
+            "dragonpulse",
+            "icebeam",
+            "surf"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-kingdra-2",
+          "species": "kingdra",
+          "item": "sitrusberry",
+          "abilities": [
+            "swiftswim"
+          ],
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "outrage",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-muk-1",
+          "species": "muk",
+          "item": "assaultvest",
+          "abilities": [
+            "poisontouch"
+          ],
+          "moves": [
+            "gunkshot",
+            "firepunch",
+            "thunderpunch",
+            "shadowsneak"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-muk-2",
+          "species": "muk",
+          "item": "leftovers",
+          "abilities": [
+            "stickyhold"
+          ],
+          "moves": [
+            "toxic",
+            "protect",
+            "gunkshot",
+            "icepunch"
+          ],
+          "nature": "careful",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "def": 0,
+            "spa": 0,
+            "spd": 252,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-kyogre-1",
+          "species": "kyogre",
+          "item": "choicespecs",
+          "abilities": [
+            "drizzle"
+          ],
+          "moves": [
+            "waterspout",
+            "originpulse",
+            "icebeam",
+            "thunder"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-kyogre-2",
+          "species": "kyogre",
+          "item": "leftovers",
+          "abilities": [
+            "drizzle"
+          ],
+          "moves": [
+            "calmmind",
+            "scald",
+            "icebeam",
+            "thunder"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 4,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-mightyena-1",
+          "species": "mightyena",
+          "item": "lifeorb",
+          "abilities": [
+            "moxie"
+          ],
+          "moves": [
+            "crunch",
+            "suckerpunch",
+            "firefang",
+            "playrough"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-mightyena-2",
+          "species": "mightyena",
+          "item": "sitrusberry",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "crunch",
+            "yawn",
+            "suckerpunch",
+            "protect"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-crobat-1",
+          "species": "crobat",
+          "item": "lifeorb",
+          "abilities": [
+            "innerfocus"
+          ],
+          "moves": [
+            "bravebird",
+            "crosspoison",
+            "uturn",
+            "quickattack"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "aquiles-crobat-2",
+          "species": "crobat",
+          "item": "leftovers",
+          "abilities": [
+            "infiltrator"
+          ],
+          "moves": [
+            "toxic",
+            "roost",
+            "airslash",
+            "taunt"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        }
+      ]
+    },
+    {
+      "id": "helio",
+      "nameEs": "Helio",
+      "nameEn": "Cyrus",
+      "gender": "M",
+      "classEs": "Equipo Galaxia",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "helio",
+      "music": "arbol-rr-helio",
+      "pool": [
+        {
+          "id": "helio-houndoom-1",
+          "species": "houndoom",
+          "item": "houndoominite",
+          "abilities": [
+            "flashfire"
+          ],
+          "moves": [
+            "darkpulse",
+            "fireblast",
+            "sludgebomb",
+            "nastyplot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-houndoom-2",
+          "species": "houndoom",
+          "item": "choicespecs",
+          "abilities": [
+            "flashfire"
+          ],
+          "moves": [
+            "flamethrower",
+            "darkpulse",
+            "shadowball",
+            "sludgebomb"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-honchkrow-1",
+          "species": "honchkrow",
+          "item": "choiceband",
+          "abilities": [
+            "moxie"
+          ],
+          "moves": [
+            "bravebird",
+            "suckerpunch",
+            "superpower",
+            "heatwave"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-honchkrow-2",
+          "species": "honchkrow",
+          "item": "lifeorb",
+          "abilities": [
+            "insomnia"
+          ],
+          "moves": [
+            "darkpulse",
+            "heatwave",
+            "icywind",
+            "psychic"
+          ],
+          "nature": "rash",
+          "evs": {
+            "hp": 0,
+            "atk": 4,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-weavile-1",
+          "species": "weavile",
+          "item": "focussash",
+          "abilities": [
+            "pressure"
+          ],
+          "moves": [
+            "knockoff",
+            "iceshard",
+            "icepunch",
+            "lowkick"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-weavile-2",
+          "species": "weavile",
+          "item": "choiceband",
+          "abilities": [
+            "pressure"
+          ],
+          "moves": [
+            "knockoff",
+            "iciclecrash",
+            "iceshard",
+            "brickbreak"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-gyarados-1",
+          "species": "gyarados",
+          "item": "sitrusberry",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "earthquake",
+            "icefang"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-gyarados-2",
+          "species": "gyarados",
+          "item": "gyaradosite",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "crunch",
+            "earthquake"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-dialga-1",
+          "species": "dialga",
+          "item": "lifeorb",
+          "abilities": [
+            "pressure"
+          ],
+          "moves": [
+            "dracometeor",
+            "flashcannon",
+            "fireblast",
+            "thunderbolt"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-palkia-1",
+          "species": "palkia",
+          "item": "choicespecs",
+          "abilities": [
+            "pressure"
+          ],
+          "moves": [
+            "spacialrend",
+            "hydropump",
+            "fireblast",
+            "thunder"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-crobat-1",
+          "species": "crobat",
+          "item": "lifeorb",
+          "abilities": [
+            "innerfocus"
+          ],
+          "moves": [
+            "bravebird",
+            "crosspoison",
+            "uturn",
+            "quickattack"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "helio-crobat-2",
+          "species": "crobat",
+          "item": "leftovers",
+          "abilities": [
+            "infiltrator"
+          ],
+          "moves": [
+            "toxic",
+            "roost",
+            "airslash",
+            "taunt"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        }
+      ]
+    },
+    {
+      "id": "ghechis",
+      "nameEs": "Ghechis",
+      "nameEn": "Ghetsis",
+      "gender": "M",
+      "classEs": "Equipo Plasma",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "ghechis",
+      "music": "arbol-rr-ghechis",
+      "pool": [
+        {
+          "id": "ghechis-hydreigon-1",
+          "species": "hydreigon",
+          "item": "choicespecs",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "dragonpulse",
+            "darkpulse",
+            "flamethrower",
+            "flashcannon"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-hydreigon-2",
+          "species": "hydreigon",
+          "item": "dragoniumz",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "dracometeor",
+            "darkpulse",
+            "earthpower",
+            "flamethrower"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-bisharp-1",
+          "species": "bisharp",
+          "item": "lifeorb",
+          "abilities": [
+            "defiant"
+          ],
+          "moves": [
+            "suckerpunch",
+            "ironhead",
+            "knockoff",
+            "swordsdance"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-bisharp-2",
+          "species": "bisharp",
+          "item": "focussash",
+          "abilities": [
+            "innerfocus"
+          ],
+          "moves": [
+            "suckerpunch",
+            "ironhead",
+            "stoneedge",
+            "nightslash"
+          ],
+          "nature": "brave",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-cofagrigus-1",
+          "species": "cofagrigus",
+          "item": "leftovers",
+          "abilities": [
+            "mummy"
+          ],
+          "moves": [
+            "nastyplot",
+            "shadowball",
+            "willowisp",
+            "protect"
+          ],
+          "nature": "bold",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 4,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-cofagrigus-2",
+          "species": "cofagrigus",
+          "item": "mentalherb",
+          "abilities": [
+            "mummy"
+          ],
+          "moves": [
+            "trickroom",
+            "shadowball",
+            "psychic",
+            "willowisp"
+          ],
+          "nature": "quiet",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-seismitoad-1",
+          "species": "seismitoad",
+          "item": "lifeorb",
+          "abilities": [
+            "swiftswim"
+          ],
+          "moves": [
+            "hydropump",
+            "earthpower",
+            "sludgewave",
+            "raindance"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-seismitoad-2",
+          "species": "seismitoad",
+          "item": "leftovers",
+          "abilities": [
+            "waterabsorb"
+          ],
+          "moves": [
+            "scald",
+            "earthquake",
+            "stealthrock",
+            "toxic"
+          ],
+          "nature": "relaxed",
+          "evs": {
+            "hp": 252,
+            "atk": 0,
+            "def": 252,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-eelektross-1",
+          "species": "eelektross",
+          "item": "assaultvest",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "wildcharge",
+            "firepunch",
+            "crunch",
+            "uturn"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 252,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-eelektross-2",
+          "species": "eelektross",
+          "item": "choicespecs",
+          "abilities": [
+            "levitate"
+          ],
+          "moves": [
+            "thunderbolt",
+            "flamethrower",
+            "gigadrain",
+            "voltswitch"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "ghechis-kyuremwhite-1",
+          "species": "kyuremwhite",
+          "item": "lifeorb",
+          "abilities": [
+            "turboblaze"
+          ],
+          "moves": [
+            "icebeam",
+            "dracometeor",
+            "fusionflare",
+            "roost"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Set de Smogon Gen 7 Ubers (Wallbreaker), una de sus opciones por set; legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets."
+        },
+        {
+          "id": "ghechis-kyuremwhite-2",
+          "species": "kyuremwhite",
+          "item": "choicespecs",
+          "abilities": [
+            "turboblaze"
+          ],
+          "moves": [
+            "icebeam",
+            "dracometeor",
+            "fusionflare",
+            "earthpower"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 4,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Set de Smogon Gen 7 Ubers (Wallbreaker), una de sus opciones por set; legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets."
+        }
+      ]
+    },
+    {
+      "id": "lysson",
+      "nameEs": "Lysson",
+      "nameEn": "Lysandre",
+      "gender": "M",
+      "classEs": "Team Flare",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "lysson",
+      "music": "arbol-rr-lysson",
+      "pool": [
+        {
+          "id": "lysson-pyroar-1",
+          "species": "pyroar",
+          "item": "choicespecs",
+          "abilities": [
+            "unnerve"
+          ],
+          "moves": [
+            "flamethrower",
+            "hypervoice",
+            "fireblast",
+            "hiddenpower"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-pyroar-2",
+          "species": "pyroar",
+          "item": "firiumz",
+          "abilities": [
+            "unnerve"
+          ],
+          "moves": [
+            "fireblast",
+            "hypervoice",
+            "workup",
+            "protect"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-mienshao-1",
+          "species": "mienshao",
+          "item": "focussash",
+          "abilities": [
+            "innerfocus"
+          ],
+          "moves": [
+            "fakeout",
+            "highjumpkick",
+            "uturn",
+            "knockoff"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-mienshao-2",
+          "species": "mienshao",
+          "item": "lifeorb",
+          "abilities": [
+            "regenerator"
+          ],
+          "moves": [
+            "highjumpkick",
+            "stoneedge",
+            "uturn",
+            "fakeout"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 4,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-xerneas-1",
+          "species": "xerneas",
+          "item": "powerherb",
+          "abilities": [
+            "fairyaura"
+          ],
+          "moves": [
+            "geomancy",
+            "moonblast",
+            "thunderbolt",
+            "focusblast"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-yveltal-1",
+          "species": "yveltal",
+          "item": "lifeorb",
+          "abilities": [
+            "darkaura"
+          ],
+          "moves": [
+            "darkpulse",
+            "oblivionwing",
+            "focusblast",
+            "roost"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-gyarados-1",
+          "species": "gyarados",
+          "item": "sitrusberry",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "earthquake",
+            "icefang"
+          ],
+          "nature": "jolly",
+          "evs": {
+            "hp": 252,
+            "atk": 4,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-gyarados-2",
+          "species": "gyarados",
+          "item": "gyaradosite",
+          "abilities": [
+            "intimidate"
+          ],
+          "moves": [
+            "dragondance",
+            "waterfall",
+            "crunch",
+            "earthquake"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 4,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-honchkrow-1",
+          "species": "honchkrow",
+          "item": "choiceband",
+          "abilities": [
+            "moxie"
+          ],
+          "moves": [
+            "bravebird",
+            "suckerpunch",
+            "superpower",
+            "heatwave"
+          ],
+          "nature": "adamant",
+          "evs": {
+            "hp": 0,
+            "atk": 252,
+            "def": 0,
+            "spa": 0,
+            "spd": 4,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-honchkrow-2",
+          "species": "honchkrow",
+          "item": "lifeorb",
+          "abilities": [
+            "insomnia"
+          ],
+          "moves": [
+            "darkpulse",
+            "heatwave",
+            "icywind",
+            "psychic"
+          ],
+          "nature": "rash",
+          "evs": {
+            "hp": 0,
+            "atk": 4,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-houndoom-1",
+          "species": "houndoom",
+          "item": "houndoominite",
+          "abilities": [
+            "flashfire"
+          ],
+          "moves": [
+            "darkpulse",
+            "fireblast",
+            "sludgebomb",
+            "nastyplot"
+          ],
+          "nature": "timid",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        },
+        {
+          "id": "lysson-houndoom-2",
+          "species": "houndoom",
+          "item": "choicespecs",
+          "abilities": [
+            "flashfire"
+          ],
+          "moves": [
+            "flamethrower",
+            "darkpulse",
+            "shadowball",
+            "sludgebomb"
+          ],
+          "nature": "modest",
+          "evs": {
+            "hp": 4,
+            "atk": 0,
+            "def": 0,
+            "spa": 252,
+            "spd": 0,
+            "spe": 252
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://play.pokemonshowdown.com/",
+          "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
+        }
+      ]
     }
   ],
   "rosterSchedule": [
@@ -6662,6 +9553,33 @@
         "francine",
         "sina",
         "blasco"
+      ]
+    },
+    {
+      "fromDayIndex": 14,
+      "trainerIds": [
+        "rojo",
+        "azul",
+        "destra",
+        "acromo",
+        "cintia",
+        "dexio",
+        "aza",
+        "guzman",
+        "kiawe",
+        "kukui",
+        "lulu",
+        "francine",
+        "sina",
+        "blasco",
+        "giovanni",
+        "chris",
+        "lylia",
+        "magno",
+        "aquiles",
+        "helio",
+        "ghechis",
+        "lysson"
       ]
     }
   ]

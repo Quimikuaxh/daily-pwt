@@ -78,7 +78,9 @@ export async function buildArbolPlayerPool({ trainersFile, smogonByTier, generic
     await add({ ...original, source: 'tree' }, 'tree-generic', `fila ${index + 1}: ${original.species}`, !original.abilities)
   }
   const assumedIds = new Set(abilityFallbacks.map((entry) => entry.id))
-  for (const trainer of trainersFile.trainers) for (const original of trainer.pool) {
+  // Congela los orígenes históricos: añadir rivales no debe cambiar los equipos del jugador ya publicados (DEC-131).
+  const playerTrainers = trainersFile.trainers.filter(trainer => (rules.legacyTrainerIds ?? rules.trainerIds).includes(trainer.id))
+  for (const trainer of playerTrainers) for (const original of trainer.pool) {
     await add(original, `tree-${trainer.id}`, original.id, assumedIds.has(original.id) || !original.abilities)
   }
   const sets = [...pool.values()]
@@ -120,6 +122,7 @@ export async function buildArbolPlayerSets({ sourceReader = readArbolSource } = 
   result.report.inputHashes = Object.fromEntries(['data/arbol/trainers.json', 'data/arbol/raw/report.json', 'src/core/arbol/arbol-rules.json'].map((path) => [path, sha256(readFileSync(fromRoot(path)))]))
   result.report.excludedSmRows = tables.flatMap((table) => table.excluded)
   result.report.decisions = [
+    'Los especiales añadidos el 02/12/2026 son exclusivos del rival; conserva los orígenes de legacyTrainerIds para no cambiar retos publicados (DEC-131).',
     'Solo individuales Gen 7 (Ubers, OU, UU, RU, NU, PU, ZU); LC queda excluido.',
     'Primera opción de objeto, habilidad, naturaleza y EV; primer movimiento válido no repetido de cada casilla, igual que el PWT.',
     'Solo formas finales, sin especies prohibidas ni megas como especie; sin añadidos completion.',

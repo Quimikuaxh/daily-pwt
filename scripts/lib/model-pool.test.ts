@@ -25,7 +25,7 @@ describe('Catálogo y manifiesto de modelos USUM sin ROM', () => {
     const catalog = JSON.parse(readFileSync(new URL('../../data/arbol/model-catalog.json', import.meta.url), 'utf8'))
     const rows = new Map(catalog.pokemon.map((r: { id: string }) => [r.id, r]))
     for (const row of pool.requirements) expect(rows.has(row.id), row.id).toBe(true)
-    expect(pool.trainers).toHaveLength(14)
+    expect(pool.trainers).toHaveLength(22)
     expect(rows.get('raichualola')).toMatchObject({ variant: 2, entry: 433 })
     expect(rows.get('meowsticf')).toMatchObject({ variant: 1, entry: 8794 })
   })

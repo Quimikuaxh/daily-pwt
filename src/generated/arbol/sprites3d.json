@@ -1084,6 +1084,41 @@
       "sampledFrames": 48
     }
   },
+  "aquiles-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.4998076211631866,
+    "anchor": {
+      "x": 194.8276742422746,
+      "y": 364.090368765647
+    },
+    "bounds": [
+      99,
+      5,
+      285,
+      378
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 11.422641574703677,
+      "spriteScale": 1.4998076211631866,
+      "padding": 4,
+      "center": [
+        -0.0014729359089825263,
+        0.001341320378791068
+      ],
+      "bounds": {
+        "minX": -0.05092022286311964,
+        "minY": -0.09658790596164454,
+        "maxX": 0.04797435104515459,
+        "maxY": 0.09927054671922668
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 200.02565380174082,
+      "worldUnitsPerPixel": 0.5209001401087,
+      "sampledFrames": 40
+    }
+  },
   "araquanid-back": {
     "width": 384,
     "height": 384,
@@ -3534,6 +3569,41 @@
       "sampledFrames": 70
     }
   },
+  "chris-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 2.3425984378508016,
+    "anchor": {
+      "x": 174.65141491296458,
+      "y": 340.21346424412303
+    },
+    "bounds": [
+      58,
+      7,
+      325,
+      377
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 7.327461577420661,
+      "spriteScale": 2.3425984378508016,
+      "padding": 4,
+      "center": [
+        0.005785704404243197,
+        -0.03887180274428575
+      ],
+      "bounds": {
+        "minX": -0.039154702655144,
+        "minY": -0.10156927475948493,
+        "maxX": 0.050726111463630395,
+        "maxY": 0.02382566927091344
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 128.06292156296007,
+      "worldUnitsPerPixel": 0.3334971915702085,
+      "sampledFrames": 40
+    }
+  },
   "cinccino-back": {
     "width": 384,
     "height": 384,
@@ -4652,6 +4722,41 @@
       "worldHeight": 859.6460873305144,
       "worldUnitsPerPixel": 2.238661685756548,
       "sampledFrames": 88
+    }
+  },
+  "dialga-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.45929573404723273,
+    "anchor": {
+      "x": 184.75698670407928,
+      "y": 337.6873506219948
+    },
+    "bounds": [
+      50,
+      4,
+      334,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 19.777022035173704,
+      "spriteScale": 0.45929573404723273,
+      "padding": 4,
+      "center": [
+        0.006576102197013878,
+        0.0847249702003382
+      ],
+      "bounds": {
+        "minX": -0.12249847821160478,
+        "minY": -0.08596465337592857,
+        "maxX": 0.13565068260563254,
+        "maxY": 0.25541459377660497
+      },
+      "originalFov": 9.155247843816932,
+      "worldHeight": 653.1739307841009,
+      "worldUnitsPerPixel": 1.700973778083596,
+      "sampledFrames": 120
     }
   },
   "diggersby-back": {
@@ -6894,6 +6999,41 @@
       "sampledFrames": 60
     }
   },
+  "ghechis-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.3421968506329285,
+    "anchor": {
+      "x": 174.7145076198285,
+      "y": 357.75712069928346
+    },
+    "bounds": [
+      109,
+      5,
+      275,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 12.75349809731862,
+      "spriteScale": 1.3421968506329285,
+      "padding": 4,
+      "center": [
+        0.010061334084967496,
+        0.008181359105993019
+      ],
+      "bounds": {
+        "minX": -0.03851990251031179,
+        "minY": -0.1012474478016818,
+        "maxX": 0.05864257068024678,
+        "maxY": 0.11761016601366783
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 223.51415879014434,
+      "worldUnitsPerPixel": 0.5820681218493342,
+      "sampledFrames": 40
+    }
+  },
   "gigalith-back": {
     "width": 384,
     "height": 384,
@@ -6927,6 +7067,41 @@
       "worldHeight": 199.75722686322192,
       "worldUnitsPerPixel": 0.5202011116229738,
       "sampledFrames": 64
+    }
+  },
+  "giovanni-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.431519405056933,
+    "anchor": {
+      "x": 185.1634694786876,
+      "y": 362.3159425802496
+    },
+    "bounds": [
+      127,
+      5,
+      256,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 11.963677408237746,
+      "spriteScale": 1.431519405056933,
+      "padding": 4,
+      "center": [
+        0.003731028340173286,
+        0.004649144760488937
+      ],
+      "bounds": {
+        "minX": -0.03175829006620864,
+        "minY": -0.09795162996960187,
+        "maxX": 0.03922034674655521,
+        "maxY": 0.10724991949057974
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 209.56753987422803,
+      "worldUnitsPerPixel": 0.5457488017558022,
+      "sampledFrames": 40
     }
   },
   "girafarig-back": {
@@ -7629,6 +7804,41 @@
       "sampledFrames": 24
     }
   },
+  "groudon-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.7543759244708014,
+    "anchor": {
+      "x": 186.7331942861268,
+      "y": 322.81560510333463
+    },
+    "bounds": [
+      5,
+      31,
+      380,
+      353
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 15.7047467315855,
+      "spriteScale": 0.7543759244708014,
+      "padding": 4,
+      "center": [
+        0.0037831662244382086,
+        0.03236625617029563
+      ],
+      "bounds": {
+        "minX": -0.1312579362641061,
+        "minY": -0.08399994424477088,
+        "maxX": 0.1388242687129825,
+        "maxY": 0.14873245658536213
+      },
+      "originalFov": 11.879280720067017,
+      "worldHeight": 397.6797114919217,
+      "worldUnitsPerPixel": 1.0356242486768794,
+      "sampledFrames": 60
+    }
+  },
   "grumpig-back": {
     "width": 384,
     "height": 384,
@@ -8082,6 +8292,41 @@
       "worldHeight": 384.5694410738585,
       "worldUnitsPerPixel": 1.0014829194631731,
       "sampledFrames": 70
+    }
+  },
+  "helio-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.535462413562028,
+    "anchor": {
+      "x": 185.15264968261295,
+      "y": 366.18402529534484
+    },
+    "bounds": [
+      116,
+      6,
+      268,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 11.159091164845407,
+      "spriteScale": 1.535462413562028,
+      "padding": 4,
+      "center": [
+        0.00348396182687977,
+        0.00032501802104917266
+      ],
+      "bounds": {
+        "minX": -0.03566870481967382,
+        "minY": -0.09533020525418125,
+        "maxX": 0.04263662847343336,
+        "maxY": 0.09598024129627959
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 195.3808815834494,
+      "worldUnitsPerPixel": 0.5088043791235661,
+      "sampledFrames": 40
     }
   },
   "heliolisk-back": {
@@ -9519,6 +9764,76 @@
       "sampledFrames": 40
     }
   },
+  "kyogre-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.4665105929687152,
+    "anchor": {
+      "x": 194.9216309115386,
+      "y": 268.87282646199253
+    },
+    "bounds": [
+      4,
+      133,
+      380,
+      251
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 26.346693052962628,
+      "spriteScale": 0.4665105929687152,
+      "padding": 4,
+      "center": [
+        -0.00356160737178636,
+        0.029104717302708107
+      ],
+      "bounds": {
+        "minX": -0.23274257039192894,
+        "minY": -0.04346190501830253,
+        "maxX": 0.22561935564835622,
+        "maxY": 0.10167133962371874
+      },
+      "originalFov": 12.46289547810862,
+      "worldHeight": 643.07221426828,
+      "worldUnitsPerPixel": 1.6746672246569794,
+      "sampledFrames": 76
+    }
+  },
+  "kyuremwhite-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.6842263606772471,
+    "anchor": {
+      "x": 107.1926176357372,
+      "y": 343.2093989232262
+    },
+    "bounds": [
+      5,
+      17,
+      379,
+      367
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 15.71544285892937,
+      "spriteScale": 0.6842263606772471,
+      "padding": 4,
+      "center": [
+        0.06095947372328175,
+        0.05271198509874749
+      ],
+      "bounds": {
+        "minX": -0.0741747650715509,
+        "minY": -0.07400240207163723,
+        "maxX": 0.1960937125181144,
+        "maxY": 0.17942637226913222
+      },
+      "originalFov": 10.788853767041541,
+      "worldHeight": 438.4513915878074,
+      "worldUnitsPerPixel": 1.1418004989265818,
+      "sampledFrames": 90
+    }
+  },
   "landorus-back": {
     "width": 384,
     "height": 384,
@@ -10884,6 +11199,76 @@
       "sampledFrames": 60
     }
   },
+  "lylia-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.7284582514036384,
+    "anchor": {
+      "x": 194.43750977597608,
+      "y": 358.26171973963613
+    },
+    "bounds": [
+      135,
+      5,
+      248,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 9.919694115356746,
+      "spriteScale": 1.7284582514036384,
+      "padding": 4,
+      "center": [
+        -0.0011017359030423383,
+        -0.013151542449844983
+      ],
+      "bounds": {
+        "minX": -0.02693750447497367,
+        "minY": -0.09812611437295994,
+        "maxX": 0.024734032668888992,
+        "maxY": 0.07182302947326998
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 173.5650830770008,
+      "worldUnitsPerPixel": 0.45199240384635625,
+      "sampledFrames": 40
+    }
+  },
+  "lysson-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.3548184460826398,
+    "anchor": {
+      "x": 187.52062626137064,
+      "y": 362.1722512772555
+    },
+    "bounds": [
+      118,
+      6,
+      265,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 12.63565070013344,
+      "spriteScale": 1.3548184460826398,
+      "padding": 4,
+      "center": [
+        0.0025830108406206705,
+        0.009828491094044628
+      ],
+      "bounds": {
+        "minX": -0.04057893819547184,
+        "minY": -0.0985808684217477,
+        "maxX": 0.04574495987671318,
+        "maxY": 0.11823785060983695
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 221.43188326629922,
+      "worldUnitsPerPixel": 0.5766455293393209,
+      "sampledFrames": 40
+    }
+  },
   "machamp-front": {
     "width": 384,
     "height": 384,
@@ -11092,6 +11477,41 @@
       "worldHeight": 255.317793444059,
       "worldUnitsPerPixel": 0.6648900870939036,
       "sampledFrames": 80
+    }
+  },
+  "magno-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.5789997588087639,
+    "anchor": {
+      "x": 184.92201657147382,
+      "y": 364.4091189079451
+    },
+    "bounds": [
+      116,
+      6,
+      268,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 10.853267029327727,
+      "spriteScale": 1.5789997588087639,
+      "padding": 4,
+      "center": [
+        0.003502011018486753,
+        -0.002996811957897791
+      ],
+      "bounds": {
+        "minX": -0.03426988963710465,
+        "minY": -0.09601455890854084,
+        "maxX": 0.04127391167407816,
+        "maxY": 0.09002093499274526
+      },
+      "originalFov": 17.061531219896267,
+      "worldHeight": 189.9936958991858,
+      "worldUnitsPerPixel": 0.49477524973746306,
+      "sampledFrames": 40
     }
   },
   "malamar-back": {
@@ -11967,6 +12387,41 @@
       "worldHeight": 438.1977109696681,
       "worldUnitsPerPixel": 1.141139872316844,
       "sampledFrames": 80
+    }
+  },
+  "mewtwo-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 1.0796827282429944,
+    "anchor": {
+      "x": 102.78433438473337,
+      "y": 322.98404888433896
+    },
+    "bounds": [
+      4,
+      47,
+      380,
+      338
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 12.941640322433079,
+      "spriteScale": 1.0796827282429944,
+      "padding": 4,
+      "center": [
+        0.0527021762651738,
+        0.005039606647443219
+      ],
+      "bounds": {
+        "minX": -0.05835465517270339,
+        "minY": -0.08115019332992032,
+        "maxX": 0.163759007703051,
+        "maxY": 0.09122940662480676
+      },
+      "originalFov": 13.963058385934998,
+      "worldHeight": 277.8594045754539,
+      "worldUnitsPerPixel": 0.7235921994152444,
+      "sampledFrames": 90
     }
   },
   "mienshao-back": {
@@ -13297,6 +13752,41 @@
       "worldHeight": 53.785060460084,
       "worldUnitsPerPixel": 0.14006526161480207,
       "sampledFrames": 50
+    }
+  },
+  "palkia-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.675821191885936,
+    "anchor": {
+      "x": 156.6296319158303,
+      "y": 334.00936054833176
+    },
+    "bounds": [
+      26,
+      5,
+      358,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 15.391212615600578,
+      "spriteScale": 0.675821191885936,
+      "padding": 4,
+      "center": [
+        0.024893226471506526,
+        0.04578833148851156
+      ],
+      "bounds": {
+        "minX": -0.09227164103326489,
+        "minY": -0.08652373734567624,
+        "maxX": 0.14205809397627794,
+        "maxY": 0.17810040032269936
+      },
+      "originalFov": 10.435765757616155,
+      "worldHeight": 443.9043989769316,
+      "worldUnitsPerPixel": 1.156001039002426,
+      "sampledFrames": 80
     }
   },
   "palossand-back": {
@@ -17289,41 +17779,6 @@
       "sampledFrames": 66
     }
   },
-  "sina-front": {
-    "width": 384,
-    "height": 384,
-    "spriteScale": 2.9834075711462886,
-    "anchor": {
-      "x": 207.3356015397918,
-      "y": 356.52902380555287
-    },
-    "bounds": [
-      108,
-      5,
-      276,
-      378
-    ],
-    "framing": {
-      "version": 3,
-      "fov": 5.756595992170576,
-      "spriteScale": 2.9834075711462886,
-      "padding": 4,
-      "center": [
-        -0.0040158571758128064,
-        -0.04521618530624945
-      ],
-      "bounds": {
-        "minX": -0.026596130257832067,
-        "minY": -0.0944468038179426,
-        "maxX": 0.018564415906206454,
-        "maxY": 0.004014433205443701
-      },
-      "originalFov": 17.061531219896267,
-      "worldHeight": 100.55615696005411,
-      "worldUnitsPerPixel": 0.26186499208347425,
-      "sampledFrames": 40
-    }
-  },
   "skarmory-back": {
     "width": 384,
     "height": 384,
@@ -20964,6 +21419,41 @@
       "sampledFrames": 30
     }
   },
+  "xerneas-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.5637965475498828,
+    "anchor": {
+      "x": 207.01527408987573,
+      "y": 368.43989750279593
+    },
+    "bounds": [
+      40,
+      4,
+      344,
+      380
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 17.80109142855451,
+      "spriteScale": 0.5637965475498828,
+      "padding": 4,
+      "center": [
+        -0.012247269239966378,
+        0.09153359857793464
+      ],
+      "bounds": {
+        "minX": -0.13647063283230831,
+        "minY": -0.06180936428320645,
+        "maxX": 0.11197609435237556,
+        "maxY": 0.2448765614390757
+      },
+      "originalFov": 10.091541495162483,
+      "worldHeight": 532.1068412066801,
+      "worldUnitsPerPixel": 1.3856948989757294,
+      "sampledFrames": 75
+    }
+  },
   "xurkitree-back": {
     "width": 384,
     "height": 384,
@@ -21032,6 +21522,41 @@
       "worldHeight": 216.44103302657575,
       "worldUnitsPerPixel": 0.5636485235067077,
       "sampledFrames": 60
+    }
+  },
+  "yveltal-front": {
+    "width": 384,
+    "height": 384,
+    "spriteScale": 0.3847805114414917,
+    "anchor": {
+      "x": 201.22862586838465,
+      "y": 363.9059123471851
+    },
+    "bounds": [
+      15,
+      5,
+      369,
+      379
+    ],
+    "framing": {
+      "version": 3,
+      "fov": 17.218582130316367,
+      "spriteScale": 0.3847805114414917,
+      "padding": 4,
+      "center": [
+        -0.007277235506885624,
+        0.10086437972583179
+      ],
+      "bounds": {
+        "minX": -0.1474842951103136,
+        "minY": -0.04738307279918523,
+        "maxX": 0.13292982409654236,
+        "maxY": 0.24911183225084882
+      },
+      "originalFov": 6.668155687932518,
+      "worldHeight": 779.6652665077006,
+      "worldUnitsPerPixel": 2.030378298197137,
+      "sampledFrames": 72
     }
   },
   "zangoose-back": {

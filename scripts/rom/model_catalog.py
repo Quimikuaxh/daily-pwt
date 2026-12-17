@@ -70,7 +70,8 @@ def build_catalog(archive, species_rows):
             if not row['tags']:
                 row.update(status='dudoso', reason=reason + '; bloque sin texturas propias: falta resolver reutilización/escala')
             # No afirmar nombres por un mero índice en familias de orden excepcional.
-            if (num in (201, 351, 386, 710, 711, 718, 774, 800, 646) and species['forme']) or num == 774:
+            # Kyurem Blanco, contrastado con su render (16/12/2026, DEC-131).
+            if species['id'] != 'kyuremwhite' and ((num in (201, 351, 386, 710, 711, 718, 774, 800, 646) and species['forme']) or num == 774):
                 row.update(status='dudoso', reason=row['reason'] + '; asociación semántica pendiente de contraste visual')
         rows.append(row)
     return dict(version=1, source='USUM EU NoCrypto: a/0/9/4 + @pkmn/sim gen7 local', pokemon=rows,

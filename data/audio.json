@@ -632,6 +632,46 @@
       "trimLeadingSilence": true,
       "loopStartSec": 69.28,
       "loopEndSec": 179.2992
+    },
+    {
+      "id": "arbol-rr-giovanni",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/36 - Battle! (Team Rainbow Rocket Boss).flac",
+      "_nota": "Giovanni (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026).",
+      "loopStartSec": 17.91,
+      "loopEndSec": 111.0444
+    },
+    {
+      "id": "arbol-rr-magma-aqua",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/31 - Battle! (Team AquaTeam Magma Leaders).flac",
+      "_nota": "Magno y Aquiles (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026) con umbral 0,7: el de 0,8 no encuentra tramo de 20 s.",
+      "loopStartSec": 50.9,
+      "loopEndSec": 130.4429
+    },
+    {
+      "id": "arbol-rr-helio",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/32 - Battle! (Team Galactic Boss).flac",
+      "_nota": "Helio (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026).",
+      "loopStartSec": 62.95,
+      "loopEndSec": 146.5861
+    },
+    {
+      "id": "arbol-rr-ghechis",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/33 - Battle! (Ghetsis).flac",
+      "_nota": "Ghechis (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026).",
+      "loopStartSec": 117.59,
+      "loopEndSec": 248.2428
+    },
+    {
+      "id": "arbol-rr-lysson",
+      "source": "ost-sm",
+      "file": "Disc 5 (USUM)/34 - Battle! (Lysandre).flac",
+      "_nota": "Lysson (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026).",
+      "loopStartSec": 76.72,
+      "loopEndSec": 153.2916
     }
   ],
   "sfx": [
@@ -1618,6 +1658,14 @@
     "lulu": "arbol-island-kahuna",
     "francine": "arbol-team-skull-admin",
     "sina": "arbol-trainer-usum",
-    "blasco": "arbol-wally"
+    "blasco": "arbol-wally",
+    "giovanni": "arbol-rr-giovanni",
+    "chris": "arbol-trainer-usum",
+    "lylia": "arbol-trainer-usum",
+    "magno": "arbol-rr-magma-aqua",
+    "aquiles": "arbol-rr-magma-aqua",
+    "helio": "arbol-rr-helio",
+    "ghechis": "arbol-rr-ghechis",
+    "lysson": "arbol-rr-lysson"
   }
 }

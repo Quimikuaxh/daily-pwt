@@ -51,7 +51,7 @@ describe('X1: regeneración offline', () => {
     expect(one).toEqual(two)
     expect(one.trainersFile).toEqual(readJson('data', 'arbol', 'trainers.json'))
     expect(one.report).toEqual(readJson('data', 'arbol', 'raw', 'report.json'))
-    expect(one.trainersFile.trainers).toHaveLength(14)
+    expect(one.trainersFile.trainers).toHaveLength(22)
     expect(one.report.evTotals).toHaveLength(one.trainersFile.trainers.flatMap((t: any) => t.pool).length)
     expect(one.report.underFullEv).toEqual(one.report.evTotals.filter((s: any) => s.total < 504))
   }, 60_000)

@@ -131,9 +131,13 @@
     "src/generated/arbol/names-es.json": "c081247214d5406fd142eb652ebb5cea9300ec38d50e44d10b323d824b6cc16c",
     "data/pwt-raw/name-aliases.json": "a5079d7da76fe03ad09a660e1b0f5cc03b0c5b13215c39f4ff1259c5535a3330",
     "data/arbol/raw/trainers/aliases.json": "fea17d1cf301a86849bf8014001cc7c318719559f9a75f7b09a0d163807f928d",
-    "src/core/arbol/arbol-rules.json": "c64071af71913fc5806884e27842839479b6e8c4f0527f67839b0430cd466833",
+    "src/core/arbol/arbol-rules.json": "427c497468e029a4bed3db1a6d1ab304f25738bd3f391d5cea66e971f37893e3",
     "data/trainers.json": "aa6d30f49e86ae5da997d22824887efce74227b667397ee871ed07b5ee2909f3",
-    "data/audio.json": "24e8d1e43f4c834551153100a3c957814f188feb9bcf09010fd661b4febac0f7"
+    "data/audio.json": "ac9f101d31a1b8fa4afd2c9ce9b2446878c289b065cb92a5943d94783b767603",
+    "data/arbol/raw/specials/sets-v2.txt": "9930f064cc290db5dab4c9e71eb40f0aa26b2dc73befbf501c9cef57bd6d3759",
+    "data/arbol/raw/specials/lylia.txt": "c6e5c96caf4aa9181aac582d0ea768aadbc7e0766258d59e76464480f20dc4da",
+    "data/arbol/raw/specials/tree-sets.json": "1f25a75f1738049e5cff845bc2c1554ad626c6adfa12ccdbf5aec6c0826fb649",
+    "data/arbol/raw/specials/tree-sets-raw.json": "e293828493daf15cfd5a4d035dbaadf02bc15b02bf8036537bc4d8becc4dc806"
   },
   "excludedSmRows": [
     {
@@ -13374,13 +13378,508 @@
       "trainer": "blasco",
       "id": "blasco-azumarill-1",
       "total": 508
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-marowak-1",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-exeggutor-1",
+      "total": 510
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-dugtrio-1",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-marowak-2",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-kangaskhan-1",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-exeggutor-2",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-gyarados-1",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-arcanine-1",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-kangaskhan-2",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-gyarados-2",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-arcanine-2",
+      "total": 504
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-mewtwo-1",
+      "total": 508
+    },
+    {
+      "trainer": "giovanni",
+      "id": "giovanni-mewtwo-2",
+      "total": 508
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-vikavolt-1",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-togedemaru-1",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-electivire-1",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-vikavolt-2",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-togedemaru-2",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-golemalola-1",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-magnezone-1",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-golemalola-2",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-magnezone-2",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-electivire-2",
+      "total": 504
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-raichualola-1",
+      "total": 508
+    },
+    {
+      "trainer": "chris",
+      "id": "chris-raichualola-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-ribombee-1",
+      "total": 504
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-comfey-1",
+      "total": 504
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-clefable-1",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-clefable-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-ribombee-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-ribombee-3",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-comfey-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-comfey-3",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-ninetalesalola-1",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-ninetalesalola-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-lilligant-1",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-lilligant-2",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-altaria-1",
+      "total": 508
+    },
+    {
+      "trainer": "lylia",
+      "id": "lylia-altaria-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-camerupt-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-camerupt-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-mightyena-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-mightyena-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-crobat-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-crobat-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-weezing-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-weezing-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-claydol-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-claydol-2",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-groudon-1",
+      "total": 508
+    },
+    {
+      "trainer": "magno",
+      "id": "magno-groudon-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-sharpedo-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-sharpedo-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-kingdra-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-kingdra-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-muk-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-muk-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-kyogre-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-kyogre-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-mightyena-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-mightyena-2",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-crobat-1",
+      "total": 508
+    },
+    {
+      "trainer": "aquiles",
+      "id": "aquiles-crobat-2",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-houndoom-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-houndoom-2",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-honchkrow-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-honchkrow-2",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-weavile-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-weavile-2",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-gyarados-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-gyarados-2",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-dialga-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-palkia-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-crobat-1",
+      "total": 508
+    },
+    {
+      "trainer": "helio",
+      "id": "helio-crobat-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-hydreigon-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-hydreigon-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-bisharp-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-bisharp-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-cofagrigus-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-cofagrigus-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-seismitoad-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-seismitoad-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-eelektross-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-eelektross-2",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-kyuremwhite-1",
+      "total": 508
+    },
+    {
+      "trainer": "ghechis",
+      "id": "ghechis-kyuremwhite-2",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-pyroar-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-pyroar-2",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-mienshao-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-mienshao-2",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-xerneas-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-yveltal-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-gyarados-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-gyarados-2",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-honchkrow-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-honchkrow-2",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-houndoom-1",
+      "total": 508
+    },
+    {
+      "trainer": "lysson",
+      "id": "lysson-houndoom-2",
+      "total": 508
     }
   ],
   "underFullEv": [],
   "summary": {
-    "trainers": 14,
-    "sets": 225,
-    "verified": 208,
+    "trainers": 22,
+    "sets": 324,
+    "verified": 231,
     "discrepancies": 13,
     "underFullEv": 0,
     "missingCompletions": 0,
@@ -13515,6 +14014,73 @@
         "garchomp",
         "roserade",
         "azumarill"
+      ],
+      "giovanni": [
+        "marowak",
+        "exeggutor",
+        "dugtrio",
+        "kangaskhan",
+        "gyarados",
+        "arcanine",
+        "mewtwo"
+      ],
+      "chris": [
+        "vikavolt",
+        "togedemaru",
+        "electivire",
+        "golemalola",
+        "magnezone",
+        "raichualola"
+      ],
+      "lylia": [
+        "ribombee",
+        "comfey",
+        "clefable",
+        "ninetalesalola",
+        "lilligant",
+        "altaria"
+      ],
+      "magno": [
+        "camerupt",
+        "mightyena",
+        "crobat",
+        "weezing",
+        "claydol",
+        "groudon"
+      ],
+      "aquiles": [
+        "sharpedo",
+        "kingdra",
+        "muk",
+        "kyogre",
+        "mightyena",
+        "crobat"
+      ],
+      "helio": [
+        "houndoom",
+        "honchkrow",
+        "weavile",
+        "gyarados",
+        "dialga",
+        "palkia",
+        "crobat"
+      ],
+      "ghechis": [
+        "hydreigon",
+        "bisharp",
+        "cofagrigus",
+        "seismitoad",
+        "eelektross",
+        "kyuremwhite"
+      ],
+      "lysson": [
+        "pyroar",
+        "mienshao",
+        "xerneas",
+        "yveltal",
+        "gyarados",
+        "honchkrow",
+        "houndoom"
       ]
     }
   }

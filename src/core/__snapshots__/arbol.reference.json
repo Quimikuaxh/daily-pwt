@@ -1618,10 +1618,10 @@
     "rivalSetIds": [
       "cintia-roserade-1",
       "cintia-lucario-2",
-      "cintia-garchomp-2",
       "cintia-spiritomb-1",
       "cintia-togekiss-1",
-      "cintia-milotic-2"
+      "cintia-milotic-2",
+      "cintia-garchomp-2"
     ],
     "rivalTeam": [
       {
@@ -1685,37 +1685,6 @@
           "spe": 170
         },
         "gender": "M"
-      },
-      {
-        "species": "garchomp",
-        "nameEs": "Garchomp",
-        "level": 50,
-        "item": "choicescarf",
-        "ability": "sandveil",
-        "moves": [
-          "outrage",
-          "earthquake",
-          "firefang",
-          "crunch"
-        ],
-        "nature": "jolly",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 252,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "F"
       },
       {
         "species": "spiritomb",
@@ -1809,6 +1778,37 @@
           "spe": 0
         },
         "gender": "M"
+      },
+      {
+        "species": "garchomp",
+        "nameEs": "Garchomp",
+        "level": 50,
+        "item": "choicescarf",
+        "ability": "sandveil",
+        "moves": [
+          "outrage",
+          "earthquake",
+          "firefang",
+          "crunch"
+        ],
+        "nature": "jolly",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 252,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "F"
       }
     ],
     "playerTeam": [
@@ -4822,10 +4822,10 @@
     "rivalSetIds": [
       "dexio-whimsicott-1",
       "dexio-slowbro-1",
-      "dexio-espeon-2",
       "dexio-braviary-1",
       "dexio-turtonator-1",
-      "dexio-ninetales-1"
+      "dexio-ninetales-1",
+      "dexio-espeon-2"
     ],
     "rivalTeam": [
       {
@@ -4889,37 +4889,6 @@
           "spe": 0
         },
         "gender": "F"
-      },
-      {
-        "species": "espeon",
-        "nameEs": "Espeon",
-        "level": 50,
-        "item": "expertbelt",
-        "ability": "synchronize",
-        "moves": [
-          "psychic",
-          "shadowball",
-          "grassknot",
-          "dazzlinggleam"
-        ],
-        "nature": "timid",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
       },
       {
         "species": "braviary",
@@ -5013,6 +4982,37 @@
           "spe": 252
         },
         "gender": "F"
+      },
+      {
+        "species": "espeon",
+        "nameEs": "Espeon",
+        "level": 50,
+        "item": "expertbelt",
+        "ability": "synchronize",
+        "moves": [
+          "psychic",
+          "shadowball",
+          "grassknot",
+          "dazzlinggleam"
+        ],
+        "nature": "timid",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "M"
       }
     ],
     "playerTeam": [
@@ -5222,45 +5222,14 @@
       "music": "arbol-trainer-usum"
     },
     "rivalSetIds": [
-      "dexio-espeon-1",
       "dexio-ninetales-1",
       "dexio-braviary-1",
       "dexio-passimian-2",
       "dexio-slowbro-2",
-      "dexio-turtonator-2"
+      "dexio-turtonator-2",
+      "dexio-espeon-1"
     ],
     "rivalTeam": [
-      {
-        "species": "espeon",
-        "nameEs": "Espeon",
-        "level": 50,
-        "item": "lumberry",
-        "ability": "magicbounce",
-        "moves": [
-          "psychic",
-          "shadowball",
-          "hyperbeam",
-          "grassknot"
-        ],
-        "nature": "modest",
-        "ivs": {
-          "hp": 25,
-          "atk": 25,
-          "def": 25,
-          "spa": 25,
-          "spd": 25,
-          "spe": 25
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 252,
-          "spd": 0,
-          "spe": 252
-        },
-        "gender": "M"
-      },
       {
         "species": "ninetales",
         "nameEs": "Ninetales",
@@ -5415,6 +5384,37 @@
           "spe": 252
         },
         "gender": "F"
+      },
+      {
+        "species": "espeon",
+        "nameEs": "Espeon",
+        "level": 50,
+        "item": "lumberry",
+        "ability": "magicbounce",
+        "moves": [
+          "psychic",
+          "shadowball",
+          "hyperbeam",
+          "grassknot"
+        ],
+        "nature": "modest",
+        "ivs": {
+          "hp": 25,
+          "atk": 25,
+          "def": 25,
+          "spa": 25,
+          "spd": 25,
+          "spe": 25
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 252,
+          "spd": 0,
+          "spe": 252
+        },
+        "gender": "M"
       }
     ],
     "playerTeam": [

@@ -1,5 +1,31 @@
 # Modelos de combate de USUM: extracción local
 
+## Especiales nuevos y retirada de Sina (02/12/2026)
+
+Este catálogo prevalece sobre las referencias anteriores a Sina como modelo renderizable. Retira `sina-front` del manifiesto, del índice y del WebP publicado; conserva el sprite 2D existente. La entrada 73 (`tr0105_00`) es una niña con vestido azul, no Sina. No uses tampoco Máscara Real como sustituto. La inspección del coordinador no localizó a Sina entre unos 120 modelos renderizados.
+
+| Id | Entrada `a/1/7/4` | Modelo |
+|---|---:|---|
+| giovanni | 277 | tr0040_00 |
+| magno | 278 | tr0041_00 |
+| aquiles | 279 | tr0042_00 |
+| helio | 280 | tr0043_00 |
+| ghechis | 281 | tr0044_00 |
+| lysson | 282 | tr0045_00 |
+| lylia | 3 | tr0002_00 |
+| chris | 23 | tr0023_00 |
+
+Usa la espera de la ranura 4. Los legendarios de los jefes (Groudon, Kyogre, Dialga, Palkia, Xerneas, Yveltal, Mewtwo y Kyurem Blanco) solo se publican de frente: el jugador no los tiene. Para añadir otro rival o legendario:
+
+```sh
+python3 scripts/rom/usum_models.py ROM --pool --only <ids>
+node scripts/render-arbol-models.mjs --only <ids>
+npm run gen:arbol-sprites3d -- --solo <ids>
+npm run gen:arbol-heights && npm run gen:arbol-sprites && npm run gen:arbol-cries
+```
+
+`--solo` necesita el manifiesto completo en `scripts/.cache/arbol/models/manifest.json`. Los 16 renders se revisaron a ojo el 16/12/2026; la entrada de Kyurem Blanco, dudosa en el catálogo, es la correcta.
+
 ## Catálogo de espera: selección explícita (30/11/2026)
 
 **Para la selección de animación, este apartado sustituye las instrucciones
@@ -1598,8 +1624,7 @@ antes de integrar los modelos; véase `data/arbol/model-validation.json`.
 
 Regenera **todos los modelos renderizables** después de cambiar las entradas
 comunes del TEV. Usa los 511 ids explícitos de `model-rerender.json` v8; no requiere
-reextraer los glTF, que ya conservan LUT, selectores y alfa de vértice. Sina figura
-entre los ids renderizables y sale de `fallback`. Conserva los cuatro sustitutos
+reextraer los glTF, que ya conservan LUT, selectores y alfa de vértice. Sina queda excluida del render y conserva el fallback 2D por identidad rechazada (catálogo del 02/12/2026). Conserva los cuatro sustitutos
 Gourgeist Small/Large y Wormadam Sandy/Trash.
 
 ### Causas y alcance del cambio
@@ -2249,155 +2274,3 @@ de montaje y la visibilidad respetan x1/x2/x4; el reloj interno de WebP lo
 controla el navegador y no se acelera. Si falla el giro, recupera el 2D; si falta
 la apertura, conserva el destello. Revisa giro, bisagra, color, escala entre
 ambas pistas, transparencia y sincronía en intro/relevos antes de integrar.
-
-## Tsareena y familia pururill: control de sombra (01/12/2026)
-
-**Decisión de Jose, 01/12/2026:** aplica la versión amplia aprobada en la
-comparativa a Tsareena, Mega-Altaria, Masquerain y Jellicent. Neutraliza
-`gfVertex.b` en reposo cuando coinciden `PokeNormal` y
-`PDC_pm_pururill_BodyALW`, la etapa 1 escribe el buffer RGB y la etapa 3
-interpela `[buffer, previous, vertex.blue]` (operación 4, fuentes
-`[13,15,0]`, operandos `[0,0,12]`). No filtres por constantes de paleta,
-`edgeType`, modo alfa ni etapa 0. La regla pertenece al shader/combinador;
-no añadas excepciones por especie, material o textura.
-
-**Motivo:** el azul blanco de entrada fuerza el color teñido del buffer aun
-cuando las etapas de iluminación ya han recuperado el albedo claro. En
-Tsareena, `Eye` y `BodyAPururill00` usan este programa; el buffer conserva
-atlas multiplicado por `[213,201,200]/255`. El blanco del atlas extraído es
-`[235,235,235]`; sus sombras pintadas `[197,186,185]` deben conservarse.
-La constante `[221,195,195]` pertenece a los materiales `Body*_ShadowALW`,
-no a los dos materiales pururill. Las unidades 0/1/2 usan UV0: albedo,
-`DummyTex` blanco y normal. No falta otra textura de aclarado.
-
-**Corrección:** añade únicamente `gfVertex.b = 0.0` antes del TEV.
-Conserva las seis etapas, constantes, escrituras de buffer, LUT, alfa de
-vértice y cobertura, UV, culling y contorno. Es una aproximación del control
-de reposo del programa de vértices ausente, no una emulación completa de
-`PokeNormal`. No neutralices los demás canales. Con LUT secundaria
-`[1,0,1]`, albedo `[235,235,235,255]` y alfa de vértice `12/255`, el combinador
-produce aproximadamente `[202,189,190]` con azul 1 y `[240,239,240]` con azul 0,
-antes del brillo y la conversión de salida.
-
-**Alternativa descartada:** restringir la regla a la paleta fija de Tsareena
-mantenía los otros tres modelos con el tinte de sombra incorrecto. Jose
-prefiere la versión nueva de los cuatro tras ver la comparativa; sus cambios
-son intencionados y no se tratan como regresiones. No subas el brillo para
-compensarlo, sustituyas el resultado por el atlas, blanquees las constantes,
-anules las LUT ni cambies la semántica compartida del buffer.
-
-**Alcance comprobado sobre el manifiesto local:** de 3.337 materiales TEV,
-cambian 15: dos de Tsareena, cinco de Mega-Altaria, cinco de Jellicent y tres
-de Masquerain. Los otros 3.322 generan GLSL idéntico a `origin/main`
-(`5b132f057d17c89dab3119050e10880c5245975a`); la iluminación conserva GLSL
-idéntico en todos. Cuatro entradas sin glTF disponible quedan fuera del cotejo.
-Esta comprobación acredita alcance de código, no los renders finales.
-
-El test sin caché ni Chromium de `scripts/lib/model-render.test.ts` cubre
-el combinador capturado y sus límites, y comprueba la incorporación exclusiva
-de la asignación del azul en las trece variantes de los otros tres modelos.
-Conserva las huellas SHA-256 de sus etapas originales. Los once materiales
-de control ajenos a la familia conservan su huella GLSL de `origin/main`,
-incluidos los cuatro pases de alas de Masquerain, el cuerpo ordinario y
-los iris de Tsareena. Sus capturas están en
-`scripts/fixtures/arbol/tev-shadow-controls.json`, con programas compartidos
-y paletas separadas para evitar duplicar combinadores. Las huellas proceden
-del generador anterior, no del corregido.
-
-### Masquerain: antenas, alas y límites del render
-
-Audita el modelo base de la ROM local (`a/0/9/4`, entrada 3727; espera de
-combate en 3731, slot 0) antes de atribuir una parte blanca a una malla ausente:
-
-- **Geometría y visibilidad:** el modelo y el glTF tienen ocho mallas.
-  `BodyPururill01` contiene ambas antenas con ocelo, simétricas en posición
-  (X aproximadamente −58,27…58,27), con skin de `LEar1/2` y `REar1/2`.
-  La única pista de visibilidad, `pm0284_00_BodySkin`, permanece activa en
-  los 61 fotogramas de la espera; ninguna malla exportada recibe una pista
-  que la oculte. Ningún material activa `helper` o `idleHidden`.
-- **La antena blanca:** ambos lados muestrean el atlas naranja con ocelo,
-  con repetición en espejo en U. El alfa de vértice capturado es 255 en el
-  lado X < −20 y 12 en X > 20. La etapa 3 suma ese alfa al anterior y la
-  etapa 4 lo usa para añadir el color `[255,248,178]` al RGB. Con alfa 1 se
-  satura el dibujo de una antena; la silueta sigue presente. No es un
-  descarte por alfa (`0x10`, desactivado), una textura ausente ni la
-  supresión de una antena por visibilidad. El azul de sombra no modifica
-  ese alfa. Falta resolver cómo el programa de vértices `PokeNormal`
-  transforma esa entrada para entregar el control de iluminación al
-  fragmento; la cadena TEV por sí sola no acredita el valor de sustitución.
-- **Cuatro alas translúcidas:** `BodyRediba_WingVco00/01/02/03` conservan
-  42 vértices y 48 triángulos por pase. Los pares 00/03 y 01/02 cubren
-  las caras opuestas de las dos parejas de alas, con winding inverso y
-  skin de `LArmA/B` y `RArmA/B`. `cullMode = 2` conserva las caras
-  delanteras de cada pase; no falta una cara por eliminar el pase opuesto.
-  Usan `PDC_pm_rediba_WingGRE`, sin contorno artificial, con mezcla
-  `SRC_ALPHA / ONE_MINUS_SRC_ALPHA`, sin escritura de profundidad y
-  alpha test `0x61` (descarta alfa ≤ 0).
-- **Planos grises:** son las superficies articuladas de las alas, no mallas
-  auxiliares que deban ocultarse. La unidad 1 es `pm0284_00_BodyMask.tga`
-  en formato LA8; su alfa es aproximadamente 119–120/255 en las regiones
-  de alas, y la etapa 4 lo entrega como cobertura final. La máscara usa
-  UV0, matriz de escala `[2,1]` y repetición en espejo; la unidad 0 aporta
-  el atlas azul claro y la 2 el normal. No se está usando el alfa opaco de
-  `BodyNor` como cobertura. La baja opacidad y la superposición de caras
-  explican que los cuatro miembros no se distingan como cuatro siluetas
-  independientes en todos los fotogramas. El GLSL de las alas es idéntico
-  a `origin/main`: la corrección pururill no añade ni modifica esos pases.
-
-No cambies alfa, culling ni visibilidad para forzar cuatro figuras separadas.
-No se ha demostrado una pérdida de malla ni una asignación errónea de textura
-que justifique esa corrección. La fidelidad del brillo de las antenas y del
-aspecto final de las alas requiere resolver el programa de vértices y
-contrastar con el juego. Anular el alfa de vértice de toda la familia
-eliminaría también otras entradas de iluminación sin haberlas reproducido.
-
-### Re-render y verificación de integración
-
-Re-renderiza ambas vistas de `altariamega`, `jellicent`, `masquerain` y
-`tsareena`. No requieren reextracción. Conserva los PNG por fotograma y las
-hojas para revisar la animación completa y los planos de las alas sobre fondo
-oscuro y claro; no basta con el primer fotograma. No se regeneran ni publican
-assets con esta edición. El coordinador debe ejecutar los tests y comprobaciones
-globales, los renders y la revisión visual antes de integrar.
-
-```sh
-node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --brightness 1.18 --size 384 --fps 30 --output scripts/.cache/arbol/render-pururill-amplio --only altariamega,jellicent,masquerain,tsareena --force
-```
-
-## Halo negro de `pokabu_Tail` y publicación selectiva (13/12/2026)
-
-**Causa.** `PDC_pm_pokabu_TailGRE` es una capa de luz aditiva (SRC_ALPHA/ONE) con alfa
-opaco. En la 3DS se suma a un framebuffer opaco y su fondo negro no aporta nada; en el
-lienzo transparente del render, la misma mezcla escribía alfa 1 y el negro quedaba
-visible: halo negro en la bola de la cola de Azumarill, la cola de Volbeat y los anillos
-de Cresselia. La regla de Volbeat de la entrega 4 («cobertura desde la intensidad RGB»)
-solo existía en la política anterior a la TEV; la política TEV (`materialPolicy` con
-`tev.version === 1`) no la tenía.
-
-**Regla.** `materialPolicy(...).glow` es cierto solo para `pm_pokabu_Tail` en modo BLEND
-con factor de destino ONE. En esas capas, `model-render.html` toma como alfa la
-intensidad máxima RGB (por el alfa TEV), divide el color por ella y compone source-over;
-descarta los píxeles sin intensidad. No la generalices a toda mezcla aditiva:
-`megagangar_Mask` va oculto como auxiliar, `chonchie_Glow` (Lanturn, Xurkitree) se omite
-en la espera (`idleHidden`) y `0769_Y_Eff` (Gallade-Mega) ya se ve bien; cambiarlos exige
-contraste visual propio.
-
-**Afectados del pool** (re-renderizados y publicados): Ampharos, Ampharos-Mega,
-Azumarill, Cresselia, Cryogonal, Dusknoir, Golem-Alola y Volbeat, animados y fijos.
-
-**Publicación selectiva.** Las cachés locales de render no reproducen byte a byte todo lo
-publicado: regenerar el lote completo recodifica cientos de WebP sin cambio visual. Usa
-`--solo` con los ids re-renderizados; el resto del manifiesto se conserva tal cual
-(y falla si su WebP ya no coincide con el publicado):
-
-```sh
-IDS=ampharos,ampharosmega,azumarill,cresselia,cryogonal,dusknoir,golemalola,volbeat
-node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest.json --include-doubtful --only $IDS --force
-node scripts/render-arbol-models.mjs --manifest scripts/.cache/arbol/models/manifest-frontales.json --include-doubtful --size 256 --fps 2 --brightness 1.18 --output scripts/.cache/arbol/frontales/todo --only $IDS --force
-npm run gen:arbol-sprites3d -- --solo $IDS
-npm run gen:arbol-sprites3d-fijos -- --solo ${IDS/azumarill,/}
-```
-
-Si el manifiesto de modelos de la caché no es el de la publicación, el generador puede
-retirar entradas (p. ej. `sina-front`) o cambiar la cabecera: compara el manifiesto con
-HEAD y conserva todo salvo las entradas de los ids publicados.

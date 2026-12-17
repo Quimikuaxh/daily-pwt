@@ -244,6 +244,13 @@
     "bytes": 22787,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
+  "dialga": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/dialga.mp3",
+    "sourceSha256": "4b21971ccc7fd716e8bcf76fcc7065eef7df609eb2a8de6d2ce2dd25df998331",
+    "sha256": "f3ef323e2742428c153558c63476f26d86b226694f08a7c81227ff08a54e1681",
+    "bytes": 20244,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
   "diggersby": {
     "url": "https://play.pokemonshowdown.com/audio/cries/diggersby.mp3",
     "sourceSha256": "cea8deefd6e6298e2bbc2656f87090e7196776c0e3852e7304ebc4e5fcd6c9b5",
@@ -391,6 +398,13 @@
     "bytes": 15357,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
+  "groudon": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/groudon.mp3",
+    "sourceSha256": "725bb945b03cf127680c0da63e1adf7f9f6c1a83fee5c83490130ae3fa413443",
+    "sha256": "827445b84123715668d2b9258812582237c8b071d20de4b21f8d4dbd9db26a0d",
+    "bytes": 22919,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
   "gumshoos": {
     "url": "https://play.pokemonshowdown.com/audio/cries/gumshoos.mp3",
     "sourceSha256": "9de4e45db44b46d860879d97bd325f1ed0863133762358da3a8ddaa9dcb431db",
@@ -480,6 +494,20 @@
     "sourceSha256": "793bcc018936b90d6991761f7757683f91d08a4c3ea101998ccb395fec04972e",
     "sha256": "4e3a4c6061a3e1ac815574447b7b479c479b863078ac0b431446ad7e34caeaf8",
     "bytes": 24918,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
+  "kyogre": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/kyogre.mp3",
+    "sourceSha256": "b93a6455e74600b98a626c9c50bc3053b66b2b26ec86d2ceadfa10e3c1cf6461",
+    "sha256": "092e099693ffacd3e6f8c42b078e4c1b5975cf9bd82cdaf191036c92b350c974",
+    "bytes": 20433,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
+  "kyurem-white": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/kyurem-white.mp3",
+    "sourceSha256": "728881f11fb24264ffba4ca58cbd6e5e50f4c503ccd53b950e9e9ec97cdaf805",
+    "sha256": "fc71a47a630b7d9e12dd9d442527b1bbd4f91605b1efe0e5f9128dabd13ea672",
+    "bytes": 22820,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
   "latias-mega": {
@@ -594,6 +622,13 @@
     "bytes": 29584,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
+  "mewtwo": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/mewtwo.mp3",
+    "sourceSha256": "02942f7a15b58856b212f5c05817a1b04f730e680e604ddeff5122d85e1f142a",
+    "sha256": "aeaa282649fc9b0506cb3b1c01f519f7f124dfb712a5de57145fe67d586a2ef3",
+    "bytes": 20381,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
   "mimikyu": {
     "url": "https://play.pokemonshowdown.com/audio/cries/mimikyu.mp3",
     "sourceSha256": "846b2eb5f306c57f748a0d71d6c81774e3b89053c6771a380b983a895bad208b",
@@ -683,6 +718,13 @@
     "sourceSha256": "e35ff0426b64661909d1a86072a82c0c415645f0d46028176b1a2ca6c691be39",
     "sha256": "603bbefd11fe16551f7e99f88d3cd74629161069b5ba061f57f022c0e623ae1c",
     "bytes": 14273,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
+  "palkia": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/palkia.mp3",
+    "sourceSha256": "b0ee25430c5cd1ad48431fd1ff61e65de2cf666fb68b85a3b883ad00f116f3b7",
+    "sha256": "84b8c7839892a917af0dd63d7114f6465ae000e6b4610e858768a9d4d8480f7d",
+    "bytes": 20733,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
   "palossand": {
@@ -1126,11 +1168,25 @@
     "bytes": 11291,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   },
+  "xerneas": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/xerneas.mp3",
+    "sourceSha256": "b0837bedebd58fad8672189738b204ad1239eda754198d9fd2399ecbc6bbc2ab",
+    "sha256": "f9745d85a8b7f54e36bfe03e8e7314c47831e95de9ca1321b2626e36d578fb9c",
+    "bytes": 20301,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
   "xurkitree": {
     "url": "https://play.pokemonshowdown.com/audio/cries/xurkitree.mp3",
     "sourceSha256": "c281d8b60b57d431c53dcfc9204042b68007771fe9da589b4f22fbc81da67768",
     "sha256": "6104771307a279b0e9722f52cf9ebafa89dca45abd75d2916de5c2c1aa09aabd",
     "bytes": 25348,
+    "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
+  },
+  "yveltal": {
+    "url": "https://play.pokemonshowdown.com/audio/cries/yveltal.mp3",
+    "sourceSha256": "7ca8486cd21c95ae5c6db2fab24308822020e3745572fef4e53e4a1f0bc41ece",
+    "sha256": "7f32da553e129918dc355431387b8ba229af923e4b7ba016e7b41a90278f175e",
+    "bytes": 25236,
     "codec": "AAC 96k, 48000 Hz, estéreo; silencio recortado"
   }
 }

@@ -45,8 +45,9 @@ export async function generateArbolSprites({ offline = false, targets = loadArbo
     totalBytes += output.length
     return true
   }
+  const withBack = new Set(targets.backSpriteIds ?? targets.spriteIds)
   for (const id of targets.spriteIds) {
-    for (const [side, dir] of [['front', 'ani'], ['back', 'ani-back']]) {
+    for (const [side, dir] of [['front', 'ani'], ...(withBack.has(id) ? [['back', 'ani-back']] : [])]) {
       await image(`${SHOWDOWN}/sprites/${dir}/${id}.gif`, `sprites/gen7/${side}/${id}.gif`, 'gif', 'gif')
     }
   }

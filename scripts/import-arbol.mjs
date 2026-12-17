@@ -1,4 +1,5 @@
 /** X1: pools USUM desde capturas fijadas; no necesita conexión. Véase data/arbol/raw/trainers/README.md. */
+import { buildArbolSpecials } from './lib/arbol-specials.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
@@ -141,7 +142,7 @@ function spanishResolver() {
   return (category, name) => index[category].get(spanishKey(name)) ?? []
 }
 
-/** Reutiliza el parser de equipos del PWT delimitando solo las secciones de los 14 rivales. */
+/** Reutiliza el parser de equipos del PWT delimitando solo las secciones de los 14 rivales originales. */
 export function parseArbolWikidex(html, { roster = ROSTER } = {}) {
   const document = new JSDOM(html).window.document
   const resolve = spanishResolver()
@@ -212,7 +213,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
     'Las capturas genéricas no contienen Pikachu, Roserade ni Azumarill; se consulta Smogon sin inventar sets ausentes.',
     'Los pools incluyen formas distintas por separado; los recuentos del diseño agrupaban las formas bajo su especie base.',
     'WikiDex publica también habilidades ocultas: se conservan cuando aparecen expresamente para esa forma.',
-  ], inputHashes: Object.fromEntries(['src/generated/names-es.json', 'src/generated/arbol/names-es.json', 'data/pwt-raw/name-aliases.json', 'data/arbol/raw/trainers/aliases.json', 'src/core/arbol/arbol-rules.json', 'data/trainers.json', 'data/audio.json'].map((path) => [path, sha256(readFileSync(fromRoot(path)))])), excludedSmRows: [], discrepancies: [], abilityFallbacks: [], comparisons: [], completions: [], missingCompletions: [], evTotals: [], underFullEv: [] }
+  ], inputHashes: Object.fromEntries(['src/generated/names-es.json', 'src/generated/arbol/names-es.json', 'data/pwt-raw/name-aliases.json', 'data/arbol/raw/trainers/aliases.json', 'src/core/arbol/arbol-rules.json', 'data/trainers.json', 'data/audio.json', ...['sets-v2.txt', 'lylia.txt', 'tree-sets.json', 'tree-sets-raw.json'].map(name => `data/arbol/raw/specials/${name}`)].map((path) => [path, sha256(readFileSync(fromRoot(path)))])), excludedSmRows: [], discrepancies: [], abilityFallbacks: [], comparisons: [], completions: [], missingCompletions: [], evTotals: [], underFullEv: [] }
   const trainers = ROSTER.map(([id, nameEs, nameEn, gender], index) => {
     const category = index < 2 ? 'legend' : 'special'
     const wiki = wikidex.find((entry) => entry.id === id)
@@ -244,6 +245,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
     return { id, nameEs, nameEn, gender, category, classEs: wiki.classEs, ivs: index < 2 ? 30 : 25, sprite: id, music: arbolMusic[id] ?? null, pool }
   })
   const rules = JSON.parse(readFileSync(fromRoot('src/core/arbol/arbol-rules.json'), 'utf8'))
+  trainers.push(...buildArbolSpecials(arbolMusic))
   const pwtTrainers = JSON.parse(readFileSync(fromRoot('data/trainers.json'), 'utf8'))
   const genericTables = parseArbolBulbapedia(generic.text)
   const tiers = ['ou', 'uu', 'ru', 'nu', 'pu', 'zu', 'lc', 'ubers']
@@ -300,7 +302,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
   report.summary = { trainers: trainers.length, sets: report.evTotals.length, verified: trainers.flatMap((t) => t.pool).filter((s) => s.verified).length,
     discrepancies: report.discrepancies.length, underFullEv: report.underFullEv.length, missingCompletions: report.missingCompletions.length,
     speciesByTrainer: Object.fromEntries(trainers.map((t) => [t.id, [...new Set(t.pool.map((s) => s.species))]])) }
-  return { trainersFile: { dataVersion: 'arbol-1', trainers, rosterSchedule: [{ fromDayIndex: 0, trainerIds: rules.trainerIds }] }, report }
+  return { trainersFile: { dataVersion: 'arbol-1', trainers, rosterSchedule: [{ fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }, { fromDayIndex: rules.rosterExpansionDay, trainerIds: rules.trainerIds }] }, report }
 }
 
 export function generateArbol({ check = false } = {}) {

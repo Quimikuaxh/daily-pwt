@@ -1,3 +1,4 @@
+import arbolRules from '../../core/arbol/arbol-rules.json'
 import { describe, expect, it } from 'vitest'
 import index from '../../generated/arbol/sprites3d.json'
 import heights from '../../generated/arbol/heights.json'
@@ -9,7 +10,8 @@ const samples = fixture.samples
 const references: Record<string, Sprite3d> = { ...fixture.references, ...Object.fromEntries(samples.map(s => [s.name, s.v1])) }
 
 const sprites: Record<string, Sprite3d> = index
-const TRAINERS = Object.fromEntries(['acromo', 'aza', 'azul', 'blasco', 'cintia', 'destra', 'dexio', 'francine', 'guzman', 'kiawe', 'kukui', 'lulu', 'rojo', 'sina'].map(id => [id, true]))
+// Sina no tiene modelo propio y usa su sprite 2D (DEC-131).
+const TRAINERS = Object.fromEntries(arbolRules.trainerIds.filter(id => id !== 'sina').map(id => [id, true]))
 
 function ink(metadata: Sprite3d, slot: Parameters<typeof arbolSpritePlacement>[1], options: Parameters<typeof arbolSpritePlacement>[2] = {}) {
   const placed = arbolSpritePlacement(metadata, slot, options)
@@ -130,9 +132,10 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
     expect(arbolRivalHeight(.1)).toBe(ARBOL_SIZE.minHeight)
   })
 
-  it('la referencia de 1,6 m es la altura media de los entrenadores, igual para todos', () => {
+  // 92 px se fijó con los 14 originales y no se recalcula al añadir rivales: cambiaría el tamaño aprobado de todos los Pokémon.
+  it('la referencia de 1,6 m sigue cerca de la altura media de los entrenadores', () => {
     const trainers = Object.keys(TRAINERS).map(id => arbolTrainerReference(sprites[`${id}-front`]))
-    expect(trainers.reduce((a, b) => a + b) / trainers.length).toBeCloseTo(ARBOL_SIZE.referencePx, -0.5)
+    expect(Math.abs(trainers.reduce((a, b) => a + b) / trainers.length - ARBOL_SIZE.referencePx)).toBeLessThan(6)
   })
 
   it('ordena las alturas reales frente al entrenador medio', () => {

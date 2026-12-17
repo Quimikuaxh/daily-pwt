@@ -29,12 +29,17 @@ TRAINERS = {
     'aza': (37, 'tr0048_00'), 'guzman': (13, 'tr0013_00'),
     'kiawe': (20, 'tr0020_00'), 'kukui': (5, 'tr0004_00'),
     'lulu': (22, 'tr0022_00'), 'francine': (15, 'tr0015_00'),
-    'sina': (73, 'tr0105_00'), 'blasco': (39, 'tr0050_00'),
+    'blasco': (39, 'tr0050_00'),
+    'giovanni': (277, 'tr0040_00'), 'magno': (278, 'tr0041_00'),
+    'aquiles': (279, 'tr0042_00'), 'helio': (280, 'tr0043_00'),
+    'ghechis': (281, 'tr0044_00'), 'lysson': (282, 'tr0045_00'),
+    'lylia': (3, 'tr0002_00'), 'chris': (23, 'tr0023_00'),
 }
 
 
 # No inventar escalas ni prestar esperas con compensación de huesos distinta.
 GIF_FALLBACKS = {
+    'sina': 'Identidad rechazada: entrada 73 tr0105_00 es una niña con vestido azul, no Sina; conservar sprite 2D',
     'gourgeistsmall': 'Modelo y texturas vacíos; reutilización y escala sin verificar: conservar GIF de la forma Small',
     'gourgeistlarge': 'Modelo y texturas vacíos; reutilización y escala sin verificar: conservar GIF de la forma Large',
     'wormadamsandy': 'Modelo y texturas presentes, espera slot 0 vacía; flags de esqueleto distintos de Plant: conservar GIF Sandy',
@@ -342,7 +347,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('rom')
     parser.add_argument('--out', default=OUT)
-    parser.add_argument('--pool', action='store_true', help='Todo el pool y los 14 entrenadores')
+    parser.add_argument('--pool', action='store_true', help='Todo el pool y los entrenadores')
     parser.add_argument('--force', action='store_true', help='Regenera también los modelos válidos')
     parser.add_argument('--only', help='Ids semánticos separados por comas; requiere --pool')
     parser.add_argument('--catalog', action='store_true', help='Regenera la tabla semántica versionada')

@@ -30,7 +30,8 @@ describe('scripts/build-audio.mjs', () => {
     // Teselia añade 15 pistas de los OST de B/N y N2/B2; reutiliza gym-unova y champion-unova (14/11/2026).
     // Daily Battle Tree (Jose, 29/11/2026): 10 pistas, una por tema de rival (§3.8); Aza reutiliza unova-elite.
     // Jingle de victoria del Árbol (Jose, 11/12/2026): una pista más.
-    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(59)
+    // Jefes del Team Rainbow Rocket (Jose, 16/12/2026): cinco pistas; Magno y Aquiles comparten tema.
+    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(64)
     expect(plans.find((plan: { id: string }) => plan.id === 'emerald-gym')).toMatchObject({ video: 'https://www.youtube.com/watch?v=0j4sfjIXTA0', cacheName: 'emerald-gym.yt' })
     // Sin el pitido de vida baja: lo sustituye la música (decisión de Jose, 30/10/2026).
     // Cambio de requisito (Jose, 12/11/2026): más los 128 efectos de los ataques de Esmeralda (`gen:emerald-move-sounds`).
@@ -56,7 +57,7 @@ describe('scripts/build-audio.mjs', () => {
     expect(Object.keys(unova.music)).toHaveLength(15)
     expect(Object.keys(base.music).some((id) => /^(emerald|unova|arbol)-/.test(id))).toBe(false)
     // El Árbol lleva sus pistas, las de otros modos que usan sus rivales (Aza, el Alto Mando de Teselia) y el mapa de temas.
-    expect(Object.keys(arbol.music).filter((id) => id.startsWith('arbol-'))).toHaveLength(11)
+    expect(Object.keys(arbol.music).filter((id) => id.startsWith('arbol-'))).toHaveLength(16)
     expect(arbol.music['unova-elite']).toEqual(unova.music['unova-elite'])
     expect(arbol.trainers).toEqual({ aza: 'unova-elite', rojo: 'arbol-battle-tree-boss' })
     expect(base.music['gym-unova']).toBeDefined()
@@ -64,8 +65,8 @@ describe('scripts/build-audio.mjs', () => {
     expect(base.trainers).toEqual(input.trainers)
     expect(emerald.sfx).toEqual({ 'emerald-select': {} })
     expect(base.sfx).toEqual({ 'menu-select': {} })
-    // 48 del PWT y las campañas, y 11 del Daily Battle Tree (10 temas, 29/11/2026, y el jingle de victoria, 11/12/2026).
-    expect(Object.keys(music)).toHaveLength(59)
+    // 48 del PWT y las campañas, y 16 del Daily Battle Tree (10 temas, 29/11/2026; el jingle de victoria, 11/12/2026, y 5 temas de los jefes, 16/12/2026).
+    expect(Object.keys(music)).toHaveLength(64)
   })
 
   it('rechaza ids duplicados, ids no seguros y orígenes desconocidos', async () => {

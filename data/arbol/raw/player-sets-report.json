@@ -27100,9 +27100,9 @@
     }
   ],
   "inputHashes": {
-    "data/arbol/trainers.json": "2d1d4b50791f5d413dea38741bd33431437d3c0f990ff00c5040b150aa755339",
-    "data/arbol/raw/report.json": "538449f4636491fa71f2458275b81f49cc9f21d5c9c8c4a86324bd173440c251",
-    "src/core/arbol/arbol-rules.json": "c64071af71913fc5806884e27842839479b6e8c4f0527f67839b0430cd466833"
+    "data/arbol/trainers.json": "dfc39971748ef8b6723e9dfc6c08f2187ab209d40b63aec3e8c6900fb2ab29ef",
+    "data/arbol/raw/report.json": "5aed00802732b240f20624e6fdae9c8930cd90359d29c6cb7801c977fe0b3e2b",
+    "src/core/arbol/arbol-rules.json": "427c497468e029a4bed3db1a6d1ab304f25738bd3f391d5cea66e971f37893e3"
   },
   "excludedSmRows": [
     "LurantisSM",
@@ -27124,6 +27124,7 @@
     "ElectivireSM"
   ],
   "decisions": [
+    "Los especiales añadidos el 02/12/2026 son exclusivos del rival; conserva los orígenes de legacyTrainerIds para no cambiar retos publicados (DEC-131).",
     "Solo individuales Gen 7 (Ubers, OU, UU, RU, NU, PU, ZU); LC queda excluido.",
     "Primera opción de objeto, habilidad, naturaleza y EV; primer movimiento válido no repetido de cada casilla, igual que el PWT.",
     "Solo formas finales, sin especies prohibidas ni megas como especie; sin añadidos completion.",

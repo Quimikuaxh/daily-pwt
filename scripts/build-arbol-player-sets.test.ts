@@ -84,6 +84,11 @@ describe('X2: pool del jugador del Árbol', () => {
     expect(new Set([...ids, 'cintia-garchomp-1']).size).toBe(ids.length + 1)
   })
 
+  it('no incorpora sets ni etiquetas de los nuevos rivales al pool histórico del jugador', async () => {
+    const { playerSetsFile } = await build({ trainersFile: { trainers: [{ id: 'magno', pool: [treeSet()] }] } })
+    expect(playerSetsFile.sets).toEqual([])
+  })
+
   it('regenera pool e informe byte a byte desde fuentes versionadas, con --check sin escrituras', async () => {
     const result = await generateArbolPlayerSets({ check: true })
     expect(json(result.playerSetsFile)).toBe(readFileSync(fromRoot('data/arbol/player-sets.json'), 'utf8'))

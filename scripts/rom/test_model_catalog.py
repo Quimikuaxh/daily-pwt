@@ -21,8 +21,8 @@ class CatalogTest(unittest.TestCase):
         for requirement in pool['requirements']:
             self.assertIsNotNone(rows[requirement['id']]['source'], requirement['id'])
             self.assertEqual(rows[requirement['id']]['sides'], requirement['sides'])
-        self.assertEqual(set(pool['trainers']), set(TRAINERS))
-        self.assertEqual(len(pool['trainers']), 14)
+        self.assertEqual(set(pool['trainers']) - {'sina'}, set(TRAINERS))
+        self.assertEqual(len(pool['trainers']), 22)
         self.assertEqual(rows['charizardmegax']['sides'], ['front', 'back'])
         self.assertEqual(rows['meowsticf']['source']['variant'], 1)
         self.assertEqual(rows['raichualola']['source']['variant'], 2)
@@ -34,14 +34,19 @@ class CatalogTest(unittest.TestCase):
         # La asignación de Sina está rechazada en data/arbol/model-validation.json.
         expected = {'guzman': (13, 'tr0013_00'), 'kiawe': (20, 'tr0020_00'),
                     'kukui': (5, 'tr0004_00'), 'lulu': (22, 'tr0022_00'),
-                    'francine': (15, 'tr0015_00'), 'sina': (73, 'tr0105_00')}
+                    'francine': (15, 'tr0015_00'),
+                    'giovanni': (277, 'tr0040_00'), 'magno': (278, 'tr0041_00'),
+                    'aquiles': (279, 'tr0042_00'), 'helio': (280, 'tr0043_00'),
+                    'ghechis': (281, 'tr0044_00'), 'lysson': (282, 'tr0045_00'),
+                    'lylia': (3, 'tr0002_00'), 'chris': (23, 'tr0023_00')}
+        self.assertNotIn('sina', TRAINERS)
         for name, identity in expected.items():
             self.assertEqual(TRAINERS[name], identity)
 
     def test_missing_resources_keep_explicit_form_specific_gifs(self):
         from usum_models import GIF_FALLBACKS
         rows = {r['id']: r for r in plan_manifest(pool_data(), load_catalog())['models']}
-        self.assertEqual(set(GIF_FALLBACKS), {'gourgeistsmall', 'gourgeistlarge', 'wormadamsandy', 'wormadamtrash'})
+        self.assertEqual(set(GIF_FALLBACKS), {'sina', 'gourgeistsmall', 'gourgeistlarge', 'wormadamsandy', 'wormadamtrash'})
         for identifier in GIF_FALLBACKS:
             row = rows[identifier]
             self.assertEqual(row['fallback'], 'gif')
@@ -50,6 +55,15 @@ class CatalogTest(unittest.TestCase):
         self.assertIn('texturas presentes', rows['wormadamsandy']['reason'])
         self.assertNotIn('fallback', rows['gourgeist'])
         self.assertNotIn('fallback', rows['wormadam'])
+
+    def test_specials_plan_requires_legendaries_and_pending_trainers(self):
+        rows = {r['id']: r for r in plan_manifest(pool_data(), load_catalog())['models']}
+        for identifier in ('groudon', 'kyogre', 'dialga', 'palkia', 'xerneas', 'yveltal', 'mewtwo', 'kyuremwhite'):
+            self.assertEqual(rows[identifier]['sides'], ['front'])
+            self.assertIsNotNone(rows[identifier]['source']['entry'])
+            self.assertTrue(rows[identifier]['pending'])
+            self.assertIsNone(rows[identifier]['file'])
+        self.assertIn('Identidad rechazada', rows['sina']['reason'])
 
     def test_fallback_never_loads_or_reuses_a_model(self):
         source = dict(id='gourgeistsmall', species=711, variant=1, entry=9136, status='dudoso', reason='fixture')

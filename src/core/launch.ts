@@ -59,6 +59,13 @@ export const NO_SYNERGY_TAG = 'quality:no-synergy'
  */
 export const ATTACKLESS_FROM = '2026-12-10'
 
+/**
+ * Desde este día el Pokémon insignia del rival no abre el combate y va el último de su equipo, en el PWT y en el Árbol (Jose, 16/12/2026;
+ * DEC-132). En el PWT es el de `alwaysLeadsWith` y abre otro sorteado. Como las otras: al desplegar, el día siguiente al despliegue. La
+ * Torre no lo aplica: sus rivales siguen abriendo con el suyo.
+ */
+export const SIGNATURE_LAST_FROM = '2026-12-18'
+
 /** El set tiene al menos un movimiento que no es de estado. */
 export const hasAttack = (set: { moves: readonly string[] }, moves: Record<string, { category: string }>): boolean =>
   set.moves.some((id) => moves[id] !== undefined && moves[id].category !== 'Status')

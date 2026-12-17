@@ -22,7 +22,7 @@ if (only && check) throw new Error('--solo no se combina con --comprobar')
 const targets = readPool()
 const manifest = JSON.parse(readFileSync(models, 'utf8'))
 // Defectos visuales acreditados aunque el extractor marque estos modelos como ok.
-const rejected = new Set(['vivillon', 'pheromosa', 'torkoal'])
+const rejected = new Set(['vivillon', 'pheromosa', 'torkoal', 'sina'])
 const wanted = new Set(fixed ? targets.requirements.map(s => s.id) : [...targets.requirements.map(s => s.id), ...targets.trainers])
 const animated = fixed ? JSON.parse(readFileSync(fromRoot('src/generated/arbol/sprites3d.json'), 'utf8')) : {}
 const jobs = [], fallback = []
@@ -33,7 +33,7 @@ for (const model of manifest.models.filter(m => wanted.has(m.id)).sort((a, b) =>
   if (fixed && animated[`${model.id}-front`]) continue
   // El lote fijo procede del render --include-doubtful solicitado; conserva sus variantes.
   if (!(model.status === 'ok' || (fixed && model.status === 'dudoso')) || rejected.has(model.id)) {
-    fallback.push({ id: model.id, reason: rejected.has(model.id) ? 'Defecto visual pendiente (model-validation.json)' : model.reason, status: model.status })
+    fallback.push({ id: model.id, reason: rejected.has(model.id) ? (model.id === 'sina' ? 'Identidad rechazada: tr0105_00 no es Sina; conservar sprite 2D' : 'Defecto visual pendiente (model-validation.json)') : model.reason, status: model.status })
     continue
   }
   for (const side of (fixed ? ['front'] : model.sides)) {

@@ -1,0 +1,377 @@
+{
+ "giovanni": [
+  {
+   "setId": 224,
+   "species": "Marowak",
+   "item": "Red Card",
+   "nature": "Sassy",
+   "evStats": [
+    "hp",
+    "spe"
+   ],
+   "moves": [
+    "Bone Rush",
+    "Double Kick",
+    "Endeavor",
+    "Smack Down"
+   ]
+  },
+  {
+   "setId": 334,
+   "species": "Exeggutor",
+   "item": "Petaya Berry",
+   "nature": "Mild",
+   "evStats": [
+    "spa",
+    "spd",
+    "spe"
+   ],
+   "moves": [
+    "Psyshock",
+    "Grass Knot",
+    "Light Screen",
+    "Synthesis"
+   ]
+  },
+  {
+   "setId": 573,
+   "species": "Dugtrio",
+   "item": "Bright Powder",
+   "nature": "Timid",
+   "evStats": [
+    "hp",
+    "spa"
+   ],
+   "moves": [
+    "Fissure",
+    "Toxic",
+    "Substitute",
+    "Sandstorm"
+   ]
+  },
+  {
+   "setId": 574,
+   "species": "Marowak",
+   "item": "Thick Club",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Earthquake",
+    "Stone Edge",
+    "Brick Break",
+    "Brutal Swing"
+   ]
+  },
+  {
+   "setId": 614,
+   "species": "Kangaskhan",
+   "item": "Kangaskhanite",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Fake Out",
+    "Facade",
+    "Rock Slide",
+    "Sucker Punch"
+   ]
+  },
+  {
+   "setId": 684,
+   "species": "Exeggutor",
+   "item": "Grassium Z",
+   "nature": "Modest",
+   "evStats": [
+    "hp",
+    "spd"
+   ],
+   "moves": [
+    "Leaf Storm",
+    "Psychic",
+    "Sludge Bomb",
+    "Grassy Terrain"
+   ]
+  },
+  {
+   "setId": 714,
+   "species": "Gyarados",
+   "item": "Wacan Berry",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Dragon Dance",
+    "Waterfall",
+    "Ice Fang",
+    "Earthquake"
+   ]
+  },
+  {
+   "setId": 724,
+   "species": "Arcanine",
+   "item": "White Herb",
+   "nature": "Timid",
+   "evStats": [
+    "spa",
+    "spd"
+   ],
+   "moves": [
+    "Overheat",
+    "Sunny Day",
+    "Solar Beam",
+    "Extreme Speed"
+   ]
+  },
+  {
+   "setId": 789,
+   "species": "Kangaskhan",
+   "item": "Kangaskhanite",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Fake Out",
+    "Double-Edge",
+    "Earthquake",
+    "Sucker Punch"
+   ]
+  },
+  {
+   "setId": 889,
+   "species": "Gyarados",
+   "item": "Gyaradosite",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Dragon Dance",
+    "Waterfall",
+    "Stone Edge",
+    "Crunch"
+   ]
+  },
+  {
+   "setId": 899,
+   "species": "Arcanine",
+   "item": "Fightinium Z",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Close Combat",
+    "Flare Blitz",
+    "Crunch",
+    "Extreme Speed"
+   ]
+  }
+ ],
+ "chris": [
+  {
+   "setId": 137,
+   "species": "Vikavolt",
+   "item": "Electrium Z",
+   "nature": "Modest",
+   "evStats": [
+    "hp",
+    "spd"
+   ],
+   "moves": [
+    "Thunderbolt",
+    "Mud Shot",
+    "Flash Cannon",
+    "Volt Switch"
+   ]
+  },
+  {
+   "setId": 148,
+   "species": "Togedemaru",
+   "item": "Red Card",
+   "nature": "Adamant",
+   "evStats": [
+    "hp",
+    "atk"
+   ],
+   "moves": [
+    "Zing Zap",
+    "Nuzzle",
+    "Fell Stinger",
+    "Poison Jab"
+   ]
+  },
+  {
+   "setId": 179,
+   "species": "Electivire",
+   "item": "Expert Belt",
+   "nature": "Adamant",
+   "evStats": [
+    "hp",
+    "atk"
+   ],
+   "moves": [
+    "Wild Charge",
+    "Earthquake",
+    "Fire Punch",
+    "Ice Punch"
+   ]
+  },
+  {
+   "setId": 191,
+   "species": "Vikavolt",
+   "item": "Groundium Z",
+   "nature": "Modest",
+   "evStats": [
+    "hp",
+    "spd"
+   ],
+   "moves": [
+    "Mud Shot",
+    "Thunder",
+    "Bug Buzz",
+    "Guillotine"
+   ]
+  },
+  {
+   "setId": 202,
+   "species": "Togedemaru",
+   "item": "Electrium Z",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Endeavor",
+    "Zing Zap",
+    "U-turn",
+    "Spiky Shield"
+   ]
+  },
+  {
+   "setId": 261,
+   "species": "Golem-Alola",
+   "item": "Air Balloon",
+   "nature": "Brave",
+   "evStats": [
+    "hp",
+    "atk"
+   ],
+   "moves": [
+    "Wild Charge",
+    "Double-Edge",
+    "Rock Blast",
+    "Earthquake"
+   ]
+  },
+  {
+   "setId": 708,
+   "species": "Magnezone",
+   "item": "Bright Powder",
+   "nature": "Timid",
+   "evStats": [
+    "spa",
+    "spd"
+   ],
+   "moves": [
+    "Thunder",
+    "Flash Cannon",
+    "Magnet Rise",
+    "Thunder Wave"
+   ]
+  },
+  {
+   "setId": 786,
+   "species": "Golem-Alola",
+   "item": "Weakness Policy",
+   "nature": "Jolly",
+   "evStats": [
+    "atk",
+    "spa"
+   ],
+   "moves": [
+    "Rock Slide",
+    "Earthquake",
+    "Explosion",
+    "Rock Polish"
+   ]
+  },
+  {
+   "setId": 883,
+   "species": "Magnezone",
+   "item": "Assault Vest",
+   "nature": "Modest",
+   "evStats": [
+    "hp",
+    "spd"
+   ],
+   "moves": [
+    "Thunderbolt",
+    "Flash Cannon",
+    "Tri Attack",
+    "Volt Switch"
+   ]
+  },
+  {
+   "setId": 992,
+   "species": "Electivire",
+   "item": "Life Orb",
+   "nature": "Adamant",
+   "evStats": [
+    "hp",
+    "atk"
+   ],
+   "moves": [
+    "Wild Charge",
+    "Feint",
+    "Ice Punch",
+    "Cross Chop"
+   ]
+  }
+ ],
+ "lylia": [
+  {
+   "setId": 82,
+   "species": "Ribombee",
+   "item": "Light Clay",
+   "nature": "Timid",
+   "evStats": [
+    "hp",
+    "spa"
+   ],
+   "moves": [
+    "Pollen Puff",
+    "Reflect",
+    "Light Screen",
+    "U-turn"
+   ]
+  },
+  {
+   "setId": 132,
+   "species": "Comfey",
+   "item": "Grassium Z",
+   "nature": "Timid",
+   "evStats": [
+    "spa",
+    "spd"
+   ],
+   "moves": [
+    "Dazzling Gleam",
+    "Petal Blizzard",
+    "Grassy Terrain",
+    "Floral Healing"
+   ]
+  }
+ ]
+}

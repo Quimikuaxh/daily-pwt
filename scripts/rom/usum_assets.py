@@ -5,7 +5,7 @@ es exactamente lo que usan las maquetas: si una pantalla necesita otra pieza, se
 
 - las tres fuentes de la ROM (hoja PNG y tabla JSON de `gen:usum-font`) a `public/ui/usum/fuentes/`;
 - los renders del escenario (`gen:arbol-field`) a `public/ui/usum/escenario/`;
-- las ilustraciones VS de los 14 rivales (WikiDex, `VS_<Nombre>_SL.png`, 400 × 240; Kukui, la de USUL) a `public/ui/usum/vs/<id>.png`. Se
+- las ilustraciones VS de los 22 rivales (WikiDex, `VS_<Nombre>_SL.png`, 400 × 240; Kukui, la de USUL) a `public/ui/usum/vs/<id>.png`. Se
   bajan a la caché la primera vez (con pausa entre peticiones) y luego se reutilizan.
 
 Escribe `public/ui/usum/manifest.json` con origen y SHA-256 de cada fichero. `--comprobar` no escribe nada y falla si algún fichero
@@ -85,7 +85,33 @@ FIELDS = ['t1', 't2', 'tw']
 # id de `data/arbol/trainers.json` → nombre del fichero en WikiDex.
 VS = {'rojo': 'VS_Rojo_SL', 'azul': 'VS_Azul_SL', 'destra': 'VS_Destra_SL', 'acromo': 'VS_Acromo_SL', 'cintia': 'VS_Cintia_SL',
       'dexio': 'VS_Dexio_SL', 'aza': 'VS_Aza_SL', 'guzman': 'VS_Guzmán_SL', 'kiawe': 'VS_Kiawe_SL', 'kukui': 'VS_Kukui_USUL',
-      'lulu': 'VS_Lulú_SL', 'francine': 'VS_Francine_SL', 'sina': 'VS_Sina_SL', 'blasco': 'VS_Blasco_SL'}
+      'lulu': 'VS_Lulú_SL', 'francine': 'VS_Francine_SL', 'sina': 'VS_Sina_SL', 'blasco': 'VS_Blasco_SL',
+      'giovanni': 'VS_Giovanni_USUL', 'magno': 'VS_Magno_USUL', 'aquiles': 'VS_Aquiles_USUL', 'helio': 'VS_Helio_USUL',
+      'ghechis': 'VS_Ghechis_USUL', 'lysson': 'VS_Lysson_USUL', 'lylia': 'VS_Lylia_USUL', 'chris': 'VS_Chris_SL'}
+
+
+def remove_specks(path, limit=30):
+    """Borra las motas sueltas de menos de `limit` píxeles opacos que traen algunas capturas (Ghechis)."""
+    from PIL import Image
+    image = Image.open(path).convert('RGBA')
+    alpha, (width, height) = image.getchannel('A').load(), image.size
+    pixels, seen, changed = image.load(), set(), False
+    for start in ((x, y) for y in range(height) for x in range(width) if alpha[x, y]):
+        if start in seen:
+            continue
+        seen.add(start)
+        group = [start]
+        for x, y in group:
+            for near in ((x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                if 0 <= near[0] < width and 0 <= near[1] < height and alpha[near] and near not in seen:
+                    seen.add(near)
+                    group.append(near)
+        if len(group) < limit:
+            changed = True
+            for point in group:
+                pixels[point] = (0, 0, 0, 0)
+    if changed:
+        image.save(path, optimize=True)
 
 
 def vs_art(trainer):
@@ -102,6 +128,7 @@ def vs_art(trainer):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as handle:
             handle.write(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=30).read())
+        remove_specks(path)
         time.sleep(1)
     return path, 'https://www.wikidex.net/wiki/' + urllib.parse.quote('Archivo:' + VS[trainer] + '.png')
 

@@ -5,7 +5,7 @@
 import type { PokemonSet, RosterScheduleEntry, StatsTable, TrainerGender } from '../types'
 
 /** Origen de un set: del pool del Árbol, añadido a un rival que no llega a seis especies (§3.2) o de Smogon Gen 7. */
-export type ArbolSetSource = 'tree' | 'completion' | 'smogon'
+export type ArbolSetSource = 'tree' | 'completion' | 'smogon' | 'propuesta'
 
 /**
  * Set de Gen 7. Como `PokemonSet`, pero con naturaleza y EV obligatorios (el Árbol y Smogon los publican; PRD §0, «Daily Battle

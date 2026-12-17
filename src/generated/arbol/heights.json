@@ -87,6 +87,10 @@
     "heightm": 1.6,
     "frameHeight": 364
   },
+  "dialga": {
+    "heightm": 5.4,
+    "frameHeight": 368
+  },
   "drampa": {
     "heightm": 3,
     "frameHeight": 324
@@ -143,6 +147,10 @@
     "heightm": 2,
     "frameHeight": 373
   },
+  "groudon": {
+    "heightm": 3.5,
+    "frameHeight": 316
+  },
   "gyarados": {
     "heightm": 6.5,
     "frameHeight": 255
@@ -178,6 +186,14 @@
   "klinklang": {
     "heightm": 0.6,
     "frameHeight": 231
+  },
+  "kyogre": {
+    "heightm": 4.5,
+    "frameHeight": 106
+  },
+  "kyuremwhite": {
+    "heightm": 3.6,
+    "frameHeight": 338
   },
   "lapras": {
     "heightm": 2.5,
@@ -247,6 +263,10 @@
     "heightm": 2.5,
     "frameHeight": 275
   },
+  "mewtwo": {
+    "heightm": 2,
+    "frameHeight": 290
+  },
   "milotic": {
     "heightm": 6.2,
     "frameHeight": 351
@@ -270,6 +290,10 @@
   "oranguru": {
     "heightm": 1.5,
     "frameHeight": 369
+  },
+  "palkia": {
+    "heightm": 4.2,
+    "frameHeight": 370
   },
   "passimian": {
     "heightm": 2,
@@ -418,5 +442,13 @@
   "whimsicott": {
     "heightm": 0.7,
     "frameHeight": 345
+  },
+  "xerneas": {
+    "heightm": 3,
+    "frameHeight": 374
+  },
+  "yveltal": {
+    "heightm": 5.8,
+    "frameHeight": 203
   }
 }

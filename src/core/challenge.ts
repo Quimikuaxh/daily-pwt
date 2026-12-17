@@ -1,5 +1,5 @@
 import { NEUTRAL_NATURE } from './constants'
-import { ATTACKLESS_FROM, BST_WINDOW_2_FROM, GENDERS_FROM, hasAttack, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, TEAM_RULES_2_FROM } from './launch'
+import { ATTACKLESS_FROM, BST_WINDOW_2_FROM, GENDERS_FROM, hasAttack, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, SIGNATURE_LAST_FROM, TEAM_RULES_2_FROM } from './launch'
 import { rivalForDay, type TrainerTraits } from './bag'
 import { pwtDayIndex } from './dailyMode'
 import { challengeNumber } from './date'
@@ -58,6 +58,13 @@ function putLeadFirst(team: ResolvedSet[], trainer: Trainer, leadRng: Prng): Res
     leadIndex = leadRng.nextInt(team.length)
   }
   return [team[leadIndex], ...team.filter((_, index) => index !== leadIndex)]
+}
+
+/** El insignia (`alwaysLeadsWith`) pasa al último puesto y abre otro, sorteado con el flujo `lead`, que con regla fija no se usaba. */
+function putSignatureLast(team: ResolvedSet[], signature: string, leadRng: Prng): ResolvedSet[] {
+  const others = team.filter((member) => member.species !== signature)
+  const lead = others[leadRng.nextInt(others.length)]
+  return [lead, ...others.filter((member) => member !== lead), ...team.filter((member) => member.species === signature)]
 }
 
 /** Resuelve los sets PWT de un rival a partir de un flujo propio. */
@@ -133,7 +140,10 @@ export function challengeFor({ date, trainerId, variantId }: ChallengeSelection,
   const gendered = { rival: genderRng ? withGenders(rivalTeam, data.dex, genderRng) : rivalTeam, player: genderRng ? withGenders(namedPlayerTeam, data.dex, genderRng) : namedPlayerTeam }
   // Poder Oculto a potencia fija desde `HIDDEN_POWER_60_FROM` (Jose, 14/11/2026; DEC-100): no usa el PRNG, no mueve nada más.
   const fixedHiddenPower = date >= HIDDEN_POWER_60_FROM
-  const finalRivalTeam = fixedHiddenPower ? withFixedHiddenPower(gendered.rival) : gendered.rival
+  const powered = fixedHiddenPower ? withFixedHiddenPower(gendered.rival) : gendered.rival
+  // Al final, para que el resto del reto salga igual que sin la regla.
+  const signature = date >= SIGNATURE_LAST_FROM ? data.trainers.find((candidate) => candidate.id === trainerId)?.alwaysLeadsWith : undefined
+  const finalRivalTeam = signature ? putSignatureLast(powered, signature, new Prng(deriveSeed(daySeed, 'lead'))) : powered
   const playerTeam = fixedHiddenPower ? withFixedHiddenPower(gendered.player) : gendered.player
 
   return {

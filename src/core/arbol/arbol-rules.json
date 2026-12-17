@@ -1,5 +1,8 @@
 {
-  "trainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco"],
+  "trainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco",
+    "giovanni", "chris", "lylia", "magno", "aquiles", "helio", "ghechis", "lysson"],
+  "legacyTrainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco"],
+  "rosterExpansionDay": 14,
   "ivsByCategory": { "legend": 30, "special": 25 },
   "teamSize": 6,
   "maxMegaStones": 1,
@@ -20,5 +23,18 @@
     "blasco": ["roserade", "azumarill"],
     "kiawe": ["turtonator"],
     "francine": ["golisopod"]
+  },
+  "allowedForbidden": {
+    "giovanni": ["mewtwo"],
+    "magno": ["groudon"],
+    "aquiles": ["kyogre"],
+    "helio": ["dialga", "palkia"],
+    "ghechis": ["kyuremwhite"],
+    "lysson": ["xerneas", "yveltal"]
+  },
+  "signatures": {
+    "destra": "alakazam", "acromo": "klinklang", "cintia": "garchomp", "dexio": "espeon", "aza": "bisharp", "guzman": "golisopod",
+    "kiawe": "marowakalola", "kukui": "incineroar", "lulu": "tsareena", "francine": "salazzle", "sina": "glaceon", "blasco": "gallade",
+    "chris": "togedemaru", "lylia": "clefable"
   }
 }

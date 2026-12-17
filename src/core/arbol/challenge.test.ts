@@ -5,7 +5,7 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { arbolChallengeFor, arbolItemKind, getArbolChallenge } from './challenge'
 import { loadArbolData } from '../../data/arbolData'
-import { ARBOL_LAUNCH_DATE, LAUNCH_DATE } from '../launch'
+import { ARBOL_LAUNCH_DATE, LAUNCH_DATE, SIGNATURE_LAST_FROM } from '../launch'
 import { dayIndex } from '../date'
 import { addDays, range } from '../../test-utils/dates'
 import rules from './arbol-rules.json'
@@ -15,7 +15,8 @@ const data = loadArbolData()
 const gen7 = new Generations(Dex).get(7)
 const base = (id: string) => data.dex.species[id]?.baseSpecies ?? id
 const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
-const challenges = days(120).filter(date => dailyModeFor(date) === 'arbol').slice(0, 42).map((date) => getArbolChallenge(date, data))
+const arbolDates = days(200).filter(date => dailyModeFor(date) === 'arbol')
+const challenges = arbolDates.slice(0, 58).map((date) => getArbolChallenge(date, data))
 
 describe('reto del Daily Battle Tree', () => {
   it('Rojo y Azul solo sacan sus sets del combate 50 (super) o completaciones, nunca los del 20', () => {
@@ -40,11 +41,15 @@ describe('reto del Daily Battle Tree', () => {
     expect(challenges[41].number).toBe(dayIndex(challenges[41].date, LAUNCH_DATE) + 1)
   })
 
-  it('la bolsa saca a los 14 rivales en cada ciclo de 14 días y no junta a las dos Leyendas', () => {
-    for (let cycle = 0; cycle < 3; cycle++) {
-      const ids = challenges.slice(cycle * 14, cycle * 14 + 14).map((c) => c.trainer.id)
-      expect(new Set(ids)).toEqual(new Set(rules.trainerIds))
-    }
+  it('el primer ciclo saca a los 14 rivales originales y, desde el segundo, los 22 (DEC-131), sin juntar a las dos Leyendas', () => {
+    const ids = challenges.map((c) => c.trainer.id)
+    expect(new Set(ids.slice(0, 14))).toEqual(new Set(rules.legacyTrainerIds))
+    for (const start of [14, 36]) expect(new Set(ids.slice(start, start + 22))).toEqual(new Set(rules.trainerIds))
+    // Los ocho nuevos entran el 20/01/2027, el día 14 del Árbol.
+    expect(arbolDates[rules.rosterExpansionDay]).toBe('2027-01-20')
+  })
+
+  it('no salen dos Leyendas seguidas', () => {
     const order = challenges.map((c) => c.trainer.category)
     order.forEach((category, i) => { if (category === 'legend') expect(order[i + 1]).not.toBe('legend') })
   })
@@ -115,5 +120,28 @@ describe('snapshot del Daily Battle Tree', () => {
   it('coincide con la referencia revisada', async () => {
     const reference = Object.fromEntries(days(14).map((date) => [date, getArbolChallenge(date, data)]))
     await expect(JSON.stringify(reference, null, 2)).toMatchFileSnapshot(join(import.meta.dirname, '..', '__snapshots__', 'arbol.reference.json'))
+  })
+})
+
+describe('Pokémon insignia en último lugar (DEC-132)', () => {
+  const from = days(60).filter((date) => date >= SIGNATURE_LAST_FROM)
+
+  it.each(Object.entries(rules.signatures))('%s: %s está en su pool y, si sale, va el último', (trainerId, signature) => {
+    expect(data.trainers.find((t) => t.id === trainerId)!.pool.some((set) => set.species === signature)).toBe(true)
+    const teams = from.map((date) => arbolChallengeFor(date, trainerId, data).rivalTeam.map((set) => set.species))
+    const withSignature = teams.filter((team) => team.includes(signature))
+    expect(withSignature.length).toBeGreaterThan(0)
+    for (const team of withSignature) expect(team[5]).toBe(signature)
+  })
+
+  it.each(Object.entries(rules.allowedForbidden))('%s cierra siempre con su legendario (%s)', (trainerId, legends) => {
+    for (const date of from) expect(legends).toContain(arbolChallengeFor(date, trainerId, data).rivalTeam[5].species)
+  })
+
+  it('Rojo y Azul no tienen insignia, y antes de la fecha el orden no cambia', () => {
+    expect(rules.signatures).not.toHaveProperty('rojo')
+    expect(rules.signatures).not.toHaveProperty('azul')
+    const before = days(2).map((date) => arbolChallengeFor(date, 'cintia', data).rivalTeam.map((set) => set.species))
+    expect(before[1]).toEqual(['milotic', 'roserade', 'lucario', 'spiritomb', 'garchomp', 'togekiss'])
   })
 })

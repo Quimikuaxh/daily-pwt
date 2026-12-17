@@ -1,0 +1,342 @@
+{
+ "giovanni": {
+  "treeIndex": 208,
+  "trainerClass": 190,
+  "sets": [
+   {
+    "setId": 224,
+    "species": 105,
+    "form": 0,
+    "moves": [
+     198,
+     24,
+     283,
+     479
+    ],
+    "evFlags": 33,
+    "nature": 22,
+    "item": 542
+   },
+   {
+    "setId": 334,
+    "species": 103,
+    "form": 0,
+    "moves": [
+     473,
+     447,
+     113,
+     235
+    ],
+    "evFlags": 56,
+    "nature": 16,
+    "item": 204
+   },
+   {
+    "setId": 573,
+    "species": 51,
+    "form": 0,
+    "moves": [
+     90,
+     92,
+     164,
+     201
+    ],
+    "evFlags": 9,
+    "nature": 10,
+    "item": 213
+   },
+   {
+    "setId": 574,
+    "species": 105,
+    "form": 0,
+    "moves": [
+     89,
+     444,
+     280,
+     693
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 258
+   },
+   {
+    "setId": 614,
+    "species": 115,
+    "form": 0,
+    "moves": [
+     252,
+     263,
+     157,
+     389
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 675
+   },
+   {
+    "setId": 684,
+    "species": 103,
+    "form": 0,
+    "moves": [
+     437,
+     94,
+     188,
+     580
+    ],
+    "evFlags": 17,
+    "nature": 15,
+    "item": 780
+   },
+   {
+    "setId": 714,
+    "species": 130,
+    "form": 0,
+    "moves": [
+     349,
+     127,
+     423,
+     89
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 186
+   },
+   {
+    "setId": 724,
+    "species": 59,
+    "form": 0,
+    "moves": [
+     315,
+     241,
+     76,
+     245
+    ],
+    "evFlags": 24,
+    "nature": 10,
+    "item": 214
+   },
+   {
+    "setId": 789,
+    "species": 115,
+    "form": 0,
+    "moves": [
+     252,
+     38,
+     89,
+     389
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 675
+   },
+   {
+    "setId": 889,
+    "species": 130,
+    "form": 0,
+    "moves": [
+     349,
+     127,
+     444,
+     242
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 676
+   },
+   {
+    "setId": 899,
+    "species": 59,
+    "form": 0,
+    "moves": [
+     370,
+     394,
+     242,
+     245
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 782
+   }
+  ]
+ },
+ "chris": {
+  "treeIndex": 207,
+  "trainerClass": 186,
+  "sets": [
+   {
+    "setId": 137,
+    "species": 738,
+    "form": 0,
+    "moves": [
+     85,
+     341,
+     430,
+     521
+    ],
+    "evFlags": 17,
+    "nature": 15,
+    "item": 779
+   },
+   {
+    "setId": 148,
+    "species": 777,
+    "form": 0,
+    "moves": [
+     716,
+     609,
+     565,
+     398
+    ],
+    "evFlags": 3,
+    "nature": 3,
+    "item": 542
+   },
+   {
+    "setId": 179,
+    "species": 466,
+    "form": 0,
+    "moves": [
+     528,
+     89,
+     7,
+     8
+    ],
+    "evFlags": 3,
+    "nature": 3,
+    "item": 268
+   },
+   {
+    "setId": 191,
+    "species": 738,
+    "form": 0,
+    "moves": [
+     341,
+     87,
+     405,
+     12
+    ],
+    "evFlags": 17,
+    "nature": 15,
+    "item": 784
+   },
+   {
+    "setId": 202,
+    "species": 777,
+    "form": 0,
+    "moves": [
+     283,
+     716,
+     369,
+     596
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 779
+   },
+   {
+    "setId": 261,
+    "species": 76,
+    "form": 1,
+    "moves": [
+     528,
+     38,
+     350,
+     89
+    ],
+    "evFlags": 3,
+    "nature": 2,
+    "item": 541
+   },
+   {
+    "setId": 708,
+    "species": 462,
+    "form": 0,
+    "moves": [
+     87,
+     430,
+     393,
+     86
+    ],
+    "evFlags": 24,
+    "nature": 10,
+    "item": 213
+   },
+   {
+    "setId": 786,
+    "species": 76,
+    "form": 1,
+    "moves": [
+     157,
+     89,
+     153,
+     397
+    ],
+    "evFlags": 10,
+    "nature": 13,
+    "item": 639
+   },
+   {
+    "setId": 883,
+    "species": 462,
+    "form": 0,
+    "moves": [
+     85,
+     430,
+     161,
+     521
+    ],
+    "evFlags": 17,
+    "nature": 15,
+    "item": 640
+   },
+   {
+    "setId": 992,
+    "species": 466,
+    "form": 0,
+    "moves": [
+     528,
+     364,
+     8,
+     238
+    ],
+    "evFlags": 3,
+    "nature": 3,
+    "item": 270
+   }
+  ]
+ },
+ "lylia": {
+  "treeIndex": 206,
+  "trainerClass": 189,
+  "sets": [
+   {
+    "setId": 82,
+    "species": 743,
+    "form": 0,
+    "moves": [
+     676,
+     115,
+     113,
+     369
+    ],
+    "evFlags": 9,
+    "nature": 10,
+    "item": 269
+   },
+   {
+    "setId": 132,
+    "species": 764,
+    "form": 0,
+    "moves": [
+     605,
+     572,
+     580,
+     666
+    ],
+    "evFlags": 24,
+    "nature": 10,
+    "item": 780
+   }
+  ]
+ }
+}

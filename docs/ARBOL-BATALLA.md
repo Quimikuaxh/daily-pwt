@@ -17,7 +17,7 @@ documento, se copia el comportamiento del daily PWT.
 |---|---|---|
 | Reto | Uno por día natural, numerado desde `ARBOL_LAUNCH_DATE` (#1 = lanzamiento del modo). Misma fecha local, mismo reto para todos | Sí, con numeración propia |
 | Semilla | `hash("daily-arbol:v1:" + YYYY-MM-DD)`; independiente de la del PWT | Mismo mecanismo |
-| Rivales | Los 14 entrenadores especiales del Árbol: las Leyendas Rojo y Azul y Destra, Acromo, Cintia, Dexio, Aza, Guzmán, Kiawe, Kukui, Lulú, Francine, Sina y Blasco. Bolsa barajada por ciclo (DEC-03): no se repite ninguno hasta que salen los 14 | Mismo mecanismo |
+| Rivales | Los 22 entrenadores del Árbol: las Leyendas Rojo y Azul y Destra, Acromo, Cintia, Dexio, Aza, Guzmán, Kiawe, Kukui, Lulú, Francine, Sina, Blasco, Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis y Lysson. Los ocho últimos, desde el segundo ciclo (DEC-131). Bolsa barajada por ciclo (DEC-03): no se repite ninguno hasta que salen todos | Mismo mecanismo |
 | Equipo del rival | **6 contra 6.** Seis especies distintas de su pool del Árbol y, de cada una, uno de sus sets al azar. A los que no llegan a 6 (Rojo, Cintia, Kiawe, Francine y Blasco) se les añaden las especies fijadas en los datos (§3.2) | El PWT usa equipos fijos por variante; aquí el sorteo sustituye a la variante |
 | Primer Pokémon del rival | Sorteado con el PRNG del día | Sí (no hay reglas de «siempre saca primero») |
 | Nivel | 50 en los dos bandos | Sí |
@@ -181,6 +181,19 @@ el flujo de assets; la configuración por sí sola no cambia `public/ui/usum/esc
 - Desde el 16/12, Hoy elige el modo del calendario para todos. Oculta la entrada beta; `?modo=arbol` deja de forzar el modo y muestra el daily de la fecha.
 - **Beta K5a (30/11/2026):** `src/ui/arbol/ArbolScreen.tsx` carga el reto y los índices Gen 7 en diferido al entrar, sin precargarlos desde Modos. Reutiliza `LocalStorageStore` con `daily-pwt:v1:arbol` para el oficial y su historial; conserva decisiones mega/Z, checkpoints, reanudación, invalidación y cierre a medianoche de Madrid. No recibe la cuenta ni envía resultados o repeticiones a las RPC del PWT. Motivo: K6 debe añadir primero `mode` a la nube. Hoy y Resultado siguen las maquetas aprobadas; el combate reutiliza `BattleScreen` con `generation: 7`, sprites Gen 7 y música del rival registrada desde el índice del Árbol. El menú USUM de K4 integra los selectores mega/Z. Los textos de detalle en combate usan el proveedor de descripciones del Árbol; fuera de él se conserva la tabla del PWT.
 
+## Entrenadores especiales (DEC-131)
+
+Desde el segundo ciclo (día 14 del modo, 20/01/2027) entran Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis y Lysson, todos con IV 25. El porqué y las alternativas descartadas, en ARQUITECTURA (DEC-131).
+
+- **Sets:** Giovanni, Chris y Lylia parten de los suyos del Árbol; el resto son propuestas aprobadas, en `data/arbol/raw/specials/` (fuentes y límites en su `README.md`). Para cambiar uno, edita el texto y lanza `npm run gen:arbol -- --offline`.
+- **Legendario:** va en todos los equipos de su jefe y cierra el equipo (DEC-132). Helio y Lysson alternan entre dos.
+- **Clases** (`a/0/3/6`, fichero 111): Giovanni «Entrenador» (190), Lylia «Entrenadora» (189), Magno «Equipo Magma» (200), Aquiles «Equipo Aqua» (198), Helio «Equipo Galaxia» (199), Ghechis «Equipo Plasma» (201) y Lysson «Team Flare» (202). Chris es «Capitán» por decisión de producto, como Kiawe; la ROM usa «Entrenador».
+- **Recursos:** modelos 3D de la ROM (`ARBOL-MODELOS.md`); ilustraciones del VS de WikiDex, como las demás (`VS` en `scripts/rom/usum_assets.py`); música del Team Rainbow Rocket para los seis jefes (Magno y Aquiles comparten pista) y la de entrenador para Chris y Lylia.
+
+### Pokémon insignia (DEC-132)
+
+Destra, Alakazam · Acromo, Klinklang · Cintia, Garchomp · Dexio, Espeon · Aza, Bisharp · Guzmán, Golisopod · Kiawe, Marowak de Alola · Kukui, Incineroar · Lulú, Tsareena · Francine, Salazzle · Sina, Glaceon · Blasco, Gallade · Chris, Togedemaru · Lylia, Clefable. Los jefes, su legendario; Rojo y Azul, ninguno. Lista (`signatures`) aprobada por Jose el 17/12/2026.
+
 ## 3. Datos
 
 Todo lo descargado se versiona con su manifiesto (origen, fecha, SHA-256, crédito) y se genera con scripts `gen:arbol-*`. La app no
@@ -229,7 +242,7 @@ y Muk de Alola para Francine.
 ### 3.3 Ficheros
 
 - `data/arbol/raw/`: capturas HTML usadas y el informe de cruce.
-- `data/arbol/trainers.json`: los 14 rivales (id, nombre en español, clase, categoría `legend | special`, sprite, pista) y su pool de
+- `data/arbol/trainers.json`: los 22 rivales (id, nombre en español, clase, categoría `legend | special`, sprite, pista) y su pool de
   sets en el esquema `PokemonSet` de PRD §8.2, con naturaleza y EV, más `game` (`sm | usum`), `pool` (`normal | super`) y `source`.
 - `data/arbol/player-sets.json`: pool del jugador con naturaleza y EV, como el del PWT: los sets de Smogon Gen 7 en individuales
   más los de los entrenadores del Árbol (los genéricos y los de los especiales), con las mismas etiquetas de sinergia
@@ -237,7 +250,7 @@ y Muk de Alola para Francine.
 - `src/generated/arbol/`: dex Gen 7, nombres, descripciones (movimientos Z, megapiedras y cristales Z incluidos), cajas de sprite,
   índice de iconos y de audio.
 - `public/sprites/gen7/`, `public/sprites/trainers/arbol/`, `public/ui/usum/`, `public/audio/usum/`.
-- `npm run validate:data` valida también los datos del Árbol: 14 rivales con al menos 6 especies tras completar, sets legales en
+- `npm run validate:data` valida también los datos del Árbol: 22 rivales con al menos 6 especies tras completar, sets legales en
   Gen 7, nombres en español para todo lo que sale en pantalla y que cada sprite y pista referenciados existan.
 
 ### 3.4 Peso
@@ -449,7 +462,7 @@ nuevas. Un grito ausente se informa y deja código 1. La reproducción byte a by
 ffmpeg y su codificador, además de la caché; los JSON no incluyen fechas ni rutas locales.
 
 `validate:data` omite la cobertura de recursos mientras no exista ningún manifiesto o índice de sprites del Árbol. En cuanto
-exista uno, exige frente, espalda, cajas e iconos de todas las especies y megas y retratos de los 14 rivales, aunque alguno
+exista uno, exige frente, espalda, cajas e iconos de todas las especies y megas y retratos de los 22 rivales, aunque alguno
 fuera candidato: un informe de descarga incompleto no acredita el cierre de X4. No acredita aún pistas musicales (X5a es
 solo propuesta). Los tests offline verifican fixtures, recortes, cajas, megas, Alola, caché sin red, generación determinista,
 ausencias y regresión byte a byte de las cajas e índice de iconos del PWT.

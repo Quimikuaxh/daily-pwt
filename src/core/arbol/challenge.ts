@@ -7,7 +7,7 @@ import arbolRules from './arbol-rules.json'
 import { rivalForDay, type TrainerTraits } from '../bag'
 import { challengeNumber } from '../date'
 import { DataError } from '../errors'
-import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG } from '../launch'
+import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG, SIGNATURE_LAST_FROM } from '../launch'
 import { arbolBetaDayIndex, arbolDayIndex } from '../dailyMode'
 import { Prng, deriveSeed } from '../prng'
 import { buildPlayerTeam, TEAM_RULES_3, withGenders, type ItemLimits } from '../team'
@@ -53,22 +53,55 @@ function resolveRivalSet(set: ArbolSet, trainer: ArbolTrainer, abilityRng: Prng,
   }
 }
 
+/** Clave del legendario insignia de un jefe en el sorteo de especies. */
+const SIGNATURE = 'insignia'
+
 /**
  * Equipo rival: baraja las especies distintas de su pool (las formas cuentan como una) y toma seis; de cada una, un set al azar. El
- * primero sale primero: el orden ya es aleatorio, así que no hace falta otro sorteo del inicial.
+ * primero sale primero: el orden ya es aleatorio, así que no hace falta otro sorteo del inicial. El legendario insignia de un jefe
+ * (`allowedForbidden`; si tiene dos, cuentan como una sola opción) va en todos sus equipos. `limitItems`: como mucho una megapiedra y un
+ * cristal Z equipados (DEC-131); los 14 rivales originales no lo aplican, para no cambiar sus equipos.
  */
-export function pickRivalSets(trainer: ArbolTrainer, dex: DexData, seed: string): ArbolSet[] {
+export function pickRivalSets(trainer: ArbolTrainer, dex: DexData, seed: string, limitItems = true): ArbolSet[] {
   const bySpecies = new Map<string, ArbolSet[]>()
+  const signature = (arbolRules.allowedForbidden as Record<string, string[]>)[trainer.id] ?? []
   // Rojo y Azul solo con sus sets del combate 50 (`super`): los del 20 son de tanteo y desentonan en un reto diario
   // (Jose, 03/12/2026). Se conservan en los datos, fieles al juego; las completaciones no llevan tier y siguen entrando.
   for (const set of trainer.pool.filter((candidate) => candidate.poolTier !== 'normal')) {
-    const key = baseSpeciesOf(dex, set.species)
+    const base = baseSpeciesOf(dex, set.species)
+    const key = signature.includes(set.species) ? SIGNATURE : base
     bySpecies.set(key, [...(bySpecies.get(key) ?? []), set])
   }
   if (bySpecies.size < TEAM_SIZE) throw new DataError(`«${trainer.nameEs}» tiene ${bySpecies.size} especies en su pool; hacen falta ${TEAM_SIZE}.`)
-  const species = new Prng(deriveSeed(seed, 'rival-species')).shuffle([...bySpecies.keys()].sort()).slice(0, TEAM_SIZE)
+  const shuffled = new Prng(deriveSeed(seed, 'rival-species')).shuffle([...bySpecies.keys()].sort())
+  // El legendario de un jefe entra siempre, y el último (DEC-132).
+  const species = bySpecies.has(SIGNATURE)
+    ? [...shuffled.filter((key) => key !== SIGNATURE).slice(0, TEAM_SIZE - 1), SIGNATURE]
+    : shuffled.slice(0, TEAM_SIZE)
   const setRng = new Prng(deriveSeed(seed, 'rival-sets'))
-  return species.map((key) => setRng.pick(bySpecies.get(key)!))
+  if (!limitItems) return species.map((key) => setRng.pick(bySpecies.get(key)!))
+  // Búsqueda acotada por seis huecos; barajar una vez mantiene el resultado determinista.
+  const candidates = species.map(key => setRng.shuffle(bySpecies.get(key)!))
+  const selected: ArbolSet[] = []
+  function fill(index: number, mega: number, z: number): boolean {
+    if (index === TEAM_SIZE) return true
+    for (const set of candidates[index]) {
+      const kind = arbolItemKind(set.item)
+      const nextMega = mega + Number(kind === 'megaStone'), nextZ = z + Number(kind === 'zCrystal')
+      if (nextMega > arbolRules.maxMegaStones || nextZ > arbolRules.maxZCrystals) continue
+      selected.push(set)
+      if (fill(index + 1, nextMega, nextZ)) return true
+      selected.pop()
+    }
+    return false
+  }
+  if (!fill(0, 0, 0)) throw new DataError(`«${trainer.nameEs}» no puede formar un equipo con los límites de mega/Z.`)
+  return selected
+}
+
+/** El insignia pasa al último puesto, sin obligar a la IA a guardarlo. Si ese día no está en el equipo, el orden no cambia. */
+function putSignatureLast<T extends { set: ResolvedSet }>(team: T[], signature: string | undefined): T[] {
+  return [...team.filter(({ set }) => set.species !== signature), ...team.filter(({ set }) => set.species === signature)]
 }
 
 const traitsCache = new WeakMap<readonly ArbolTrainer[], TrainerTraits>()
@@ -95,7 +128,9 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
   if (!trainer) throw new DataError(`El rival «${trainerId}» no existe en los datos del Árbol.`)
   const seed = SEED_PREFIX + date
 
-  const rivalSets = pickRivalSets(trainer, data.dex, seed)
+  // Los rivales originales conservan su generación (DEC-131).
+  const limitItems = !arbolRules.legacyTrainerIds.includes(trainerId)
+  const rivalSets = pickRivalSets(trainer, data.dex, seed, limitItems)
   const abilityRng = new Prng(deriveSeed(seed, 'abilities'))
   const rivalTeam = rivalSets.map((set) => resolveRivalSet(set, trainer, abilityRng, data))
 
@@ -113,13 +148,18 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
   const playerTeam = player.team.map((member) => ({ ...member, nameEs: spanishName(data, member.species) }))
   const genderRng = new Prng(deriveSeed(seed, 'gender'))
 
+  // Al final, para que el resto del reto salga igual que sin la regla (DEC-132).
+  const gendered = withGenders(rivalTeam, data.dex, genderRng)
+  const signature = date >= SIGNATURE_LAST_FROM ? (arbolRules.signatures as Record<string, string>)[trainer.id] : undefined
+  const ordered = putSignatureLast(gendered.map((set, index) => ({ set, id: rivalSets[index].id })), signature)
+
   return {
     number: challengeNumber(date, date < ARBOL_LAUNCH_DATE ? ARBOL_BETA_DATE : LAUNCH_DATE),
     date,
     dataVersion: data.dataVersion,
     trainer: { id: trainer.id, nameEs: trainer.nameEs, gender: trainer.gender, category: trainer.category, classEs: trainer.classEs, sprite: trainer.sprite, music: trainer.music },
-    rivalSetIds: rivalSets.map((set) => set.id),
-    rivalTeam: withGenders(rivalTeam, data.dex, genderRng),
+    rivalSetIds: ordered.map(({ id }) => id),
+    rivalTeam: ordered.map(({ set }) => set),
     playerTeam: withGenders(playerTeam, data.dex, genderRng),
     meta: { teamAttempts: player.attempts, relaxedRules: player.relaxed },
   }

@@ -4,6 +4,7 @@ import { DataError } from './errors'
 import { Prng } from './prng'
 import { deriveSeed } from './prng'
 import { LAUNCH_DATE } from '../config'
+import { SIGNATURE_LAST_FROM } from './launch'
 import { makeGameData, trainerAlpha, trainerBeta, trainerGamma, mkSet } from '../test-utils/fixtures'
 import { addDays, dates, withTZ } from '../test-utils/dates'
 import type { GameData, Trainer } from '../test-utils/types'
@@ -191,9 +192,11 @@ describe('getDailyChallenge: primer Pokémon rival (UT-16, RF-08)', () => {
   it.each([
     ['alpha', 'onix'],
     ['beta', 'starmie'],
-  ])('%s siempre empieza con %s', (id, lead) => {
-    const ds = datesOfTrainer(id, 30)
-    expect(ds.every((d) => getDailyChallenge(d, data).rivalTeam[0].species === lead)).toBe(true)
+  ])('%s empieza con %s hasta SIGNATURE_LAST_FROM y después lo lleva el último (DEC-132)', (id, lead) => {
+    for (const d of datesOfTrainer(id, 30)) {
+      const species = getDailyChallenge(d, data).rivalTeam.map((set) => set.species)
+      expect(species.indexOf(lead), d).toBe(d < SIGNATURE_LAST_FROM ? 0 : species.length - 1)
+    }
   })
 
   it('sin regla (como Rojo) el primero varía entre fechas', () => {

@@ -5,7 +5,7 @@ import { arbolBattleChallenge, arbolPresentationData } from '../../arbol/arbolMo
 import { arbolBattleSpriteUrls, arbolPokemonSprite, arbolTrainerSprite, megaForms } from './arbolSprites3d'
 import { arbolBattleSprite } from './UsumTopScreen'
 import { pMon } from '../../../test-utils/view'
-import { speciesSprite } from '../../common/spriteUrls'
+import { speciesSprite, trainerSprite } from '../../common/spriteUrls'
 import index from '../../../generated/arbol/sprites3d.json'
 import { readFileSync, existsSync } from 'node:fs'
 
@@ -27,9 +27,19 @@ describe('sprites 3D del campo USUM', () => {
     expect(arbolPokemonSprite(data.dex, id, 'front').url).toBe(speciesSprite(data.dex, id, 'front'))
   })
 
+  it.each(source.trainers)('publica el render de $id salvo el sprite 2D aprobado de Sina', (trainer) => {
+    const sprite = arbolTrainerSprite(trainer.id, `arbol/${trainer.sprite}`)
+    if (trainer.id === 'sina') {
+      // DEC-131: el modelo publicado no era ella; conserva su sprite 2D.
+      expect(sprite.metadata).toBeUndefined()
+      expect(sprite.url).toBe(trainerSprite(`arbol/${trainer.sprite}`))
+    } else {
+      expect(sprite.url).toMatch(new RegExp(`arbol3d/${trainer.id}-front.webp$`))
+    }
+  })
+
   // Con las formas mega de los que llevan megapiedra (Jose, 10/12/2026: el sprite de la mega tiene que estar listo al megaevolucionar).
-  it('publica los catorce rivales y precarga solo las vistas de los doce Pokémon del reto y de sus megas', () => {
-    for (const trainer of source.trainers) expect(arbolTrainerSprite(trainer.id, `arbol/${trainer.sprite}`).url).toMatch(new RegExp(`arbol3d/${trainer.id}-front.webp$`))
+  it('precarga solo las vistas de los doce Pokémon del reto, de sus megas y de su rival', () => {
     const challenge = arbolBattleChallenge(getArbolChallenge('2026-11-30', source))
     const urls = arbolBattleSpriteUrls(challenge, data.dex)
     const forms = (s: { species: string; item?: string }) => [s.species, ...megaForms(data.dex, s)]

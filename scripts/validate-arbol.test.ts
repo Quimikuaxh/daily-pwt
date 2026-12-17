@@ -45,6 +45,13 @@ describe('validate-arbol: sets', () => {
     expect((await arbolSetProblems(legalSet(change), 'x', { rules })).join('\n')).toMatch(expected)
   })
 
+  it('exige trazabilidad de las propuestas y las reserva al rival', async () => {
+    const proposal = legalSet({ source: 'propuesta', verified: false, origin: 'Jose, 02/12/2026, Showdown Gen 7' })
+    expect(await arbolSetProblems(proposal, 'x', { rules })).toEqual([])
+    for (const change of [{ verified: true }, { origin: '' }]) expect((await arbolSetProblems({ ...proposal, ...change }, 'x', { rules })).join()).toContain('propuesta requiere')
+    expect((await arbolSetProblems(proposal, 'x', { rules, player: true })).join()).toContain('solo en rivales')
+  })
+
   it('acepta Poder Oculto con tipo (Gen 7 le da el id común «hiddenpower»)', async () => {
     const set = legalSet({ id: 'cintia-roserade-1', species: 'roserade', item: 'lifeorb', abilities: ['naturalcure'], moves: ['gigadrain', 'sludgebomb', 'hiddenpowerfire', 'shadowball'], nature: 'timid', evs: evs({ atk: 0, spa: 252 }) })
     expect(await arbolSetProblems(set, 'x', { rules })).toEqual([])
@@ -75,7 +82,7 @@ describe('validate-arbol: rivales y calendario', () => {
   })
 
   it.each([
-    ['rival fuera de los 14', { id: 'hau' }, /no es uno de los 14/],
+    ['rival fuera de la bolsa', { id: 'hau' }, /no es uno de los rivales/],
     ['IV de una Leyenda en un especial', { ivs: 30 }, /ivs 30/],
     ['menos de seis especies', { pool: trainer().pool.slice(0, 5) }, /5 especies/],
     ['especie añadida no aprobada', { pool: [...trainer().pool, { id: 'aza-zoroark-1', species: 'zoroark', source: 'completion' }] }, /especies añadidas/],
@@ -95,9 +102,13 @@ describe('validate-arbol: rivales y calendario', () => {
     expect(arbolTrainerProblems(blasco, rules).join('\n')).toMatch(/se esperan \["azumarill","roserade"\]/)
   })
 
-  it('el calendario es una sola entrada con los 14', () => {
-    expect(arbolScheduleProblems([{ fromDayIndex: 0, trainerIds: rules.trainerIds }], rules)).toEqual([])
-    expect(arbolScheduleProblems([{ fromDayIndex: 0, trainerIds: rules.trainerIds.slice(1) }], rules).join('\n')).toMatch(/exactamente los 14/)
+  it('el calendario empieza con los 14 originales y pasa a los 22 en el día 14 (DEC-131)', () => {
+    const schedule = readJson('data', 'arbol', 'trainers.json').rosterSchedule
+    const original = { fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }
+    expect(schedule).toEqual([original, { fromDayIndex: 14, trainerIds: rules.trainerIds }])
+    expect(arbolScheduleProblems(schedule, rules)).toEqual([])
+    expect(arbolScheduleProblems([{ fromDayIndex: 0, trainerIds: rules.trainerIds }], rules).join()).toMatch(/rosterExpansionDay/)
+    expect(arbolScheduleProblems([original, { fromDayIndex: 14, trainerIds: rules.trainerIds.slice(0, -1) }], rules)).not.toEqual([])
   })
 })
 

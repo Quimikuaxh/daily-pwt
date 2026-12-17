@@ -12,7 +12,7 @@
     "pillow": "10.2.0",
     "libwebp": "1.3.2"
   },
-  "modelManifestSha256": "57496a22e9efe0a3bc46ce096cae592117df7a7d4497c5145b0be83d1083416d",
+  "modelManifestSha256": "3eea2a5a3ce86814c9ea8c600c662a046c72f4430197e47720f48d3c260bec02",
   "fallback": [
     {
       "id": "castformrainy",
@@ -58,6 +58,11 @@
       "id": "pheromosa",
       "reason": "Defecto visual pendiente (model-validation.json)",
       "status": "ok"
+    },
+    {
+      "id": "sina",
+      "reason": "Identidad rechazada: tr0105_00 no es Sina; conservar sprite 2D",
+      "status": "fallo"
     },
     {
       "id": "torkoal",
@@ -1993,6 +1998,60 @@
         "worldHeight": 177.73361407096456,
         "worldUnitsPerPixel": 0.46284795330980355,
         "sampledFrames": 48
+      }
+    },
+    {
+      "name": "aquiles-front",
+      "id": "aquiles",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.4998076211631866,
+      "anchor": {
+        "x": 194.8276742422746,
+        "y": 364.090368765647
+      },
+      "bounds": [
+        99,
+        5,
+        285,
+        378
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 343204,
+      "sha256": "b36c86cc93ddb1862ffdeedfa02900e7b3636de86eaf60338eed74f2398809b9",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/aquiles-front",
+        "sha256": "276d03d9af72d7d5b305e75d18706525e0e1d0b895381778da569a997320b9a7",
+        "metadataSha256": "6f0aa160a159a78cd78064b0b18efa7d023022c7c357c4f2793595f0d274226b",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 279,
+          "model": "tr0042_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 11.422641574703677,
+        "spriteScale": 1.4998076211631866,
+        "padding": 4,
+        "center": [
+          -0.0014729359089825263,
+          0.001341320378791068
+        ],
+        "bounds": {
+          "minX": -0.05092022286311964,
+          "minY": -0.09658790596164454,
+          "maxX": 0.04797435104515459,
+          "maxY": 0.09927054671922668
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 200.02565380174082,
+        "worldUnitsPerPixel": 0.5209001401087,
+        "sampledFrames": 40
       }
     },
     {
@@ -6313,6 +6372,60 @@
       }
     },
     {
+      "name": "chris-front",
+      "id": "chris",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 2.3425984378508016,
+      "anchor": {
+        "x": 174.65141491296458,
+        "y": 340.21346424412303
+      },
+      "bounds": [
+        58,
+        7,
+        325,
+        377
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 680208,
+      "sha256": "969e4ddc3091a070efff0620e95cbc8765a9ef85c916e317bdfebe9372b0f40b",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/chris-front",
+        "sha256": "b6c85328d5ee341a3b48e03434b41fd3aa2cf12c82c984d25bfa09bb1d34e7bc",
+        "metadataSha256": "32c659e7903803889fa672aacd9cb6881caf906163165fa9c3bdc4a3b3824a16",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 23,
+          "model": "tr0023_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 7.327461577420661,
+        "spriteScale": 2.3425984378508016,
+        "padding": 4,
+        "center": [
+          0.005785704404243197,
+          -0.03887180274428575
+        ],
+        "bounds": {
+          "minX": -0.039154702655144,
+          "minY": -0.10156927475948493,
+          "maxX": 0.050726111463630395,
+          "maxY": 0.02382566927091344
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 128.06292156296007,
+        "worldUnitsPerPixel": 0.3334971915702085,
+        "sampledFrames": 40
+      }
+    },
+    {
       "name": "cinccino-back",
       "id": "cinccino",
       "side": "back",
@@ -8270,6 +8383,68 @@
         "worldHeight": 859.6460873305144,
         "worldUnitsPerPixel": 2.238661685756548,
         "sampledFrames": 88
+      }
+    },
+    {
+      "name": "dialga-front",
+      "id": "dialga",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.45929573404723273,
+      "anchor": {
+        "x": 184.75698670407928,
+        "y": 337.6873506219948
+      },
+      "bounds": [
+        50,
+        4,
+        334,
+        379
+      ],
+      "duration": 4,
+      "frames": 120,
+      "bytes": 2517030,
+      "sha256": "01c3cf19cac447b1dc8a208da24cace1f9a10bb4ae0fa0e5cf229991a7913f70",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/dialga-front",
+        "sha256": "f72e92e61f64cc39ae1fda8eb4a741f050f916ded32b9e7a1e2ff36fb06f02a0",
+        "metadataSha256": "03fc8b12e1b0ec423e206c46cdd03ab62d9dbb705497b3ef7ed2b8b9307d60d0",
+        "model": {
+          "id": "dialga",
+          "name": "Dialga",
+          "species": 483,
+          "variant": 0,
+          "entry": 6256,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 1,
+          "tags": [
+            "pm0483_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 19.777022035173704,
+        "spriteScale": 0.45929573404723273,
+        "padding": 4,
+        "center": [
+          0.006576102197013878,
+          0.0847249702003382
+        ],
+        "bounds": {
+          "minX": -0.12249847821160478,
+          "minY": -0.08596465337592857,
+          "maxX": 0.13565068260563254,
+          "maxY": 0.25541459377660497
+        },
+        "originalFov": 9.155247843816932,
+        "worldHeight": 653.1739307841009,
+        "worldUnitsPerPixel": 1.700973778083596,
+        "sampledFrames": 120
       }
     },
     {
@@ -12233,6 +12408,60 @@
       }
     },
     {
+      "name": "ghechis-front",
+      "id": "ghechis",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.3421968506329285,
+      "anchor": {
+        "x": 174.7145076198285,
+        "y": 357.75712069928346
+      },
+      "bounds": [
+        109,
+        5,
+        275,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 736476,
+      "sha256": "f73195c7b456aead26298984fbc08984636dcef437b1f6200e0e1db5617c5483",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/ghechis-front",
+        "sha256": "8ed3672967bac04f4b6f05ba3a7b39c17484143c8761c28a151ee8fb434ee835",
+        "metadataSha256": "1d227ae54adfac9bb622d993d1fb16922555ddc4738023996f987a69c803041c",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 281,
+          "model": "tr0044_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 12.75349809731862,
+        "spriteScale": 1.3421968506329285,
+        "padding": 4,
+        "center": [
+          0.010061334084967496,
+          0.008181359105993019
+        ],
+        "bounds": {
+          "minX": -0.03851990251031179,
+          "minY": -0.1012474478016818,
+          "maxX": 0.05864257068024678,
+          "maxY": 0.11761016601366783
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 223.51415879014434,
+        "worldUnitsPerPixel": 0.5820681218493342,
+        "sampledFrames": 40
+      }
+    },
+    {
       "name": "gigalith-back",
       "id": "gigalith",
       "side": "back",
@@ -12292,6 +12521,60 @@
         "worldHeight": 199.75722686322192,
         "worldUnitsPerPixel": 0.5202011116229738,
         "sampledFrames": 64
+      }
+    },
+    {
+      "name": "giovanni-front",
+      "id": "giovanni",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.431519405056933,
+      "anchor": {
+        "x": 185.1634694786876,
+        "y": 362.3159425802496
+      },
+      "bounds": [
+        127,
+        5,
+        256,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 297416,
+      "sha256": "47585e83a489d85c3d374ea0d1a3fd35fb53364a59d306334c73c7c2faf19277",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/giovanni-front",
+        "sha256": "8f8558f04b00036852feae84b97baf3acb88e23a92c951bff55f0bde91c72592",
+        "metadataSha256": "3a741411f550ca273640eb497fa99816d81eb415ea9e2cde7548cdbaf5090677",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 277,
+          "model": "tr0040_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 11.963677408237746,
+        "spriteScale": 1.431519405056933,
+        "padding": 4,
+        "center": [
+          0.003731028340173286,
+          0.004649144760488937
+        ],
+        "bounds": {
+          "minX": -0.03175829006620864,
+          "minY": -0.09795162996960187,
+          "maxX": 0.03922034674655521,
+          "maxY": 0.10724991949057974
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 209.56753987422803,
+        "worldUnitsPerPixel": 0.5457488017558022,
+        "sampledFrames": 40
       }
     },
     {
@@ -13535,6 +13818,68 @@
       }
     },
     {
+      "name": "groudon-front",
+      "id": "groudon",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.7543759244708014,
+      "anchor": {
+        "x": 186.7331942861268,
+        "y": 322.81560510333463
+      },
+      "bounds": [
+        5,
+        31,
+        380,
+        353
+      ],
+      "duration": 2,
+      "frames": 60,
+      "bytes": 1334312,
+      "sha256": "beac670ad6ff8b70f6f443888dc6255df278cb42fec83f0da2345b0a9d8377d7",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/groudon-front",
+        "sha256": "a62951d7d8f23522fec22858afc7d440e0d2acaea8480a7ad88b7e02961e7f9c",
+        "metadataSha256": "39173f96d168e172b6c4c0960ef116e68b52e0749f3a1211509e0b4e4ac178cd",
+        "model": {
+          "id": "groudon",
+          "name": "Groudon",
+          "species": 383,
+          "variant": 0,
+          "entry": 4879,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 2,
+          "tags": [
+            "pm0383_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 15.7047467315855,
+        "spriteScale": 0.7543759244708014,
+        "padding": 4,
+        "center": [
+          0.0037831662244382086,
+          0.03236625617029563
+        ],
+        "bounds": {
+          "minX": -0.1312579362641061,
+          "minY": -0.08399994424477088,
+          "maxX": 0.1388242687129825,
+          "maxY": 0.14873245658536213
+        },
+        "originalFov": 11.879280720067017,
+        "worldHeight": 397.6797114919217,
+        "worldUnitsPerPixel": 1.0356242486768794,
+        "sampledFrames": 60
+      }
+    },
+    {
       "name": "grumpig-back",
       "id": "grumpig",
       "side": "back",
@@ -14330,6 +14675,60 @@
         "worldHeight": 384.5694410738585,
         "worldUnitsPerPixel": 1.0014829194631731,
         "sampledFrames": 70
+      }
+    },
+    {
+      "name": "helio-front",
+      "id": "helio",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.535462413562028,
+      "anchor": {
+        "x": 185.15264968261295,
+        "y": 366.18402529534484
+      },
+      "bounds": [
+        116,
+        6,
+        268,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 400146,
+      "sha256": "f1231b3c2bf9fe948db0c1b7427b76f529c15ad2e6efa55ce979d9c8e10a1844",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/helio-front",
+        "sha256": "4b42e81a99e29ef8f200a6859c181b5933b12878e356babe17b7ca9ad9a79c85",
+        "metadataSha256": "e3750ef1e2eb7fc6b3678e15c52b170f24bb7a17356105d76982ae47dc3f48e9",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 280,
+          "model": "tr0043_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 11.159091164845407,
+        "spriteScale": 1.535462413562028,
+        "padding": 4,
+        "center": [
+          0.00348396182687977,
+          0.00032501802104917266
+        ],
+        "bounds": {
+          "minX": -0.03566870481967382,
+          "minY": -0.09533020525418125,
+          "maxX": 0.04263662847343336,
+          "maxY": 0.09598024129627959
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 195.3808815834494,
+        "worldUnitsPerPixel": 0.5088043791235661,
+        "sampledFrames": 40
       }
     },
     {
@@ -16863,6 +17262,130 @@
       }
     },
     {
+      "name": "kyogre-front",
+      "id": "kyogre",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.4665105929687152,
+      "anchor": {
+        "x": 194.9216309115386,
+        "y": 268.87282646199253
+      },
+      "bounds": [
+        4,
+        133,
+        380,
+        251
+      ],
+      "duration": 2.5333333015441895,
+      "frames": 76,
+      "bytes": 653580,
+      "sha256": "d2c5a835928a737909bad31dea6dc604cd24de932446c16b7d1482a2e1ba75b4",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/kyogre-front",
+        "sha256": "62561eeaba0ab20f73f6b15c2d1a210b8a39eeb2ebbd9c0dcca0d4f6c91312bb",
+        "metadataSha256": "d0bd7524643ce9f001ddd432c0757b2cd2369a61667279c52638385c84b79afa",
+        "model": {
+          "id": "kyogre",
+          "name": "Kyogre",
+          "species": 382,
+          "variant": 0,
+          "entry": 4861,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 2,
+          "tags": [
+            "pm0382_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 26.346693052962628,
+        "spriteScale": 0.4665105929687152,
+        "padding": 4,
+        "center": [
+          -0.00356160737178636,
+          0.029104717302708107
+        ],
+        "bounds": {
+          "minX": -0.23274257039192894,
+          "minY": -0.04346190501830253,
+          "maxX": 0.22561935564835622,
+          "maxY": 0.10167133962371874
+        },
+        "originalFov": 12.46289547810862,
+        "worldHeight": 643.07221426828,
+        "worldUnitsPerPixel": 1.6746672246569794,
+        "sampledFrames": 76
+      }
+    },
+    {
+      "name": "kyuremwhite-front",
+      "id": "kyuremwhite",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.6842263606772471,
+      "anchor": {
+        "x": 107.1926176357372,
+        "y": 343.2093989232262
+      },
+      "bounds": [
+        5,
+        17,
+        379,
+        367
+      ],
+      "duration": 3,
+      "frames": 90,
+      "bytes": 1463668,
+      "sha256": "05a20c347bdb40e2cc668a775250e8f7442c7140fe243071e2dfdff4f8820c83",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/kyuremwhite-front",
+        "sha256": "c662dd4c62ffe1b55aaabf0f4ef924b426dfe8fc9ae13e131a66a0e0ae2ef0df",
+        "metadataSha256": "146f30bb065b093efbb9ddd45c6e2d7cf74e8e4d32985f8ce0021418b24ad591",
+        "model": {
+          "id": "kyuremwhite",
+          "name": "Kyurem-White",
+          "species": 646,
+          "variant": 1,
+          "entry": 8038,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "formeOrder Gen 7 y recuento ROM; confirmar nombres por atlas en casos especiales",
+          "variantCount": 3,
+          "tags": [
+            "pm0646_12"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 15.71544285892937,
+        "spriteScale": 0.6842263606772471,
+        "padding": 4,
+        "center": [
+          0.06095947372328175,
+          0.05271198509874749
+        ],
+        "bounds": {
+          "minX": -0.0741747650715509,
+          "minY": -0.07400240207163723,
+          "maxX": 0.1960937125181144,
+          "maxY": 0.17942637226913222
+        },
+        "originalFov": 10.788853767041541,
+        "worldHeight": 438.4513915878074,
+        "worldUnitsPerPixel": 1.1418004989265818,
+        "sampledFrames": 90
+      }
+    },
+    {
       "name": "landorus-back",
       "id": "landorus",
       "side": "back",
@@ -19273,6 +19796,114 @@
       }
     },
     {
+      "name": "lylia-front",
+      "id": "lylia",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.7284582514036384,
+      "anchor": {
+        "x": 194.43750977597608,
+        "y": 358.26171973963613
+      },
+      "bounds": [
+        135,
+        5,
+        248,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 500896,
+      "sha256": "3f755cc374f38c1ff3ee3fd97901d34a20ca4d042d05afaf48b093497e70d91e",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/lylia-front",
+        "sha256": "1f5003434bf9c92cee9917ce4fa274714a44f6513c2b944ee000799f2769bd58",
+        "metadataSha256": "bb7ecd25ffbc8c876048e63e38bed503ad1ba965ff10e1f396d5d132b6c5ced4",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 3,
+          "model": "tr0002_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 9.919694115356746,
+        "spriteScale": 1.7284582514036384,
+        "padding": 4,
+        "center": [
+          -0.0011017359030423383,
+          -0.013151542449844983
+        ],
+        "bounds": {
+          "minX": -0.02693750447497367,
+          "minY": -0.09812611437295994,
+          "maxX": 0.024734032668888992,
+          "maxY": 0.07182302947326998
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 173.5650830770008,
+        "worldUnitsPerPixel": 0.45199240384635625,
+        "sampledFrames": 40
+      }
+    },
+    {
+      "name": "lysson-front",
+      "id": "lysson",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.3548184460826398,
+      "anchor": {
+        "x": 187.52062626137064,
+        "y": 362.1722512772555
+      },
+      "bounds": [
+        118,
+        6,
+        265,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 484202,
+      "sha256": "0c3b7860fc011823d74a2053118b732013d81a641a7fe57ee3f10caedabbddeb",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/lysson-front",
+        "sha256": "977fb9410eec82a344134206e827eb6f466269d00e9b8d92d9fad8d5cec01c44",
+        "metadataSha256": "b36b9cbb9f629f1b8fe40aef34d7ae119964c602b274b409e2d16c99c0e24fd1",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 282,
+          "model": "tr0045_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 12.63565070013344,
+        "spriteScale": 1.3548184460826398,
+        "padding": 4,
+        "center": [
+          0.0025830108406206705,
+          0.009828491094044628
+        ],
+        "bounds": {
+          "minX": -0.04057893819547184,
+          "minY": -0.0985808684217477,
+          "maxX": 0.04574495987671318,
+          "maxY": 0.11823785060983695
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 221.43188326629922,
+        "worldUnitsPerPixel": 0.5766455293393209,
+        "sampledFrames": 40
+      }
+    },
+    {
       "name": "machamp-front",
       "id": "machamp",
       "side": "front",
@@ -19642,6 +20273,60 @@
         "worldHeight": 255.317793444059,
         "worldUnitsPerPixel": 0.6648900870939036,
         "sampledFrames": 80
+      }
+    },
+    {
+      "name": "magno-front",
+      "id": "magno",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.5789997588087639,
+      "anchor": {
+        "x": 184.92201657147382,
+        "y": 364.4091189079451
+      },
+      "bounds": [
+        116,
+        6,
+        268,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 402988,
+      "sha256": "f051b3c719be7297cbc5b44d6eced37680dc398dc73fed99237acd8919c833aa",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/magno-front",
+        "sha256": "7b12236e7ab8cdf61e29a7e5d5e52cdc140c10c2135bbf45ea726265ecdbfbc4",
+        "metadataSha256": "290136301b77028caa0afc3680b7f2f3652dfd5aaee1649ae970798cee896a3c",
+        "model": {
+          "garc": "a/1/7/4",
+          "entry": 278,
+          "model": "tr0041_00",
+          "motion_selection": "standing-slot-4-v2"
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 10.853267029327727,
+        "spriteScale": 1.5789997588087639,
+        "padding": 4,
+        "center": [
+          0.003502011018486753,
+          -0.002996811957897791
+        ],
+        "bounds": {
+          "minX": -0.03426988963710465,
+          "minY": -0.09601455890854084,
+          "maxX": 0.04127391167407816,
+          "maxY": 0.09002093499274526
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 189.9936958991858,
+        "worldUnitsPerPixel": 0.49477524973746306,
+        "sampledFrames": 40
       }
     },
     {
@@ -21192,6 +21877,68 @@
         "worldHeight": 438.1977109696681,
         "worldUnitsPerPixel": 1.141139872316844,
         "sampledFrames": 80
+      }
+    },
+    {
+      "name": "mewtwo-front",
+      "id": "mewtwo",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.0796827282429944,
+      "anchor": {
+        "x": 102.78433438473337,
+        "y": 322.98404888433896
+      },
+      "bounds": [
+        4,
+        47,
+        380,
+        338
+      ],
+      "duration": 3,
+      "frames": 90,
+      "bytes": 944854,
+      "sha256": "8768941ddad689358345c00baa37ba919c699fd6820c20059fabddd47c5f3230",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/mewtwo-front",
+        "sha256": "a44dba7b6a5db9ea6eae9e7a51c8bab876a86c642bf89d300b247184ae344443",
+        "metadataSha256": "63f210d4ad4f415fba8870ee58b0cfc6f45ba4e4f69b44854c2b03cca6f92745",
+        "model": {
+          "id": "mewtwo",
+          "name": "Mewtwo",
+          "species": 150,
+          "variant": 0,
+          "entry": 1900,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 3,
+          "tags": [
+            "pm0150_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 12.941640322433079,
+        "spriteScale": 1.0796827282429944,
+        "padding": 4,
+        "center": [
+          0.0527021762651738,
+          0.005039606647443219
+        ],
+        "bounds": {
+          "minX": -0.05835465517270339,
+          "minY": -0.08115019332992032,
+          "maxX": 0.163759007703051,
+          "maxY": 0.09122940662480676
+        },
+        "originalFov": 13.963058385934998,
+        "worldHeight": 277.8594045754539,
+        "worldUnitsPerPixel": 0.7235921994152444,
+        "sampledFrames": 90
       }
     },
     {
@@ -23548,6 +24295,68 @@
         "worldHeight": 53.785060460084,
         "worldUnitsPerPixel": 0.14006526161480207,
         "sampledFrames": 50
+      }
+    },
+    {
+      "name": "palkia-front",
+      "id": "palkia",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.675821191885936,
+      "anchor": {
+        "x": 156.6296319158303,
+        "y": 334.00936054833176
+      },
+      "bounds": [
+        26,
+        5,
+        358,
+        379
+      ],
+      "duration": 2.6666667461395264,
+      "frames": 80,
+      "bytes": 1997676,
+      "sha256": "497633fc6e24987d0480632c6d646d6dde64118fdbb82d8334cc76ea3d5e2335",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/palkia-front",
+        "sha256": "884edead5492a39435c1e058ebadb9f8db0f990d980a7001a72a8aff6c463d99",
+        "metadataSha256": "ec0bb60b80820f2657696601ebe6e7fb600e1162939455152711874d83dc9208",
+        "model": {
+          "id": "palkia",
+          "name": "Palkia",
+          "species": 484,
+          "variant": 0,
+          "entry": 6265,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 1,
+          "tags": [
+            "pm0484_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 15.391212615600578,
+        "spriteScale": 0.675821191885936,
+        "padding": 4,
+        "center": [
+          0.024893226471506526,
+          0.04578833148851156
+        ],
+        "bounds": {
+          "minX": -0.09227164103326489,
+          "minY": -0.08652373734567624,
+          "maxX": 0.14205809397627794,
+          "maxY": 0.17810040032269936
+        },
+        "originalFov": 10.435765757616155,
+        "worldHeight": 443.9043989769316,
+        "worldUnitsPerPixel": 1.156001039002426,
+        "sampledFrames": 80
       }
     },
     {
@@ -30628,60 +31437,6 @@
       }
     },
     {
-      "name": "sina-front",
-      "id": "sina",
-      "side": "front",
-      "kind": "trainer",
-      "width": 384,
-      "height": 384,
-      "spriteScale": 2.9834075711462886,
-      "anchor": {
-        "x": 207.3356015397918,
-        "y": 356.52902380555287
-      },
-      "bounds": [
-        108,
-        5,
-        276,
-        378
-      ],
-      "duration": 1.3333333730697632,
-      "frames": 40,
-      "bytes": 593456,
-      "sha256": "6a53628f8b23010c65ab2b25ebdf8beeedeaeedf64602df39eabfbca19780934",
-      "origin": {
-        "path": "scripts/.cache/arbol/sprites3d/sina-front",
-        "sha256": "e9137c7febb1558594f9d2f372c17d095fa9278d23b74ec8556918c966940039",
-        "metadataSha256": "0e7645d0aa58c3a770807096375cecef5c5766cd6417c4570cb2fb247154aaba",
-        "model": {
-          "garc": "a/1/7/4",
-          "entry": 73,
-          "model": "tr0105_00",
-          "motion_selection": "standing-slot-4-v2"
-        }
-      },
-      "framing": {
-        "version": 3,
-        "fov": 5.756595992170576,
-        "spriteScale": 2.9834075711462886,
-        "padding": 4,
-        "center": [
-          -0.0040158571758128064,
-          -0.04521618530624945
-        ],
-        "bounds": {
-          "minX": -0.026596130257832067,
-          "minY": -0.0944468038179426,
-          "maxX": 0.018564415906206454,
-          "maxY": 0.004014433205443701
-        },
-        "originalFov": 17.061531219896267,
-        "worldHeight": 100.55615696005411,
-        "worldUnitsPerPixel": 0.26186499208347425,
-        "sampledFrames": 40
-      }
-    },
-    {
       "name": "skarmory-back",
       "id": "skarmory",
       "side": "back",
@@ -37130,6 +37885,68 @@
       }
     },
     {
+      "name": "xerneas-front",
+      "id": "xerneas",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.5637965475498828,
+      "anchor": {
+        "x": 207.01527408987573,
+        "y": 368.43989750279593
+      },
+      "bounds": [
+        40,
+        4,
+        344,
+        380
+      ],
+      "duration": 2.5,
+      "frames": 75,
+      "bytes": 1584132,
+      "sha256": "9e142b676f849e650838d09536b15dec6d5df50ca2388c855a559f8da5ec335e",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/xerneas-front",
+        "sha256": "6b94c4a3d346e79f35e44ec3a65dd32be4045b6b37ce2ad85a87925615ea2ba5",
+        "metadataSha256": "370c1ec25d837827d6629fa6d4b7a25f1613bdb49682d22275dffab1ad190f48",
+        "model": {
+          "id": "xerneas",
+          "name": "Xerneas",
+          "species": 716,
+          "variant": 0,
+          "entry": 9199,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 1,
+          "tags": [
+            "pm0768_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 17.80109142855451,
+        "spriteScale": 0.5637965475498828,
+        "padding": 4,
+        "center": [
+          -0.012247269239966378,
+          0.09153359857793464
+        ],
+        "bounds": {
+          "minX": -0.13647063283230831,
+          "minY": -0.06180936428320645,
+          "maxX": 0.11197609435237556,
+          "maxY": 0.2448765614390757
+        },
+        "originalFov": 10.091541495162483,
+        "worldHeight": 532.1068412066801,
+        "worldUnitsPerPixel": 1.3856948989757294,
+        "sampledFrames": 75
+      }
+    },
+    {
       "name": "xurkitree-back",
       "id": "xurkitree",
       "side": "back",
@@ -37251,6 +38068,68 @@
         "worldHeight": 216.44103302657575,
         "worldUnitsPerPixel": 0.5636485235067077,
         "sampledFrames": 60
+      }
+    },
+    {
+      "name": "yveltal-front",
+      "id": "yveltal",
+      "side": "front",
+      "kind": "pokemon",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 0.3847805114414917,
+      "anchor": {
+        "x": 201.22862586838465,
+        "y": 363.9059123471851
+      },
+      "bounds": [
+        15,
+        5,
+        369,
+        379
+      ],
+      "duration": 2.4000000953674316,
+      "frames": 72,
+      "bytes": 537310,
+      "sha256": "3aca37e3260993cc6a154351eba1d01dfdf227d591be8f108a1690da3e49e458",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/yveltal-front",
+        "sha256": "267fbc64fde9eafdb1ce28c71adb307a9dfafaad6332ea11cf0948e28c034016",
+        "metadataSha256": "f464f821404a3a25730c0e99ade8e84d32006addb83639a85380e84162007bda",
+        "model": {
+          "id": "yveltal",
+          "name": "Yveltal",
+          "species": 717,
+          "variant": 0,
+          "entry": 9208,
+          "garc": "a/0/9/4",
+          "status": "ok",
+          "reason": "base; macho por defecto",
+          "variantCount": 1,
+          "tags": [
+            "pm0769_00"
+          ]
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 17.218582130316367,
+        "spriteScale": 0.3847805114414917,
+        "padding": 4,
+        "center": [
+          -0.007277235506885624,
+          0.10086437972583179
+        ],
+        "bounds": {
+          "minX": -0.1474842951103136,
+          "minY": -0.04738307279918523,
+          "maxX": 0.13292982409654236,
+          "maxY": 0.24911183225084882
+        },
+        "originalFov": 6.668155687932518,
+        "worldHeight": 779.6652665077006,
+        "worldUnitsPerPixel": 2.030378298197137,
+        "sampledFrames": 72
       }
     },
     {

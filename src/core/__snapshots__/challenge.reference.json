@@ -2727,16 +2727,16 @@
     },
     "rivalTeam": [
       {
-        "species": "altaria",
-        "nameEs": "Altaria",
+        "species": "honchkrow",
+        "nameEs": "Honchkrow",
         "level": 50,
-        "item": "apicotberry",
-        "ability": "naturalcure",
+        "item": "chartiberry",
+        "ability": "superluck",
         "moves": [
-          "cottonguard",
-          "dreameater",
-          "roost",
-          "sing"
+          "bravebird",
+          "nightslash",
+          "icywind",
+          "heatwave"
         ],
         "nature": "Serious",
         "ivs": {
@@ -2755,7 +2755,7 @@
           "spd": 0,
           "spe": 0
         },
-        "gender": "M"
+        "gender": "F"
       },
       {
         "species": "pelipper",
@@ -2882,16 +2882,16 @@
         "gender": "M"
       },
       {
-        "species": "honchkrow",
-        "nameEs": "Honchkrow",
+        "species": "altaria",
+        "nameEs": "Altaria",
         "level": 50,
-        "item": "chartiberry",
-        "ability": "superluck",
+        "item": "apicotberry",
+        "ability": "naturalcure",
         "moves": [
-          "bravebird",
-          "nightslash",
-          "icywind",
-          "heatwave"
+          "cottonguard",
+          "dreameater",
+          "roost",
+          "sing"
         ],
         "nature": "Serious",
         "ivs": {
@@ -2910,7 +2910,7 @@
           "spd": 0,
           "spe": 0
         },
-        "gender": "F"
+        "gender": "M"
       }
     ],
     "playerTeam": [
@@ -3524,37 +3524,6 @@
     },
     "rivalTeam": [
       {
-        "species": "electivire",
-        "nameEs": "Electivire",
-        "level": 50,
-        "item": "salacberry",
-        "ability": "motordrive",
-        "moves": [
-          "brickbreak",
-          "bulldoze",
-          "wildcharge",
-          "icepunch"
-        ],
-        "nature": "Serious",
-        "ivs": {
-          "hp": 20,
-          "atk": 20,
-          "def": 20,
-          "spa": 20,
-          "spd": 20,
-          "spe": 20
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
         "species": "luxray",
         "nameEs": "Luxray",
         "level": 50,
@@ -3706,6 +3675,37 @@
           "spd": 0,
           "spe": 0
         }
+      },
+      {
+        "species": "electivire",
+        "nameEs": "Electivire",
+        "level": 50,
+        "item": "salacberry",
+        "ability": "motordrive",
+        "moves": [
+          "brickbreak",
+          "bulldoze",
+          "wildcharge",
+          "icepunch"
+        ],
+        "nature": "Serious",
+        "ivs": {
+          "hp": 20,
+          "atk": 20,
+          "def": 20,
+          "spa": 20,
+          "spd": 20,
+          "spe": 20
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "M"
       }
     ],
     "playerTeam": [
@@ -3921,16 +3921,16 @@
     },
     "rivalTeam": [
       {
-        "species": "scizor",
-        "nameEs": "Scizor",
+        "species": "yanmega",
+        "nameEs": "Yanmega",
         "level": 50,
-        "item": "sitrusberry",
-        "ability": "swarm",
+        "item": "focussash",
+        "ability": "tintedlens",
         "moves": [
-          "swordsdance",
-          "acrobatics",
-          "bulletpunch",
-          "uturn"
+          "bugbuzz",
+          "gigadrain",
+          "protect",
+          "airslash"
         ],
         "nature": "Serious",
         "ivs": {
@@ -4076,16 +4076,16 @@
         "gender": "F"
       },
       {
-        "species": "yanmega",
-        "nameEs": "Yanmega",
+        "species": "scizor",
+        "nameEs": "Scizor",
         "level": 50,
-        "item": "focussash",
-        "ability": "tintedlens",
+        "item": "sitrusberry",
+        "ability": "swarm",
         "moves": [
-          "bugbuzz",
-          "gigadrain",
-          "protect",
-          "airslash"
+          "swordsdance",
+          "acrobatics",
+          "bulletpunch",
+          "uturn"
         ],
         "nature": "Serious",
         "ivs": {
@@ -4320,16 +4320,16 @@
     },
     "rivalTeam": [
       {
-        "species": "torkoal",
-        "nameEs": "Torkoal",
+        "species": "houndoom",
+        "nameEs": "Houndoom",
         "level": 50,
-        "item": "leftovers",
-        "ability": "whitesmoke",
+        "item": "lifeorb",
+        "ability": "flashfire",
         "moves": [
+          "willowisp",
+          "suckerpunch",
           "overheat",
-          "stoneedge",
-          "earthquake",
-          "yawn"
+          "flamecharge"
         ],
         "nature": "Serious",
         "ivs": {
@@ -4348,7 +4348,7 @@
           "spd": 0,
           "spe": 0
         },
-        "gender": "F"
+        "gender": "M"
       },
       {
         "species": "camerupt",
@@ -4444,37 +4444,6 @@
         "gender": "F"
       },
       {
-        "species": "houndoom",
-        "nameEs": "Houndoom",
-        "level": 50,
-        "item": "lifeorb",
-        "ability": "flashfire",
-        "moves": [
-          "willowisp",
-          "suckerpunch",
-          "overheat",
-          "flamecharge"
-        ],
-        "nature": "Serious",
-        "ivs": {
-          "hp": 20,
-          "atk": 20,
-          "def": 20,
-          "spa": 20,
-          "spd": 20,
-          "spe": 20
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "M"
-      },
-      {
         "species": "magmortar",
         "nameEs": "Magmortar",
         "level": 50,
@@ -4504,6 +4473,37 @@
           "spe": 0
         },
         "gender": "M"
+      },
+      {
+        "species": "torkoal",
+        "nameEs": "Torkoal",
+        "level": 50,
+        "item": "leftovers",
+        "ability": "whitesmoke",
+        "moves": [
+          "overheat",
+          "stoneedge",
+          "earthquake",
+          "yawn"
+        ],
+        "nature": "Serious",
+        "ivs": {
+          "hp": 20,
+          "atk": 20,
+          "def": 20,
+          "spa": 20,
+          "spd": 20,
+          "spe": 20
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "F"
       }
     ],
     "playerTeam": [
@@ -4720,37 +4720,6 @@
     },
     "rivalTeam": [
       {
-        "species": "rampardos",
-        "nameEs": "Rampardos",
-        "level": 50,
-        "item": "focussash",
-        "ability": "moldbreaker",
-        "moves": [
-          "stoneedge",
-          "superpower",
-          "earthquake",
-          "avalanche"
-        ],
-        "nature": "Serious",
-        "ivs": {
-          "hp": 20,
-          "atk": 20,
-          "def": 20,
-          "spa": 20,
-          "spd": 20,
-          "spe": 20
-        },
-        "evs": {
-          "hp": 0,
-          "atk": 0,
-          "def": 0,
-          "spa": 0,
-          "spd": 0,
-          "spe": 0
-        },
-        "gender": "F"
-      },
-      {
         "species": "probopass",
         "nameEs": "Probopass",
         "level": 50,
@@ -4904,6 +4873,37 @@
           "spe": 0
         },
         "gender": "M"
+      },
+      {
+        "species": "rampardos",
+        "nameEs": "Rampardos",
+        "level": 50,
+        "item": "focussash",
+        "ability": "moldbreaker",
+        "moves": [
+          "stoneedge",
+          "superpower",
+          "earthquake",
+          "avalanche"
+        ],
+        "nature": "Serious",
+        "ivs": {
+          "hp": 20,
+          "atk": 20,
+          "def": 20,
+          "spa": 20,
+          "spd": 20,
+          "spe": 20
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "gender": "F"
       }
     ],
     "playerTeam": [
@@ -5121,16 +5121,16 @@
     },
     "rivalTeam": [
       {
-        "species": "jellicent",
-        "nameEs": "Jellicent",
+        "species": "wailord",
+        "nameEs": "Wailord",
         "level": 50,
-        "item": "expertbelt",
-        "ability": "waterabsorb",
+        "item": "choicescarf",
+        "ability": "oblivious",
         "moves": [
-          "hydropump",
-          "energyball",
-          "shadowball",
-          "psychic"
+          "waterspout",
+          "blizzard",
+          "bounce",
+          "fissure"
         ],
         "nature": "Serious",
         "ivs": {
@@ -5275,16 +5275,16 @@
         "gender": "F"
       },
       {
-        "species": "wailord",
-        "nameEs": "Wailord",
+        "species": "jellicent",
+        "nameEs": "Jellicent",
         "level": 50,
-        "item": "choicescarf",
-        "ability": "oblivious",
+        "item": "expertbelt",
+        "ability": "waterabsorb",
         "moves": [
-          "waterspout",
-          "blizzard",
-          "bounce",
-          "fissure"
+          "hydropump",
+          "energyball",
+          "shadowball",
+          "psychic"
         ],
         "nature": "Serious",
         "ivs": {

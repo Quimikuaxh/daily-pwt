@@ -4,6 +4,21 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Entrenadores especiales e insignia en último lugar (rama `feature/arbol-entrenadores-especiales`)
+
+Implementado y con los tests unitarios, tipos, lint, build y `validate:data` en verde (DEC-131 y DEC-132; casos en PLAN-PRUEBAS, «Entrenadores especiales e insignia»). Capturas revisadas en móvil y escritorio. La lista de insignias está aprobada por Jose (17/12/2026). Sin desplegar. Queda, en este orden:
+
+1. **Poner la rama al día** con `main` si ha avanzado (`git fetch` y fusionar).
+2. **E2e completos**, sin lanzar todavía: `npm ci`, `npm run test:e2e:install` y `npm run test:e2e` con la máquina quieta. Con carga fallan por tiempo los `@timing`, E2E-03 en webkit, `App.campaign.test.tsx` y UT-272: repetirlos solos antes de darlos por rotos.
+3. **Ver a Xerneas en combate**: es el único legendario que no se ha mirado en el campo. Como va el último, hay que invertir el orden del equipo en local (`rivalTeam` en `src/core/arbol/challenge.ts`) y deshacerlo después.
+4. **Preguntar a Jose**, y aplicar lo que diga:
+   - Los sets de Mewtwo (Giovanni) y Kyurem Blanco (Ghechis), en `data/arbol/raw/specials/sets-v2.txt`. Si cambian: `npm run gen:arbol -- --offline`, `npm run gen:move-fx` y `npm run validate:data`.
+   - A oído, las cinco pistas de los jefes (`public/audio/music/arbol-rr-*.m4a`); el bucle de Lysson es el menos limpio. Los puntos de bucle están en `data/audio.json`.
+5. **Fijar `SIGNATURE_LAST_FROM`** (`src/core/launch.ts`) al día siguiente al despliegue; está en 2026-12-18. Al moverla, regenerar los dos snapshots con `npx vitest run src/core/challenge.snapshot.test.ts src/core/arbol/challenge.test.ts -u` y comprobar en el diff que solo cambia el orden de `rivalTeam` (y `rivalSetIds`), y solo desde esa fecha. Motivo: un reto ya publicado no puede cambiar.
+6. **Pedir confirmación a Jose y fusionar en `main`**, que despliega con cada push. Antes del 20/01/2027, cuando empieza el ciclo con los rivales nuevos. No hay migraciones de Supabase.
+
+Fuera de la máquina de Jose no están la ROM ni las cachés (`scripts/.cache`), así que no se pueden regenerar modelos 3D, sprites, ilustraciones ni gritos. No hace falta: todo lo publicado está en el repositorio. Los tests que dependen de ellas se omiten solos.
+
 ## Rotación aleatoria del daily (`feature/rotacion-aleatoria`, 16/12/2026)
 
 - Desde el 17/12/2026 cada día sale PWT o Árbol al 50 %, sin más de 3 seguidos del mismo (DEC-130).

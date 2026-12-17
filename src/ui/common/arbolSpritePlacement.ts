@@ -49,7 +49,7 @@ const MIN_SIZE: Record<Slot, number> = { front: 72, back: 104, trainer: 0, intro
 
 /**
  * Tamaño del rival según su altura (Jose, 16/12/2026): un Pokémon de 1,6 m sale tan alto como el entrenador medio (`referencePx`,
- * media de las siluetas de los 14 entrenadores sin retrasar). Es la misma para todos: el tamaño de cada Pokémon no depende del
+ * media de las siluetas de los 14 entrenadores originales sin retrasar; no se recalcula al añadir rivales, DEC-131). Es la misma para todos: el tamaño de cada Pokémon no depende del
  * rival (con la del entrenador de la escena, Sina, de modelo bajo, y Guzmán, agachado, dejaban diminutos a sus Pokémon). Por debajo, la altura en pantalla crece con la proporción elevada a 0,75 (con la raíz cuadrada, Toucannon, de 1,1 m, salía casi como Trevenant, de 1,5 m); por encima, con la raíz cúbica, para
  * que los grandes no tapen la escena (con la cuadrada, Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo y 158 px
  * de alto (el hueco del rival) y 200 px de ancho (con 158 también de ancho, alas y colas encogían a Gyarados por debajo de Drampa). Se mide la altura de la silueta, no la mayor: Garchomp es más ancho que alto y
@@ -62,7 +62,7 @@ export function arbolRivalHeight(heightm: number) {
   return Math.max(ARBOL_SIZE.minHeight, ARBOL_SIZE.referencePx * ratio ** (ratio > 1 ? 1 / 3 : 3 / 4))
 }
 
-/** Altura en pantalla de la silueta del entrenador sin retrasar; su media da `ARBOL_SIZE.referencePx`. */
+/** Altura en pantalla de la silueta del entrenador sin retrasar; `ARBOL_SIZE.referencePx` es la media de los 14 originales. */
 export function arbolTrainerReference(metadata: Sprite3d) {
   const [, top, , bottom] = metadata.bounds
   const scene = slots.trainer

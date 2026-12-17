@@ -64,6 +64,36 @@
       "loopStartSec": 69.28,
       "loopEndSec": 179.2992
     },
+    "arbol-rr-giovanni": {
+      "path": "audio/music/arbol-rr-giovanni.m4a",
+      "durationSec": 205.154,
+      "loopStartSec": 17.91,
+      "loopEndSec": 111.0444
+    },
+    "arbol-rr-magma-aqua": {
+      "path": "audio/music/arbol-rr-magma-aqua.m4a",
+      "durationSec": 184.542,
+      "loopStartSec": 50.9,
+      "loopEndSec": 130.4429
+    },
+    "arbol-rr-helio": {
+      "path": "audio/music/arbol-rr-helio.m4a",
+      "durationSec": 188.786,
+      "loopStartSec": 62.95,
+      "loopEndSec": 146.5861
+    },
+    "arbol-rr-ghechis": {
+      "path": "audio/music/arbol-rr-ghechis.m4a",
+      "durationSec": 288.076,
+      "loopStartSec": 117.59,
+      "loopEndSec": 248.2428
+    },
+    "arbol-rr-lysson": {
+      "path": "audio/music/arbol-rr-lysson.m4a",
+      "durationSec": 177.285,
+      "loopStartSec": 76.72,
+      "loopEndSec": 153.2916
+    },
     "unova-elite": {
       "path": "audio/music/unova-elite.m4a",
       "durationSec": 176,
@@ -86,6 +116,14 @@
     "lulu": "arbol-island-kahuna",
     "francine": "arbol-team-skull-admin",
     "sina": "arbol-trainer-usum",
-    "blasco": "arbol-wally"
+    "blasco": "arbol-wally",
+    "giovanni": "arbol-rr-giovanni",
+    "chris": "arbol-trainer-usum",
+    "lylia": "arbol-trainer-usum",
+    "magno": "arbol-rr-magma-aqua",
+    "aquiles": "arbol-rr-magma-aqua",
+    "helio": "arbol-rr-helio",
+    "ghechis": "arbol-rr-ghechis",
+    "lysson": "arbol-rr-lysson"
   }
 }
