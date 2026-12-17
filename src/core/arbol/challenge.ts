@@ -1,13 +1,15 @@
 /**
  * Reto del Daily Battle Tree (docs/ARBOL-BATALLA.md §1 y §2.1): función pura de (fecha, datos), con las reglas del PWT salvo lo que el
  * diseño cambia. El equipo rival son seis especies distintas de su pool del Árbol, con un set de cada una; el del jugador sale del pool de
- * Gen 7 con las reglas RF-12/13 del PWT, sus EV y naturaleza, y como mucho una megapiedra y un cristal Z.
+ * Gen 7 con las reglas RF-12/13 del PWT y como mucho una megapiedra y un cristal Z. Desde `ARBOL_UNTRAINED_FROM`, los dos bandos sin EV y con
+ * naturaleza Seria, como el PWT (DEC-133); antes, los EV y la naturaleza de cada set.
  */
 import arbolRules from './arbol-rules.json'
 import { rivalForDay, type TrainerTraits } from '../bag'
 import { challengeNumber } from '../date'
+import { NEUTRAL_NATURE } from '../constants'
 import { DataError } from '../errors'
-import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG, SIGNATURE_LAST_FROM } from '../launch'
+import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ARBOL_UNTRAINED_FROM, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG, SIGNATURE_LAST_FROM } from '../launch'
 import { arbolBetaDayIndex, arbolDayIndex } from '../dailyMode'
 import { Prng, deriveSeed } from '../prng'
 import { buildPlayerTeam, TEAM_RULES_3, withGenders, type ItemLimits } from '../team'
@@ -26,6 +28,11 @@ export function arbolItemKind(itemId: string): 'megaStone' | 'zCrystal' | null {
 }
 
 export const ARBOL_ITEM_LIMITS: ItemLimits = { kind: arbolItemKind, max: { megaStone: arbolRules.maxMegaStones, zCrystal: arbolRules.maxZCrystals } }
+
+const ZERO_EVS = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
+
+/** Sin entrenamiento, como el PWT (DEC-133): 0 EV y naturaleza Seria; IV, objeto, habilidad, movimientos y género no cambian. */
+const untrained = <T extends ResolvedSet>(set: T): T => ({ ...set, nature: NEUTRAL_NATURE, evs: { ...ZERO_EVS } })
 
 const baseSpeciesOf = (dex: DexData, speciesId: string) => dex.species[speciesId]?.baseSpecies ?? speciesId
 
@@ -152,6 +159,9 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
   const gendered = withGenders(rivalTeam, data.dex, genderRng)
   const signature = date >= SIGNATURE_LAST_FROM ? (arbolRules.signatures as Record<string, string>)[trainer.id] : undefined
   const ordered = putSignatureLast(gendered.map((set, index) => ({ set, id: rivalSets[index].id })), signature)
+  const playerWithGenders = withGenders(playerTeam, data.dex, genderRng)
+  // Al final, como el insignia: solo cambian EV y naturaleza (DEC-133).
+  const untrain = date >= ARBOL_UNTRAINED_FROM
 
   return {
     number: challengeNumber(date, date < ARBOL_LAUNCH_DATE ? ARBOL_BETA_DATE : LAUNCH_DATE),
@@ -159,8 +169,8 @@ export function arbolChallengeFor(date: string, trainerId: string, data: ArbolGa
     dataVersion: data.dataVersion,
     trainer: { id: trainer.id, nameEs: trainer.nameEs, gender: trainer.gender, category: trainer.category, classEs: trainer.classEs, sprite: trainer.sprite, music: trainer.music },
     rivalSetIds: ordered.map(({ id }) => id),
-    rivalTeam: ordered.map(({ set }) => set),
-    playerTeam: withGenders(playerTeam, data.dex, genderRng),
+    rivalTeam: ordered.map(({ set }) => (untrain ? untrained(set) : set)),
+    playerTeam: untrain ? playerWithGenders.map(untrained) : playerWithGenders,
     meta: { teamAttempts: player.attempts, relaxedRules: player.relaxed },
   }
 }

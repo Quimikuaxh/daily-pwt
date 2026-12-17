@@ -2,7 +2,7 @@ import arbolRules from '../../core/arbol/arbol-rules.json'
 import { describe, expect, it } from 'vitest'
 import index from '../../generated/arbol/sprites3d.json'
 import heights from '../../generated/arbol/heights.json'
-import { type ArbolSize, ARBOL_SIZE, arbolRivalHeight, arbolSpritePlacement, arbolSpriteAnchor, arbolTrainerReference, TRAINER_DEPTH, type Sprite3d } from './arbolSpritePlacement'
+import { type ArbolSize, ARBOL_SIZE, arbolRivalHeight, arbolSpritePlacement, arbolSpriteAnchor, arbolTrainerReference, TRAINER_DEPTH, TRAINER_NUDGE, type Sprite3d } from './arbolSpritePlacement'
 
 import fixture from '../../test-utils/fixtures/arbol-sprites3d.json'
 
@@ -123,12 +123,14 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
     }
   })
 
-  it('un Pokémon de 1,6 m mide lo que el entrenador; exponente 0,75 por debajo, raíz cúbica por encima y topes', () => {
+  // Cambio de requisito (Jose, 17/12/2026): exponente 0,75 también por encima de 1,6 m; con la raíz cúbica Xerneas (3 m) salía pequeño.
+  it('un Pokémon de 1,6 m mide lo que el entrenador; exponente 0,75 por encima y por debajo, y mínimo', () => {
     expect(arbolRivalHeight(1.6)).toBeCloseTo(92)
     expect(arbolRivalHeight(.8)).toBeCloseTo(92 * .5 ** .75)
     // Toucannon (1,1 m) frente a Trevenant (1,5 m): 79 %, no el 86 % de la raíz cuadrada.
     expect(arbolRivalHeight(1.1) / arbolRivalHeight(1.5)).toBeCloseTo(.792, 2)
-    expect(arbolRivalHeight(1.6 * 8)).toBeCloseTo(184)
+    expect(arbolRivalHeight(1.6 * 8)).toBeCloseTo(92 * 8 ** .75)
+    expect(arbolRivalHeight(3)).toBeCloseTo(92 * (3 / 1.6) ** .75)
     expect(arbolRivalHeight(.1)).toBe(ARBOL_SIZE.minHeight)
   })
 
@@ -143,24 +145,44 @@ describe('tamaño del rival según su altura y entrenador retrasado (Jose, 16/12
     expect(frame('lucario')).toBeLessThan(ARBOL_SIZE.referencePx)
     expect(frame('pikachu')).toBeLessThan(frame('lucario'))
     expect(frame('lapras')).toBeGreaterThan(frame('garchomp'))
-    expect(frame('drampa')).toBeLessThan(140)
+    // Drampa (3 m) toma su altura; el tope de alto (158 px) solo frena a los mayores.
+    expect(frame('drampa')).toBeCloseTo(arbolRivalHeight(3))
+    expect(frame('dialga')).toBeCloseTo(ARBOL_SIZE.maxHeight)
     // El tope de ancho no encoge a los alargados por debajo de otros mucho más bajos: Gyarados (6,5 m), Drampa (3 m).
     expect(frame('gyarados')).toBeGreaterThan(frame('drampa'))
     // Los voladores se miden por fotograma: Mandibuzz (1,2 m) mide en pantalla lo que Lucario (1,2 m).
     expect(frame('mandibuzz')).toBeCloseTo(frame('lucario'), 0)
   })
 
-  it('acota todos los rivales publicados', () => {
+  // Cambio de requisito (Jose, 17/12/2026): el rival conserva el sitio de sus pies aunque no quepa; lo que sobra se corta en el borde de
+  // la pantalla o pasa por detrás de su barra de vida. Antes se le empujaba dentro del hueco (y = 32 a 190, x hasta 395) y los grandes
+  // acababan delante del entrenador, hacia el centro del campo.
+  it('acota todos los rivales publicados y les deja los pies en su sitio', () => {
     for (const species of Object.keys(heights)) {
+      const metadata = sprites[`${species}-front`]
+      const placed = arbolSpritePlacement(metadata, 'front', { size: sizeOf(species) })
+      const factor = placed.width / metadata.width
       const box = sized(species)
+      const [ax, ay] = arbolSpriteAnchor(metadata)
       expect(box.right - box.left, species).toBeLessThanOrEqual(ARBOL_SIZE.maxWidth + 1e-8)
-      expect(box.height, species).toBeLessThanOrEqual(ARBOL_SIZE.maxHeight + 1e-8)
+      expect(frame(species), species).toBeLessThanOrEqual(ARBOL_SIZE.maxHeight + 1e-8)
       expect(frame(species), species).toBeGreaterThanOrEqual(ARBOL_SIZE.minHeight - 1e-8)
-      expect(box.top, species).toBeGreaterThanOrEqual(32 - 1e-8)
       expect(box.left, species).toBeGreaterThanOrEqual(180 - 1e-8)
-      expect(box.right, species).toBeLessThanOrEqual(395 + 1e-8)
-      expect(box.bottom, species).toBeLessThanOrEqual(190 + 1e-8)
+      expect(placed.top + ay * factor, species).toBeCloseTo(24 + 305.024738332918 * 162 / 384)
+      // Solo se mueve a la derecha si cruzaría el borde izquierdo del hueco.
+      if (box.left > 180 + 1e-6) expect(placed.left + ax * factor, species).toBeCloseTo(300)
     }
+  })
+
+  it('Aquiles va un poco a la derecha y hacia delante para no pisar el borde de la tarima', () => {
+    const metadata = sprites['aquiles-front']
+    const base = arbolSpritePlacement(metadata, 'trainer', { field: 't1' })
+    const placed = arbolSpritePlacement(metadata, 'trainer', { field: 't1', trainerId: 'aquiles' })
+    const [ax, ay] = arbolSpriteAnchor(metadata)
+    expect(placed.width).toBeCloseTo(base.width)
+    expect(placed.left + ax * placed.width / metadata.width).toBeCloseTo(base.left + ax * base.width / metadata.width + TRAINER_NUDGE.aquiles.dx)
+    expect(placed.top + ay * placed.height / metadata.height).toBeCloseTo(base.top + ay * base.height / metadata.height - TRAINER_NUDGE.aquiles.dy)
+    expect(arbolSpritePlacement(sprites['magno-front'], 'trainer', { field: 't1', trainerId: 'magno' })).toEqual(arbolSpritePlacement(sprites['magno-front'], 'trainer', { field: 't1' }))
   })
 
   it.each(['t1', 't2'] as const)('retrasa al entrenador en %s sin cambiar la referencia de 1,6 m', field => {

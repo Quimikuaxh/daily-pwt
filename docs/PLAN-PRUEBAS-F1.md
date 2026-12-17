@@ -680,3 +680,9 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - `src/core/signature.test.ts` y UT-16: en el PWT, el insignia abre hasta `SIGNATURE_LAST_FROM` y cierra desde entonces; Rojo y Azul no tienen.
 - `scripts/validate-arbol.test.ts`, `scripts/import-arbol.test.ts`, `scripts/build-arbol-player-sets.test.ts`: los datos regenerados sin red son iguales, el calendario amplía la lista en el día 14 y el pool del jugador no cambia.
 - `scripts/rom/test_model_catalog.py`: entradas de los modelos nuevos, legendarios solo de frente y Sina en 2D.
+
+### Árbol sin entrenamiento y tamaño de los rivales (DEC-133, 17/12/2026)
+
+- `src/core/arbol/challenge.test.ts`: hasta `ARBOL_UNTRAINED_FROM`, el rival y el jugador llevan los EV y la naturaleza de su set; desde entonces, 0 EV y Seria, con los mismos IV, sets y orden. El snapshot del Árbol solo cambia en EV y naturaleza, y solo desde esa fecha (cambio de requisito).
+- `src/ui/common/arbolSpritePlacement.test.ts` (cambio de requisito): exponente 0,75 también por encima de 1,6 m; tope de 158 px sobre el cuerpo y de 240 px de ancho; Gyarados por encima de Drampa; los pies de todos los rivales publicados en (300, 153) salvo que crucen el borde izquierdo; Aquiles, 5 px a la derecha y 4 hacia delante, y el resto sin retoque.
+- `src/ui/battle/usum/UsumTopScreen.test.tsx`: la sombra del rival mide la mitad del ancho de su silueta, con un mínimo de 52 px, y cubre la huella hasta su punto más bajo; la de un Pokémon que flota queda en el origen.

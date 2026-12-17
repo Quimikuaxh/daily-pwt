@@ -834,7 +834,7 @@
           "swagger",
           "psychup"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -844,11 +844,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -865,7 +865,7 @@
           "mirrorcoat",
           "recover"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -878,8 +878,8 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 252,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -896,7 +896,7 @@
           "blazekick",
           "bulletpunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -907,11 +907,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -927,7 +927,7 @@
           "airslash",
           "shadowball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -940,9 +940,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -958,7 +958,7 @@
           "sludgebomb",
           "hiddenpowerfire"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -971,9 +971,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "M"
       },
@@ -989,7 +989,7 @@
           "earthquake",
           "dragonclaw"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -999,8 +999,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -1022,7 +1022,7 @@
           "trick",
           "healingwish"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1035,9 +1035,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1053,7 +1053,7 @@
           "poisonjab",
           "rockslide"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1064,10 +1064,10 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 170,
-          "def": 170,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
-          "spd": 170,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -1084,7 +1084,7 @@
           "grassknot",
           "calmmind"
         ],
-        "nature": "mild",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1094,12 +1094,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 170,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 170,
+          "spa": 0,
           "spd": 0,
-          "spe": 170
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1115,7 +1115,7 @@
           "rest",
           "sleeptalk"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1127,9 +1127,9 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 170,
-          "spa": 170,
-          "spd": 170,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -1146,7 +1146,7 @@
           "roar",
           "taunt"
         ],
-        "nature": "hasty",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1157,11 +1157,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1177,7 +1177,7 @@
           "surf",
           "protect"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1187,11 +1187,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
+          "hp": 0,
           "atk": 0,
-          "def": 8,
+          "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1236,7 +1236,7 @@
           "stoneedge",
           "extremespeed"
         ],
-        "nature": "serious",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1247,11 +1247,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 170,
+          "atk": 0,
           "def": 0,
-          "spa": 170,
+          "spa": 0,
           "spd": 0,
-          "spe": 170
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1267,7 +1267,7 @@
           "swagger",
           "psychup"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1277,11 +1277,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1298,7 +1298,7 @@
           "grassknot",
           "dazzlinggleam"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1311,9 +1311,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1329,7 +1329,7 @@
           "mirrorcoat",
           "recover"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1342,8 +1342,8 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 252,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -1360,7 +1360,7 @@
           "sludgebomb",
           "hiddenpowerfire"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1373,9 +1373,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1391,7 +1391,7 @@
           "earthquake",
           "dragonclaw"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1401,8 +1401,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -1424,7 +1424,7 @@
           "fireblast",
           "focusblast"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1434,12 +1434,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 140,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 116
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1455,7 +1455,7 @@
           "uturn",
           "ancientpower"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1468,9 +1468,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       },
       {
@@ -1485,7 +1485,7 @@
           "calmmind",
           "protect"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1495,12 +1495,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 40,
-          "spe": 216
+          "spd": 0,
+          "spe": 0
         }
       },
       {
@@ -1515,7 +1515,7 @@
           "flamethrower",
           "round"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1528,9 +1528,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1546,7 +1546,7 @@
           "shadowball",
           "hiddenpowerfighting"
         ],
-        "nature": "quiet",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1556,11 +1556,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1577,7 +1577,7 @@
           "dragonpulse",
           "sludgewave"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1590,8 +1590,8 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 252,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1636,7 +1636,7 @@
           "sludgebomb",
           "hiddenpowerfire"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1649,9 +1649,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1667,7 +1667,7 @@
           "stoneedge",
           "extremespeed"
         ],
-        "nature": "serious",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1678,11 +1678,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 170,
+          "atk": 0,
           "def": 0,
-          "spa": 170,
+          "spa": 0,
           "spd": 0,
-          "spe": 170
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1698,7 +1698,7 @@
           "swagger",
           "psychup"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1708,11 +1708,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1729,7 +1729,7 @@
           "airslash",
           "shadowball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1742,9 +1742,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -1760,7 +1760,7 @@
           "sleeptalk",
           "surf"
         ],
-        "nature": "impish",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1770,11 +1770,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -1791,7 +1791,7 @@
           "firefang",
           "crunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1802,11 +1802,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       }
@@ -1824,7 +1824,7 @@
           "moonlight",
           "lunardance"
         ],
-        "nature": "sassy",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1834,11 +1834,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 152,
+          "def": 0,
           "spa": 0,
-          "spd": 104,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -1855,7 +1855,7 @@
           "earthpower",
           "knockoff"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1867,10 +1867,10 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1886,7 +1886,7 @@
           "calmmind",
           "rest"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1896,11 +1896,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         }
       },
@@ -1916,7 +1916,7 @@
           "switcheroo",
           "energyball"
         ],
-        "nature": "brave",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1926,10 +1926,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 170,
-          "atk": 170,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
-          "spa": 170,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         }
@@ -1946,7 +1946,7 @@
           "rockslide",
           "seedbomb"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1957,11 +1957,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -1977,7 +1977,7 @@
           "surf",
           "protect"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -1987,11 +1987,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
+          "hp": 0,
           "atk": 0,
-          "def": 8,
+          "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -2036,7 +2036,7 @@
           "poisonjab",
           "taunt"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2047,11 +2047,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2067,7 +2067,7 @@
           "suckerpunch",
           "thunderwave"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2077,8 +2077,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -2098,7 +2098,7 @@
           "payback",
           "stockpile"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2108,11 +2108,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -2129,7 +2129,7 @@
           "metalburst",
           "ironhead"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2139,8 +2139,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -2160,7 +2160,7 @@
           "sandattack",
           "thunderwave"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2170,9 +2170,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -2191,7 +2191,7 @@
           "closecombat",
           "guillotine"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2202,11 +2202,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       }
@@ -2224,7 +2224,7 @@
           "lowsweep",
           "playrough"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2235,11 +2235,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2255,7 +2255,7 @@
           "lowsweep",
           "earthquake"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2266,11 +2266,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2286,7 +2286,7 @@
           "sludgewave",
           "hiddenpowergrass"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2296,12 +2296,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 8,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 248,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2317,7 +2317,7 @@
           "defog",
           "haze"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2327,11 +2327,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
-          "spd": 4,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -2348,7 +2348,7 @@
           "hypervoice",
           "focusblast"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2361,9 +2361,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2379,7 +2379,7 @@
           "toxic",
           "defog"
         ],
-        "nature": "impish",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2389,12 +2389,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 32,
-          "def": 120,
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 104
+          "spe": 0
         }
       }
     ],
@@ -2437,7 +2437,7 @@
           "tailwind",
           "quickattack"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2450,9 +2450,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2468,7 +2468,7 @@
           "stoneedge",
           "crunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2479,11 +2479,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2499,7 +2499,7 @@
           "earthquake",
           "crunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2510,11 +2510,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2530,7 +2530,7 @@
           "icefang",
           "payback"
         ],
-        "nature": "brave",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2540,8 +2540,8 @@
           "spe": 30
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -2561,7 +2561,7 @@
           "shadowball",
           "grassknot"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2574,9 +2574,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2592,7 +2592,7 @@
           "rockslide",
           "earthquake"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2603,11 +2603,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -2625,7 +2625,7 @@
           "psychocut",
           "taunt"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2635,8 +2635,8 @@
           "spe": 30
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -2656,7 +2656,7 @@
           "rockblast",
           "pinmissile"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2666,12 +2666,12 @@
           "spe": 30
         },
         "evs": {
-          "hp": 64,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 192
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2687,7 +2687,7 @@
           "bulletpunch",
           "pursuit"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2698,11 +2698,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       },
       {
@@ -2717,7 +2717,7 @@
           "aurasphere",
           "hiddenpowerice"
         ],
-        "nature": "rash",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2729,10 +2729,10 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       },
       {
@@ -2747,7 +2747,7 @@
           "detect",
           "stompingtantrum"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2758,11 +2758,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -2778,7 +2778,7 @@
           "flamethrower",
           "airslash"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 30,
           "atk": 30,
@@ -2791,9 +2791,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       }
     ],
@@ -2836,7 +2836,7 @@
           "dreameater",
           "blizzard"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2846,9 +2846,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -2867,7 +2867,7 @@
           "accelerock",
           "rockslide"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2878,11 +2878,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -2898,7 +2898,7 @@
           "earthquake",
           "crunch"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2908,11 +2908,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -2929,7 +2929,7 @@
           "grassknot",
           "batonpass"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2939,10 +2939,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -2960,7 +2960,7 @@
           "psychic",
           "babydolleyes"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -2970,10 +2970,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -2991,7 +2991,7 @@
           "earthquake",
           "flareblitz"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3002,11 +3002,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -3024,7 +3024,7 @@
           "fling",
           "dizzypunch"
         ],
-        "nature": "naive",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3034,12 +3034,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3055,7 +3055,7 @@
           "swordsdance",
           "bonemerang"
         ],
-        "nature": "brave",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3065,11 +3065,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 8,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -3086,7 +3086,7 @@
           "earthquake",
           "roar"
         ],
-        "nature": "sassy",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3098,9 +3098,9 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -3117,7 +3117,7 @@
           "leechlife",
           "brickbreak"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3127,8 +3127,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -3148,7 +3148,7 @@
           "shadowball",
           "morningsun"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3160,10 +3160,10 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3179,7 +3179,7 @@
           "flamethrower",
           "rest"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3189,11 +3189,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 170,
+          "hp": 0,
           "atk": 0,
-          "def": 170,
+          "def": 0,
           "spa": 0,
-          "spd": 170,
+          "spd": 0,
           "spe": 0
         }
       }
@@ -3237,7 +3237,7 @@
           "accelerock",
           "rockslide"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3248,11 +3248,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3268,7 +3268,7 @@
           "confuseray",
           "flameburst"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3281,9 +3281,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -3299,7 +3299,7 @@
           "crunch",
           "protect"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3310,8 +3310,8 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 252,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -3330,7 +3330,7 @@
           "uturn",
           "rockslide"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3341,11 +3341,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3361,7 +3361,7 @@
           "psychic",
           "babydolleyes"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3371,10 +3371,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -3392,7 +3392,7 @@
           "crunch",
           "uturn"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3402,8 +3402,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -3425,7 +3425,7 @@
           "thunderwave",
           "fling"
         ],
-        "nature": "impish",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3435,11 +3435,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -3456,7 +3456,7 @@
           "payback",
           "stockpile"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3466,11 +3466,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -3487,7 +3487,7 @@
           "mirrorcoat",
           "recover"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3500,8 +3500,8 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 252,
+          "spa": 0,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -3518,7 +3518,7 @@
           "partingshot",
           "thunderbolt"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3531,9 +3531,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         }
       },
       {
@@ -3548,7 +3548,7 @@
           "payback",
           "gigaimpact"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3559,11 +3559,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3579,7 +3579,7 @@
           "frostbreath",
           "hiddenpowerfire"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3589,12 +3589,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 8,
-          "spd": 52,
-          "spe": 200
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         }
       }
     ],
@@ -3637,7 +3637,7 @@
           "crunch",
           "protect"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3648,8 +3648,8 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 252,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -3668,7 +3668,7 @@
           "thunderfang",
           "firefang"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3678,8 +3678,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -3699,7 +3699,7 @@
           "grassknot",
           "batonpass"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3709,10 +3709,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -3730,7 +3730,7 @@
           "psychic",
           "babydolleyes"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3740,10 +3740,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -3761,7 +3761,7 @@
           "hypnosis",
           "energyball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3774,9 +3774,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3792,7 +3792,7 @@
           "earthquake",
           "flareblitz"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3803,11 +3803,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -3825,7 +3825,7 @@
           "toxic",
           "rockslide"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3835,11 +3835,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 4,
+          "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -3856,7 +3856,7 @@
           "counter",
           "dragondance"
         ],
-        "nature": "naughty",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3866,12 +3866,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 170,
+          "hp": 0,
           "atk": 0,
-          "def": 170,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 170
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3887,7 +3887,7 @@
           "magnetrise",
           "thunderwave"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3900,9 +3900,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       },
       {
@@ -3917,7 +3917,7 @@
           "protect",
           "powergem"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3929,10 +3929,10 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         }
       },
       {
@@ -3947,7 +3947,7 @@
           "solarbeam",
           "roost"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3959,10 +3959,10 @@
         "evs": {
           "hp": 0,
           "atk": 0,
-          "def": 4,
-          "spa": 252,
+          "def": 0,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -3978,7 +3978,7 @@
           "crunch",
           "extremespeed"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -3989,11 +3989,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -4037,7 +4037,7 @@
           "dreameater",
           "blizzard"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4047,9 +4047,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -4068,7 +4068,7 @@
           "psychic",
           "babydolleyes"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4078,10 +4078,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -4099,7 +4099,7 @@
           "superpower",
           "gigaimpact"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4110,11 +4110,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4130,7 +4130,7 @@
           "grassknot",
           "batonpass"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4140,10 +4140,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -4161,7 +4161,7 @@
           "earthquake",
           "crunch"
         ],
-        "nature": "careful",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4171,11 +4171,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -4192,7 +4192,7 @@
           "triattack",
           "voltswitch"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4202,10 +4202,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         }
@@ -4224,7 +4224,7 @@
           "suckerpunch",
           "firepunch"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4235,11 +4235,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4255,7 +4255,7 @@
           "shadowball",
           "rest"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4265,9 +4265,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -4286,7 +4286,7 @@
           "suckerpunch",
           "superpower"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4297,11 +4297,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 4,
-          "spe": 252
+          "spd": 0,
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4317,7 +4317,7 @@
           "roost",
           "uturn"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4330,9 +4330,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4348,7 +4348,7 @@
           "uturn",
           "return"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4359,11 +4359,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4379,7 +4379,7 @@
           "stealthrock",
           "yawn"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4390,11 +4390,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -4438,7 +4438,7 @@
           "feint",
           "fling"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4449,11 +4449,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4469,7 +4469,7 @@
           "dragonpulse",
           "flashcannon"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4482,9 +4482,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4500,7 +4500,7 @@
           "swagger",
           "energyball"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4510,11 +4510,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 252,
+          "spd": 0,
           "spe": 0
         },
         "gender": "M"
@@ -4531,7 +4531,7 @@
           "superpower",
           "gigaimpact"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4542,11 +4542,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4562,7 +4562,7 @@
           "blizzard",
           "trickroom"
         ],
-        "nature": "quiet",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4572,10 +4572,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -4593,7 +4593,7 @@
           "hypnosis",
           "energyball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4606,9 +4606,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -4626,7 +4626,7 @@
           "rockslide",
           "brickbreak"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4637,11 +4637,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4657,7 +4657,7 @@
           "taunt",
           "counter"
         ],
-        "nature": "naive",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4668,11 +4668,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4688,7 +4688,7 @@
           "hypnosis",
           "hail"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4698,12 +4698,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 4,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4719,7 +4719,7 @@
           "firepunch",
           "icepunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4730,11 +4730,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
-          "spd": 4,
-          "spe": 252
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4750,7 +4750,7 @@
           "knockoff",
           "facade"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4761,11 +4761,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4781,7 +4781,7 @@
           "hiddenpowerelectric",
           "aquajet"
         ],
-        "nature": "naive",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4792,11 +4792,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 4,
+          "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -4840,7 +4840,7 @@
           "substitute",
           "cottonguard"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4850,9 +4850,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -4871,7 +4871,7 @@
           "slackoff",
           "amnesia"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4881,9 +4881,9 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -4902,7 +4902,7 @@
           "uturn",
           "rockslide"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4913,11 +4913,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -4933,7 +4933,7 @@
           "overheat",
           "dragonclaw"
         ],
-        "nature": "lonely",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4943,8 +4943,8 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
-          "atk": 252,
+          "hp": 0,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
@@ -4964,7 +4964,7 @@
           "hypnosis",
           "energyball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -4977,9 +4977,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -4995,7 +4995,7 @@
           "grassknot",
           "dazzlinggleam"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5008,9 +5008,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -5028,7 +5028,7 @@
           "detect",
           "earthquake"
         ],
-        "nature": "brave",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5039,8 +5039,8 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 252,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
           "spe": 0
@@ -5059,7 +5059,7 @@
           "bugbuzz",
           "voltswitch"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5072,9 +5072,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5090,7 +5090,7 @@
           "icebeam",
           "roost"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5103,9 +5103,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
-          "spd": 4,
-          "spe": 252
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5121,7 +5121,7 @@
           "earthquake",
           "suckerpunch"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5132,11 +5132,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5152,7 +5152,7 @@
           "telekinesis",
           "guardsplit"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5165,9 +5165,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5183,7 +5183,7 @@
           "aromatherapy",
           "wish"
         ],
-        "nature": "bold",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5193,11 +5193,11 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
-          "def": 252,
+          "def": 0,
           "spa": 0,
-          "spd": 4,
+          "spd": 0,
           "spe": 0
         },
         "gender": "F"
@@ -5242,7 +5242,7 @@
           "hypnosis",
           "energyball"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5255,9 +5255,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5273,7 +5273,7 @@
           "uturn",
           "rockslide"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5284,11 +5284,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -5304,7 +5304,7 @@
           "feint",
           "fling"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5315,11 +5315,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -5335,7 +5335,7 @@
           "blizzard",
           "trickroom"
         ],
-        "nature": "quiet",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5345,10 +5345,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },
@@ -5366,7 +5366,7 @@
           "dragonpulse",
           "flashcannon"
         ],
-        "nature": "timid",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5379,9 +5379,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5397,7 +5397,7 @@
           "hyperbeam",
           "grassknot"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5410,9 +5410,9 @@
           "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       }
@@ -5430,7 +5430,7 @@
           "suckerpunch",
           "playrough"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5441,11 +5441,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
+          "atk": 0,
           "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5461,7 +5461,7 @@
           "earthquake",
           "stoneedge"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5472,11 +5472,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "F"
       },
@@ -5492,7 +5492,7 @@
           "roost",
           "toxic"
         ],
-        "nature": "jolly",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5502,12 +5502,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
+          "hp": 0,
           "atk": 0,
-          "def": 64,
+          "def": 0,
           "spa": 0,
-          "spd": 60,
-          "spe": 136
+          "spd": 0,
+          "spe": 0
         },
         "gender": "M"
       },
@@ -5523,7 +5523,7 @@
           "rockslide",
           "lowkick"
         ],
-        "nature": "adamant",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5534,11 +5534,11 @@
         },
         "evs": {
           "hp": 0,
-          "atk": 252,
-          "def": 4,
+          "atk": 0,
+          "def": 0,
           "spa": 0,
           "spd": 0,
-          "spe": 252
+          "spe": 0
         },
         "gender": "M"
       },
@@ -5554,7 +5554,7 @@
           "icebeam",
           "thunderbolt"
         ],
-        "nature": "calm",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5564,12 +5564,12 @@
           "spe": 25
         },
         "evs": {
-          "hp": 248,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
-          "spe": 8
+          "spe": 0
         }
       },
       {
@@ -5584,7 +5584,7 @@
           "ancientpower",
           "sludgebomb"
         ],
-        "nature": "modest",
+        "nature": "Serious",
         "ivs": {
           "hp": 25,
           "atk": 25,
@@ -5594,10 +5594,10 @@
           "spe": 25
         },
         "evs": {
-          "hp": 252,
+          "hp": 0,
           "atk": 0,
           "def": 0,
-          "spa": 252,
+          "spa": 0,
           "spd": 0,
           "spe": 0
         },

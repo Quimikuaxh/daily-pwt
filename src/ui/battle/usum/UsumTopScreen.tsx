@@ -53,6 +53,19 @@ export function usumRivalThrowOffset(targetX: number, targetY: number, field: Ar
   return { '--rival-throw-x': `${hand.x - targetX}px`, '--rival-throw-y': `${hand.y - targetY}px` } as CSSProperties
 }
 
+/**
+ * Sombra del rival a escala (Jose, 17/12/2026): la mitad del ancho de su silueta en pantalla, mínimo 52 px, y cubre la huella desde el
+ * origen del modelo hasta su punto más bajo (las patas delanteras de Groudon o Dialga quedan por delante del origen). En px del lienzo
+ * del Pokémon: centro (`left`, `top`), ancho y alto.
+ */
+export function rivalShadow(metadata: { width: number; bounds: number[]; anchor: number[] | { x: number; y: number } }, placement: { width: number }) {
+  const factor = placement.width / metadata.width
+  const [anchorX, anchorY] = Array.isArray(metadata.anchor) ? metadata.anchor : [metadata.anchor.x, metadata.anchor.y]
+  const width = Math.max(52, (metadata.bounds[2] - metadata.bounds[0]) * factor * .5)
+  const forward = Math.max(0, (metadata.bounds[3] - anchorY) * factor)
+  return { left: anchorX * factor, top: anchorY * factor + forward / 2, width, height: Math.max(width * .2, forward + width * .1) }
+}
+
 function FieldMon({ mon, side, data, bounds, send, speed, field }: { mon: MonView; side: 'front' | 'back'; data: GameData; bounds?: number[]; send?: UsumSendKind; speed?: number; field: ArbolField }) {
   const preferred = arbolBattleSprite(data.dex, mon, side)
   const fallback = mon.substitute ? substituteSprite(side) : speciesSprite(data.dex, mon.forme ?? mon.species, side)
@@ -67,7 +80,7 @@ function FieldMon({ mon, side, data, bounds, send, speed, field }: { mon: MonVie
     return <div className={`usum-mon bt-mon-${player ? 'player' : 'rival'}`} data-fainted={mon.fainted}
       style={{ position: 'absolute', ...placement, ...(!player ? usumRivalThrowOffset(placement.left + (metadata.bounds[0] + metadata.bounds[2]) / 2 * placement.width / metadata.width, placement.top + (metadata.bounds[1] + metadata.bounds[3]) / 2 * placement.height / metadata.height, field) : {}), filter: ARBOL_3D_FILTER, visibility: mon.semiInvulnerable ? 'hidden' : undefined, '--mon-anchor-x': `${anchorX / metadata.width * 100}%`, '--mon-anchor-y': `${anchorY / metadata.height * 100}%`, '--send-anchor-x': `${(metadata.bounds[0] + metadata.bounds[2]) / 2 / metadata.width * 100}%`, '--send-anchor-y': `${(metadata.bounds[1] + metadata.bounds[3]) / 2 / metadata.height * 100}%` } as CSSProperties}>
       <UsumSendOut kind={send} side={side} speed={speed}>
-      <span className="usum-mon-shadow" aria-hidden="true" style={{ left: `${anchorX / metadata.width * 100}%`, top: `${anchorY / metadata.height * 100}%`, width: 52, height: 8, transform: 'translate(-50%, -50%)' }} />
+      <span className="usum-mon-shadow" aria-hidden="true" style={{ ...(player ? { left: `${anchorX / metadata.width * 100}%`, top: `${anchorY / metadata.height * 100}%`, width: 52, height: 8 } : rivalShadow(metadata, placement)), transform: 'translate(-50%, -50%)' }} />
       <span className="bt-sprite" style={{ position: 'absolute', inset: 0 }}>
         <img key={src} src={src} alt={speciesLabel(data.names, mon.species)} style={{ width: '100%', height: '100%', maxWidth: 'none', imageRendering: 'auto' }}
           onError={() => setFailedSources(previous => [...previous, src])} />
@@ -100,7 +113,7 @@ function FieldTrainer({ id, sprite, field }: { id: string; sprite: string; field
   const [failed, setFailed] = useState(null as string | null)
   const metadata = failed !== preferred.url ? preferred.metadata : undefined
   // Un único lienzo de espera: cambiar left/top/ancho entre fases recolocaba la silueta de golpe.
-  const placement = metadata ? arbolSpritePlacement(metadata, 'trainer', { field }) : { left: 342, top: 76, width: 50, height: 92 }
+  const placement = metadata ? arbolSpritePlacement(metadata, 'trainer', { field, trainerId: id }) : { left: 342, top: 76, width: 50, height: 92 }
   return <img className="usum-trainer" src={metadata ? preferred.url : trainerSprite(sprite)} alt=""
     style={{ ...placement, ...(metadata ? { objectFit: 'fill', filter: 'none', imageRendering: 'auto' } : {}) } as CSSProperties}
     onError={() => setFailed(preferred.url)} />

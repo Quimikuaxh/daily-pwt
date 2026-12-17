@@ -4,18 +4,17 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
-## Entrenadores especiales e insignia en último lugar (rama `feature/arbol-entrenadores-especiales`)
+## Entrenadores especiales, insignia en último lugar y Árbol sin entrenamiento (en `main` desde el 17/12/2026)
 
 Implementado y con los tests unitarios, tipos, lint, build y `validate:data` en verde (DEC-131 y DEC-132; casos en PLAN-PRUEBAS, «Entrenadores especiales e insignia»). Capturas revisadas en móvil y escritorio. La lista de insignias está aprobada por Jose (17/12/2026). Sin desplegar. Queda, en este orden:
 
-1. **Poner la rama al día** con `main` si ha avanzado (`git fetch` y fusionar).
-2. **E2e completos**, sin lanzar todavía: `npm ci`, `npm run test:e2e:install` y `npm run test:e2e` con la máquina quieta. Con carga fallan por tiempo los `@timing`, E2E-03 en webkit, `App.campaign.test.tsx` y UT-272: repetirlos solos antes de darlos por rotos.
-3. **Ver a Xerneas en combate**: es el único legendario que no se ha mirado en el campo. Como va el último, hay que invertir el orden del equipo en local (`rivalTeam` en `src/core/arbol/challenge.ts`) y deshacerlo después.
-4. **Preguntar a Jose**, y aplicar lo que diga:
-   - Los sets de Mewtwo (Giovanni) y Kyurem Blanco (Ghechis), en `data/arbol/raw/specials/sets-v2.txt`. Si cambian: `npm run gen:arbol -- --offline`, `npm run gen:move-fx` y `npm run validate:data`.
-   - A oído, las cinco pistas de los jefes (`public/audio/music/arbol-rr-*.m4a`); el bucle de Lysson es el menos limpio. Los puntos de bucle están en `data/audio.json`.
-5. **Fijar `SIGNATURE_LAST_FROM`** (`src/core/launch.ts`) al día siguiente al despliegue; está en 2026-12-18. Al moverla, regenerar los dos snapshots con `npx vitest run src/core/challenge.snapshot.test.ts src/core/arbol/challenge.test.ts -u` y comprobar en el diff que solo cambia el orden de `rivalTeam` (y `rivalSetIds`), y solo desde esa fecha. Motivo: un reto ya publicado no puede cambiar.
-6. **Pedir confirmación a Jose y fusionar en `main`**, que despliega con cada push. Antes del 20/01/2027, cuando empieza el ciclo con los rivales nuevos. No hay migraciones de Supabase.
+1. ~~**Poner la rama al día** con `main`~~: hecho el 17/12/2026; `main` no había avanzado.
+2. ~~**E2e completos**~~: hecho el 17/12/2026: 299 pasan y 6 se omiten. E2E-65 en webkit falló una vez por tiempo en la tanda general y pasó al repetirlo solo.
+3. ~~**Ver a Xerneas en combate**~~: hecho el 17/12/2026, en escritorio y móvil (Lysson, 20/12/2026, con el orden invertido en local y deshecho después). Entrada, aura, modelo, barra y paneles, correctos.
+4. ~~**Sets de Mewtwo y Kyurem Blanco**~~: aprobados por Jose el 17/12/2026, sin cambios.
+5. ~~**Árbol sin entrenamiento y tamaño de los rivales**~~ (DEC-133; ARBOL-BATALLA, «Tamaño del rival según su altura»): hecho el 17/12/2026. Cierre en verde: 298 e2e pasan y 6 se omiten (E2E-101 en webkit se cerró una vez a mitad en la tanda general y pasó tres veces seguidas solo).
+6. **Escuchar las cinco pistas de los jefes** (Jose): `public/audio/music/arbol-rr-*.m4a`; el bucle de Lysson es el menos limpio. Los puntos de bucle están en `data/audio.json`. Hay margen hasta el 20/01/2027, cuando entran.
+7. ~~**Fusionar en `main`**~~: hecho el 17/12/2026. `ARBOL_UNTRAINED_FROM` y `SIGNATURE_LAST_FROM` en 2026-12-18 (el día siguiente al merge: el reto del 17/12 no cambia); los ocho especiales entran el 20/01/2027 (`rosterExpansionDay` = 14, el primer cambio de ciclo; el 12/01 que se pidió es día del PWT y adelantarlo obligaba a cortar el primer ciclo, Jose lo descartó). No hay migraciones de Supabase.
 
 Fuera de la máquina de Jose no están la ROM ni las cachés (`scripts/.cache`), así que no se pueden regenerar modelos 3D, sprites, ilustraciones ni gritos. No hace falta: todo lo publicado está en el repositorio. Los tests que dependen de ellas se omiten solos.
 

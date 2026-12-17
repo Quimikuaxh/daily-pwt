@@ -66,6 +66,14 @@ export const ATTACKLESS_FROM = '2026-12-10'
  */
 export const SIGNATURE_LAST_FROM = '2026-12-18'
 
+/**
+ * Desde este día el Árbol va sin entrenamiento, como el PWT (Jose, 17/12/2026; DEC-133): los dos bandos con 0 EV y naturaleza Seria, en vez
+ * de los EV y la naturaleza de cada set. Los IV no cambian (los de la categoría del rival; el jugador, los mismos). Se aplica al final de la
+ * generación, así que el resto del reto (especies, sets, objetos, habilidades, géneros y orden) sale igual. Como las otras: al desplegar, el
+ * día siguiente al despliegue; moverla a un día ya publicado cambia su reto.
+ */
+export const ARBOL_UNTRAINED_FROM = '2026-12-18'
+
 /** El set tiene al menos un movimiento que no es de estado. */
 export const hasAttack = (set: { moves: readonly string[] }, moves: Record<string, { category: string }>): boolean =>
   set.moves.some((id) => moves[id] !== undefined && moves[id].category !== 'Status')

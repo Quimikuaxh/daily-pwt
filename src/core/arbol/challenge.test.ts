@@ -5,7 +5,7 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { arbolChallengeFor, arbolItemKind, getArbolChallenge } from './challenge'
 import { loadArbolData } from '../../data/arbolData'
-import { ARBOL_LAUNCH_DATE, LAUNCH_DATE, SIGNATURE_LAST_FROM } from '../launch'
+import { ARBOL_LAUNCH_DATE, ARBOL_UNTRAINED_FROM, LAUNCH_DATE, SIGNATURE_LAST_FROM } from '../launch'
 import { dayIndex } from '../date'
 import { addDays, range } from '../../test-utils/dates'
 import rules from './arbol-rules.json'
@@ -14,6 +14,7 @@ import rules from './arbol-rules.json'
 const data = loadArbolData()
 const gen7 = new Generations(Dex).get(7)
 const base = (id: string) => data.dex.species[id]?.baseSpecies ?? id
+const ZERO_EVS = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
 const days = (n: number) => range(n).map((i) => addDays(ARBOL_LAUNCH_DATE, i))
 const arbolDates = days(200).filter(date => dailyModeFor(date) === 'arbol')
 const challenges = arbolDates.slice(0, 58).map((date) => getArbolChallenge(date, data))
@@ -54,7 +55,7 @@ describe('reto del Daily Battle Tree', () => {
     order.forEach((category, i) => { if (category === 'legend') expect(order[i + 1]).not.toBe('legend') })
   })
 
-  it.each(rules.trainerIds)('equipo rival de %s: seis especies distintas de su pool, con sus EV, naturaleza e IV', (trainerId) => {
+  it.each(rules.trainerIds)('equipo rival de %s: seis especies distintas de su pool, con sus IV y, hasta ARBOL_UNTRAINED_FROM, sus EV y naturaleza', (trainerId) => {
     const trainer = data.trainers.find((t) => t.id === trainerId)!
     for (const date of days(5)) {
       const challenge = arbolChallengeFor(date, trainerId, data)
@@ -64,8 +65,10 @@ describe('reto del Daily Battle Tree', () => {
         const source = trainer.pool.find((set) => set.id === id)!
         const resolved = challenge.rivalTeam[i]
         expect(resolved.species).toBe(source.species)
-        expect(resolved.evs).toEqual(source.evs)
-        expect(resolved.nature).toBe(source.nature)
+        // DEC-133: desde ARBOL_UNTRAINED_FROM, sin entrenamiento, como el PWT.
+        const trained = date < ARBOL_UNTRAINED_FROM
+        expect(resolved.evs).toEqual(trained ? source.evs : ZERO_EVS)
+        expect(resolved.nature).toBe(trained ? source.nature : 'Serious')
         expect(source.abilities).toContain(resolved.ability)
         expect(Object.values(resolved.ivs)).toEqual(Array(6).fill(trainer.category === 'legend' ? 30 : 25))
       })
@@ -77,7 +80,7 @@ describe('reto del Daily Battle Tree', () => {
     expect(rojo.rivalTeam.map((set) => set.species)).toContain('pikachu')
   })
 
-  it('equipo del jugador: reglas del PWT, entrenamiento del set y como mucho una megapiedra y un cristal Z', () => {
+  it('equipo del jugador: reglas del PWT, entrenamiento del set hasta ARBOL_UNTRAINED_FROM y como mucho una megapiedra y un cristal Z', () => {
     const playerById = new Map(data.playerSets.map((set) => [set.id, set]))
     for (const challenge of challenges) {
       const team = challenge.playerTeam
@@ -86,13 +89,18 @@ describe('reto del Daily Battle Tree', () => {
       expect(new Set(team.map((set) => set.item)).size).toBe(6)
       expect(team.filter((set) => arbolItemKind(set.item) === 'megaStone').length).toBeLessThanOrEqual(1)
       expect(team.filter((set) => arbolItemKind(set.item) === 'zCrystal').length).toBeLessThanOrEqual(1)
+      const trained = challenge.date < ARBOL_UNTRAINED_FROM
       for (const member of team) {
+        if (!trained) {
+          expect(member.evs).toEqual(ZERO_EVS)
+          expect(member.nature).toBe('Serious')
+        }
         expect(data.dex.species[member.species].nfe).toBe(false)
         expect(rules.forbiddenSpecies).not.toContain(base(member.species))
         expect(member.ivs).toEqual(challenge.rivalTeam[0].ivs)
         // Puede haber dos sets iguales salvo en los EV: vale cualquiera que coincida en todo.
         const source = [...playerById.values()].find((set) => set.species === member.species && set.item === member.item && set.moves.join() === member.moves.join()
-          && set.nature === member.nature && JSON.stringify(set.evs) === JSON.stringify(member.evs) && set.abilities.includes(member.ability))!
+          && (!trained || (set.nature === member.nature && JSON.stringify(set.evs) === JSON.stringify(member.evs))) && set.abilities.includes(member.ability))!
         expect(source).toBeDefined()
         expect(source.tags).not.toContain('quality:no-synergy')
         expect(source.tags).not.toContain(`source:tree-${challenge.trainer.id}`)

@@ -37,6 +37,13 @@ export const TRAINER_DEPTH: Record<ArbolField, { scale: number; dx: number; dy: 
   t2: { scale: .9, dx: -20, dy: 8 },
 }
 
+/**
+ * Retoque de un entrenador concreto sobre `TRAINER_DEPTH`, en px de la pantalla (x a la derecha, y hacia el fondo). Aquiles abre las
+ * piernas más que los demás y el pie de detrás quedaba en el borde de la tarima: va 5 px a la derecha y 4 px hacia delante (Jose,
+ * 17/12/2026). La mano de la bola no lo tiene en cuenta: son unos píxeles.
+ */
+export const TRAINER_NUDGE: Readonly<Record<string, { dx: number; dy: number }>> = { aquiles: { dx: 5, dy: -4 } }
+
 /** Mano estimada del entrenador (origen de la bola), con el retraso de su escenario. */
 export function arbolTrainerHand(field: ArbolField) {
   const depth = TRAINER_DEPTH[field]
@@ -49,17 +56,20 @@ const MIN_SIZE: Record<Slot, number> = { front: 72, back: 104, trainer: 0, intro
 
 /**
  * Tamaño del rival según su altura (Jose, 16/12/2026): un Pokémon de 1,6 m sale tan alto como el entrenador medio (`referencePx`,
- * media de las siluetas de los 14 entrenadores originales sin retrasar; no se recalcula al añadir rivales, DEC-131). Es la misma para todos: el tamaño de cada Pokémon no depende del
- * rival (con la del entrenador de la escena, Sina, de modelo bajo, y Guzmán, agachado, dejaban diminutos a sus Pokémon). Por debajo, la altura en pantalla crece con la proporción elevada a 0,75 (con la raíz cuadrada, Toucannon, de 1,1 m, salía casi como Trevenant, de 1,5 m); por encima, con la raíz cúbica, para
- * que los grandes no tapen la escena (con la cuadrada, Drampa ocupaba medio campo). Topes: 48 px de alto como mínimo y 158 px
- * de alto (el hueco del rival) y 200 px de ancho (con 158 también de ancho, alas y colas encogían a Gyarados por debajo de Drampa). Se mide la altura de la silueta, no la mayor: Garchomp es más ancho que alto y
- * con la mayor salía más bajo que el entrenador. El alto es la mediana por fotograma, no la unión de toda la animación.
+ * media de las siluetas de los 14 entrenadores originales sin retrasar; no se recalcula al añadir rivales, DEC-131). Es la misma para
+ * todos: el tamaño de cada Pokémon no depende del rival (con la del entrenador de la escena, Sina, de modelo bajo, y Guzmán, agachado,
+ * dejaban diminutos a sus Pokémon). La altura en pantalla crece con la proporción elevada a 0,75 (con la raíz cuadrada, Toucannon, de
+ * 1,1 m, salía casi como Trevenant, de 1,5 m). Por encima de 1,6 m se usó la raíz cúbica hasta el 17/12/2026: dejaba pequeños a los
+ * legendarios (Xerneas, de 3 m, apenas un tercio más alto que Lysson). Topes: 48 px de alto como mínimo, 158 px de alto del cuerpo
+ * (fotograma típico, no la unión del aleteo: con la unión Yveltal se quedaba en 86 px) y 240 px de ancho (con 200, Gyarados salía más
+ * bajo que Drampa; con 158, alas y colas los encogían aún más). Se mide la altura de la silueta, no la mayor: Garchomp es más ancho que
+ * alto y con la mayor salía más bajo que el entrenador. El alto es la mediana por fotograma, no la unión de toda la animación.
  */
-export const ARBOL_SIZE = { referenceHeight: 1.6, referencePx: 92, minHeight: 48, maxHeight: 158, maxWidth: 200 } as const
+export const ARBOL_SIZE = { referenceHeight: 1.6, referencePx: 92, minHeight: 48, maxHeight: 158, maxWidth: 240 } as const
 
 export function arbolRivalHeight(heightm: number) {
   const ratio = heightm / ARBOL_SIZE.referenceHeight
-  return Math.max(ARBOL_SIZE.minHeight, ARBOL_SIZE.referencePx * ratio ** (ratio > 1 ? 1 / 3 : 3 / 4))
+  return Math.max(ARBOL_SIZE.minHeight, ARBOL_SIZE.referencePx * ratio ** .75)
 }
 
 /** Altura en pantalla de la silueta del entrenador sin retrasar; `ARBOL_SIZE.referencePx` es la media de los 14 originales. */
@@ -71,7 +81,7 @@ export function arbolTrainerReference(metadata: Sprite3d) {
 
 /** Altura de la Pokédex (m) y mediana del alto de la silueta por fotograma (px del lienzo; `gen:arbol-heights`). */
 export type ArbolSize = { heightm: number; frameHeight: number }
-type Options = { field?: ArbolField; size?: ArbolSize }
+type Options = { field?: ArbolField; size?: ArbolSize; trainerId?: string }
 
 /** Encuadre de combate compartido con la maqueta. */
 export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot, options: Options = {}) {
@@ -90,10 +100,12 @@ export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot, options: Op
   // (Mandibuzz, 328 px de unión frente a 219). La unión sigue acotando el hueco del rival.
   const size = slot === 'front' ? options.size : undefined
   const battleFactor = size
-    ? Math.min(arbolRivalHeight(size.heightm) / size.frameHeight, ARBOL_SIZE.maxHeight / height, ARBOL_SIZE.maxWidth / width)
+    ? Math.min(arbolRivalHeight(size.heightm) / size.frameHeight, ARBOL_SIZE.maxHeight / size.frameHeight, ARBOL_SIZE.maxWidth / width)
     : Math.max(scene.scale / metadata.spriteScale, minimum / Math.max(width, height))
-  const depth = slot === 'trainer' && options.field ? TRAINER_DEPTH[options.field] : { scale: 1, dx: 0, dy: 0 }
-  const factor = slot === 'intro' ? scene.scale / metadata.spriteScale : Math.min(battleFactor,
+  const field = slot === 'trainer' && options.field ? TRAINER_DEPTH[options.field] : { scale: 1, dx: 0, dy: 0 }
+  const nudge = slot === 'trainer' && options.trainerId ? TRAINER_NUDGE[options.trainerId] : undefined
+  const depth = nudge ? { ...field, dx: field.dx + nudge.dx, dy: field.dy + nudge.dy } : field
+  const factor = slot === 'intro' ? scene.scale / metadata.spriteScale : size ? battleFactor : Math.min(battleFactor,
     (scene.right - scene.left) / width, (scene.bottom - scene.top) / height,
     slot === 'back' ? (198 - scene.top) / (.6 * height) : Infinity) * depth.scale
   const [anchorX, anchorY] = arbolSpriteAnchor(metadata)
@@ -102,7 +114,12 @@ export function arbolSpritePlacement(metadata: Sprite3d, slot: Slot, options: Op
   // El jugador se recorta naturalmente por abajo, pero al menos el 60 % del cuerpo
   // queda sobre el HUD (y=198), incluso si es diminuto o flota lejos del origen.
   const floor = slot === 'back' ? Math.min(scene.bottom, 198 + height * factor * .4) : scene.bottom
-  if (slot !== 'intro') {
+  if (size) {
+    // El rival con altura conocida conserva el sitio de sus pies (Jose, 17/12/2026): si no cabe, lo que sobra se corta en el borde de
+    // la pantalla o pasa por detrás de su barra de vida, en vez de desplazarlo hacia el centro del campo. Solo no cruza el borde izquierdo
+    // de su hueco.
+    x = Math.max(scene.left - left * factor, x)
+  } else if (slot !== 'intro') {
     x = Math.max(scene.left - left * factor, Math.min(x, scene.right - right * factor))
     y = Math.max(scene.top - top * factor, Math.min(y, floor - bottom * factor))
   }

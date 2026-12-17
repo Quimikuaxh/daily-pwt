@@ -6,7 +6,7 @@ import { getDailyChallenge } from '../../../core/challenge'
 import { makeGameData } from '../../../test-utils/fixtures'
 import { mkView, pMon, rMon } from '../../../test-utils/view'
 import { avatarForSeed } from '../introAssets'
-import { arbolBattleSprite, arbolField, UsumTopScreen, usumMessageLines, usumHudRow, usumRivalThrowOffset } from './UsumTopScreen'
+import { arbolBattleSprite, arbolField, UsumTopScreen, usumMessageLines, usumHudRow, usumRivalThrowOffset, rivalShadow } from './UsumTopScreen'
 import { speciesSprite } from '../../common/spriteUrls'
 import { usumStageScaleFor, USUM_STAGE_HEIGHT, USUM_STACKED_HEIGHT } from './usumStageScale'
 import { usumInkSpan, usumTextWidth } from './UsumText'
@@ -300,6 +300,16 @@ describe('pantalla superior del Árbol', () => {
   })
 })
 
+
+describe('sombra del rival', () => {
+  // Jose, 17/12/2026: la sombra fija de 52 × 8 en el origen apenas se veía bajo Groudon o Kyogre, y sus patas delanteras quedaban fuera.
+  it('mide la mitad del ancho de su silueta, mínimo 52, y cubre la huella hasta su punto más bajo', () => {
+    const grounded = { width: 384, bounds: [0, 0, 384, 300], anchor: [192, 260] }
+    expect(rivalShadow(grounded, { width: 192 })).toEqual({ left: 96, top: 130 + 10, width: 96, height: 20 + 9.6 })
+    const floating = { width: 384, bounds: [100, 0, 284, 200], anchor: { x: 192, y: 260 } }
+    expect(rivalShadow(floating, { width: 96 })).toEqual({ left: 48, top: 65, width: 52, height: 52 * .2 })
+  })
+})
 
 describe('mensajes y estados USUM', () => {
   it.each(['Una línea', 'Primera línea\nSegunda línea'])('centra el mensaje %s dentro de los 46 px y deja margen a descendentes', message => {

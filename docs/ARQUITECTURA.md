@@ -329,3 +329,7 @@ Formato debug del sim (mitigado en `engine.ts` y test); sim de ~1 MB gzip en mó
   - **Árbol:** el legendario en los seis jefes y `signatures` (`arbol-rules.json`) en los demás. Si el insignia no está en el equipo de ese día, el orden no cambia: forzarlo cambiaría los equipos.
   - **Rojo y Azul:** sin insignia en ningún modo.
   - Se aplica al final de la generación, después de habilidades, equipo del jugador y géneros, para que solo cambie el orden. La Torre no lo aplica: usa `resolvePwtRival`, y cambiarlo alteraría rachas en curso.
+- **DEC-133 El Árbol sin entrenamiento, como el PWT (Jose, 17/12/2026).** Desde `ARBOL_UNTRAINED_FROM`, el rival y el jugador van con 0 EV y naturaleza Seria; los IV no cambian (los de la categoría del rival y, el jugador, los mismos). Antes de esa fecha, los EV y la naturaleza de cada set (PRD §0).
+  - **Al final de la generación** (`untrained` en `arbolChallengeFor`), como DEC-132: especies, sets, objetos, habilidades, géneros y orden salen iguales, y solo cambian EV y naturaleza. Los datos (`trainers.json`, `player-sets.json`) conservan los publicados.
+  - **Fecha:** el día siguiente al merge en `main`, para no cambiar el reto en curso ni los publicados.
+  - **Descartados:** quitar solo los 4 EV sobrantes de las propuestas (252 + 252 + 4) para igualarlas con la ROM; tocar los datos en vez de la generación, que obligaba a regenerar y cambiaba los retos ya publicados.
