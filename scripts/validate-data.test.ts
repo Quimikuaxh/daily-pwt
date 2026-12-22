@@ -75,7 +75,7 @@ describe('validate-data: datos reales', () => {
   it('los datos versionados no tienen problemas', async () => {
     const { problems, coverage } = await validateData()
     expect(problems).toEqual([])
-    expect(coverage.trainers).toBe(53)
+    expect(coverage.trainers).toBe(54)
     expect(coverage.trainersWithoutVariants).toEqual([])
   })
 })

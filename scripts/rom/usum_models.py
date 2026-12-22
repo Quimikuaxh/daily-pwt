@@ -1,6 +1,6 @@
 """Extrae modelos animados de combate de USUM a la caché local, sin copiar la ROM.
 
-Uso: python3 scripts/rom/usum_models.py RUTA_ROM [--out DIRECTORIO]
+Uso: python3 scripts/rom/usum_models.py RUTA_ROM [--out DIRECTORIO] [--roza RUTA_ROM_RUBI_OMEGA]
 Requiere Python 3, Pillow y NumPy. Consulte docs/ARBOL-MODELOS.md.
 """
 import argparse
@@ -30,10 +30,21 @@ TRAINERS = {
     'kiawe': (20, 'tr0020_00'), 'kukui': (5, 'tr0004_00'),
     'lulu': (22, 'tr0022_00'), 'francine': (15, 'tr0015_00'),
     'blasco': (39, 'tr0050_00'),
-    'giovanni': (277, 'tr0040_00'), 'magno': (278, 'tr0041_00'),
-    'aquiles': (279, 'tr0042_00'), 'helio': (280, 'tr0043_00'),
+    'giovanni': (277, 'tr0040_00'), 'helio': (280, 'tr0043_00'),
     'ghechis': (281, 'tr0044_00'), 'lysson': (282, 'tr0045_00'),
     'lylia': (3, 'tr0002_00'), 'chris': (23, 'tr0023_00'),
+}
+
+
+# Entrenadores con el modelo de Rubí Omega y Zafiro Alfa (DEC-137): cinco entradas seguidas por personaje (modelo, un paquete sin usar
+# y tres de animaciones). `frame` es la postura de su presentación (ranura 1) que se mantiene en la espera; `yaw` lo pone de frente.
+ROZA_GARC = 'a/1/3/3'
+ROZA_PRESENTATION_SLOT = 1
+ROZA_BREATH = 'helio'
+ROZA_TRAINERS = {
+    'maximo': dict(entry=40, model='rsbt0005_00', frame=0, yaw=-0.75),
+    'magno': dict(entry=45, model='rsbt0019_00', frame=0, yaw=0),
+    'aquiles': dict(entry=50, model='rsbt0024_00', frame=65, yaw=0),
 }
 
 
@@ -186,6 +197,29 @@ def trainer_sources(archive, name):
                                     'motion_slot': idle_slot, 'motion_selection': TRAINER_MOTION_SELECTION}
 
 
+def roza_sources(archive, usum, source):
+    """Modelo de ROZA en espera; la respiración sale de un entrenador de USUM (`h3d.standing`)."""
+    import h3d
+    from gfanim import skeleton
+    from gfmodel import pack_entries
+    entry = source['entry']
+    pack, breath, _ = trainer_sources(usum, source['breath'])
+    address = next(a for kind, _, a in pack_entries(pack) if kind == 'model')
+    gltf, report = h3d.animated_gltf(archive.read(entry), archive.read(entry + source.get('pack', 2)), source['motion_slot'], source['frame'], source['yaw'],
+                                     skeleton(pack[address:]), breath)
+    if not any(node.get('name') == source['model'] for node in gltf['nodes']):
+        raise ValueError(f"La entrada {entry} no contiene {source['model']}")
+    return gltf, report
+
+
+def trainer_source(identifier):
+    """Origen que se guarda en el manifiesto y decide si un modelo ya extraído sigue valiendo."""
+    if identifier in ROZA_TRAINERS:
+        return dict(garc=ROZA_GARC, motion_slot=ROZA_PRESENTATION_SLOT, breath=ROZA_BREATH, **ROZA_TRAINERS[identifier])
+    entry, model = TRAINERS.get(identifier, (None, None))
+    return dict(garc=TRAINER_GARC, entry=entry, model=model, motion_selection=TRAINER_MOTION_SELECTION)
+
+
 def extract(rom_path, out=OUT, pokemon=(727, 445), trainers=('cintia',)):
     """Escribe un JSON glTF autónomo por identificador y devuelve su validación numérica."""
     rom = Rom(rom_path)
@@ -230,13 +264,13 @@ def plan_manifest(pool, catalog):
         models.append({**requirement, 'source': row, 'status': 'dudoso' if row else 'fallo',
                        'reason': row['reason'] if row else 'Especie sin catálogo', 'file': None, 'pending': True})
     for identifier in pool['trainers']:
-        entry, model = TRAINERS.get(identifier, (None, None))
+        source = trainer_source(identifier)
+        entry = source['entry']
         models.append(dict(id=identifier, kind='trainer', sides=['front'], file=None, pending=True,
                            status='dudoso' if entry is not None else 'fallo',
                            reason=('Identidad por revisar; standing de combate en el slot 4' if entry is not None
                                    else 'Sina sin localizar; tr0055_00 es Máscara Real, no usar como sustituto'),
-                           source=dict(garc=TRAINER_GARC, entry=entry, model=model,
-                                       motion_selection=TRAINER_MOTION_SELECTION)))
+                           source=source))
     for row in models:
         if row['id'] in GIF_FALLBACKS:
             row.update(fallback='gif', status='fallo', pending=False, file=None, reason=GIF_FALLBACKS[row['id']])
@@ -268,7 +302,7 @@ def reusable_model(path, source):
         return False
 
 
-def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=None):
+def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=None, roza_path=None):
     from model_catalog import pool_data, load_catalog
     pool = pool if pool is not None else pool_data()
     catalog = catalog if catalog is not None else load_catalog()
@@ -287,6 +321,7 @@ def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=N
                               previous.get(row['id'], {}).get('fallback') == row.get('fallback') else row
                               for row in manifest['models']]
     rom = Rom(rom_path)
+    roza = Rom(roza_path) if roza_path else None
     archives = {}
     skipped = 0
     try:
@@ -308,17 +343,23 @@ def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=N
                         row['validation'] = json.load(handle)['extras'].get('validation', {})
                 else:
                     garc = source['garc']
+                    if garc == ROZA_GARC and roza is None:
+                        raise ValueError('Modelo de Rubí Omega: falta --roza RUTA_ROM')
                     if garc not in archives:
-                        archives[garc] = Archive(rom, garc)
+                        archives[garc] = Archive(roza if garc == ROZA_GARC else rom, garc)
                     archive = archives[garc]
-                    if row['kind'] == 'pokemon':
+                    if garc == ROZA_GARC:
+                        gltf, report = roza_sources(archive, archives.setdefault(TRAINER_GARC, Archive(rom, TRAINER_GARC)), source)
+                        origin = source
+                    elif row['kind'] == 'pokemon':
                         actual = pokemon_entry(archive.read(0), source['species'], source['variant'])
                         if actual != source['entry']:
                             raise ValueError('Catálogo incompatible con la tabla de esta ROM')
                         pack, animation, origin = pokemon_sources(archive, source['species'], source['variant'])
                     else:
                         pack, animation, origin = trainer_sources(archive, row['id'])
-                    gltf, report = animated_gltf(pack, animation)
+                    if garc != ROZA_GARC:
+                        gltf, report = animated_gltf(pack, animation)
                     gltf['extras']['source'] = origin
                     gltf['extras']['catalogSource'] = source
                     write_json(destination, gltf)
@@ -335,6 +376,8 @@ def extract_pool(rom_path, out=OUT, force=False, pool=None, catalog=None, only=N
             print(f"{row['id']}: {row['status']}" + (f" — {row['reason']}" if row['status'] != 'ok' else ''), flush=True)
     finally:
         rom.file.close()
+        if roza:
+            roza.file.close()
     manifest['summary'] = {status: sum(r['status'] == status for r in manifest['models'])
                            for status in ('ok', 'dudoso', 'fallo')}
     manifest['summary'].update(pokemon=len(pool['requirements']), trainers=len(pool['trainers']), skipped=skipped)
@@ -350,6 +393,7 @@ if __name__ == '__main__':
     parser.add_argument('--pool', action='store_true', help='Todo el pool y los entrenadores')
     parser.add_argument('--force', action='store_true', help='Regenera también los modelos válidos')
     parser.add_argument('--only', help='Ids semánticos separados por comas; requiere --pool')
+    parser.add_argument('--roza', help='ROM descifrada de Rubí Omega, para los entrenadores de ROZA_TRAINERS')
     parser.add_argument('--catalog', action='store_true', help='Regenera la tabla semántica versionada')
     args = parser.parse_args()
     if args.only and not args.pool:
@@ -363,7 +407,7 @@ if __name__ == '__main__':
         finally:
             rom.file.close()
     if args.pool:
-        result = extract_pool(args.rom, args.out, force=args.force, only=args.only)
+        result = extract_pool(args.rom, args.out, force=args.force, only=args.only, roza_path=args.roza)
         if any(row['status'] == 'fallo' and row.get('fallback') != 'gif' for row in result['models'] if not args.only or row['id'] in args.only.split(',')):
             raise SystemExit(1)
     elif not args.catalog:

@@ -31,7 +31,10 @@ describe('scripts/build-audio.mjs', () => {
     // Daily Battle Tree (Jose, 29/11/2026): 10 pistas, una por tema de rival (§3.8); Aza reutiliza unova-elite.
     // Jingle de victoria del Árbol (Jose, 11/12/2026): una pista más.
     // Jefes del Team Rainbow Rocket (Jose, 16/12/2026): cinco pistas; Magno y Aquiles comparten tema.
-    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(64)
+    // Máximo (Jose, 22/12/2026): una pista más, sacada de la ROM de Rubí Omega.
+    expect(plans.find((plan: { id: string }) => plan.id === 'arbol-steven')).toMatchObject({ rom: 'scripts/.cache/arbol/rom-roza', file: 'sound/bgm_sg_vs_champ_sg.dspadpcm.bcstm' })
+    expect(() => planAudio({ ...manifest(), sources: { ...manifest().sources, 'rom-roza': { rom: '/fuera' } } })).toThrow(/Pista de ROM mal definida/)
+    expect(plans.filter((plan: { kind: string }) => plan.kind === 'music')).toHaveLength(65)
     expect(plans.find((plan: { id: string }) => plan.id === 'emerald-gym')).toMatchObject({ video: 'https://www.youtube.com/watch?v=0j4sfjIXTA0', cacheName: 'emerald-gym.yt' })
     // Sin el pitido de vida baja: lo sustituye la música (decisión de Jose, 30/10/2026).
     // Cambio de requisito (Jose, 12/11/2026): más los 128 efectos de los ataques de Esmeralda (`gen:emerald-move-sounds`).
@@ -57,7 +60,7 @@ describe('scripts/build-audio.mjs', () => {
     expect(Object.keys(unova.music)).toHaveLength(15)
     expect(Object.keys(base.music).some((id) => /^(emerald|unova|arbol)-/.test(id))).toBe(false)
     // El Árbol lleva sus pistas, las de otros modos que usan sus rivales (Aza, el Alto Mando de Teselia) y el mapa de temas.
-    expect(Object.keys(arbol.music).filter((id) => id.startsWith('arbol-'))).toHaveLength(16)
+    expect(Object.keys(arbol.music).filter((id) => id.startsWith('arbol-'))).toHaveLength(17)
     expect(arbol.music['unova-elite']).toEqual(unova.music['unova-elite'])
     expect(arbol.trainers).toEqual({ aza: 'unova-elite', rojo: 'arbol-battle-tree-boss' })
     expect(base.music['gym-unova']).toBeDefined()
@@ -65,8 +68,8 @@ describe('scripts/build-audio.mjs', () => {
     expect(base.trainers).toEqual(input.trainers)
     expect(emerald.sfx).toEqual({ 'emerald-select': {} })
     expect(base.sfx).toEqual({ 'menu-select': {} })
-    // 48 del PWT y las campañas, y 16 del Daily Battle Tree (10 temas, 29/11/2026; el jingle de victoria, 11/12/2026, y 5 temas de los jefes, 16/12/2026).
-    expect(Object.keys(music)).toHaveLength(64)
+    // 48 del PWT y las campañas, y 17 del Daily Battle Tree (10 temas, 29/11/2026; el jingle de victoria, 11/12/2026; 5 temas de los jefes, 16/12/2026, y el de Máximo, 22/12/2026).
+    expect(Object.keys(music)).toHaveLength(65)
   })
 
   it('rechaza ids duplicados, ids no seguros y orígenes desconocidos', async () => {
@@ -115,6 +118,12 @@ describe('scripts/build-audio.mjs', () => {
         continue
       }
       const { loopStartSec = NaN, loopEndSec = NaN, durationSec } = entry
+      if (id === 'arbol-steven') {
+        // De la ROM: el bucle es el del propio fichero, que acaba en su última muestra, sin fundido.
+        expect(entry).toMatchObject({ loopStartSec: 14.4551, loopEndSec: 70.5161 })
+        expect(loopEndSec, id).toBeLessThan(durationSec)
+        continue
+      }
       // Más de 30 s: el tema de rival de Cheren (Negro y Blanco) da la vuelta cada 38 s; los de N2/B2, cada 44 s o más.
       expect(loopEndSec - loopStartSec, id).toBeGreaterThan(30)
       expect(loopStartSec, id).toBeGreaterThan(5)

@@ -10,8 +10,8 @@ import { makeGameData } from '../test-utils/fixtures'
 describe('loadGameData (datos reales)', () => {
   const data = loadGameData()
 
-  it('carga los 53 entrenadores del roster', () => {
-    expect(data.trainers).toHaveLength(53)
+  it('carga los 53 entrenadores del roster y a Iris (DEC-136)', () => {
+    expect(data.trainers).toHaveLength(54)
     expect(data.trainers.map((t) => t.id)).toEqual(expect.arrayContaining(['brock', 'camila', 'maximo', 'misty', 'plubio', 'rojo']))
   })
 
@@ -19,9 +19,9 @@ describe('loadGameData (datos reales)', () => {
     expect(data.dataVersion.length).toBeGreaterThan(0)
   })
 
-  it('tiene un rosterSchedule que arranca en el día 0 con los 53 ids', () => {
+  it('tiene un rosterSchedule que arranca en el día 0 con los 53 ids del PWT del juego', () => {
     expect(data.rosterSchedule[0]).toMatchObject({ fromDayIndex: 0 })
-    expect([...data.rosterSchedule[0].trainerIds].sort()).toEqual(data.trainers.map((t) => t.id).sort())
+    expect([...data.rosterSchedule[0].trainerIds].sort()).toEqual(data.trainers.filter((t) => !t.guest).map((t) => t.id).sort())
   })
 
   it('incluye pool del jugador, dex y nombres', () => {

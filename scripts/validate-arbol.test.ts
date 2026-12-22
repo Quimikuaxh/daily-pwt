@@ -102,13 +102,15 @@ describe('validate-arbol: rivales y calendario', () => {
     expect(arbolTrainerProblems(blasco, rules).join('\n')).toMatch(/se esperan \["azumarill","roserade"\]/)
   })
 
-  it('el calendario empieza con los 14 originales y pasa a los 22 en el día 14 (DEC-131)', () => {
+  it('el calendario empieza con los 14 originales y pasa a la bolsa ampliada, sin Sina, en el día 14 (DEC-131, DEC-135)', () => {
     const schedule = readJson('data', 'arbol', 'trainers.json').rosterSchedule
     const original = { fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }
-    expect(schedule).toEqual([original, { fromDayIndex: 14, trainerIds: rules.trainerIds }])
+    const expanded = rules.trainerIds.filter((id: string) => id !== 'sina')
+    expect(schedule).toEqual([original, { fromDayIndex: 14, trainerIds: expanded }])
     expect(arbolScheduleProblems(schedule, rules)).toEqual([])
     expect(arbolScheduleProblems([{ fromDayIndex: 0, trainerIds: rules.trainerIds }], rules).join()).toMatch(/rosterExpansionDay/)
-    expect(arbolScheduleProblems([original, { fromDayIndex: 14, trainerIds: rules.trainerIds.slice(0, -1) }], rules)).not.toEqual([])
+    expect(arbolScheduleProblems([original, { fromDayIndex: 14, trainerIds: expanded.slice(0, -1) }], rules)).not.toEqual([])
+    expect(arbolScheduleProblems([original, { fromDayIndex: 14, trainerIds: rules.trainerIds }], rules)).not.toEqual([])
   })
 })
 

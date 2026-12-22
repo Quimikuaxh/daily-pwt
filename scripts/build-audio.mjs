@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { isMain } from './lib/cli.mjs'
 import { CACHE_DIR, fromRoot } from './lib/paths.mjs'
@@ -23,6 +23,9 @@ export const SFX_ARGS = ['-vn', '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a
 export const TRIM_SILENCE = 'silenceremove=start_periods=1:start_threshold=-60dB,areverse,silenceremove=start_periods=1:start_threshold=-60dB,areverse'
 /** Solo el del principio: una pista que debe sonar en cuanto se pide (la de vida baja); sus puntos de bucle cuentan ya sin él. */
 const TRIM_LEADING_SILENCE = 'silenceremove=start_periods=1:start_threshold=-60dB'
+
+/** El bucle de las pistas de una ROM acaba en la última muestra del fichero: un margen lo deja dentro de la pista. */
+const PAD_END = 'apad=pad_dur=0.1'
 
 /** Puntos de bucle (DEC-57): los dos o ninguno, y el final después del principio. */
 function loopOf(item) {
@@ -58,6 +61,12 @@ export function planAudio(manifest) {
       if (!source.video.startsWith('https://')) throw new Error(`Vídeo mal definido: ${item.id}`)
       const loop = loopOf(item)
       return { kind, id: item.id, path, video: source.video, cacheName: `${item.id}.yt`, trimLeadingSilence: item.trimLeadingSilence === true, ...(loop && { loop }) }
+    }
+    // Pista sacada de una ROM propia (Máximo, DEC-137): la carpeta de la caché y la ruta dentro del juego.
+    if (kind === 'music' && source.rom) {
+      if (!source.rom.startsWith('scripts/.cache/') || !/^sound\/[\w.]+\.bcstm$/.test(item.file ?? '')) throw new Error(`Pista de ROM mal definida: ${item.id}`)
+      const loop = loopOf(item)
+      return { kind, id: item.id, path, rom: source.rom, file: item.file, cacheName: item.file.split('/').pop(), ...(loop && { loop }) }
     }
     if (kind === 'music') {
       if (!source.baseUrl?.startsWith('https://') || !item.file) throw new Error(`Pista mal definida: ${item.id}`)
@@ -98,6 +107,20 @@ function downloadVideoAudio(item) {
   if (!existsSync(target)) throw new Error(`yt-dlp no ha dejado el audio de ${item.video}`)
   return target
 }
+
+/** Pista de una ROM descifrada que ya está en la caché (`scripts/rom/n3ds.py`). */
+function extractRomAudio(item) {
+  const target = resolve(MUSIC_CACHE, item.cacheName)
+  if (existsSync(target) && statSync(target).size > 0) return target
+  const folder = fromRoot(item.rom)
+  const rom = existsSync(folder) && readdirSync(folder).find((name) => name.endsWith('.3ds'))
+  if (!rom) throw new Error(`Falta la ROM descifrada en ${folder}`)
+  mkdirSync(MUSIC_CACHE, { recursive: true })
+  execFileSync('python3', [fromRoot('scripts', 'rom', 'n3ds.py'), resolve(folder, rom), '--extraer', item.file, target], { stdio: 'inherit' })
+  return target
+}
+
+const musicSource = (item) => (item.rom ? extractRomAudio(item) : item.video ? downloadVideoAudio(item) : downloadFlac(item))
 
 /** `input` es una ruta, o `pipe:0` con los bytes en `stdin`. */
 export function encode(input, target, args, filter, stdin) {
@@ -157,7 +180,7 @@ async function main() {
     const target = resolve(AUDIO_DIR, item.path.replace(/^audio\//, ''))
     try {
       if (force || !existsSync(target)) {
-        if (item.kind === 'music') encode(item.video ? downloadVideoAudio(item) : await downloadFlac(item), target, MUSIC_ARGS, item.trimLeadingSilence ? TRIM_LEADING_SILENCE : undefined)
+        if (item.kind === 'music') encode(await musicSource(item), target, MUSIC_ARGS, item.trimLeadingSilence ? TRIM_LEADING_SILENCE : item.rom ? PAD_END : undefined)
         else encode('pipe:0', target, SFX_ARGS, item.gainDb ? `${TRIM_SILENCE},volume=${item.gainDb}dB` : TRIM_SILENCE, extractEntry(item.zip, item.entry))
         console.log(`  ${item.path}`)
       }

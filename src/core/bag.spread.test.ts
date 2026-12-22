@@ -9,11 +9,18 @@ const traits: TrainerTraits = Object.fromEntries(data.trainers.map((t) => [t.id,
 const schedule = data.rosterSchedule
 const n = schedule[0].trainerIds.length
 const CYCLES = 40
-const days = Array.from({ length: n * CYCLES }, (_, day) => rivalForDay(day, schedule, LAUNCH_OPENING, traits))
+// Dos ciclos de 53 y, desde el día 106, de 54 con Iris (DEC-136).
+const cycles = Array.from({ length: CYCLES }, (_, c) => {
+  const [first, second] = schedule
+  const before = second.fromDayIndex / n
+  return c < before ? { from: c * n, ids: first.trainerIds } : { from: second.fromDayIndex + (c - before) * second.trainerIds.length, ids: second.trainerIds }
+})
+const days = Array.from({ length: cycles[CYCLES - 1].from + cycles[CYCLES - 1].ids.length }, (_, day) => rivalForDay(day, schedule, LAUNCH_OPENING, traits))
 
 describe('reparto de la bolsa (UT-88)', () => {
   it('cada ciclo es una permutación del roster y los cuatro primeros días son los publicados', () => {
-    for (let c = 0; c < CYCLES; c++) expect([...days.slice(c * n, (c + 1) * n)].sort()).toEqual([...schedule[0].trainerIds].sort())
+    expect(cycles.map(({ ids }) => ids.length).slice(0, 3)).toEqual([53, 53, 54])
+    for (const { from, ids } of cycles) expect([...days.slice(from, from + ids.length)].sort()).toEqual([...ids].sort())
     expect(days.slice(0, 4)).toEqual(['misty', 'fredo', 'anton', 'mirto'])
   })
 

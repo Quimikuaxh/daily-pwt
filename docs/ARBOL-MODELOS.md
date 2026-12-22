@@ -7,8 +7,6 @@ Este catálogo prevalece sobre las referencias anteriores a Sina como modelo ren
 | Id | Entrada `a/1/7/4` | Modelo |
 |---|---:|---|
 | giovanni | 277 | tr0040_00 |
-| magno | 278 | tr0041_00 |
-| aquiles | 279 | tr0042_00 |
 | helio | 280 | tr0043_00 |
 | ghechis | 281 | tr0044_00 |
 | lysson | 282 | tr0045_00 |
@@ -25,6 +23,33 @@ npm run gen:arbol-heights && npm run gen:arbol-sprites && npm run gen:arbol-crie
 ```
 
 `--solo` necesita el manifiesto completo en `scripts/.cache/arbol/models/manifest.json`. Los 16 renders se revisaron a ojo el 16/12/2026; la entrada de Kyurem Blanco, dudosa en el catálogo, es la correcta.
+
+## Modelos de Rubí Omega/Zafiro Alfa (DEC-137, 22/12/2026)
+
+Máximo, Magno y Aquiles salen de la ROM de Rubí Omega (descifrada, en `scripts/.cache/arbol/rom-roza/`), GARC `a/1/3/3`: 15 personajes de 5 entradas, el modelo (BCH) y cuatro paquetes de animación.
+
+| Id | Entrada | Modelo |
+|---|---:|---|
+| maximo | 40 | rsbt0005_00 |
+| magno | 45 | rsbt0019_00 |
+| aquiles | 50 | rsbt0024_00 |
+
+El resto: 0 y 5 los protagonistas de X/Y, 20 Aura, 25 Bruno, 30 y 35 Blasco, 55 Tristana. No hay líderes de gimnasio ni Alto Mando (por eso no está Plubio).
+
+- **Lector:** `scripts/rom/h3d.py` (malla, esqueleto, materiales y animación GF1Motion); la escritura del glTF es la de `gfmodel.py` y `gfanim.py`. Las pendientes de GF1Motion vienen por segundo y los giros `axis_angle`, por medio ángulo.
+- **Espera:** ROZA no trae ninguna en combate (ranura 1, presentación; 2 y 7, lanzamiento; 4, derrota). Se usa un fotograma de la presentación (`ROZA_TRAINERS` en `usum_models.py`) con la respiración de Helio en tronco, cabeza y hombros. *Descartados:* el vaivén de su propia animación (casi inmóvil) y copiar entera una espera de USUM (proporciones y pies distintos).
+- **Contorno:** solo de silueta (`gfSilhouetteOutline`), igual en toda la figura. El casco normal se lo saltaba en pelo y cara, y la mano de Magno quedaba enmarcada en negro.
+- **Ilustración del VS:** render del mismo modelo (`roza_vs.py`), a 400 × 240. *Descartada:* la de WikiDex, de 323 × 194 y con otro encuadre.
+
+```sh
+U=scripts/.cache/arbol/rom/<ultraluna>.3ds; O=scripts/.cache/arbol/rom-roza/<rubi-omega>.3ds; C=scripts/.cache/arbol
+python3 scripts/rom/usum_models.py "$U" --roza "$O" --pool --only maximo,magno,aquiles --force
+node scripts/render-arbol-models.mjs --manifest $C/models/manifest.json --only maximo,magno,aquiles --brightness 1.18 --output $C/sprites3d-v2 --force
+npm run gen:arbol-sprites3d -- --origen $C/sprites3d-v2 --modelos $C/models/manifest.json --solo maximo,magno,aquiles
+python3 scripts/rom/roza_vs.py "$U" "$O" && npm run gen:usum-assets
+```
+
+Tras `gen:usum-assets`, revisa `git status`: si la caché local tiene renders viejos del escenario, los publica encima de los buenos. Restáuralos.
 
 ## Catálogo de espera: selección explícita (30/11/2026)
 
@@ -2103,6 +2128,30 @@ Las regresiones añadidas cubren las profundidades medidas de Wailord en ambas
 vistas, conservación de cámaras pequeñas y escala mundial, geometría tardía
 detrás de la cámara inicial, margen y anclaje. Chromium y las suites quedan a
 cargo del coordinador en este encargo.
+### Piezas ocultas y pose fija (22/12/2026)
+
+- **Encuadra solo lo que se pinta.** Una malla glTF con varias primitivas se carga como grupo y `gfVisibility`
+  oculta el grupo, no sus mallas: comprueba siempre los antecesores (`isShown`). Mirar solo `visible` de la malla
+  metía en el encuadre la segunda ancla oculta de Dhelmise: ocupaba media imagen y en combate se ampliaba 1,44 veces.
+- **Los frontales fijos de Datos se renderizan con `--pose-fija`**: encuadra el primer fotograma, el único que se
+  publica, y se ciñe a sus píxeles macizos (`paintedFit`). Encuadrar el bucle dejaba pequeños a Huntail (nado),
+  Weezing (gas transparente) y Yanmega (alas). No lo uses en los sprites animados: recortaría el resto del bucle.
+- **Un sprite ampliado por encima de su resolución se ve pixelado.** `scripts/arbol-sprites3d-nitidez.test.ts` lo
+  comprueba para el campo y para Datos. Si falla, corrige el encuadre; subir el tamaño del lienzo solo lo disimula y pesa más.
+- Regenerados: Dhelmise (espalda y Datos), Weezing, Huntail y Yanmega (Datos). El resto conserva su render: los
+  otros modelos con piezas ocultas no se amplían.
+
+```sh
+C=scripts/.cache/arbol
+node scripts/render-arbol-models.mjs --manifest $C/models/manifest.json --only <ids> --brightness 1.18 --output $C/sprites3d-v2
+npm run gen:arbol-sprites3d -- --origen $C/sprites3d-v2 --modelos $C/models/manifest.json --solo <ids>
+node scripts/render-arbol-models.mjs --manifest $C/models/manifest-frontales.json --include-doubtful --only <ids> --size 256 --fps 2 --brightness 1.18 --pose-fija --output $C/frontales/todo
+npm run gen:arbol-sprites3d-fijos -- --solo <ids>
+```
+
+Si el publicador dice «Id sin modelo ni exclusión», al manifiesto local le falta ese modelo: extráelo con
+`usum_models.py ROM --pool --only <id>`.
+
 ## Publicación web q90 (DEC-117, Jose, 30/11/2026)
 
 Publica `public/sprites/arbol3d/` con `npm run gen:arbol-sprites3d`. Lee los PNG

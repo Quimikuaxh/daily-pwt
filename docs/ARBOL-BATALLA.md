@@ -17,7 +17,7 @@ documento, se copia el comportamiento del daily PWT.
 |---|---|---|
 | Reto | Uno por día natural, numerado desde `ARBOL_LAUNCH_DATE` (#1 = lanzamiento del modo). Misma fecha local, mismo reto para todos | Sí, con numeración propia |
 | Semilla | `hash("daily-arbol:v1:" + YYYY-MM-DD)`; independiente de la del PWT | Mismo mecanismo |
-| Rivales | Los 22 entrenadores del Árbol: las Leyendas Rojo y Azul y Destra, Acromo, Cintia, Dexio, Aza, Guzmán, Kiawe, Kukui, Lulú, Francine, Sina, Blasco, Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis y Lysson. Los ocho últimos, desde el segundo ciclo (DEC-131). Bolsa barajada por ciclo (DEC-03): no se repite ninguno hasta que salen todos | Mismo mecanismo |
+| Rivales | Los 23 entrenadores del Árbol: las Leyendas Rojo y Azul y Destra, Acromo, Cintia, Dexio, Aza, Guzmán, Kiawe, Kukui, Lulú, Francine, Sina, Blasco, Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis, Lysson y Máximo. Los nueve últimos, desde el segundo ciclo (DEC-131, DEC-137). Sina no combate desde el 31/12/2026 (DEC-135). Bolsa barajada por ciclo (DEC-03): no se repite ninguno hasta que salen todos | Mismo mecanismo |
 | Equipo del rival | **6 contra 6.** Seis especies distintas de su pool del Árbol y, de cada una, uno de sus sets al azar. A los que no llegan a 6 (Rojo, Cintia, Kiawe, Francine y Blasco) se les añaden las especies fijadas en los datos (§3.2) | El PWT usa equipos fijos por variante; aquí el sorteo sustituye a la variante |
 | Primer Pokémon del rival | Sorteado con el PRNG del día | Sí (no hay reglas de «siempre saca primero») |
 | Nivel | 50 en los dos bandos | Sí |
@@ -183,12 +183,12 @@ el flujo de assets; la configuración por sí sola no cambia `public/ui/usum/esc
 
 ## Entrenadores especiales (DEC-131)
 
-Desde el segundo ciclo (día 14 del modo, 20/01/2027) entran Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis y Lysson, todos con IV 25. El porqué y las alternativas descartadas, en ARQUITECTURA (DEC-131).
+Desde el segundo ciclo (día 14 del modo, 20/01/2027) entran Giovanni, Chris, Lylia, Magno, Aquiles, Helio, Ghechis, Lysson y Máximo, todos con IV 25. El porqué y las alternativas descartadas, en ARQUITECTURA (DEC-131 y DEC-137).
 
-- **Sets:** Giovanni, Chris y Lylia parten de los suyos del Árbol; el resto son propuestas aprobadas, en `data/arbol/raw/specials/` (fuentes y límites en su `README.md`). Para cambiar uno, edita el texto y lanza `npm run gen:arbol -- --offline`.
+- **Sets:** Giovanni, Chris y Lylia parten de los suyos del Árbol; Máximo, de los del PWT (`data/trainers.json`); el resto son propuestas aprobadas, en `data/arbol/raw/specials/` (fuentes y límites en su `README.md`). Para cambiar uno, edita el texto y lanza `npm run gen:arbol -- --offline`.
 - **Legendario:** va en todos los equipos de su jefe y cierra el equipo (DEC-132). Helio y Lysson alternan entre dos.
-- **Clases** (`a/0/3/6`, fichero 111): Giovanni «Entrenador» (190), Lylia «Entrenadora» (189), Magno «Equipo Magma» (200), Aquiles «Equipo Aqua» (198), Helio «Equipo Galaxia» (199), Ghechis «Equipo Plasma» (201) y Lysson «Team Flare» (202). Chris es «Capitán» por decisión de producto, como Kiawe; la ROM usa «Entrenador».
-- **Recursos:** modelos 3D de la ROM (`ARBOL-MODELOS.md`); ilustraciones del VS de WikiDex, como las demás (`VS` en `scripts/rom/usum_assets.py`); música del Team Rainbow Rocket para los seis jefes (Magno y Aquiles comparten pista) y la de entrenador para Chris y Lylia.
+- **Clases** (`a/0/3/6`, fichero 111): Giovanni «Entrenador» (190), Lylia «Entrenadora» (189), Magno «Equipo Magma» (200), Aquiles «Equipo Aqua» (198), Helio «Equipo Galaxia» (199), Ghechis «Equipo Plasma» (201) y Lysson «Team Flare» (202). Máximo, «Campeón». Chris es «Capitán» por decisión de producto, como Kiawe; la ROM usa «Entrenador».
+- **Recursos:** modelos 3D de la ROM (`ARBOL-MODELOS.md`); ilustraciones del VS de WikiDex, como las demás (`VS` en `scripts/rom/usum_assets.py`), salvo Magno, Aquiles y Máximo, hechas con su modelo de ROZA (`roza_vs.py`); música del Team Rainbow Rocket para los seis jefes (Magno y Aquiles comparten pista) la de entrenador para Chris y Lylia, y la de campeón de ROZA para Máximo.
 
 ### Pokémon insignia (DEC-132)
 
@@ -391,6 +391,7 @@ sus rivales y el mapa `trainers`). `validate:data` comprueba que cada rival tien
 | Kiawe, Lulú | `arbol-island-kahuna` | «Battle! (Island Kahuna)», SM |
 | Kukui | `arbol-champion-usum` | «Battle! (Champion)» de USUM, disco de USUM del Super Music Collection de SM |
 | Francine | `arbol-team-skull-admin` | «Battle! (Team Skull Admin)», SM |
+| Máximo | `arbol-steven` | Combate contra Máximo de ROZA, de la ROM (`sound/bgm_sg_vs_champ_sg`) |
 | Blasco | `arbol-wally` | Combate contra Blasco de ROZA, vídeo de YouTube (`9sX_54hHcEE`): ROZA no está en Internet Archive |
 
 Jingle de victoria del Resultado (Jose, 11/12/2026, «el de USUM»): `arbol-victory`, «Victory! (Trainer)» del disco 1 del Super Music
@@ -617,7 +618,8 @@ animado: no recodifiques el WebP animado ni alteres la caché original.
 El formato fijo evita sumar los megabytes de cientos de bucles al límite de
 1 GB de GitHub Pages (DEC-117).
 
-Regenera offline desde los renders de 256 px, 2 fps y brillo 1,18:
+Regenera offline desde los renders de 256 px, 2 fps, brillo 1,18 y `--pose-fija`
+(ARBOL-MODELOS, «Piezas ocultas y pose fija»):
 
 ```bash
 npm run gen:arbol-sprites3d-fijos

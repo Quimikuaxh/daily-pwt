@@ -5,6 +5,7 @@
  * Mientras no existan `data/arbol/trainers.json` y `data/arbol/player-sets.json` (entregas X1 y X2), no hay nada que validar y se
  * informa de ello sin fallar. En cuanto existe uno, se valida entero.
  */
+import { arbolRosterSchedule } from './lib/arbol-schedule.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
@@ -123,11 +124,7 @@ export function arbolTrainerProblems(trainer, rules) {
 }
 
 export function arbolScheduleProblems(schedule, rules) {
-  const expected = [
-    { fromDayIndex: 0, trainerIds: rules.legacyTrainerIds },
-    { fromDayIndex: rules.rosterExpansionDay, trainerIds: rules.trainerIds },
-  ]
-  return JSON.stringify(schedule) === JSON.stringify(expected) ? [] : ['rosterSchedule: los 14 originales desde el día 0 y la bolsa ampliada desde rosterExpansionDay (DEC-131)']
+  return JSON.stringify(schedule) === JSON.stringify(arbolRosterSchedule(rules)) ? [] : ['rosterSchedule: los 14 originales desde el día 0 y la bolsa ampliada, sin los retirados, desde rosterExpansionDay (DEC-131, DEC-135)']
 }
 
 /** Valida los dos ficheros. `trainersFile` o `playerSetsFile` pueden faltar (`null`) mientras no existan. */
@@ -152,7 +149,8 @@ export async function validateArbol({ trainersFile, playerSetsFile, names = null
       for (const set of trainer.pool ?? []) {
         checkId(set)
         problems.push(...(await arbolSetProblems(set, set.id ?? trainer.id, { rules, names, trainerId: trainer.id })))
-        if (evTotal(set) < rules.fullEvTotal) lowEvRivalSets.push(`${set.id} (${evTotal(set)})`)
+        // Los equipos traídos del PWT (Máximo, DEC-137) van sin EV a propósito.
+        if (evTotal(set) < rules.fullEvTotal && !set.origin?.startsWith('Set del PWT')) lowEvRivalSets.push(`${set.id} (${evTotal(set)})`)
       }
     }
   }

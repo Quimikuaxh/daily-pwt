@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from model_catalog import choose_variant, load_catalog, pool_data
-from usum_models import plan_manifest, reusable_model, extract_pool, TRAINERS, trainer_idle, trainer_sources
+from usum_models import plan_manifest, reusable_model, extract_pool, TRAINERS, ROZA_TRAINERS, trainer_idle, trainer_sources
 
 
 class CatalogTest(unittest.TestCase):
@@ -21,8 +21,8 @@ class CatalogTest(unittest.TestCase):
         for requirement in pool['requirements']:
             self.assertIsNotNone(rows[requirement['id']]['source'], requirement['id'])
             self.assertEqual(rows[requirement['id']]['sides'], requirement['sides'])
-        self.assertEqual(set(pool['trainers']) - {'sina'}, set(TRAINERS))
-        self.assertEqual(len(pool['trainers']), 22)
+        self.assertEqual(set(pool['trainers']) - {'sina'}, set(TRAINERS) | set(ROZA_TRAINERS))
+        self.assertEqual(len(pool['trainers']), 23)
         self.assertEqual(rows['charizardmegax']['sides'], ['front', 'back'])
         self.assertEqual(rows['meowsticf']['source']['variant'], 1)
         self.assertEqual(rows['raichualola']['source']['variant'], 2)
@@ -35,11 +35,12 @@ class CatalogTest(unittest.TestCase):
         expected = {'guzman': (13, 'tr0013_00'), 'kiawe': (20, 'tr0020_00'),
                     'kukui': (5, 'tr0004_00'), 'lulu': (22, 'tr0022_00'),
                     'francine': (15, 'tr0015_00'),
-                    'giovanni': (277, 'tr0040_00'), 'magno': (278, 'tr0041_00'),
-                    'aquiles': (279, 'tr0042_00'), 'helio': (280, 'tr0043_00'),
+                    'giovanni': (277, 'tr0040_00'),  'helio': (280, 'tr0043_00'),
                     'ghechis': (281, 'tr0044_00'), 'lysson': (282, 'tr0045_00'),
                     'lylia': (3, 'tr0002_00'), 'chris': (23, 'tr0023_00')}
         self.assertNotIn('sina', TRAINERS)
+        self.assertEqual({name: (row['entry'], row['model']) for name, row in ROZA_TRAINERS.items()},
+                         {'maximo': (40, 'rsbt0005_00'), 'magno': (45, 'rsbt0019_00'), 'aquiles': (50, 'rsbt0024_00')})
         for name, identity in expected.items():
             self.assertEqual(TRAINERS[name], identity)
 

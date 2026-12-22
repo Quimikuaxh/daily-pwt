@@ -19,10 +19,12 @@ const allRivalSets = trainers.flatMap((t) => t.variants.flatMap((v) => v.team))
 const REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', null]
 
 describe('estructura (UT-27)', () => {
-  it('hay 53 entrenadores (46 líderes y 7 campeones, PRD §7.3), incluidos los 6 de F1', () => {
-    expect(trainers).toHaveLength(53)
-    expect(trainers.filter((t) => t.category === 'leader')).toHaveLength(46)
-    expect(trainers.filter((t) => t.category === 'champion')).toHaveLength(7)
+  it('hay 53 entrenadores (46 líderes y 7 campeones, PRD §7.3), incluidos los 6 de F1, y una invitada: Iris (DEC-136)', () => {
+    const original = trainers.filter((t) => !t.guest)
+    expect(original).toHaveLength(53)
+    expect(trainers.filter((t) => t.guest).map((t) => t.id)).toEqual(['iris'])
+    expect(original.filter((t) => t.category === 'leader')).toHaveLength(46)
+    expect(original.filter((t) => t.category === 'champion')).toHaveLength(7)
     expect(trainers.map((t) => t.id)).toEqual(expect.arrayContaining(['brock', 'camila', 'maximo', 'misty', 'plubio', 'rojo']))
   })
 
@@ -36,7 +38,7 @@ describe('estructura (UT-27)', () => {
     expect(trainers.find((t) => t.id === 'teniente-surge')!.nameEs).toBe('Teniente Surge')
   })
 
-  it('el calendario incluye a los 53 entrenadores en la última entrada', () => {
+  it('el calendario incluye a todos los entrenadores en la última entrada', () => {
     const schedule = trainersFile.rosterSchedule as { trainerIds: string[] }[]
     expect([...schedule[schedule.length - 1].trainerIds].sort()).toEqual(trainers.map((t) => t.id).sort())
   })
@@ -160,8 +162,10 @@ describe('legalidad Gen 5 (UT-28)', () => {
 })
 
 describe('verified (UT-29)', () => {
-  it('todos los sets de los rivales tienen verified: true', () => {
-    expect(allRivalSets.filter((s) => s.verified !== true).map((s) => s.species)).toEqual([])
+  it('todos los sets de los rivales tienen verified: true, salvo la propuesta de los invitados', () => {
+    const setsOf = (guest: boolean) => trainers.filter((t) => Boolean(t.guest) === guest).flatMap((t) => t.variants.flatMap((v) => v.team))
+    expect(setsOf(false).filter((s) => s.verified !== true).map((s) => s.species)).toEqual([])
+    expect(setsOf(true).filter((s) => s.verified !== false).map((s) => s.species)).toEqual([])
   })
 
   it('todos los sets del pool tienen verified: true', () => {

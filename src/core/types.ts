@@ -31,6 +31,8 @@ export type Trainer = {
   sprite: string
   ivs: number
   alwaysLeadsWith?: string
+  /** No participa en el PWT del juego (Iris): solo rival del daily, fuera de la Torre y del pool del jugador (DEC-136). */
+  guest?: boolean
   variants: TeamVariant[]
 }
 

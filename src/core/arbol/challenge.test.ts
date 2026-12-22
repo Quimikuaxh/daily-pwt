@@ -5,7 +5,7 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { arbolChallengeFor, arbolItemKind, getArbolChallenge } from './challenge'
 import { loadArbolData } from '../../data/arbolData'
-import { ARBOL_LAUNCH_DATE, ARBOL_UNTRAINED_FROM, LAUNCH_DATE, SIGNATURE_LAST_FROM } from '../launch'
+import { ARBOL_LAUNCH_DATE, ARBOL_RETIRED_FROM, ARBOL_UNTRAINED_FROM, LAUNCH_DATE, SIGNATURE_LAST_FROM } from '../launch'
 import { dayIndex } from '../date'
 import { addDays, range } from '../../test-utils/dates'
 import rules from './arbol-rules.json'
@@ -42,12 +42,24 @@ describe('reto del Daily Battle Tree', () => {
     expect(challenges[41].number).toBe(dayIndex(challenges[41].date, LAUNCH_DATE) + 1)
   })
 
-  it('el primer ciclo saca a los 14 rivales originales y, desde el segundo, los 22 (DEC-131), sin juntar a las dos Leyendas', () => {
+  it('el primer ciclo saca a los 14 rivales originales (con Lulú en el día de Sina) y, desde el segundo, los 22 (DEC-131, DEC-135, DEC-137)', () => {
     const ids = challenges.map((c) => c.trainer.id)
-    expect(new Set(ids.slice(0, 14))).toEqual(new Set(rules.legacyTrainerIds))
-    for (const start of [14, 36]) expect(new Set(ids.slice(start, start + 22))).toEqual(new Set(rules.trainerIds))
-    // Los ocho nuevos entran el 20/01/2027, el día 14 del Árbol.
+    const active = (list: string[]) => new Set(list.filter((id) => id !== 'sina'))
+    expect(new Set(ids.slice(0, 14))).toEqual(active(rules.legacyTrainerIds))
+    for (const start of [14, 36]) expect(new Set(ids.slice(start, start + 22))).toEqual(active(rules.trainerIds))
+    // Los nueve nuevos entran el 20/01/2027, el día 14 del Árbol.
     expect(arbolDates[rules.rosterExpansionDay]).toBe('2027-01-20')
+  })
+
+  it('Sina no combate desde ARBOL_RETIRED_FROM y su día lo ocupa Lulú, sin mover los demás del ciclo (DEC-135)', () => {
+    const calendar = challenges.slice(0, 14).map((c) => [c.date, c.trainer.id])
+    expect(calendar).toEqual([
+      ['2026-12-16', 'lulu'], ['2026-12-20', 'cintia'], ['2026-12-21', 'guzman'], ['2026-12-22', 'azul'], ['2026-12-26', 'kukui'],
+      ['2026-12-30', 'dexio'], ['2027-01-01', 'lulu'], ['2027-01-02', 'destra'], ['2027-01-06', 'aza'], ['2027-01-08', 'kiawe'],
+      ['2027-01-09', 'rojo'], ['2027-01-10', 'acromo'], ['2027-01-14', 'blasco'], ['2027-01-16', 'francine'],
+    ])
+    expect(calendar.filter(([date]) => date >= ARBOL_RETIRED_FROM)[0]).toEqual(['2027-01-01', 'lulu'])
+    for (const date of arbolDates) expect(getArbolChallenge(date, data).trainer.id, date).not.toBe('sina')
   })
 
   it('no salen dos Leyendas seguidas', () => {

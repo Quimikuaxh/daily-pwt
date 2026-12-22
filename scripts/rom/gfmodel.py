@@ -209,7 +209,8 @@ def vertex_attributes(writes):
             offset += offset & 1
         attributes.append({'register': (permutation >> (i * 4)) & 0xf, 'kind': kind, 'components': components, 'offset': offset})
         offset += struct.calcsize(kind) * components
-    if offset != stride:
+    # H3D (6.ª generación) rellena el paso hasta múltiplo de cuatro; Game Freak no deja relleno mayor.
+    if offset != stride and (offset + 3) & ~3 != stride:
         raise ValueError(f'Los atributos ocupan {offset} bytes y el paso es {stride}')
     return attributes, stride
 
@@ -316,7 +317,30 @@ def to_gltf(data, skip=()):
         elif magic == b'mesh':
             meshes.append(mesh(data, pos))
         pos += 0x10 + length
+    return build_gltf(meshes, materials, states, metadata, images, skip)
 
+
+def submesh_vertices(submesh):
+    """Atributos y atributos constantes de una submalla, por registro. H3D (`h3d.py`) los trae ya decodificados en `columns` y `fixed`."""
+    if 'columns' in submesh:
+        return submesh['columns'], submesh['fixed']
+    writes = pica(submesh['enable'])
+    attributes, stride = vertex_attributes(writes)
+    columns = {attribute['register']: [struct.unpack_from(f"<{attribute['components']}{attribute['kind']}", submesh['vbuf'], i * stride + attribute['offset'])
+                                       for i in range(submesh['vertices'])] for attribute in attributes}
+    return columns, fixed_attributes(writes)
+
+
+def submesh_indices(submesh):
+    """Índices de triángulo de una submalla de Game Freak o de H3D (`triangles`)."""
+    if 'triangles' in submesh:
+        return submesh['triangles']
+    short_indices, count = dict(pica(submesh['index_commands'])).get(0x227, 0) >> 31, submesh['indices']
+    return struct.unpack(f"<{count}{'H' if short_indices else 'B'}", submesh['ibuf'][:count * (2 if short_indices else 1)])
+
+
+def build_gltf(meshes, materials, states, metadata, images, skip=()):
+    """glTF estático a partir de mallas y materiales ya leídos; lo comparten GFModel (7.ª generación) y H3D (6.ª, `h3d.py`)."""
     gltf = {'asset': {'version': '2.0', 'generator': 'daily-pwt scripts/rom/gfmodel.py'}, 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [],
             'meshes': [], 'buffers': [], 'bufferViews': [], 'accessors': [], 'materials': [], 'textures': [], 'images': [],
             'samplers': []}
@@ -363,12 +387,8 @@ def to_gltf(data, skip=()):
             continue
         primitives = []
         for submesh in source['submeshes']:
-            writes = pica(submesh['enable'])
-            attributes, stride = vertex_attributes(writes)
-            short_indices = dict(pica(submesh['index_commands'])).get(0x227, 0) >> 31
+            (columns, fixed), indices = submesh_vertices(submesh), submesh_indices(submesh)
             n = submesh['vertices']
-            columns = {attribute['register']: [struct.unpack_from(f"<{attribute['components']}{attribute['kind']}", submesh['vbuf'], i * stride + attribute['offset'])
-                                               for i in range(n)] for attribute in attributes}
             positions = columns[POSITION]
             prim = {'POSITION': accessor(struct.pack(f'<{n * 3}f', *(c for v in positions for c in v)), 5126, n, 'VEC3', 34962,
                                          [min(v[k] for v in positions) for k in range(3)], [max(v[k] for v in positions) for k in range(3)])}
@@ -383,14 +403,13 @@ def to_gltf(data, skip=()):
                     prim[key] = accessor(struct.pack(f'<{n * 2}f', *(c for v in columns[register] for c in v[:2])), 5126, n, 'VEC2', 34962)
             if COLOR in columns:
                 prim['COLOR_0'] = accessor(bytes(c for v in columns[COLOR] for c in v), 5121, n, 'VEC4', 34962, normalized=True)
-            elif COLOR in fixed_attributes(writes):
+            elif COLOR in fixed:
                 # Fixed colors are float24 in the same 0..255 units as byte colors;
                 # preserve fractional alpha (12.75, 127.5), including exact zero.
-                color = fixed_attributes(writes)[COLOR]
+                color = fixed[COLOR]
                 prim['COLOR_0'] = accessor(struct.pack(f'<{n * 4}f',
                     *(c / 255 for _ in range(n) for c in color)), 5126, n, 'VEC4', 34962)
-            count = submesh['indices']
-            indices = struct.unpack(f"<{count}{'H' if short_indices else 'B'}", submesh['ibuf'][:count * (2 if short_indices else 1)])
+            count = len(indices)
             index_accessor = accessor(struct.pack(f'<{count}H', *indices), 5123, count, 'SCALAR', 34963)
             name = submesh['material']
             if name not in material_index:

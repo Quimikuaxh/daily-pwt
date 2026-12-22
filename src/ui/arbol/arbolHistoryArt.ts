@@ -13,8 +13,8 @@ import type { ArbolHistoryArt } from '../replay/historyArt'
 export const BUST: Record<string, [x: number, top: number]> = {
   rojo: [207, 13], azul: [204, 3], destra: [203, 2], acromo: [198, 0], cintia: [215, 8], dexio: [208, 8], aza: [211, 0],
   guzman: [138, 1], kiawe: [178, 1], kukui: [203, 10], lulu: [211, 29], francine: [212, 20], sina: [190, 25], blasco: [188, 27],
-  giovanni: [198, 2], magno: [198, 10], aquiles: [205, 8], helio: [205, 5], ghechis: [192, 0], lysson: [202, 0], lylia: [192, 47],
-  chris: [206, 44],
+  giovanni: [198, 2], magno: [194, 6], aquiles: [198, 6], helio: [205, 5], ghechis: [192, 0], lysson: [202, 0], lylia: [192, 47],
+  chris: [206, 44], maximo: [208, 6],
 }
 
 /** Dibujos de un día del Árbol en el historial; `null` si los datos ya no dan ese reto (como en el PWT, sin dibujos). */

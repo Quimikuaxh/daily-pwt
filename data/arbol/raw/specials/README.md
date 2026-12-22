@@ -9,3 +9,5 @@ Regenera los ocho especiales con `node scripts/import-arbol.mjs --offline`. El i
 La exportación local omite las repeticiones de las especies compartidas descritas en la aprobación. Aplica el mapa `shared` del importador: Mightyena y Crobat de Magno para Aquiles; Crobat de Magno para Helio; Gyarados, Honchkrow y Houndoom de Helio para Lysson. Copia el set completo, asignando un id propio por entrenador. No mantengas copias manuales adicionales en las fuentes.
 
 Las habilidades de los sets oficiales son las habilidades normales de la especie, excluida la oculta, como el fallback existente del importador. Los registros del Árbol no codifican una habilidad por set. `verified: true` acredita los campos extraídos de la ROM; la selección de habilidades se documenta como convención en `origin`.
+
+Máximo (22/12/2026, DEC-137) no tiene texto aquí: su equipo se lee de `data/trainers.json` y sus dos objetos cambiados están en `PWT_TEAMS` (`scripts/lib/arbol-specials.mjs`).

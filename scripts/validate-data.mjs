@@ -249,7 +249,7 @@ export async function validateData() {
   }
   const rosterIds = ROSTER.map((entry) => entry.id)
   for (const id of rosterIds) if (!trainerIds.has(id)) problems.push(`falta el entrenador del roster «${id}» (PRD §7.3)`)
-  for (const id of trainerIds) if (!rosterIds.includes(id)) problems.push(`entrenador fuera del roster «${id}»`)
+  for (const { id, guest } of trainers) if (!rosterIds.includes(id) && !guest) problems.push(`entrenador fuera del roster «${id}»`)
 
   const variantIds = new Set()
   for (const variant of trainers.flatMap((trainer) => trainer.variants ?? [])) {

@@ -133,6 +133,10 @@ describe('Superficies de expresión de entrenadores', () => {
     expect(materialPolicy(body).outline).toBe(true)
     expect(materialPolicy({...body, gfExpressionSurface: true}).outline).toBe(false)
     expect(materialPolicy({...body, gfExpressionSurface: false}).outline).toBe(true)
+    // Modelos de ROZA: contorno de silueta en toda superficie opaca, también donde `edgeType` lo quita; nunca en los cristales.
+    expect(materialPolicy({...body, gfMaterial: {...body.gfMaterial, edgeType: 1}}).outline).toBe(false)
+    expect(materialPolicy({...body, gfMaterial: {...body.gfMaterial, edgeType: 1}, gfSilhouetteOutline: 0.6}).outline).toBe(true)
+    expect(materialPolicy({...body, gfState: {...body.gfState, alphaMode: 'BLEND'}, gfSilhouetteOutline: 0.6}).outline).toBe(false)
     expect(body.gfState.alphaMode).toBe('OPAQUE')
   })
 })
@@ -244,6 +248,29 @@ describe('Cámara y muestras de sprites 3D', () => {
     expect(() => animationCamera(base, [])).toThrow('sin geometría')
     expect(() => animationCamera(base, [[0, 0, NaN]])).toThrow('no finita')
     expect(() => animationCamera({...base, position: base.target}, points)).toThrow('referencia')
+  })
+
+  it('no encuadra una malla cuyo grupo está oculto (la segunda ancla de Dhelmise)', async () => {
+    const { isShown } = await load()
+    const scene = { visible: true, parent: null }
+    const mesh = (group: boolean, own = true) => ({ visible: own, parent: { visible: group, parent: scene } })
+    expect(isShown(mesh(true))).toBe(true)
+    expect(isShown(mesh(false))).toBe(false)
+    expect(isShown(mesh(true, false))).toBe(false)
+  })
+
+  it('ciñe la pose fija a lo pintado, sin contar la geometría transparente (gas de Weezing)', async () => {
+    const { animationFit, framingAnchor, paintedFit } = await load()
+    const size = 64
+    const wide = animationFit([[-100, -100, 1000], [100, 100, 1000]], 17, size)
+    const rgba = new Uint8ClampedArray(size * size * 4)
+    for (let y = 20; y < 30; y++) for (let x = 10; x < 30; x++) rgba[(y * size + x) * 4 + 3] = 255
+    const fit = paintedFit(rgba, wide, 17, size)
+    expect(fit.spriteScale).toBeGreaterThan(wide.spriteScale * 2)
+    // Los bordes pintados (con su holgura) quedan a 4 px del lienzo y centrados.
+    expect(framingAnchor([fit.bounds.minX, 0, 1], fit, size).x).toBeCloseTo(4)
+    expect(framingAnchor([fit.bounds.maxX, 0, 1], fit, size).x).toBeCloseTo(size - 4)
+    expect(() => paintedFit(new Uint8ClampedArray(size * size * 4), wide, 17, size)).toThrow('sin píxeles')
   })
 
   it('gira rival y jugador para que se miren: el rival hacia la izquierda y el jugador hacia la derecha', async () => {

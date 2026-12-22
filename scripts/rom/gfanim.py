@@ -266,11 +266,9 @@ fixed_attributes = gfmodel.fixed_attributes
 
 def vertex_skin(submesh, bone_count):
     """Mapea índices locales de submalla a índices del skin y normaliza pesos PICA."""
-    writes = gfmodel.pica(submesh['enable'])
-    attrs, stride = gfmodel.vertex_attributes(writes)
-    columns = {a['register']: np.array([struct.unpack_from(f"<{a['components']}{a['kind']}", submesh['vbuf'], i * stride + a['offset'])
-                                      for i in range(submesh['vertices'])]) for a in attrs}
-    for register, value in fixed_attributes(writes).items():
+    columns, fixed = gfmodel.submesh_vertices(submesh)
+    columns = {register: np.array(values) for register, values in columns.items()}
+    for register, value in fixed.items():
         columns[register] = np.tile(value, (submesh['vertices'], 1))
     if 7 not in columns:
         raise ValueError('Submalla sin índices de hueso')
@@ -375,14 +373,18 @@ def animated_gltf(pack, animation):
     """glTF incrustado con skin y espera muestreada a 30 Hz; devuelve también la validación."""
     model_address = next(a for k, _, a in gfmodel.pack_entries(pack) if k == 'model')
     model = pack[model_address:]
-    bones = skeleton(model)
+    meshes = [gfmodel.mesh(model, address) for kind, address in sections(model) if kind == b'mesh']
+    return animate_gltf(gfmodel.to_gltf(pack), skeleton(model), meshes, animation)
+
+
+def animate_gltf(gltf, bones, meshes, animation):
+    """Añade esqueleto, pesos y espera a un glTF estático (`gfmodel.build_gltf`) hecho con esas mismas mallas."""
     names = {b['name'] for b in bones}
     unknown = set(animation['tracks']) - names
     if unknown:
         raise ValueError(f'La animación refiere huesos desconocidos: {sorted(unknown)}')
     if animation['frames'] <= 0 or not animation['loop']:
         raise ValueError('La espera debe tener duración positiva y marca de bucle')
-    gltf = gfmodel.to_gltf(pack)
     visibility = animation.get('visibility', {})
     for node in gltf['nodes']:
         name = node['name']
@@ -444,17 +446,12 @@ def animated_gltf(pack, animation):
     for i in mesh_nodes:
         gltf['nodes'][i]['skin'] = 0
     geometry = []
-    mesh_index = 0
-    for kind, address in sections(model):
-        if kind != b'mesh':
-            continue
-        source = gfmodel.mesh(model, address)
-        for sub, primitive in zip(source['submeshes'], gltf['meshes'][mesh_index]['primitives']):
+    for source, target in zip(meshes, gltf['meshes']):
+        for sub, primitive in zip(source['submeshes'], target['primitives']):
             positions, joints, weights = vertex_skin(sub, len(bones))
             primitive['attributes']['JOINTS_0'] = add(joints, 'VEC4', 5123, 34962)
             primitive['attributes']['WEIGHTS_0'] = add(weights, 'VEC4', target=34962)
             geometry.append((positions, joints, weights))
-        mesh_index += 1
     frames = animation['frames']
     times = add(np.arange(frames + 1) / 30, 'SCALAR')
     poses = [pose_at(bones, animation, f) for f in range(frames + 1)]

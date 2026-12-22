@@ -143,6 +143,15 @@ export function reconcileSpriteIndex(sprites, manifest) {
   return sprites.filter(row => !known.has(row.name) || available.has(row.name))
 }
 
+/** Visible de verdad: three.js no pinta una malla si oculta cualquiera de sus antecesores. Una malla glTF
+ * con varias primitivas se carga como un grupo, y la pista de visibilidad se aplica al grupo, no a sus hijas:
+ * mirar solo `visible` de la malla metía en el encuadre piezas ocultas (la segunda ancla de Dhelmise).
+ */
+export function isShown(object) {
+  for (let node = object; node; node = node.parent) if (!node.visible) return false
+  return true
+}
+
 /** Encuadra la caja proyectada de todo el bucle, sin retener todos los vértices.
  * Los puntos son [x, y, profundidad] en espacio de cámara; el iterable puede
  * recorrer skinning/visibilidad por fotograma. Nunca escala el modelo 3D.
@@ -164,6 +173,23 @@ export function animationFit(points, fov, size, padding = 4) {
     spriteScale: tangent / required, padding,
     center: [(minX + maxX) / 2, (minY + maxY) / 2],
     bounds: {minX, minY, maxX, maxY} }
+}
+
+/** Reencuadra una pose fija por sus píxeles pintados (RGBA de un primer render con `fit`).
+ * Cuentan los píxeles macizos (alfa > 160) y 2 px alrededor: el empaquetador (`despeckle`) borra el resto.
+ * Solo vale para una pose: en un bucle, el encuadre debe cubrir todos los fotogramas.
+ */
+export function paintedFit(rgba, fit, fov, size) {
+  let left = size, top = size, right = -1, bottom = -1
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (rgba[(y * size + x) * 4 + 3] <= 160) continue
+    left = Math.min(left, x); right = Math.max(right, x)
+    top = Math.min(top, y); bottom = Math.max(bottom, y)
+  }
+  if (right < 0) throw new Error('Pose fija sin píxeles pintados')
+  const tangent = Math.tan(fit.fov * Math.PI / 360)
+  const at = (px, py) => [fit.center[0] + (px / size * 2 - 1) * tangent, fit.center[1] + (1 - py / size * 2) * tangent, 1]
+  return animationFit([at(left - 2, top - 2), at(right + 3, bottom + 3)], fov, size, fit.padding)
 }
 
 /** Coordenadas en píxeles desde arriba/izquierda; admite anclajes fuera del lienzo. */
@@ -211,7 +237,8 @@ export function materialPolicy(material, family = []) {
       // The incandescent disks are layered open surfaces, not closed bodies:
       // an opaque back-face hull writes depth over their interior, leaving rings.
       // An extruded back-face hull thickens open expression geometry (e.g. lips).
-      outline: !material.gfExpressionSurface && shader !== 'PDC_pm_mikaruge_IncALW' &&
+      // `gfSilhouetteOutline` (ROZA) never writes depth, so it cannot leak over lips or hands.
+      outline: material.gfSilhouetteOutline ? material.gfState.alphaMode === 'OPAQUE' : !material.gfExpressionSurface && shader !== 'PDC_pm_mikaruge_IncALW' &&
         !(shader === 'PDC_pm_rotom_BodyALW' && family.some(m => m.gfMaterial?.fragmentShader === 'PDC_pm_mikaruge_IncALW')) &&
         !flameFamily && !inputs.incandescent && !inputs.layeredAlbedo &&
         !/^Fire|_FireBelt/.test(shader) && material.gfMaterial.edgeType === 0 && material.gfState.alphaMode === 'OPAQUE',

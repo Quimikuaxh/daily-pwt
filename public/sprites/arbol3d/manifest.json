@@ -12,7 +12,7 @@
     "pillow": "10.2.0",
     "libwebp": "1.3.2"
   },
-  "modelManifestSha256": "3eea2a5a3ce86814c9ea8c600c662a046c72f4430197e47720f48d3c260bec02",
+  "modelManifestSha256": "cb4e404a557249e03c5db9fa0528d70d12a7a3c5abf9e87d172940f57aee1a41",
   "fallback": [
     {
       "id": "castformrainy",
@@ -2007,50 +2007,53 @@
       "kind": "trainer",
       "width": 384,
       "height": 384,
-      "spriteScale": 1.4998076211631866,
+      "spriteScale": 1.8216149344199923,
       "anchor": {
-        "x": 194.8276742422746,
-        "y": 364.090368765647
+        "x": 204.80886429837466,
+        "y": 355.8415927283353
       },
       "bounds": [
-        99,
+        101,
         5,
-        285,
-        378
+        283,
+        379
       ],
       "duration": 1.3333333730697632,
       "frames": 40,
-      "bytes": 343204,
-      "sha256": "b36c86cc93ddb1862ffdeedfa02900e7b3636de86eaf60338eed74f2398809b9",
+      "bytes": 342630,
+      "sha256": "85292a7d4ab6475152b4a28b6463336bbdaf8be94973aac4bc82e82106349cda",
       "origin": {
         "path": "scripts/.cache/arbol/sprites3d/aquiles-front",
-        "sha256": "276d03d9af72d7d5b305e75d18706525e0e1d0b895381778da569a997320b9a7",
-        "metadataSha256": "6f0aa160a159a78cd78064b0b18efa7d023022c7c357c4f2793595f0d274226b",
+        "sha256": "375e6efa58ca3ea2c400d8165b3689eeabb9c67dba1b2e271f975bc090ce6622",
+        "metadataSha256": "020c078c11513c0e24c023cae7407460e37852c363fa6910ed3588af43759945",
         "model": {
-          "garc": "a/1/7/4",
-          "entry": 279,
-          "model": "tr0042_00",
-          "motion_selection": "standing-slot-4-v2"
+          "garc": "a/1/3/3",
+          "motion_slot": 1,
+          "breath": "helio",
+          "entry": 50,
+          "model": "rsbt0024_00",
+          "frame": 65,
+          "yaw": 0
         }
       },
       "framing": {
         "version": 3,
-        "fov": 11.422641574703677,
-        "spriteScale": 1.4998076211631866,
+        "fov": 9.414745530513486,
+        "spriteScale": 1.8216149344199923,
         "padding": 4,
         "center": [
-          -0.0014729359089825263,
-          0.001341320378791068
+          -0.005493436095642939,
+          -0.018032573469969428
         ],
         "bounds": {
-          "minX": -0.05092022286311964,
-          "minY": -0.09658790596164454,
-          "maxX": 0.04797435104515459,
-          "maxY": 0.09927054671922668
+          "minX": -0.04498419731427362,
+          "minY": -0.09866157865912893,
+          "maxX": 0.03399732512298774,
+          "maxY": 0.06259643171919008
         },
         "originalFov": 17.061531219896267,
-        "worldHeight": 200.02565380174082,
-        "worldUnitsPerPixel": 0.5209001401087,
+        "worldHeight": 164.68903187573002,
+        "worldUnitsPerPixel": 0.42887768717638025,
         "sampledFrames": 40
       }
     },
@@ -8330,25 +8333,25 @@
       "kind": "pokemon",
       "width": 384,
       "height": 384,
-      "spriteScale": 0.34898082411053516,
+      "spriteScale": 0.6891528404310739,
       "anchor": {
-        "x": 187.28609138259614,
-        "y": 204.5903571702743
+        "x": 182.78077426501255,
+        "y": 404.7980686655512
       },
       "bounds": [
-        123,
+        57,
         4,
-        259,
-        192
+        327,
+        379
       ],
       "duration": 2.933333396911621,
       "frames": 88,
-      "bytes": 808004,
-      "sha256": "d9f02e2353c950265a18c20d5cda5bc30969c1a5a6c31b74ef4102f3986482c7",
+      "bytes": 1879548,
+      "sha256": "08f1d001de4bc9248a3450f08ef0b394841bced822731b95e99f856c857a4c1d",
       "origin": {
         "path": "scripts/.cache/arbol/sprites3d/dhelmise-back",
-        "sha256": "33bd2a83c34c7847b7f9e7a4e3d17ffa83e549f33e7e71fc2f0951c2fbde6e47",
-        "metadataSha256": "a864986d010c9437601b97e8dd6e0c08ea0355a83946884c14ad165fc97941ae",
+        "sha256": "ac888ba963d0c1ec41d006c4f83714b0ce406b775c5bd7dafa70f34eaf15f359",
+        "metadataSha256": "71c24b8c7f71bc9c1c8bed5f72a613ba8fb534dd01da98f6c6ebcd53ff1d7d24",
         "model": {
           "id": "dhelmise",
           "name": "Dhelmise",
@@ -8366,22 +8369,22 @@
       },
       "framing": {
         "version": 3,
-        "fov": 23.596624406069004,
-        "spriteScale": 0.34898082411053516,
+        "fov": 17.34281671395054,
+        "spriteScale": 0.6891528404310739,
         "padding": 4,
         "center": [
-          0.00512834321862287,
-          -0.030302878023732827
+          0.007323082552712766,
+          0.10576293761555974
         ],
         "bounds": {
-          "minX": -0.07011853932567158,
-          "minY": -0.2348313496919178,
-          "maxX": 0.08037522576291732,
-          "maxY": 0.17422559364445214
+          "minX": -0.1001947884930135,
+          "minY": -0.04357059206309903,
+          "maxX": 0.11484095359843903,
+          "maxY": 0.25509646729421853
         },
-        "originalFov": 8.338422035470888,
-        "worldHeight": 859.6460873305144,
-        "worldUnitsPerPixel": 2.238661685756548,
+        "originalFov": 11.999891477882686,
+        "worldHeight": 435.3170768509728,
+        "worldUnitsPerPixel": 1.133638220966075,
         "sampledFrames": 88
       }
     },
@@ -20282,50 +20285,53 @@
       "kind": "trainer",
       "width": 384,
       "height": 384,
-      "spriteScale": 1.5789997588087639,
+      "spriteScale": 1.967036348937816,
       "anchor": {
-        "x": 184.92201657147382,
-        "y": 364.4091189079451
+        "x": 187.74981471666,
+        "y": 364.1007007560037
       },
       "bounds": [
-        116,
-        6,
-        268,
+        138,
+        5,
+        246,
         379
       ],
       "duration": 1.3333333730697632,
       "frames": 40,
-      "bytes": 402988,
-      "sha256": "f051b3c719be7297cbc5b44d6eced37680dc398dc73fed99237acd8919c833aa",
+      "bytes": 259044,
+      "sha256": "160caa71bf4c15f548a345d639545a1f9f55a3f68c2aae0cb5d98315dc56ffa1",
       "origin": {
         "path": "scripts/.cache/arbol/sprites3d/magno-front",
-        "sha256": "7b12236e7ab8cdf61e29a7e5d5e52cdc140c10c2135bbf45ea726265ecdbfbc4",
-        "metadataSha256": "290136301b77028caa0afc3680b7f2f3652dfd5aaee1649ae970798cee896a3c",
+        "sha256": "30f103ff69d75d9c7538d3aae93c14c222858aac90ddcface1c71668fbab9b74",
+        "metadataSha256": "96c9509d858b07c39a6a0adc4a87e7e84947efaaa44d18588fbca3268e1ef4c9",
         "model": {
-          "garc": "a/1/7/4",
-          "entry": 278,
-          "model": "tr0041_00",
-          "motion_selection": "standing-slot-4-v2"
+          "garc": "a/1/3/3",
+          "motion_slot": 1,
+          "breath": "helio",
+          "entry": 45,
+          "model": "rsbt0019_00",
+          "frame": 0,
+          "yaw": 0
         }
       },
       "framing": {
         "version": 3,
-        "fov": 10.853267029327727,
-        "spriteScale": 1.5789997588087639,
+        "fov": 8.721512197700392,
+        "spriteScale": 1.967036348937816,
         "padding": 4,
         "center": [
-          0.003502011018486753,
-          -0.002996811957897791
+          0.0016880507848279248,
+          -0.019947151356798653
         ],
         "bounds": {
-          "minX": -0.03426988963710465,
-          "minY": -0.09601455890854084,
-          "maxX": 0.04127391167407816,
-          "maxY": 0.09002093499274526
+          "minX": -0.020178801575441867,
+          "minY": -0.09461531906977017,
+          "maxX": 0.023554903145097717,
+          "maxY": 0.05472101635617286
         },
         "originalFov": 17.061531219896267,
-        "worldHeight": 189.9936958991858,
-        "worldUnitsPerPixel": 0.49477524973746306,
+        "worldHeight": 152.5137042647929,
+        "worldUnitsPerPixel": 0.39717110485623147,
         "sampledFrames": 40
       }
     },
@@ -21257,6 +21263,63 @@
         "worldHeight": 128.6618963002631,
         "worldUnitsPerPixel": 0.33505702161526846,
         "sampledFrames": 60
+      }
+    },
+    {
+      "name": "maximo-front",
+      "id": "maximo",
+      "side": "front",
+      "kind": "trainer",
+      "width": 384,
+      "height": 384,
+      "spriteScale": 1.9867281609031548,
+      "anchor": {
+        "x": 159.00884926338546,
+        "y": 368.0113696866835
+      },
+      "bounds": [
+        123,
+        5,
+        261,
+        379
+      ],
+      "duration": 1.3333333730697632,
+      "frames": 40,
+      "bytes": 364294,
+      "sha256": "72f1b44aebcf074e4f6e4249f51b4a5b3730e3f9fa3902a1ddbe9746fe48eea2",
+      "origin": {
+        "path": "scripts/.cache/arbol/sprites3d/maximo-front",
+        "sha256": "97f0898f842ac3343711ac77f3938d7263ba80b55088d657dbe1714c6a2f1ab7",
+        "metadataSha256": "74c2fe6c813dedb168b3a9c57b4bcef15a823dc6dd9ee8b25a225c74347bfac3",
+        "model": {
+          "garc": "a/1/3/3",
+          "motion_slot": 1,
+          "breath": "helio",
+          "entry": 40,
+          "model": "rsbt0005_00",
+          "frame": 0,
+          "yaw": -0.75
+        }
+      },
+      "framing": {
+        "version": 3,
+        "fov": 8.635395893040632,
+        "spriteScale": 1.9867281609031548,
+        "padding": 4,
+        "center": [
+          0.012973257751208105,
+          -0.01908683874117768
+        ],
+        "bounds": {
+          "minX": -0.01444974723640395,
+          "minY": -0.09301491953771276,
+          "maxX": 0.04039626273882016,
+          "maxY": 0.054841242055357405
+        },
+        "originalFov": 17.061531219896267,
+        "worldHeight": 151.00203737164614,
+        "worldUnitsPerPixel": 0.39323447232199515,
+        "sampledFrames": 40
       }
     },
     {

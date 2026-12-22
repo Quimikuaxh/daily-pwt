@@ -13,6 +13,8 @@ export type TrainerTraits = Record<string, { champion: boolean; region: string |
 export const SPREAD_RULES = { minChampionGap: 6, minSiblingGap: 7, siblings: [['millo', 'maiz', 'zeo']] as readonly (readonly string[])[] }
 
 const BAG_SEED_PREFIX = 'daily-pwt:v1:bag:'
+/** Tope de pruebas de cada intento de la búsqueda de `spreadCycle`. */
+const SEARCH_BUDGET = 200_000
 
 type CycleLocation = { entry: RosterScheduleEntry; cycleIndex: number; positionInCycle: number }
 
@@ -71,7 +73,7 @@ const traitsKey = (traits: TrainerTraits | undefined): string => {
  * repartidos a partes iguales, `offset + round(k·n/C)`, los mismos en todos los ciclos, así que el salto entre ciclos también es de unos
  * n/C días. `offset` es la posición del primer campeón fijado en la apertura (o medio hueco) y se retrasa si el ciclo anterior acabó tarde
  * (cambio de roster). Los líderes rellenan el resto con una búsqueda con vuelta atrás que los prueba en su orden barajado: distinto al
- * último del ciclo anterior, región distinta a sus vecinos y hermanos separados. Si se agota el presupuesto (no pasa con los datos reales),
+ * último del ciclo anterior, región distinta a sus vecinos y hermanos separados. Si se agotan los intentos (no pasa con los datos reales),
  * los que quedan entran en orden barajado. Determinista.
  */
 function spreadCycle(
@@ -119,7 +121,7 @@ function spreadCycle(
     return true
   }
   const open = result.flatMap((id, index) => (id === undefined ? [index] : []))
-  let budget = 200_000
+  let budget = SEARCH_BUDGET
   const fill = (k: number): boolean => {
     if (k === open.length) return true
     for (let candidate = 0; candidate < leaders.length; candidate += 1) {
@@ -134,7 +136,14 @@ function spreadCycle(
     }
     return false
   }
-  if (!fill(0)) open.filter((index) => result[index] === undefined).forEach((index, k) => (result[index] = leaders[k]))
+  // Si un orden de prueba agota el tope, se reintenta girando la lista: un ciclo que ya salía a la primera no cambia (DEC-136).
+  let solved = fill(0)
+  for (let retry = 0; !solved && retry < leaders.length; retry += 1) {
+    leaders.push(leaders.shift()!)
+    budget = SEARCH_BUDGET
+    solved = fill(0)
+  }
+  if (!solved) open.filter((index) => result[index] === undefined).forEach((index, k) => (result[index] = leaders[k]))
   return result as string[]
 }
 

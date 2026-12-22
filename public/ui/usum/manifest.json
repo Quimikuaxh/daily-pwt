@@ -303,6 +303,18 @@
   "source": "ROM USUM, a/0/8/1 (render)",
   "sha256": "37a16c23e14f60ba6f52a959658f4e5887d7574de6e062213dbbed819a6a81d7"
  },
+ "vs/magno.png": {
+  "source": "ROM ROZA, a/1/3/3 (render, roza_vs.py)",
+  "sha256": "f10190619b61543e18b54348b9625cdf5de9408fd6af1ce32b37cef324e36d1c"
+ },
+ "vs/aquiles.png": {
+  "source": "ROM ROZA, a/1/3/3 (render, roza_vs.py)",
+  "sha256": "649d865f2910b48af7895de030a106fc3940eb909fa3ced27b63b9504a00526d"
+ },
+ "vs/maximo.png": {
+  "source": "ROM ROZA, a/1/3/3 (render, roza_vs.py)",
+  "sha256": "7920b22c9398f345f543dbeea9e6b464598d009ca9fe5711fdf513ddcc6a222a"
+ },
  "vs/rojo.png": {
   "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Rojo_SL.png",
   "sha256": "b19017a0f796beef3b09c61557cd07281cc73abe3396fa4bcc40907dfebea8b7"
@@ -362,14 +374,6 @@
  "vs/giovanni.png": {
   "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Giovanni_USUL.png",
   "sha256": "b00d6669319d144fcc50d0ac73f2e2993e8a7081d500a73b3d9714b79947830c"
- },
- "vs/magno.png": {
-  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Magno_USUL.png",
-  "sha256": "d81e5f086c7ede7cfc71b3a954978c03bc5733ebbf3d0f22a56cd78c82e8b90f"
- },
- "vs/aquiles.png": {
-  "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Aquiles_USUL.png",
-  "sha256": "c9b82d5161461bec01e1ba00e7834db62fdc6e693fcfb5378b8c7d86340e3eb0"
  },
  "vs/helio.png": {
   "source": "https://www.wikidex.net/wiki/Archivo%3AVS_Helio_USUL.png",

@@ -10,7 +10,7 @@ import { isMain } from './lib/cli.mjs'
 import { cameraSettings, frameTimes, manifestJobs, selectJobs, reconcileSpriteIndex, materialDiagnosticGLSL } from './lib/model-render.mjs'
 
 export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384, fps = 30,
-  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only, diagnostic = '', output } = {}) {
+  brightness = 1, saturation = 1, tint = '#ffffff', manifest, includeDoubtful = false, force = false, only, diagnostic = '', output, still = false } = {}) {
   materialDiagnosticGLSL(diagnostic)
   cameraSettings('front', false, size)
   frameTimes(1, fps)
@@ -72,7 +72,7 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
     for (const { id, trainer, sides, track } of jobs) {
       for (const view of sides) {
         const name = `${id}-${view}`, dir = join(out, name)
-        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint, ...(track ? { track } : {}), ...(diagnostic ? { diagnostic } : {}) }
+        const stamp = { pipeline: pipelineHash, model: createHash('sha256').update(readFileSync(join(models, `${id}.gltf`))).digest('hex'), size, fps, brightness, saturation, tint, ...(still ? { still } : {}), ...(track ? { track } : {}), ...(diagnostic ? { diagnostic } : {}) }
         const stampPath = join(out, `${name}.render.json`)
         if (!force && existsSync(join(out, `${name}.webp`)) && existsSync(stampPath) &&
           readFileSync(stampPath, 'utf8') === JSON.stringify(stamp)) { console.log(`${name}: omitido`); results.push({ name, status: 'skipped' }); continue }
@@ -81,13 +81,13 @@ export async function renderModels({ ids = ['727', '445', 'cintia'], size = 384,
           rmSync(stampPath, { force: true })
           mkdirSync(dir, { recursive: true })
           const query = new URLSearchParams({ model: `/${id}.gltf`, view, trainer: trainer ? '1' : '0',
-            size, fps, brightness, saturation, tint, diagnostic, ...(track ? { ballTrack: JSON.stringify(track) } : {}) })
+            size, fps, brightness, saturation, tint, diagnostic, ...(still ? { still: '1' } : {}), ...(track ? { ballTrack: JSON.stringify(track) } : {}) })
           await page.goto(`http://sprites.local/index.html?${query}`)
           await page.waitForFunction(() => window.renderDone || window.renderError, null, { timeout: 60_000 })
           const error = await page.evaluate(() => window.renderError)
           if (error) throw new Error(error)
           const info = await page.evaluate(() => window.spriteInfo)
-          const times = frameTimes(info.duration, fps)
+          const times = still ? [0] : frameTimes(info.duration, fps)
           for (const [i, time] of times.entries()) {
             const data = await page.evaluate(t => window.renderFrame(t), time)
             writeFileSync(join(dir, `${String(i).padStart(4, '0')}.png`), Buffer.from(data.split(',')[1], 'base64'))
@@ -137,7 +137,8 @@ if (isMain(import.meta.url)) {
     manifest: { type: 'string' }, 'include-doubtful': { type: 'boolean', default: false },
     force: { type: 'boolean', default: false }, only: { type: 'string' },
     diagnostic: { type: 'string', default: '' }, output: { type: 'string' },
+    'pose-fija': { type: 'boolean', default: false },
   } })
   await renderModels({ ...(positionals.length ? { ids: positionals } : {}), size: Number(values.size),
-    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only, diagnostic: values.diagnostic, output: values.output })
+    fps: Number(values.fps), brightness: Number(values.brightness), saturation: Number(values.saturation), tint: values.tint, manifest: values.manifest, includeDoubtful: values['include-doubtful'], force: values.force, only: values.only, diagnostic: values.diagnostic, output: values.output, still: values['pose-fija'] })
 }

@@ -7114,6 +7114,14 @@
       "sourceBytes": 716,
       "transform": "recorte visible PNG"
     },
+    "sprites/trainers/arbol/maximo.png": {
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/steven-gen6.png",
+      "sha256": "5ec6c3e25d52778f8fc95181ad85af11834188fa50cde665b60534dcda81bc26",
+      "bytes": 1182,
+      "sourceSha256": "5354df46994571bc632cc2f35c1d6abc4c5d3a896b3102cb9713f700452f7059",
+      "sourceBytes": 884,
+      "transform": "recorte visible PNG"
+    },
     "sprites/items/abomasite.png": {
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/abomasite.png",
       "sha256": "aafd139f67341e59304e10dcca5c1ae5f6dfe39d2dbe26feb5026835b6fa3efc",

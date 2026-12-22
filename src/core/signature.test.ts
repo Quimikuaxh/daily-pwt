@@ -10,8 +10,8 @@ const withSignature = data.trainers.filter((trainer) => trainer.alwaysLeadsWith)
 const species = (date: string, trainerId: string) => challengeFor({ date, trainerId }, data).rivalTeam.map((set) => set.species)
 
 describe('Pokémon insignia en último lugar (PWT)', () => {
-  it('51 de los 53 entrenadores tienen insignia; Rojo y Azul, no', () => {
-    expect(withSignature).toHaveLength(51)
+  it('52 de los 54 entrenadores tienen insignia; Rojo y Azul, no', () => {
+    expect(withSignature).toHaveLength(52)
     expect(data.trainers.filter((trainer) => !trainer.alwaysLeadsWith).map((trainer) => trainer.id).sort()).toEqual(['azul', 'rojo'])
   })
 

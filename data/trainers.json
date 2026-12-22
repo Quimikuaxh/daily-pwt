@@ -4,6 +4,10 @@
     {
       "fromDayIndex": 0,
       "trainerIds": ["brock", "misty", "teniente-surge", "erika", "sachiko", "sabrina", "blaine", "giovanni", "pegaso", "anton", "blanca", "morti", "anibal", "yasmina", "fredo", "debora", "petra", "marcial", "erico", "candela", "norman", "alana", "vito", "leti", "galano", "roco", "gardenia", "brega", "mananti", "fantina", "aceron", "inverna", "lectro", "millo", "zeo", "maiz", "aloe", "camus", "camila", "yakon", "gerania", "junco", "lirio", "cheren", "hiedra", "ciprian", "rojo", "azul", "lance", "maximo", "plubio", "cintia", "mirto"]
+    },
+    {
+      "fromDayIndex": 106,
+      "trainerIds": ["brock", "misty", "teniente-surge", "erika", "sachiko", "sabrina", "blaine", "giovanni", "pegaso", "anton", "blanca", "morti", "anibal", "yasmina", "fredo", "debora", "petra", "marcial", "erico", "candela", "norman", "alana", "vito", "leti", "galano", "roco", "gardenia", "brega", "mananti", "fantina", "aceron", "inverna", "lectro", "millo", "zeo", "maiz", "aloe", "camus", "camila", "yakon", "gerania", "junco", "lirio", "cheren", "hiedra", "ciprian", "rojo", "azul", "lance", "maximo", "plubio", "cintia", "mirto", "iris"]
     }
   ],
   "trainers": [
@@ -7368,6 +7372,87 @@
               "natureAssumed": true,
               "evsAssumed": true,
               "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "nameEs": "Iris",
+      "nameEn": "Iris",
+      "gender": "F",
+      "category": "champion",
+      "region": "unova",
+      "sprite": "iris",
+      "ivs": 25,
+      "alwaysLeadsWith": "haxorus",
+      "guest": true,
+      "variants": [
+        {
+          "id": "iris-champion",
+          "sourceTournament": "Propuesta aprobada (22/12/2026)",
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Iris",
+          "team": [
+            {
+              "species": "haxorus",
+              "level": 50,
+              "item": "focussash",
+              "abilities": ["moldbreaker"],
+              "moves": ["dragondance", "outrage", "earthquake", "xscissor"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
+            },
+            {
+              "species": "hydreigon",
+              "level": 50,
+              "item": "expertbelt",
+              "abilities": ["levitate"],
+              "moves": ["dracometeor", "darkpulse", "flamethrower", "surf"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
+            },
+            {
+              "species": "druddigon",
+              "level": 50,
+              "item": "lifeorb",
+              "abilities": ["sheerforce"],
+              "moves": ["dragonclaw", "firepunch", "rockslide", "suckerpunch"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
+            },
+            {
+              "species": "archeops",
+              "level": 50,
+              "item": "flyinggem",
+              "abilities": ["defeatist"],
+              "moves": ["acrobatics", "stoneedge", "earthquake", "uturn"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
+            },
+            {
+              "species": "aggron",
+              "level": 50,
+              "item": "airballoon",
+              "abilities": ["rockhead"],
+              "moves": ["headsmash", "earthquake", "ironhead", "autotomize"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
+            },
+            {
+              "species": "lapras",
+              "level": 50,
+              "item": "leftovers",
+              "abilities": ["waterabsorb"],
+              "moves": ["surf", "icebeam", "thunderbolt", "iceshard"],
+              "natureAssumed": true,
+              "evsAssumed": true,
+              "verified": false
             }
           ]
         }

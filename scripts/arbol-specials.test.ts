@@ -29,7 +29,7 @@ describe('especiales aprobados el 02/12/2026', () => {
     expect(data.trainers.find(t => t.id === 'lylia')!.pool).toHaveLength(14)
     for (const set of data.trainers.flatMap(t => t.pool).filter(s => s.source === 'propuesta')) {
       expect(set.verified).toBe(false)
-      expect(set.origin).toMatch(['mewtwo', 'kyuremwhite'].includes(set.species) ? /15\/12\/2026/ : /02\/12\/2026/)
+      expect(set.origin).toMatch(set.id.startsWith('maximo-') ? /22\/12\/2026/ : ['mewtwo', 'kyuremwhite'].includes(set.species) ? /15\/12\/2026/ : /02\/12\/2026/)
     }
     expect((await validateArbol({ trainersFile: file, playerSetsFile: null, names: data.names, rules })).problems).toEqual([])
   })
@@ -103,8 +103,19 @@ describe('especiales aprobados el 02/12/2026', () => {
     expect(trainer.pool.some(s => s.species === 'togedemaru' && arbolItemKind(s.item) === 'zCrystal')).toBe(true)
   })
 
+  it('Máximo lleva sus seis Pokémon del PWT, con Metagrossita (insignia, el último) y Litostal Z en Archeops (DEC-137)', () => {
+    const trainer = data.trainers.find(t => t.id === 'maximo')!
+    const pwt = readJson('data', 'trainers.json').trainers.find((t: { id: string }) => t.id === 'maximo').variants.find((v: { id: string }) => v.id === 'maximo-champions').team
+    const items: Record<string, string> = { metagross: 'metagrossite', archeops: 'rockiumz' }
+    expect(trainer.pool.map(({ species, item, moves, abilities }) => ({ species, item, moves, abilities })))
+      .toEqual(pwt.map((s: { species: string, item: string, moves: string[], abilities: string[] }) => ({ species: s.species, item: items[s.species] ?? s.item, moves: s.moves, abilities: s.abilities })))
+    const { rivalTeam } = arbolChallengeFor('2027-01-20', 'maximo', data)
+    expect(rivalTeam.at(-1)!.species).toBe('metagross')
+    expect(new Set(rivalTeam.map(s => s.species)).size).toBe(6)
+  })
+
   it('la bolsa ampliada entra en una frontera de ciclo y no cambia los 14 primeros retos', () => {
-    expect(data.rosterSchedule).toEqual([{ fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }, { fromDayIndex: 14, trainerIds: rules.trainerIds }])
+    expect(data.rosterSchedule).toEqual([{ fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }, { fromDayIndex: 14, trainerIds: rules.trainerIds.filter((id: string) => id !== 'sina') }])
     const before = { ...data, rosterSchedule: [{ fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }] }
     const dates = range(60).map(i => addDays('2026-12-16', i)).filter(date => dailyModeFor(date) === 'arbol').slice(0, 14)
     for (const date of dates) expect(getArbolChallenge(date, data)).toEqual(getArbolChallenge(date, before))

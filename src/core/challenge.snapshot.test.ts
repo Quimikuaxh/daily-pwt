@@ -21,9 +21,10 @@ import { REFERENCE_DATES } from '../test-utils/dates'
 const SNAP = join(import.meta.dirname, '__snapshots__', 'challenge.reference.json')
 const data = loadGameData()
 // Las fechas futuras de esta referencia describen el calendario PWT continuo de DEC-03.
+// Solo con la primera entrada del calendario: la de los 53 originales, sin Iris (DEC-136).
 // Conserva el fichero: la rotación pública tiene sus propias pruebas en dailyMode.test.ts.
 const legacyChallenge = (date: string, source: typeof data) => challengeFor({ date, trainerId: rivalForDay(
-  Math.max(0, dayIndex(date, LAUNCH_DATE)), source.rosterSchedule, LAUNCH_OPENING,
+  Math.max(0, dayIndex(date, LAUNCH_DATE)), source.rosterSchedule.slice(0, 1), LAUNCH_OPENING,
   Object.fromEntries(source.trainers.map(t => [t.id, { champion: t.category === 'champion', region: t.region }])),
 ) }, source)
 const result = () => Object.fromEntries(REFERENCE_DATES.map((d) => [d, legacyChallenge(d, data)]))

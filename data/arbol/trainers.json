@@ -9533,6 +9533,189 @@
           "origin": "Propuesta propia validada con el validador de Showdown en Gen 7 y aprobada por Jose el 02/12/2026; exportación sets-v2.txt / lylia.txt. Las especies compartidas conservan el mismo set con id propio por entrenador."
         }
       ]
+    },
+    {
+      "id": "maximo",
+      "nameEs": "Máximo",
+      "nameEn": "Steven",
+      "gender": "M",
+      "classEs": "Campeón",
+      "category": "special",
+      "ivs": 25,
+      "sprite": "maximo",
+      "music": "arbol-steven",
+      "pool": [
+        {
+          "id": "maximo-metagross-1",
+          "species": "metagross",
+          "item": "metagrossite",
+          "abilities": [
+            "clearbody"
+          ],
+          "moves": [
+            "zenheadbutt",
+            "hammerarm",
+            "earthquake",
+            "bulletpunch"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados; metagrossite en lugar de occaberry. Aprobado por Jose el 22/12/2026."
+        },
+        {
+          "id": "maximo-aggron-1",
+          "species": "aggron",
+          "item": "airballoon",
+          "abilities": [
+            "sturdy",
+            "rockhead"
+          ],
+          "moves": [
+            "headsmash",
+            "avalanche",
+            "earthquake",
+            "metalburst"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados. Aprobado por Jose el 22/12/2026."
+        },
+        {
+          "id": "maximo-excadrill-1",
+          "species": "excadrill",
+          "item": "focussash",
+          "abilities": [
+            "sandrush",
+            "sandforce"
+          ],
+          "moves": [
+            "earthquake",
+            "rockslide",
+            "xscissor",
+            "sandstorm"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados. Aprobado por Jose el 22/12/2026."
+        },
+        {
+          "id": "maximo-archeops-1",
+          "species": "archeops",
+          "item": "rockiumz",
+          "abilities": [
+            "defeatist"
+          ],
+          "moves": [
+            "headsmash",
+            "acrobatics",
+            "earthquake",
+            "quickattack"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados; rockiumz en lugar de sitrusberry. Aprobado por Jose el 22/12/2026."
+        },
+        {
+          "id": "maximo-cradily-1",
+          "species": "cradily",
+          "item": "expertbelt",
+          "abilities": [
+            "suctioncups"
+          ],
+          "moves": [
+            "stoneedge",
+            "seedbomb",
+            "earthquake",
+            "sandstorm"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados. Aprobado por Jose el 22/12/2026."
+        },
+        {
+          "id": "maximo-armaldo-1",
+          "species": "armaldo",
+          "item": "whiteherb",
+          "abilities": [
+            "battlearmor"
+          ],
+          "moves": [
+            "xscissor",
+            "rockblast",
+            "earthquake",
+            "superpower"
+          ],
+          "nature": "serious",
+          "evs": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          },
+          "level": 50,
+          "source": "propuesta",
+          "verified": false,
+          "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Champions_Tournament#Steven",
+          "origin": "Set del PWT (maximo-champions), sin naturaleza ni EV publicados. Aprobado por Jose el 22/12/2026."
+        }
+      ]
     }
   ],
   "rosterSchedule": [
@@ -9570,7 +9753,6 @@
         "kukui",
         "lulu",
         "francine",
-        "sina",
         "blasco",
         "giovanni",
         "chris",
@@ -9579,7 +9761,8 @@
         "aquiles",
         "helio",
         "ghechis",
-        "lysson"
+        "lysson",
+        "maximo"
       ]
     }
   ]

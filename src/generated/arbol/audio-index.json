@@ -94,6 +94,12 @@
       "loopStartSec": 76.72,
       "loopEndSec": 153.2916
     },
+    "arbol-steven": {
+      "path": "audio/music/arbol-steven.m4a",
+      "durationSec": 70.616,
+      "loopStartSec": 14.4551,
+      "loopEndSec": 70.5161
+    },
     "unova-elite": {
       "path": "audio/music/unova-elite.m4a",
       "durationSec": 176,
@@ -124,6 +130,7 @@
     "aquiles": "arbol-rr-magma-aqua",
     "helio": "arbol-rr-helio",
     "ghechis": "arbol-rr-ghechis",
-    "lysson": "arbol-rr-lysson"
+    "lysson": "arbol-rr-lysson",
+    "maximo": "arbol-steven"
   }
 }

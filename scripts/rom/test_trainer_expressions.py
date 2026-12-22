@@ -51,7 +51,7 @@ class TrainerExpressionRomTest(unittest.TestCase):
         rom = Rom(ROM)
         try:
             archive = Archive(rom, TRAINER_GARC)
-            self.assertEqual(len(TRAINERS), 21)
+            self.assertEqual(len(TRAINERS), 19)
             for identifier in TRAINERS:
                 with self.subTest(trainer=identifier):
                     pack, animation, _ = trainer_sources(archive, identifier)

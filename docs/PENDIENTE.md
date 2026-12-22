@@ -4,6 +4,16 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Modelos del Árbol nítidos (`feature/arbol-modelos-nitidos`, 22/12/2026)
+
+- **Hecho:** Dhelmise pixelado, y Weezing, Huntail y Yanmega en Datos (ARBOL-MODELOS, «Piezas ocultas y pose fija»).
+- **Iluminación rara en el directo del Árbol** (visto por Jose): no se reproduce con un directo simulado contra Cintia, en escritorio ni en móvil. Falta una captura o saber qué Pokémon o momento era.
+- **Magno y Aquiles con sus modelos de Rubí Omega/Zafiro Alfa, hecho sin publicar** (DEC-137; ARBOL-MODELOS).
+- **Máximo en el Árbol, hecho sin publicar** (DEC-137): **tiene que estar en `main` antes del 20/01/2027**; si no, espera al siguiente cambio de ciclo. Pista escuchada y aprobada por Jose (22/12/2026).
+- **Sina fuera del Árbol, hecho sin publicar** (22/12/2026, DEC-135): efectivo desde el 31/12/2026. **Tiene que estar en `main` antes del 01/01/2027**, que era su día.
+- **Iris en el PWT, hecho sin publicar** (22/12/2026, DEC-136): debuta el 04/01/2027, en el día de Lance. **Tiene que estar en `main` antes de ese día.**
+- **Plubio, descartado** (Jose, 22/12/2026): es el líder del 8.º gimnasio, pero la ROM no trae modelo de combate suyo ni de ningún otro líder. Solo hay modelos de mapa (`a/0/2/1`) y animaciones de escenas (`a/1/5/2`). Sacarlo en 2D, como a Sina, desentona con los demás.
+
 ## Página primero de la red (`fix/cache-version-nueva`, 17/12/2026)
 
 - Con conexión, la web carga siempre la versión publicada; lo guardado, solo sin red o si la red tarda más de 3 s (DEC-134, E2E-102). Falta que Jose lo pruebe en el móvil tras el despliegue: la primera apertura aún sale del worker anterior; desde la siguiente, cada despliegue se ve a la primera.

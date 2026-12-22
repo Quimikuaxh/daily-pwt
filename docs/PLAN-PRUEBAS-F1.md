@@ -662,6 +662,8 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 
 ### Frontales fijos de Datos del Árbol (DEC-117)
 
+- `scripts/arbol-sprites3d-nitidez.test.ts`: ningún sprite 3D del campo ni de Datos se amplía por encima de su
+  resolución (Dhelmise, 22/12/2026). `scripts/lib/model-render.test.ts`: piezas ocultas por su grupo y pose fija ceñida a lo pintado.
 - `scripts/arbol-sprites3d-fijos.test.ts`: cotejar índice, manifiesto, dimensiones,
   encuadre, bytes y hashes; excluir defectos rechazados y frontales animados;
   comprobar que los WebP no contienen animación.
@@ -681,6 +683,23 @@ RF-01 UT-03/18, E2E-02/03 · RF-02/03 UT-01/02/08/09 · RF-04 UT-08/17 · RF-05 
 - `src/core/signature.test.ts` y UT-16: en el PWT, el insignia abre hasta `SIGNATURE_LAST_FROM` y cierra desde entonces; Rojo y Azul no tienen.
 - `scripts/validate-arbol.test.ts`, `scripts/import-arbol.test.ts`, `scripts/build-arbol-player-sets.test.ts`: los datos regenerados sin red son iguales, el calendario amplía la lista en el día 14 y el pool del jugador no cambia.
 - `scripts/rom/test_model_catalog.py`: entradas de los modelos nuevos, legendarios solo de frente y Sina en 2D.
+
+### Sina fuera del Árbol (DEC-135, 22/12/2026)
+
+- `src/core/arbol/challenge.test.ts`: calendario completo del primer ciclo con Lulú en el 01/01/2027 y los demás días como estaban; Sina no sale en ningún día público; desde el segundo ciclo, los 22 de la bolsa.
+- `scripts/validate-arbol.test.ts` y `scripts/arbol-specials.test.ts`: la bolsa ampliada no la incluye y el validador rechaza una que la lleve.
+
+### Iris, invitada del PWT (DEC-136, 22/12/2026)
+
+- `src/core/guests.test.ts`: Iris el 04/01/2027 con su equipo y Haxorus al final; los otros 105 retos de los dos primeros ciclos, idénticos; en la bolsa desde el 08/04/2027; fuera de la Torre y del pool del jugador.
+- `src/core/bag.spread.test.ts` (UT-88): 40 ciclos, los dos primeros de 53 y los demás de 54, con las mismas reglas de reparto.
+- `src/core/challenge.snapshot.test.ts` usa solo la entrada original del calendario: el fichero de referencia no cambia.
+
+### Máximo y modelos de Rubí Omega (DEC-137, 22/12/2026)
+
+- `scripts/arbol-specials.test.ts`: Máximo lleva su equipo del PWT con los dos objetos cambiados y Metagross al final. `src/core/arbol/challenge.test.ts`: 22 rivales desde el segundo ciclo (cambio de requisito).
+- `scripts/build-audio.test.ts`: la pista de la ROM y su bucle; rechaza una ROM fuera de la caché.
+- `scripts/rom/test_h3d.py` (con las dos ROM): la espera cierra el bucle, solo se mueven tronco, cabeza y hombros, y todas las superficies llevan el mismo contorno. `scripts/lib/model-render.test.ts`: ese contorno no se aplica a los cristales.
 
 ### Árbol sin entrenamiento y tamaño de los rivales (DEC-133, 17/12/2026)
 

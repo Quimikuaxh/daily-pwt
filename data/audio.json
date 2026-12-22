@@ -183,6 +183,13 @@
       "credit": "Música de combate contra la campeona Cintia de Pokémon Diamante / Perla / Platino © Nintendo / Creatures Inc. / GAME FREAK inc., del vídeo «Pokémon Diamond, Pearl & Platinum - Champion Cynthia Battle Music (HQ)» en YouTube (Daily Battle Tree; no está en los Super Music Collection de Internet Archive)",
       "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con los sprites, PRD §0)."
     },
+    "rom-roza": {
+      "name": "Pokémon Rubí Omega (ROM descifrada en scripts/.cache/arbol/rom-roza/)",
+      "page": "https://www.pokemon.com/es/videojuegos-pokemon/pokemon-omega-ruby-y-pokemon-alpha-sapphire",
+      "rom": "scripts/.cache/arbol/rom-roza",
+      "credit": "Música de Pokémon Rubí Omega / Zafiro Alfa © Nintendo / Creatures Inc. / GAME FREAK inc., extraída del juego",
+      "license": "Música propiedad de sus titulares, usada como fan project no oficial (mismo riesgo asumido que con el resto de la música, PRD §0)."
+    },
     "yt-wally-oras": {
       "name": "Pokémon Omega Ruby & Alpha Sapphire - Wally Battle Music (HQ), en YouTube",
       "page": "https://www.youtube.com/watch?v=9sX_54hHcEE",
@@ -672,6 +679,14 @@
       "_nota": "Lysson (Team Rainbow Rocket). Remezcla de USUM del Episodio RR (Jose, 03/12/2026) Bucle con scripts/find-loops.py (03/12/2026).",
       "loopStartSec": 76.72,
       "loopEndSec": 153.2916
+    },
+    {
+      "id": "arbol-steven",
+      "source": "rom-roza",
+      "file": "sound/bgm_sg_vs_champ_sg.dspadpcm.bcstm",
+      "_nota": "Máximo: su tema de campeón de ROZA (Jose, 22/12/2026), de la propia ROM. Bucle: el que trae el fichero (muestras 473088 a 2307851, a 32728 Hz).",
+      "loopStartSec": 14.4551,
+      "loopEndSec": 70.5161
     }
   ],
   "sfx": [
@@ -1666,6 +1681,7 @@
     "aquiles": "arbol-rr-magma-aqua",
     "helio": "arbol-rr-helio",
     "ghechis": "arbol-rr-ghechis",
-    "lysson": "arbol-rr-lysson"
+    "lysson": "arbol-rr-lysson",
+    "maximo": "arbol-steven"
   }
 }

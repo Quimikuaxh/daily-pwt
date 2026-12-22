@@ -131,9 +131,9 @@
     "src/generated/arbol/names-es.json": "c081247214d5406fd142eb652ebb5cea9300ec38d50e44d10b323d824b6cc16c",
     "data/pwt-raw/name-aliases.json": "a5079d7da76fe03ad09a660e1b0f5cc03b0c5b13215c39f4ff1259c5535a3330",
     "data/arbol/raw/trainers/aliases.json": "fea17d1cf301a86849bf8014001cc7c318719559f9a75f7b09a0d163807f928d",
-    "src/core/arbol/arbol-rules.json": "427c497468e029a4bed3db1a6d1ab304f25738bd3f391d5cea66e971f37893e3",
-    "data/trainers.json": "aa6d30f49e86ae5da997d22824887efce74227b667397ee871ed07b5ee2909f3",
-    "data/audio.json": "ac9f101d31a1b8fa4afd2c9ce9b2446878c289b065cb92a5943d94783b767603",
+    "src/core/arbol/arbol-rules.json": "53bed15f29aff6f66dc78f9df427182733f0cee158c52e0127ebd0c35af71c37",
+    "data/trainers.json": "5fbc776e2f359d4a2724367533f61ee3799593020bff8d86df5593a5b7031b50",
+    "data/audio.json": "4b2041723b3284bc18c1fcb0eeaa63dd1507232b403cc550446533903dd84a9f",
     "data/arbol/raw/specials/sets-v2.txt": "9930f064cc290db5dab4c9e71eb40f0aa26b2dc73befbf501c9cef57bd6d3759",
     "data/arbol/raw/specials/lylia.txt": "c6e5c96caf4aa9181aac582d0ea768aadbc7e0766258d59e76464480f20dc4da",
     "data/arbol/raw/specials/tree-sets.json": "1f25a75f1738049e5cff845bc2c1554ad626c6adfa12ccdbf5aec6c0826fb649",
@@ -13873,15 +13873,76 @@
       "trainer": "lysson",
       "id": "lysson-houndoom-2",
       "total": 508
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-metagross-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-aggron-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-excadrill-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-archeops-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-cradily-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-armaldo-1",
+      "total": 0
     }
   ],
-  "underFullEv": [],
+  "underFullEv": [
+    {
+      "trainer": "maximo",
+      "id": "maximo-metagross-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-aggron-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-excadrill-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-archeops-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-cradily-1",
+      "total": 0
+    },
+    {
+      "trainer": "maximo",
+      "id": "maximo-armaldo-1",
+      "total": 0
+    }
+  ],
   "summary": {
-    "trainers": 22,
-    "sets": 324,
+    "trainers": 23,
+    "sets": 330,
     "verified": 231,
     "discrepancies": 13,
-    "underFullEv": 0,
+    "underFullEv": 6,
     "missingCompletions": 0,
     "speciesByTrainer": {
       "rojo": [
@@ -14081,6 +14142,14 @@
         "gyarados",
         "honchkrow",
         "houndoom"
+      ],
+      "maximo": [
+        "metagross",
+        "aggron",
+        "excadrill",
+        "archeops",
+        "cradily",
+        "armaldo"
       ]
     }
   }

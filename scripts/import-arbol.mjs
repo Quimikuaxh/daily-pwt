@@ -1,5 +1,6 @@
 /** X1: pools USUM desde capturas fijadas; no necesita conexión. Véase data/arbol/raw/trainers/README.md. */
 import { buildArbolSpecials } from './lib/arbol-specials.mjs'
+import { arbolRosterSchedule } from './lib/arbol-schedule.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
@@ -302,7 +303,7 @@ export function buildArbolTrainers({ sourceReader = readArbolSource } = {}) {
   report.summary = { trainers: trainers.length, sets: report.evTotals.length, verified: trainers.flatMap((t) => t.pool).filter((s) => s.verified).length,
     discrepancies: report.discrepancies.length, underFullEv: report.underFullEv.length, missingCompletions: report.missingCompletions.length,
     speciesByTrainer: Object.fromEntries(trainers.map((t) => [t.id, [...new Set(t.pool.map((s) => s.species))]])) }
-  return { trainersFile: { dataVersion: 'arbol-1', trainers, rosterSchedule: [{ fromDayIndex: 0, trainerIds: rules.legacyTrainerIds }, { fromDayIndex: rules.rosterExpansionDay, trainerIds: rules.trainerIds }] }, report }
+  return { trainersFile: { dataVersion: 'arbol-1', trainers, rosterSchedule: arbolRosterSchedule(rules) }, report }
 }
 
 export function generateArbol({ check = false } = {}) {

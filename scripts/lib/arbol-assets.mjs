@@ -49,7 +49,7 @@ export function loadArbolAssetTargets() {
 
 /** Las cuatro variantes -gen7 están confirmadas en el encargo; el resto son candidatas, no sustitutos inventados. */
 export const TRAINER_CANDIDATES = Object.fromEntries(Object.entries({
-  giovanni: 'giovanni', magno: 'maxie-gen6', aquiles: 'archie-usum', helio: 'cyrus', ghechis: 'ghetsis', lysson: 'lysandre', lylia: 'lillie-z', chris: 'sophocles',
+  giovanni: 'giovanni', magno: 'maxie-gen6', aquiles: 'archie-usum', helio: 'cyrus', ghechis: 'ghetsis', lysson: 'lysandre', lylia: 'lillie-z', chris: 'sophocles', maximo: 'steven-gen6',
   rojo: 'red-gen7', azul: 'blue-gen7', cintia: 'cynthia-gen7', aza: 'grimsley-gen7',
   sina: 'sina', guzman: 'guzma', francine: 'plumeria', blasco: 'wally', kukui: 'kukui',
   kiawe: 'kiawe', lulu: 'mallow', acromo: 'colress', destra: 'anabel', dexio: 'dexio',

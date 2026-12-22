@@ -5267,25 +5267,25 @@
       "kind": "pokemon",
       "width": 256,
       "height": 256,
-      "spriteScale": 0.3388611734195819,
+      "spriteScale": 0.6740828334120944,
       "anchor": {
-        "x": 127.78714800694155,
-        "y": 133.45867018238658
+        "x": 125.199264680204,
+        "y": 263.51351303763454
       },
       "bounds": [
-        86,
-        4,
-        172,
-        127
+        42,
+        5,
+        215,
+        251
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 5722,
-      "sha256": "d7328ceb8f911fe7fa769d802fa81d36e4502b6fb106c729e7c52880fe9707ba",
+      "bytes": 13262,
+      "sha256": "28fb2d7c06cf245e4eb75aa312d79949af44836611d4a4779ac97be0bc772617",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/dhelmise-front",
-        "sha256": "7af84c21eb546263595a5dc8a28686561bd2198da38adc1231b3b001db8d53a2",
-        "metadataSha256": "fd2cd115f5bef23dc0d522bd25ca52bea72b872cf6507cb3ce13731329526bc7",
+        "sha256": "5afdc9a21dbef69d06407c05f7f650ea62c6940ff09b6e8b3c70c64412c88f36",
+        "metadataSha256": "82e90902ca0f6d160f58027dbe04d33c0f952c9dc7cc85b0868acd6a1ddbb3f5",
         "model": {
           "id": "dhelmise",
           "name": "Dhelmise",
@@ -5303,23 +5303,23 @@
       },
       "framing": {
         "version": 3,
-        "fov": 24.285994376585922,
-        "spriteScale": 0.3388611734195819,
+        "fov": 17.781906354154454,
+        "spriteScale": 0.6740828334120944,
         "padding": 4,
         "center": [
-          0.0003578016778461937,
-          -0.034162966023664934
+          0.0034228936432316795,
+          0.1031936392301504
         ],
         "bounds": {
-          "minX": -0.0752859100577719,
-          "minY": -0.24260549651367733,
-          "maxX": 0.07600151341346428,
-          "maxY": 0.17427956446634746
+          "minX": -0.10387131463221691,
+          "minY": -0.048351852684325014,
+          "maxX": 0.11071710191868027,
+          "maxY": 0.2547391311446258
         },
-        "originalFov": 8.34029175440624,
-        "worldHeight": 885.3183059380382,
-        "worldUnitsPerPixel": 3.4582746325704616,
-        "sampledFrames": 92
+        "originalFov": 12.039132069525042,
+        "worldHeight": 445.0491618091656,
+        "worldUnitsPerPixel": 1.738473288317053,
+        "sampledFrames": 1
       }
     },
     {
@@ -9793,25 +9793,25 @@
       "kind": "pokemon",
       "width": 256,
       "height": 256,
-      "spriteScale": 2.3924389641321797,
+      "spriteScale": 4.0492697037237795,
       "anchor": {
-        "x": 70.13663015917408,
-        "y": 328.27565671791007
+        "x": 102.46750319699692,
+        "y": 444.3754880012357
       },
       "bounds": [
-        13,
-        88,
-        158,
-        195
+        5,
+        38,
+        251,
+        218
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 5576,
-      "sha256": "720553826a062fcf9c71520eba65a3b269dca604edf72e1aa6968c3f5abef0fe",
+      "bytes": 10078,
+      "sha256": "3081ea5d6df175c2707965bbebef4efc2cd458903a634bc28e6d90dcd88c395a",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/huntail-front",
-        "sha256": "e6daf43d61e2bc2f445f0ec681afd650af560dc8fa6b18a73f7ac884546f0a7c",
-        "metadataSha256": "dcf0c6e254ca3685c10d4ed57af97e849dd38437189c9dce19491c345cf9c7cc",
+        "sha256": "fcc1ed5fe1dfe820ef84a340b5390fe599ceefe16c54e492f1c277e3990d84c2",
+        "metadataSha256": "a30ec5129003e66583b72ecbd2b1b912ba413c6febfaac25edc1d3a3891bb7a7",
         "model": {
           "id": "huntail",
           "name": "Huntail",
@@ -9829,23 +9829,23 @@
       },
       "framing": {
         "version": 3,
-        "fov": 7.175215013196827,
-        "spriteScale": 2.3924389641321797,
+        "fov": 4.242957184748584,
+        "spriteScale": 4.0492697037237795,
         "padding": 4,
         "center": [
-          0.0283428908945287,
-          0.009799328226159507
+          0.007389207654778606,
+          0.0032597666784833883
         ],
         "bounds": {
-          "minX": -0.03239533573467596,
-          "minY": -0.03612088107995378,
-          "maxX": 0.08908111752373336,
-          "maxY": 0.055719537532272795
+          "minX": -0.028496892958961215,
+          "minY": -0.023076000707406317,
+          "maxX": 0.04327530826851843,
+          "maxY": 0.029595534064373093
         },
         "originalFov": 17.061531219896263,
-        "worldHeight": 125.39504852480965,
-        "worldUnitsPerPixel": 0.4898244083000377,
-        "sampledFrames": 60
+        "worldHeight": 74.08743352514028,
+        "worldUnitsPerPixel": 0.28940403720757923,
+        "sampledFrames": 1
       }
     },
     {
@@ -23326,25 +23326,25 @@
       "kind": "pokemon",
       "width": 256,
       "height": 256,
-      "spriteScale": 1.1386600203931105,
+      "spriteScale": 2.6356155552822527,
       "anchor": {
-        "x": 125.63784310847996,
-        "y": 215.55643083248054
+        "x": 121.57827528554695,
+        "y": 289.6137756502983
       },
       "bounds": [
-        76,
-        107,
-        181,
-        184
+        7,
+        40,
+        249,
+        217
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 3676,
-      "sha256": "4fc612d6940a509b35c8f5d6c742576c04226001bdc135db4ceb1400281c38be",
+      "bytes": 10484,
+      "sha256": "89bfae37ddec670b35cd8db72f9db62ac038454cd6010ff01dd984248f5e389c",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/weezing-front",
-        "sha256": "2b9a52cabfa63869a89d1c69555655304d30d478cf5a8fd3aae0765cedc52f89",
-        "metadataSha256": "d89496d2c1f79d8d7f769c0654d84a18836fadbce172dea78d380ff99624c5c6",
+        "sha256": "bdc363e6529f7a8140bd1a163a0c28c7aa4f64e1caf2701eb7bc3f4f3f8d4eb6",
+        "metadataSha256": "dff708fb507e74ae8c8d839abfab58ca1c9ab84a6068d20e54b0daba1c8e91a0",
         "model": {
           "id": "weezing",
           "name": "Weezing",
@@ -23362,23 +23362,23 @@
       },
       "framing": {
         "version": 3,
-        "fov": 15.009156619479521,
-        "spriteScale": 1.1386600203931105,
+        "fov": 6.5146873876070615,
+        "spriteScale": 2.6356155552822527,
         "padding": 4,
         "center": [
-          0.0024310615615486947,
-          0.001809895613587395
+          0.002855294519212799,
+          -0.01644216675947855
         ],
         "bounds": {
-          "minX": -0.12518604749426268,
-          "minY": -0.12249919722073574,
-          "maxX": 0.13004817061736007,
-          "maxY": 0.12611898844791053
+          "minX": -0.052278884556626735,
+          "minY": -0.05741343744886389,
+          "maxX": 0.057989473595052334,
+          "maxY": 0.02452910392990679
         },
         "originalFov": 17.061531219896263,
-        "worldHeight": 263.46757998619125,
-        "worldUnitsPerPixel": 1.0291702343210596,
-        "sampledFrames": 426
+        "worldHeight": 113.82540196302358,
+        "worldUnitsPerPixel": 0.44463047641806086,
+        "sampledFrames": 1
       }
     },
     {
@@ -23884,25 +23884,25 @@
       "kind": "pokemon",
       "width": 256,
       "height": 256,
-      "spriteScale": 1.3775438567987466,
+      "spriteScale": 2.7481244512394234,
       "anchor": {
-        "x": 150.21194947395753,
-        "y": 259.8383007410331
+        "x": 144.86280281376048,
+        "y": 385.4488403368131
       },
       "bounds": [
-        81,
-        75,
-        204,
-        186
+        7,
+        18,
+        249,
+        238
       ],
       "duration": 0,
       "frames": 1,
-      "bytes": 4518,
-      "sha256": "b9254d2afd15ebbdeac3b4f6453c3a02d65a0568a458943c26f5ece519008e50",
+      "bytes": 10312,
+      "sha256": "50e2d8f0b53c97bef021b805509c9f89e430ef014f34e0b72ac1df1bd9c46a8e",
       "origin": {
         "path": "scripts/.cache/arbol/frontales/todo/yanmega-front",
-        "sha256": "a5aac54865d424b83c98a7332064f95966fad76645733c090ab96b165d52785a",
-        "metadataSha256": "08919a625a37a25fa441c5d70765b7613ea01862599365077dabadc5a2000113",
+        "sha256": "c1260cd7c2d33640857b697e4309119e756528e442edb19850f5c84e88cc90e8",
+        "metadataSha256": "2fda6d8752334df5160ea2c5e6e28bc78d93eccbcb88bf622005ceb28c545e54",
         "model": {
           "id": "yanmega",
           "name": "Yanmega",
@@ -23920,23 +23920,23 @@
       },
       "framing": {
         "version": 3,
-        "fov": 12.428844210104582,
-        "spriteScale": 1.3775438567987466,
+        "fov": 6.248514087745401,
+        "spriteScale": 2.7481244512394234,
         "padding": 4,
         "center": [
-          -0.018895680280034036,
-          0.023854116415221425
+          -0.007190757696021892,
+          0.021482609900860133
         ],
         "bounds": {
-          "minX": -0.12438233994812584,
-          "minY": -0.028408643902403115,
-          "maxX": 0.08659097938805776,
-          "maxY": 0.07611687673284596
+          "minX": -0.06006772981948705,
+          "minY": -0.02647557411809664,
+          "maxX": 0.045686214427443264,
+          "maxY": 0.0694407939198169
         },
         "originalFov": 17.061531219896263,
-        "worldHeight": 217.77891028251216,
-        "worldUnitsPerPixel": 0.8506988682910631,
-        "sampledFrames": 60
+        "worldHeight": 109.16536180328292,
+        "worldUnitsPerPixel": 0.4264271945440739,
+        "sampledFrames": 1
       }
     },
     {

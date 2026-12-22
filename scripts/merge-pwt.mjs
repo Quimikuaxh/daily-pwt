@@ -11,6 +11,7 @@ const OUTPUT_PATH = fromRoot('data', 'pwt-raw', 'trainers.generated.json')
 const NOTES_PATH = fromRoot('data', 'pwt-raw', 'merge-notes.json')
 const CURRENT_TRAINERS_PATH = fromRoot('data', 'trainers.json')
 const DATA_VERSION = 'f2-1'
+const GUESTS = JSON.parse(readFileSync(fromRoot('data', 'pwt-guests.json'), 'utf8'))
 const BULBAPEDIA_ORDER = ['bulbapedia', 'wikidex', 'serebii']
 
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1)
@@ -126,7 +127,7 @@ const describeSet = (set) => `${set.species} [${set.item}] {${sortedJoin(set.abi
 
 /** Compara los entrenadores ya cargados en data/trainers.json (verificados a mano) con lo generado. */
 function regressionAgainstCurrent(generated) {
-  const current = JSON.parse(readFileSync(CURRENT_TRAINERS_PATH, 'utf8')).trainers
+  const current = JSON.parse(readFileSync(CURRENT_TRAINERS_PATH, 'utf8')).trainers.filter((trainer) => !trainer.guest)
   const differences = []
   const generatedById = new Map(generated.map((trainer) => [trainer.id, trainer]))
   for (const currentTrainer of current) {
@@ -178,11 +179,16 @@ export function mergePwt() {
 const compactArrays = (json) => json.replace(/\[\s*((?:"[^"\]]*"(?:,\s*)?\s*)+)\]/g, (match, inner) => '[' + inner.replace(/\s*\n\s*/g, ' ').trim() + ']')
 
 /**
- * Documento de data/trainers.json (DEC-37): los 53 entrenadores en una sola entrada de calendario desde el día 0
- * (la bolsa se rebaraja desde el inicio; el orden de `trainerIds` no importa porque la bolsa lo ordena antes de barajar).
+ * Documento de data/trainers.json (DEC-37): los 53 entrenadores desde el día 0 y, con los invitados de `data/pwt-guests.json`, desde
+ * `fromDayIndex`, que cae en un cambio de ciclo (DEC-136). El orden de `trainerIds` no importa: la bolsa lo ordena antes de barajar.
  */
 export function buildTrainersDocument(trainers) {
-  return { dataVersion: DATA_VERSION, rosterSchedule: [{ fromDayIndex: 0, trainerIds: trainers.map((trainer) => trainer.id) }], trainers }
+  const trainerIds = trainers.map((trainer) => trainer.id)
+  return {
+    dataVersion: DATA_VERSION,
+    rosterSchedule: [{ fromDayIndex: 0, trainerIds }, { fromDayIndex: GUESTS.fromDayIndex, trainerIds: [...trainerIds, ...GUESTS.trainers.map((trainer) => trainer.id)] }],
+    trainers: [...trainers, ...GUESTS.trainers],
+  }
 }
 
 export const serializeTrainersDocument = (document) => compactArrays(JSON.stringify(document, null, 2)) + '\n'

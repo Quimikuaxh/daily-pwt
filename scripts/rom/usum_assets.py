@@ -86,8 +86,11 @@ FIELDS = ['t1', 't2', 'tw']
 VS = {'rojo': 'VS_Rojo_SL', 'azul': 'VS_Azul_SL', 'destra': 'VS_Destra_SL', 'acromo': 'VS_Acromo_SL', 'cintia': 'VS_Cintia_SL',
       'dexio': 'VS_Dexio_SL', 'aza': 'VS_Aza_SL', 'guzman': 'VS_Guzmán_SL', 'kiawe': 'VS_Kiawe_SL', 'kukui': 'VS_Kukui_USUL',
       'lulu': 'VS_Lulú_SL', 'francine': 'VS_Francine_SL', 'sina': 'VS_Sina_SL', 'blasco': 'VS_Blasco_SL',
-      'giovanni': 'VS_Giovanni_USUL', 'magno': 'VS_Magno_USUL', 'aquiles': 'VS_Aquiles_USUL', 'helio': 'VS_Helio_USUL',
+      'giovanni': 'VS_Giovanni_USUL', 'helio': 'VS_Helio_USUL',
       'ghechis': 'VS_Ghechis_USUL', 'lysson': 'VS_Lysson_USUL', 'lylia': 'VS_Lylia_USUL', 'chris': 'VS_Chris_SL'}
+
+# Rivales con modelo de ROZA: su ilustración sale de ese modelo (`roza_vs.py`).
+ROZA_VS = ['magno', 'aquiles', 'maximo']
 
 
 def remove_specks(path, limit=30):
@@ -176,6 +179,8 @@ def plan(status_folder):
         for ext in ('png', 'json'):
             rows.append((f'fuentes/{name}.{ext}', os.path.join(CACHE, 'usum-font', f'{name}.{ext}'), 'ROM USUM, a/0/2/5'))
     rows += [(f'escenario/{v}.png', os.path.join(CACHE, 'field', f'{v}.png'), 'ROM USUM, a/0/8/1 (render)') for v in FIELDS]
+    for trainer in ROZA_VS:
+        rows.append((f'vs/{trainer}.png', os.path.join(CACHE, 'vs', f'{trainer}.png'), 'ROM ROZA, a/1/3/3 (render, roza_vs.py)'))
     for trainer in VS:
         path, source = vs_art(trainer)
         rows.append((f'vs/{trainer}.png', path, source))
@@ -196,7 +201,7 @@ def run(check=False):
 def publish(rows, check=False):
     missing = [src for _, src, _ in rows if not os.path.exists(src)]
     if missing:
-        sys.exit('Falta en la caché (lanza antes los gen:usum-* y gen:arbol-field):\n' + '\n'.join(missing))
+        sys.exit('Falta en la caché (lanza antes los gen:usum-*, gen:arbol-field y roza_vs.py):\n' + '\n'.join(missing))
     manifest = {dst: {'source': source, 'sha256': digest(src)} for dst, src, source in rows}
     if check:
         bad = [dst for dst, meta in manifest.items()

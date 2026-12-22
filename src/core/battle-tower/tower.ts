@@ -25,9 +25,9 @@ export type TowerRun = {
   beaten?: string[]
 }
 
-const inTower = (trainer: GameData['trainers'][number]) => (trainer.category === 'leader' || trainer.category === 'champion') && trainer.variants.length > 0
+const inTower = (trainer: GameData['trainers'][number]) => !trainer.guest && (trainer.category === 'leader' || trainer.category === 'champion') && trainer.variants.length > 0
 
-/** Entrenadores del PWT que pueden salir en la Torre (53: 46 líderes y 7 campeones). */
+/** Entrenadores del PWT que pueden salir en la Torre (53: 46 líderes y 7 campeones, sin los invitados del daily). */
 export function towerTrainerTotal(data: GameData): number {
   return data.trainers.filter(inTower).length
 }

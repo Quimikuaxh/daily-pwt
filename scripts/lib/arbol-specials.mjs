@@ -25,6 +25,7 @@ const ROSTER = [
   ['helio', 'Helio', 'Cyrus', 'M', 'Equipo Galaxia'],
   ['ghechis', 'Ghechis', 'Ghetsis', 'M', 'Equipo Plasma'],
   ['lysson', 'Lysson', 'Lysandre', 'M', 'Team Flare'],
+  ['maximo', 'Máximo', 'Steven', 'M', 'Campeón'],
 ]
 const sections = text => Object.fromEntries(text.split(/^## /m).filter(Boolean).map(block => {
   const [name, ...lines] = block.split('\n')
@@ -35,6 +36,15 @@ const origin = 'Propuesta propia validada con el validador de Showdown en Gen 7 
 const LEGENDS_16_12 = {
   kyuremwhite: 'Set de Smogon Gen 7 Ubers (Wallbreaker), una de sus opciones por set; legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets.',
   mewtwo: 'Propuesta propia del 16/12/2026 a partir de Smogon Gen 7 Ubers, sin megapiedra: Kangaskhan ya la lleva en todos sus sets y solo cabe una por equipo. Legendario decidido por Jose el 15/12/2026. Pendiente de que Jose revise los sets.',
+}
+/** Equipos tomados del PWT (`data/trainers.json`) con el objeto cambiado en algunos: Máximo, DEC-137. Sin entrenar, como los del PWT. */
+const PWT_TEAMS = { maximo: { variant: 'maximo-champions', items: { metagross: 'metagrossite', archeops: 'rockiumz' } } }
+function pwtTeam(id) {
+  const { variant, items } = PWT_TEAMS[id]
+  const { team, sourceUrl } = JSON.parse(readFileSync(fromRoot('data/trainers.json'), 'utf8')).trainers.find(t => t.id === id).variants.find(v => v.id === variant)
+  return team.map(({ species, item, abilities, moves, level }) => ({ species, item: items[species] ?? item, abilities, moves, nature: 'serious',
+    evs: Object.fromEntries(STATS.map(stat => [stat, 0])), level, source: 'propuesta', verified: false, sourceUrl,
+    origin: `Set del PWT (${variant}), sin naturaleza ni EV publicados${items[species] ? `; ${items[species]} en lugar de ${item}` : ''}. Aprobado por Jose el 22/12/2026.` }))
 }
 export function buildArbolSpecials(music) {
   const tree = JSON.parse(read('tree-sets.json'))
@@ -69,6 +79,7 @@ export function buildArbolSpecials(music) {
       origin: LEGENDS_16_12[toId(set.species)] ?? origin + (id === 'chris' || (id === 'lylia' && ['Lilligant', 'Altaria'].includes(set.species))
         ? ' Actualización aprobada por Jose el 03/12/2026: Lilligant/Altaria para Lylia y Raichu de Alola sin cristal Z para Chris.' : ''),
     })
+    if (PWT_TEAMS[id]) pwtTeam(id).forEach(append)
     return { id, nameEs, nameEn, gender, classEs, category: 'special', ivs: 25, sprite: id, music: music[id] ?? null, pool }
   })
 }

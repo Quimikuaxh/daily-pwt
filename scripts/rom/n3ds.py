@@ -7,8 +7,11 @@ Solo lee: no modifica la ROM ni la copia. Si la partición está cifrada, se det
 - `lz11(data)`: descomprime LZ11 (cabecera 0x11).
 - `darc(data)`: ficheros de un archivo DARC (nombre → bytes), donde van los layouts y texturas de la interfaz.
 - `bflim(data)`: decodifica una textura BFLIM a una imagen RGBA de Pillow.
+
+Uso suelto: `python3 scripts/rom/n3ds.py ROM.3ds --extraer sound/pista.bcstm DESTINO` copia un fichero de la RomFS.
 """
 import struct
+import sys
 
 MEDIA_UNIT = 0x200
 
@@ -364,3 +367,14 @@ def alyt(data):
     if data[:4] != b'ALYT':
         raise ValueError('No es un ALYT')
     return sarc(data[data.index(b'SARC'):])
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 5 or sys.argv[2] != '--extraer':
+        sys.exit(__doc__)
+    rom = Rom(sys.argv[1])
+    if sys.argv[3] not in rom.files:
+        sys.exit(f'No está en la ROM: {sys.argv[3]}')
+    content = rom._read(*rom.files[sys.argv[3]])
+    with open(sys.argv[4], 'wb') as handle:
+        handle.write(content)

@@ -29,6 +29,7 @@ export type Trainer = {
   sprite: string
   ivs: number
   alwaysLeadsWith?: string
+  guest?: boolean
   variants: TeamVariant[]
 }
 

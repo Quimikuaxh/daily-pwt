@@ -74,6 +74,19 @@ export const SIGNATURE_LAST_FROM = '2026-12-18'
  */
 export const ARBOL_UNTRAINED_FROM = '2026-12-18'
 
+/**
+ * Desde este día los rivales retirados del Árbol (`retiredSubstitutes` en `arbol-rules.json`: Sina, sin modelo 3D) no combaten (Jose,
+ * 22/12/2026; DEC-135). En lo que queda del primer ciclo, su día lo ocupa el sustituto; los ciclos siguientes ya se barajan sin ellos. Como
+ * las otras: posterior al despliegue; moverla a un día ya publicado cambia su reto.
+ */
+export const ARBOL_RETIRED_FROM = '2026-12-31'
+
+/**
+ * Días del PWT con rival fijado a mano (Jose, 22/12/2026; DEC-136): Iris debuta el 04/01/2027 en el día de Lance, que no vuelve a salir
+ * hasta el ciclo siguiente. El resto del ciclo no se mueve. Solo días aún no publicados.
+ */
+export const PWT_FIXED_DAYS: Readonly<Record<string, string>> = { '2027-01-04': 'iris' }
+
 /** El set tiene al menos un movimiento que no es de estado. */
 export const hasAttack = (set: { moves: readonly string[] }, moves: Record<string, { category: string }>): boolean =>
   set.moves.some((id) => moves[id] !== undefined && moves[id].category !== 'Status')

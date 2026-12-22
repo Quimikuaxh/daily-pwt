@@ -1,8 +1,9 @@
 {
   "trainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco",
-    "giovanni", "chris", "lylia", "magno", "aquiles", "helio", "ghechis", "lysson"],
+    "giovanni", "chris", "lylia", "magno", "aquiles", "helio", "ghechis", "lysson", "maximo"],
   "legacyTrainerIds": ["rojo", "azul", "destra", "acromo", "cintia", "dexio", "aza", "guzman", "kiawe", "kukui", "lulu", "francine", "sina", "blasco"],
   "rosterExpansionDay": 14,
+  "retiredSubstitutes": { "sina": "lulu" },
   "ivsByCategory": { "legend": 30, "special": 25 },
   "teamSize": 6,
   "maxMegaStones": 1,
@@ -35,6 +36,6 @@
   "signatures": {
     "destra": "alakazam", "acromo": "klinklang", "cintia": "garchomp", "dexio": "espeon", "aza": "bisharp", "guzman": "golisopod",
     "kiawe": "marowakalola", "kukui": "incineroar", "lulu": "tsareena", "francine": "salazzle", "sina": "glaceon", "blasco": "gallade",
-    "chris": "togedemaru", "lylia": "clefable"
+    "chris": "togedemaru", "lylia": "clefable", "maximo": "metagross"
   }
 }

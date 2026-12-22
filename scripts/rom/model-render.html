@@ -8,7 +8,7 @@ import { ballTrack, ballAngle, BALL_SURFACE_GLSL } from '/ball-render.mjs';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { generateMaterialTevGLSL, generateMaterialLightingGLSL, tevPassOrder, tevStencilProducers, tevFramebufferWrites, tevRenderState } from '/tev.mjs';
-import { cameraSettings, animationCamera, frameTimes, animationFit, framingAnchor, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices } from '/settings.mjs';
+import { cameraSettings, animationCamera, frameTimes, animationFit, framingAnchor, materialPolicy, materialSide, gasBillboardLayout, materialDiagnosticGLSL, accessoryOutlineIndices, isShown, paintedFit } from '/settings.mjs';
 try {
   const p = new URLSearchParams(location.search);
   const track = p.has('ballTrack') ? ballTrack(JSON.parse(p.get('ballTrack'))) : null;
@@ -201,18 +201,21 @@ try {
     mat.userData.gfPolicy = policy;
     o.frustumCulled = false;
     o.renderOrder = passOrders[meshes.indexOf(o)];
-    if (!diagnostic && mat.colorWrite && !/eye|iris|mouth/i.test(old.name) && policy.outline) {
+    const silhouette = old.userData.gfSilhouetteOutline;
+    if (!diagnostic && mat.colorWrite && (silhouette || !/eye|iris|mouth/i.test(old.name)) && policy.outline) {
       const outlineMat = new THREE.MeshBasicMaterial({color: '#100e16', side: THREE.BackSide,
+        // Solo silueta: sin profundidad y pintado antes que nada, el modelo tapa todo contorno interior.
+        depthWrite: !silhouette,
         map: old.alphaTest > 0 ? old.map : null, alphaTest: old.alphaTest});
       outlineMat.onBeforeCompile = shader => {
         // Extruir después de skinning conserva el grosor durante la espera, sin escalar el esqueleto.
         shader.vertexShader = shader.vertexShader.replace('#include <skinning_vertex>',
-          '#include <skinning_vertex>\ntransformed += normalize(objectNormal) * 0.6;');
+          '#include <skinning_vertex>\ntransformed += normalize(objectNormal) * ' + (silhouette || 0.6).toFixed(3) + ';');
       };
-      const indices = outlineIndices[meshes.indexOf(o)];
+      const indices = silhouette ? (o.geometry.index?.array ?? [...Array(o.geometry.attributes.position.count).keys()]) : outlineIndices[meshes.indexOf(o)];
       if (!indices.length) continue;
       const outline = o.clone(false); outline.material = outlineMat;
-      outline.geometry = o.geometry.clone(); outline.geometry.setIndex(indices);
+      outline.geometry = o.geometry.clone(); outline.geometry.setIndex([...indices]);
       if (o.isSkinnedMesh) outline.bind(o.skeleton, o.bindMatrix);
       outline.renderOrder = -1; outline.frustumCulled = false; o.parent.add(outline);
     }
@@ -262,7 +265,8 @@ try {
   const fitVertices = new Map(fitMeshes.map(o => [o, o.geometry.index
     ? [...new Set(o.geometry.index.array)]
     : Array.from({length: o.geometry.attributes.position.count}, (_, i) => i)]));
-  const fitTimes = [...new Set([...frameTimes(duration, 30), ...frameTimes(duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
+  // Pose fija (frontales de Datos): solo se publica el primer fotograma, así que se encuadra ese y no el bucle.
+  const fitTimes = p.get('still') === '1' ? [0] : [...new Set([...frameTimes(duration, 30), ...frameTimes(duration, Number(p.get('fps') || 30))])].sort((a, b) => a - b);
   // Ambas pistas usan la misma cámara: la bola cerrada no cambia de tamaño al abrirse.
   const fitSamples = track ? framingTracks.flatMap(sample => [...new Set([
     ...frameTimes(sample.duration, 30), ...frameTimes(sample.duration, Number(p.get('fps') || 30)), sample.duration,
@@ -271,7 +275,7 @@ try {
     for (const {time, track: sample} of fitSamples) {
       mixer.setTime(time); applyVisibility(time); applyTrack(time, sample); gltf.scene.updateMatrixWorld(true);
       for (const o of fitMeshes) {
-        if (!o.visible) continue;
+        if (!isShown(o)) continue;
         if (o.isSkinnedMesh) o.skeleton.update();
         for (const i of fitVertices.get(o)) {
           o.getVertexPosition(i, point); point.applyMatrix4(o.matrixWorld);
@@ -302,15 +306,27 @@ try {
   camera.position.fromArray(settings.position); camera.lookAt(...settings.target);
   camera.updateMatrixWorld(true);
   nearDepth = Infinity; farDepth = 0;
-  const fit = animationFit(animatedPoints(), settings.fov, settings.size);
+  let fit = animationFit(animatedPoints(), settings.fov, settings.size);
   if (!Number.isFinite(nearDepth)) throw new Error('Modelo sin geometría visible');
-  camera.fov = fit.fov; camera.near = Math.max(0.01, nearDepth / 2);
-  camera.far = Math.max(3000, farDepth * 2); camera.updateProjectionMatrix();
-  // Frustum asimétrico: centra la silueta sin mover cámara, modelo ni luz.
-  const tangent = Math.tan(fit.fov * Math.PI / 360);
-  camera.projectionMatrix.elements[8] = fit.center[0] / tangent;
-  camera.projectionMatrix.elements[9] = fit.center[1] / tangent;
-  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  camera.near = Math.max(0.01, nearDepth / 2); camera.far = Math.max(3000, farDepth * 2);
+  const project = () => {
+    camera.fov = fit.fov; camera.updateProjectionMatrix();
+    // Frustum asimétrico: centra la silueta sin mover cámara, modelo ni luz.
+    const tangent = Math.tan(fit.fov * Math.PI / 360);
+    camera.projectionMatrix.elements[8] = fit.center[0] / tangent;
+    camera.projectionMatrix.elements[9] = fit.center[1] / tangent;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  };
+  project();
+  if (p.get('still') === '1') {
+    // Gas de Weezing, alas de Yanmega: geometría casi transparente que reserva lienzo. La pose fija se ciñe a lo pintado.
+    mixer.setTime(0); applyVisibility(0); applyTrack(0); gltf.scene.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = settings.size;
+    const context = canvas.getContext('2d'); context.drawImage(renderer.domElement, 0, 0, settings.size, settings.size);
+    fit = paintedFit(context.getImageData(0, 0, settings.size, settings.size).data, fit, settings.fov, settings.size);
+    project();
+  }
   const origin = new THREE.Vector3(0, 0, 0).applyMatrix4(camera.matrixWorldInverse);
   const anchor = framingAnchor([origin.x, origin.y, -origin.z], fit, settings.size);
   const framing = {version: 3, ...fit, originalFov: settings.fov, worldHeight: settings.worldHeight / fit.spriteScale,

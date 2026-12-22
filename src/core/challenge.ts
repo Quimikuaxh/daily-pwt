@@ -1,5 +1,5 @@
 import { NEUTRAL_NATURE } from './constants'
-import { ATTACKLESS_FROM, BST_WINDOW_2_FROM, GENDERS_FROM, hasAttack, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, SIGNATURE_LAST_FROM, TEAM_RULES_2_FROM } from './launch'
+import { ATTACKLESS_FROM, BST_WINDOW_2_FROM, GENDERS_FROM, hasAttack, HIDDEN_POWER_60_FROM, HIDDEN_POWER_FIXED_POWER, LAUNCH_DATE, LAUNCH_OPENING, NO_SYNERGY_TAG, POOL_RULES_FROM, PWT_FIXED_DAYS, SIGNATURE_LAST_FROM, TEAM_RULES_2_FROM } from './launch'
 import { rivalForDay, type TrainerTraits } from './bag'
 import { pwtDayIndex } from './dailyMode'
 import { challengeNumber } from './date'
@@ -116,7 +116,10 @@ function trainerTraits(trainers: readonly Trainer[]): TrainerTraits {
 /** Reto del día: función pura de (fecha, datos). El entrenador sale de la bolsa (DEC-03) con el reparto de DEC-62. */
 export function getDailyChallenge(date: string, data: GameData): Challenge {
   const dayNumber = pwtDayIndex(date)
-  return challengeFor({ date, trainerId: rivalForDay(dayNumber, data.rosterSchedule, LAUNCH_OPENING, trainerTraits(data.trainers)) }, data)
+  const drawn = rivalForDay(dayNumber, data.rosterSchedule, LAUNCH_OPENING, trainerTraits(data.trainers))
+  const fixed = PWT_FIXED_DAYS[date]
+  // Los datos de prueba con otro roster no tienen por qué incluir al fijado.
+  return challengeFor({ date, trainerId: data.trainers.some((trainer) => trainer.id === fixed) ? fixed : drawn }, data)
 }
 
 /**

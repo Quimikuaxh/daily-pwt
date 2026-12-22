@@ -98,7 +98,8 @@ export function buildPlayerPool(trainers, smogonByTier) {
     }
   }
 
-  for (const trainer of trainers) {
+  // Los invitados son solo rivales: meter sus sets cambiaría los equipos de los retos ya publicados (DEC-136).
+  for (const trainer of trainers.filter((candidate) => !candidate.guest)) {
     for (const variant of trainer.variants) {
       for (const rivalSet of variant.team) {
         if (gen5.species.get(rivalSet.species).nfe) continue

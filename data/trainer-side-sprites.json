@@ -280,6 +280,13 @@
         1152
       ]
     },
+    "iris": {
+      "sheet": "entities",
+      "cell": [
+        512,
+        4192
+      ]
+    },
     "mirto": {
       "sheet": "entities",
       "cell": [

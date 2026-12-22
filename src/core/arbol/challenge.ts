@@ -9,7 +9,7 @@ import { rivalForDay, type TrainerTraits } from '../bag'
 import { challengeNumber } from '../date'
 import { NEUTRAL_NATURE } from '../constants'
 import { DataError } from '../errors'
-import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ARBOL_UNTRAINED_FROM, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG, SIGNATURE_LAST_FROM } from '../launch'
+import { ARBOL_BETA_DATE, ARBOL_LAUNCH_DATE, ARBOL_RETIRED_FROM, ARBOL_UNTRAINED_FROM, ATTACKLESS_FROM, hasAttack, LAUNCH_DATE, NO_SYNERGY_TAG, SIGNATURE_LAST_FROM } from '../launch'
 import { arbolBetaDayIndex, arbolDayIndex } from '../dailyMode'
 import { Prng, deriveSeed } from '../prng'
 import { buildPlayerTeam, TEAM_RULES_3, withGenders, type ItemLimits } from '../team'
@@ -125,8 +125,10 @@ function trainerTraits(trainers: readonly ArbolTrainer[]): TrainerTraits {
 /** Reto del día del Daily Battle Tree: rival de la bolsa propia del modo (DEC-03, con su semilla) y equipos del día. */
 export function getArbolChallenge(date: string, data: ArbolGameData): ArbolChallenge {
   const day = date < ARBOL_LAUNCH_DATE ? arbolBetaDayIndex(date) : arbolDayIndex(date)
-  const trainerId = rivalForDay(day, data.rosterSchedule, [], trainerTraits(data.trainers), BAG_SEED_PREFIX)
-  return arbolChallengeFor(date, trainerId, data)
+  const drawn = rivalForDay(day, data.rosterSchedule, [], trainerTraits(data.trainers), BAG_SEED_PREFIX)
+  // Un retirado cede su día sin volver a barajar el ciclo: los demás días no cambian (DEC-135).
+  const substitute = date >= ARBOL_RETIRED_FROM ? (arbolRules.retiredSubstitutes as Record<string, string>)[drawn] : undefined
+  return arbolChallengeFor(date, substitute ?? drawn, data)
 }
 
 /** Reto con el rival elegido por id (ganchos de prueba y tests); la fecha da el número y las semillas. */
