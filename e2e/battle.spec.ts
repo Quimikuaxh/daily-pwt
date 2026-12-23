@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { BattlePage } from './pages/BattlePage'
 import { TodayPage } from './pages/TodayPage'
-import { FORBIDDEN_IN_LOG, MISTY, REF_SCENARIOS, startBattle } from './support'
+import { FORBIDDEN_IN_LOG, MISTY, REF_SCENARIOS, openParty, startBattle } from './support'
 
 const SEEDS = ['a', 'b', 'c']
 
@@ -422,5 +422,25 @@ test.describe('Paneles laterales', () => {
     await page.setViewportSize({ width: 1050, height: 720 })
     await expect(player).toHaveCount(0)
     await expect(page.getByTestId('remaining-player')).toBeVisible()
+  })
+
+  // E2E-103 (Jose, 23/12/2026): tras cualquier cambio, del jugador o del rival, los dos paneles vuelven a enseñar al Pokémon en combate.
+  test('E2E-103 si el jugador cambia, el panel del rival vuelve a su Pokémon en combate', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    const { battle } = await startBattle(page, { seed: 'a' })
+    await battle.maxSpeed()
+    await battle.waitForActionOrResult()
+    const rival = page.getByRole('region', { name: /^Datos: (?!Tu equipo)/ })
+    const card = rival.locator('.bt-side-card')
+    const rivalActive = async () => (await page.getByTestId('rival-hp').textContent()) ?? ''
+    expect(await rivalActive()).toContain(await card.getAttribute('aria-label'))
+    const bench = rival.locator('.bt-side-bench-mon').first()
+    const benchName = (await bench.getAttribute('aria-label'))!.replace('Ver los datos de ', '')
+    await bench.click()
+    await expect(card).toHaveAttribute('aria-label', benchName)
+    await openParty(page)
+    await battle.chooseSubstitute()
+    expect(await battle.waitForActionOrResult()).not.toBe('result')
+    await expect.poll(async () => (await rivalActive()).includes((await card.getAttribute('aria-label'))!)).toBe(true)
   })
 })

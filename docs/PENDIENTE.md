@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Paneles laterales vuelven al activo (`fix/panel-activo`, 23/12/2026)
+
+- En cada cambio de cualquiera de los dos bandos, los dos paneles laterales vuelven a enseñar al Pokémon en combate. Un contador de cambios (`useSwitchCount`) sirve de `key` a los dos paneles en `BattleScreen`, así vale para el PWT, el Árbol y las campañas. UT-277 y E2E-103.
+
 ## Modelos del Árbol nítidos (`feature/arbol-modelos-nitidos`, 22/12/2026)
 
 - **Hecho:** Dhelmise pixelado, y Weezing, Huntail y Yanmega en Datos (ARBOL-MODELOS, «Piezas ocultas y pose fija»).

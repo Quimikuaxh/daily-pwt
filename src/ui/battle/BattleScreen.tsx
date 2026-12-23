@@ -14,6 +14,7 @@ import type { GameData } from '../../core/types'
 import { HP_BAR_ANIMATION_MS, useBattle, type BattleParams } from '../../hooks/useBattle'
 import type { BattleMode } from '../../storage/gameStore'
 import { useReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { useSwitchCount } from './side/useSwitchCount'
 import { es } from '../../i18n/es'
 import { Dialog } from '../common/Dialog'
 import { Modal } from '../common/Modal'
@@ -200,6 +201,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
   // Paneles laterales (RF-44c): los PS y el estado, de la vista que se está enseñando (la petición llega antes de que acabe de animarse el
   // turno y adelantaría el resultado).
   const sideMembers = useMemo(() => partyMembers(requestFromView(battle.view, playerTeam, data), battle.view, data, playerTeam), [battle.view, data, playerTeam])
+  const panelKey = useSwitchCount(sideMembers.find((member) => member.active)?.slot ?? null, rivals.find((member) => member.active)?.slot ?? null)
   const touchMode: TouchMode = forcedSwitchPending ? (rivalPeek === menuRequest ? 'rival' : 'switch') : touchChoice.request === menuRequest ? touchChoice.mode : 'main'
   const ended = battle.ended !== null
 
@@ -337,7 +339,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
           {panels && (
             <div className="bt-side-col" data-side="player">
               <Suspense fallback={null}>
-                {sideMembers.length > 0 && <BattleSidePanel {...(generation === 7 ? { data } : {})} side="player" title={playerLabel === es.battle.you ? es.battle.side.playerTitle : playerLabel} members={sideMembers} boosts={battle.view?.field?.playerActive.boosts ?? null} opponent={rivals.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
+                {sideMembers.length > 0 && <BattleSidePanel key={panelKey} {...(generation === 7 ? { data } : {})} side="player" title={playerLabel === es.battle.you ? es.battle.side.playerTitle : playerLabel} members={sideMembers} boosts={battle.view?.field?.playerActive.boosts ?? null} opponent={rivals.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
               </Suspense>
               {/* La solicitud de directo, al pie: así no mueve el panel ni su ficha (Jose, 05/11/2026). */}
               {battle.view && liveAsk && <LiveRequestRow nickname={liveAsk} onAnswer={(accept) => answerLive(liveAsk, accept)} />}
@@ -494,7 +496,7 @@ export function BattleScreen({ client, data, challenge, playerLead, battleSeed, 
           {panels && (
             <div className="bt-side-col" data-side="rival">
               <Suspense fallback={null}>
-                {rivals.length > 0 && <BattleSidePanel {...(generation === 7 ? { data } : {})} hidePrivate={!!campaign} trainerSpriteId={campaign ? trainer.sprite : undefined} side="rival" title={trainer.nameEs} members={rivals} boosts={battle.view?.field?.rivalActive.boosts ?? null} opponent={sideMembers.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
+                {rivals.length > 0 && <BattleSidePanel key={panelKey} {...(generation === 7 ? { data } : {})} hidePrivate={!!campaign} trainerSpriteId={campaign ? trainer.sprite : undefined} side="rival" title={trainer.nameEs} members={rivals} boosts={battle.view?.field?.rivalActive.boosts ?? null} opponent={sideMembers.find((member) => member.active) ?? null} chart={data.dex.typeChart} />}
               </Suspense>
             </div>
           )}
