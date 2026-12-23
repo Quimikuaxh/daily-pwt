@@ -7,7 +7,7 @@ import { makeGameData } from '../../test-utils/fixtures'
 import { LAUNCH } from '../../test-utils/dates'
 import { MemoryStorage } from '../../test-utils/memoryStorage'
 import { setMadridTime, testMenu } from '../../test-utils/ui'
-import { TodayScreen } from './TodayScreen'
+import { DAY_WINS_POLL_MS, TodayScreen } from './TodayScreen'
 
 // UT-120 · «Victorias de jugadores: X/Y» de hoy bajo el rival (decisión de Jose, 29/10/2026).
 const data = makeGameData()
@@ -44,5 +44,25 @@ describe('victorias del día bajo el rival (UT-120)', () => {
   it('sin cuenta configurada no sale', async () => {
     await mountToday(fakeApi(), false)
     expect(screen.queryByTestId('day-wins')).toBeNull()
+  })
+
+  // UT-278 (Jose, 23/12/2026): se actualiza solo cada minuto mientras se está en Hoy; con la pestaña oculta no pide y al volver, sí.
+  it('se vuelve a pedir cada minuto con la pestaña visible, no con ella oculta, y al volver a ella', async () => {
+    let wins = 12
+    const api = await mountToday(fakeApi({ dayWins: async () => ({ wins, players: 30 }) }))
+    expect(await screen.findByText('Victorias de jugadores: 12/30')).toBeInTheDocument()
+    wins = 13
+    await vi.advanceTimersByTimeAsync(DAY_WINS_POLL_MS)
+    expect(await screen.findByText('Victorias de jugadores: 13/30')).toBeInTheDocument()
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    const calls = vi.mocked(api.dayWins).mock.calls.length
+    await vi.advanceTimersByTimeAsync(DAY_WINS_POLL_MS * 2)
+    expect(api.dayWins).toHaveBeenCalledTimes(calls)
+    wins = 14
+    visibility.mockReturnValue('visible')
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(await screen.findByText('Victorias de jugadores: 14/30')).toBeInTheDocument()
+    expect(api.dayWins).toHaveBeenCalledTimes(calls + 1)
+    visibility.mockRestore()
   })
 })

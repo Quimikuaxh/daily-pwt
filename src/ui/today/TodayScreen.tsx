@@ -55,21 +55,34 @@ type TodayContentProps<C extends TodayChallenge> = {
   dayWins?: DayWins
 }
 
+/** Cada cuánto se vuelve a pedir «Victorias de jugadores» mientras se está en Hoy con la pestaña visible (Jose, 23/12/2026). */
+export const DAY_WINS_POLL_MS = 60_000
+
 /**
  * «Victorias de jugadores: X/Y» del día bajo el rival (decisión de Jose, 29/10/2026). Solo con la cuenta abierta o abriéndose: sin servicio (o sin
- * Supabase configurado) no se enseña. Se pide al entrar en Hoy, también al volver de un combate.
+ * Supabase configurado) no se enseña. Se pide al entrar en Hoy, también al volver de un combate; después, cada `DAY_WINS_POLL_MS` con la
+ * pestaña visible y al volver a ella (Jose, 23/12/2026). Con la pestaña oculta no se pide.
  */
 function useDayWins(api: CloudApi | null, date: string, state: AccountState | undefined): DayWins {
   const [loaded, setLoaded] = useState(null as { date: string; wins: number; players: number } | null)
   useEffect(() => {
     if (!api || !date) return
     let active = true
-    api.dayWins(date).then(
-      (result) => active && setLoaded({ date, ...result }),
-      () => undefined,
-    )
+    const load = () => {
+      if (document.visibilityState === 'hidden') return
+      api.dayWins(date).then(
+        (result) => active && setLoaded({ date, ...result }),
+        () => undefined,
+      )
+    }
+    load()
+    const timer = setInterval(load, DAY_WINS_POLL_MS)
+    const onVisible = () => document.visibilityState === 'visible' && load()
+    document.addEventListener('visibilitychange', onVisible)
     return () => {
       active = false
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
     }
   }, [api, date])
   if (!state || !(isPlayer(state) || state.status === 'connecting')) return undefined
