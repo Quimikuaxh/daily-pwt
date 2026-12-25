@@ -632,6 +632,9 @@ export const es = {
     substituteFaded: (mon: string) => `¡El sustituto de ${mon} se ha desvanecido!`,
     effectStarted: (mon: string, effect: string) => `¡${mon} se ve afectado por ${effect}!`,
     seeded: (mon: string) => `¡${mon} ha sido infectado!`,
+    /** Canto Mortal (Jose, 25/12/2026): al usarlo y la cuenta de cada fin de turno. */
+    perishSongHeard: '¡Todos los Pokémon que han oído la canción se debilitarán en tres turnos!',
+    perishCount: (mon: string, count: number) => `¡El contador de Canto Mortal de ${mon} ha bajado a ${count}!`,
     /** No es del juego (N2/B2 no dice nada): aviso de que Muro Mágico evita el drenaje (decisión de Jose). */
     magicGuardBlocksLeechSeed: (ability: string, mon: string, move: string) => `¡${ability} protege a ${mon} de ${move}!`,
     effectEnded: (mon: string, effect: string) => `¡${mon} ya no se ve afectado por ${effect}!`,

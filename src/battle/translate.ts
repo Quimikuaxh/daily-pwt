@@ -31,7 +31,7 @@ function withLog<T>(chosen: BattleLog | undefined, run: () => T): T {
 const SILENT_TYPES = new Set([
   '', 'upkeep', 't:', 'player', 'teamsize', 'gametype', 'gen', 'tier', 'start', 'rule', 'clearpoke', 'poke', 'teampreview',
   'request', 'rated', 'inactive', 'inactiveoff', 'split', 'raw', 'debug', 'html', 'uhtml', 'uhtmlchange', 'error',
-  '-message', '-hint', '-anim', '-sethp', 'swap', 'replace', '-fieldactivate', '-center', '-combine',
+  '-message', '-hint', '-anim', '-sethp', 'swap', 'replace', '-center', '-combine',
   '-waiting', '-nothing', '-endability', '-burst', '-primal', 'c', 'c:', 'chat', 'j', 'l', 'n',
 ])
 
@@ -159,6 +159,9 @@ function translateStart(f: Fields, ctx: TranslateContext): string | null {
   if (id === 'confusion') return f.tags.has('silent') ? null : log.confused(mon)
   if (id === 'substitute') return log.substituteCreated(mon)
   if (id === 'leechseed') return log.seeded(mon)
+  // Canto Mortal (Jose, 25/12/2026): la cuenta de cada fin de turno; al usarlo llega con `[silent]` y el aviso va en `-fieldactivate`.
+  const perish = /^perish(\d)$/.exec(id)
+  if (perish) return f.tags.has('silent') ? null : log.perishCount(mon, Number(perish[1]))
   if (id === 'typechange') {
     // `[silent]`: el simulador lo pone al copiar tipos sin anuncio propio.
     if (f.tags.has('silent')) return null
@@ -367,6 +370,8 @@ function translateKnownLine(f: Fields, ctx: TranslateContext): string | null | u
       return translateSingleTurn(f, ctx)
     case '-singlemove':
       return toId(f.args[1] ?? '') === 'destinybond' ? log.destinyBond(monText(ctx, first)) : null
+    case '-fieldactivate':
+      return toId((f.args[0] ?? '').replace(/^move:\s*/, '')) === 'perishsong' ? log.perishSongHeard : null
     case '-sidestart':
     case '-sideend': {
       const effect = effectName(ctx, f.args[1])

@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Avisos de Canto Mortal (`fix/canto-mortal`, 25/12/2026)
+
+- El traductor del registro no tenía texto para `-start …|perishN` ni para `-fieldactivate|move: Perish Song`: no salía la cuenta de fin de turno ni el aviso al usarlo. UT-279.
+
 ## «Victorias de jugadores» automático (`feature/victorias-auto`, 23/12/2026)
 
 - En Hoy se vuelve a pedir cada minuto con la pestaña visible y al volver a ella (`DAY_WINS_POLL_MS`, `TodayScreen.tsx`). UT-278.

@@ -130,6 +130,15 @@ describe('translateLine: líneas con texto (UT-45)', () => {
     expect(tr('|-activate|p1a: Garchomp|ability: Magic Guard|[leechseed]')).toBe('¡Muro Mágico protege a Garchomp de Drenadoras!')
   })
 
+  // UT-279 · Canto Mortal (Jose, 25/12/2026): no salía la cuenta de fin de turno ni el aviso al usarlo.
+  it('Canto Mortal: aviso al usarlo y la cuenta de cada fin de turno; la de la jugada, silenciada, no se repite', () => {
+    expect(tr('|-fieldactivate|move: Perish Song')).toBe('¡Todos los Pokémon que han oído la canción se debilitarán en tres turnos!')
+    expect(tr('|-start|p1a: Garchomp|perish3|[silent]')).toBeNull()
+    expect(tr('|-start|p1a: Garchomp|perish3')).toBe('¡El contador de Canto Mortal de Garchomp ha bajado a 3!')
+    expect(tr('|-start|p2a: Starmie|perish0')).toBe('¡El contador de Canto Mortal del Starmie de Camila ha bajado a 0!')
+    expect(tr('|-fieldactivate|move: Fairy Lock')).toBeNull()
+  })
+
   it('el objeto no deja su nombre inglés', () => {
     expect(tr('|-item|p1a: Garchomp|Life Orb')).not.toMatch(/Life Orb/)
   })
