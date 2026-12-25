@@ -4,6 +4,10 @@ Solo lo que pasa a F2/F3. El alcance de cada fase está en `PRD.md` §0.
 
 **Ramas (23/10/2026):** todo lo hecho hasta las animaciones está en `main` (las ramas apiladas se unieron con fast-forward y se borraron, decisión de Jose). El sonido va en `feature/f3-sonido` (desde `main`): los audios ya están descargados y versionados (se descargaron en local, desde la nube las fuentes están bloqueadas); falta implementarlo según «Sonido: plan de implementación».
 
+## Combate con una versión vieja (`fix/version-reto`, 25/12/2026)
+
+- Antes de empezar, la web compara su versión con `version.json` y, si no es la publicada, recarga en vez de empezar (DEC-138). UT-280 y E2E-104. Las copias anteriores a este despliegue no tienen la comprobación: se corrigen solas al abrirse con red (DEC-134).
+
 ## Avisos de Canto Mortal (`fix/canto-mortal`, 25/12/2026)
 
 - El traductor del registro no tenía texto para `-start …|perishN` ni para `-fieldactivate|move: Perish Song`: no salía la cuenta de fin de turno ni el aviso al usarlo. UT-279.

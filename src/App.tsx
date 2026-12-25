@@ -1,6 +1,6 @@
 import { dailyModeFor } from './core/dailyMode'
 import { ARBOL_LAUNCH_DATE } from './core/launch'
-import { Fragment, lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ComponentProps } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react'
 import { newBattleSeed } from './battle/seed'
 import type { Account, Cloud } from './cloud/account'
 import { CONNECTING, DISABLED, OFFLINE, isPlayer } from './cloud/state'
@@ -30,6 +30,7 @@ import type { ArbolChallenge } from './core/arbol/types'
 import { ARBOL_STORAGE_KEY } from './ui/arbol/arbolModel'
 import { useBattleScreen } from './ui/battle/battleScreenLoader'
 import { onUpdateStatus, reloadForUpdate, updateStatus } from './offline/swUpdate'
+import { publishedVersion, shouldReloadFor } from './offline/publishedVersion'
 import type { ReplaySource } from './ui/replay/ReplayScreen'
 import type { HistoryArt } from './ui/replay/historyArt'
 import type { HistoryItem } from './cloud/api'
@@ -163,6 +164,8 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     if (screen.name === 'battle') void loadResultScreen().catch(() => undefined)
   }, [screen.name])
   const [battlesStarted, setBattlesStarted] = useState(0)
+  // Comprobación de la versión publicada en curso (Jose, 25/12/2026): un segundo clic mientras dura no empieza otro combate.
+  const versionCheckRef = useRef(false)
   const today = useChallengeDay(hooks.date)
   const arbolDay = today >= ARBOL_LAUNCH_DATE && dailyModeFor(today) === 'arbol'
   const arbolBeta = screen.name === 'arbol' && arbolAllowed && today < ARBOL_LAUNCH_DATE
@@ -316,7 +319,24 @@ export default function App({ data, createClient, store: injectedStore, cloud = 
     return hooks.seed ? (ordinal === 1 ? hooks.seed : `${hooks.seed}-${ordinal}`) : newBattleSeed()
   }
 
+  /**
+   * Antes de empezar, la versión publicada (Jose, 25/12/2026): si la de la red es otra, este Hoy puede ser de la versión anterior y su reto no
+   * el de hoy; no se empieza y se recarga. Mientras se comprueba (hasta 3 s), otro clic no hace nada.
+   */
   function startBattle(challenge: Challenge, leadIndex: number, mode: BattleMode, arbol?: ArbolBattle) {
+    if (versionCheckRef.current) return
+    const check = publishedVersion.start()
+    if (!check) return startBattleNow(challenge, leadIndex, mode, arbol)
+    versionCheckRef.current = true
+    void check.then((version) => {
+      versionCheckRef.current = false
+      if (version.kind !== 'newer' || !shouldReloadFor(version.build)) return startBattleNow(challenge, leadIndex, mode, arbol)
+      setScreen({ ...homeFor(arbol), notice: es.today.updating })
+      reloadForUpdate()
+    })
+  }
+
+  function startBattleNow(challenge: Challenge, leadIndex: number, mode: BattleMode, arbol?: ArbolBattle) {
     // DEC-129: con una versión nueva de la web descargándose o ya al mando, este Hoy puede enseñar un equipo que no es el de hoy. No se
     // empieza: se espera en Hoy y se recarga en cuanto la versión nueva toma el control (efecto de `onUpdateStatus`).
     const update = updateStatus()

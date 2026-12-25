@@ -153,7 +153,7 @@ El build de producción no incluye los ganchos de prueba (ver [Ganchos de prueba
 
 ### Jugar sin conexión (service worker)
 
-El build genera `sw.js` (`vite-plugin-pwa`, configurado en `vite.config.ts`; DEC-123) y `offline-packs.json`. En la primera visita con red el
+El build genera `sw.js` (`vite-plugin-pwa`, configurado en `vite.config.ts`; DEC-123), `offline-packs.json` y `version.json` (identificador del build, que la web consulta antes de empezar un combate; DEC-138). En la primera visita con red el
 service worker guarda el paquete base (código de todos los modos, `public/ui/`, efectos y fuentes; unos 18 MB). Sprites, música y gritos se
 guardan al verlos (caché `daily-pwt-recursos`, `src/offline/cacheName.ts`), y además:
 

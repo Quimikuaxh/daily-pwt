@@ -274,3 +274,24 @@ test.describe('Hoy en pantallas anchas', () => {
     })
   }
 })
+
+// E2E-104 (Jose, 25/12/2026): una copia antigua de la web no empieza el combate con el reto de su versión; si la publicada es otra,
+// avisa y recarga. Con la misma versión se empieza como siempre (lo cubren los demás tests, que pasan por la misma comprobación).
+test('E2E-104 con otra versión publicada, Combate oficial no empieza y la página se recarga', async ({ page }) => {
+  const today = new TodayPage(page)
+  await page.goto(`./?date=${LAUNCH_DATE}&seed=a&ai=trivial`)
+  await today.challengeNumber.waitFor()
+  let versionRequests = 0
+  await page.route(/version\.json/, (route) => {
+    versionRequests++
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ build: 'otra-version' }) })
+  })
+  const reloaded = page.waitForEvent('load')
+  await today.leadButtons.first().click()
+  await today.fightButton.click()
+  await reloaded
+  expect(versionRequests).toBe(1)
+  await today.challengeNumber.waitFor()
+  await expect(new BattlePage(page).root).toHaveCount(0)
+  expect(await page.evaluate(() => Object.keys(localStorage).map((key) => localStorage.getItem(key)).join(' ')), 'no queda ningún oficial empezado').not.toContain('inProgress')
+})
